@@ -13,9 +13,11 @@ Unlock packs for the BMW Accessories Configurator **V12** and **V16**: hidden mo
 
 ## Install
 
-1. Back up the files you are about to replace.
-2. Copy the contents of the `v12` or `v16` folder over your install, keeping the folder structure.
-3. Start the configurator.
+1. Make sure the configurator is installed on your hard drive, the configurators are usually mounted disc images, ISOs, DVDs etc. and are read-only. (Copy everything from the disc into a new folder on your hard drive)
+2. Back up the files you are about to replace.
+3. Download the zip for your version from **Releases** and extract it. Use the V12 pack for V12 and the V16 pack for V16. DON'T mix them.
+4. Copy the `data` folder from the zip into the configurator's root folder (the folder that contains `data`). When Windows asks, choose **Replace the files in the destination**
+5. Start the configurator!
 
 To roll back, put your original files back.
 
