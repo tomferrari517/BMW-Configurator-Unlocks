@@ -2,7 +2,7 @@
 
 Unlock packs for the BMW Accessories Configurator **V12** and **V16**: hidden models (1M, M5, M6, ActiveHybrids, USDM cars), hundreds of hidden options, restored buttons and more. Copy the provided files over your own install. **See the full changelog below.**
 
-
+![V12&16 Unlocked Collage](docs/images/unlock_collage.jpg)
 
 **Highlights**
 - **V12:** 1M, M5, M6, ActiveHybrid 5 and 7, USDM cars, 250+ extras
