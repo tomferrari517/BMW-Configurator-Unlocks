@@ -1,0 +1,210 @@
+
+      <class type="$T[Gran Turismo]">
+
+        <path>F07LCI</path>
+	<ecode>F07LCI</ecode>
+	<body>PAS</body>
+        <date>from="20130701"</date>
+        <scripting>false</scripting>
+        <highres>true</highres>
+        <pitch>min=-80 max=80</pitch>
+        <smallicons>1</smallicons>
+        <optiondefinition>1</optiondefinition>
+	<wcwname>Gran Turismo ab 07/13</wcwname>
+        
+
+        <:AUTOSCRIPT>
+
+          ON     "P0B64"        
+          var    VARSerienlenkrad = "KEYSerienlenkrad"
+          ON     VARSerienlenkrad
+          SA100  "KEYSerienlenkrad"
+          SA100  "KEYXenonscheinwerfer"
+          SA100  "KEYAutoStartStop"
+          SA100  "KEYFahrerlebnisschalter"
+          SA100  "KEYFreisprecheinrichtungMitUSB"
+          SA100  "KEYAutomatikgetriebe"
+          SA100  "KEYF07FLCSW"
+          DELETE "KEYF07FAZATSport", "KEYF07FLCLY*", "KEYF07FLCLZ*", "KEYF07FLCSJ*", "KEYF07FLCEH*", "KEYF07FLCEL*", "KEYF07FLCET*", "KEYF07FLZSJ*", "KEYF07FLZEH*", "KEYF07FLZEL*", "KEYF07FLZMW*", "KEYF07FLZET*", "KEYF07FLZLZ*"
+          DELETE "KEYInterieurleistenPalladiumgrau", "KEYInterieurleistenPearlDunkel", "KEYEdelholzausfuehrungFinelineNaturMetallintarsie", "KEYInterieurleistenSatinsilberMatt4EK"        
+          DELETE "KEYInterieurleistenFinelineHell", "KEYEdelholzausfuehrungEscheMaserBraunHolzintarsie"
+          DELETE "KEYSerienfahrwerk"
+          DELETE "KEYEntfallLinesSchriftzugAussen"
+          DELETE "P0416"
+          <:AFTERCLICK>
+            show KEYSerienlenkrad,S0459,KEYInterieurleistenFinelineAnthrazit,KEYInterieurleistenSatinsilberMatt,KEYInterieurleistenEscheMaser
+            case selected KEYF07FLCSWKomfort,KEYF07FLCDFKomfort,KEYF07FLCEZKomfort,KEYF07FLCLYKomfort,KEYF07FLCLZKomfort,KEYF07FLCSJKomfort,KEYF07FLCEHKomfort,KEYF07FLCELKomfort,KEYF07FLCETKomfort,KEYF07FLZSJKOMFORT,KEYF07FLZEHKOMFORT,KEYF07FLZELKOMFORT,KEYF07FLZMWKOMFORT,KEYF07FLZETKOMFORT,KEYF07FLZLZKOMFORT,KEYF07FZAC8Komfort,KEYF07FZAP5Komfort  hide off S0459 on S0488
+	    case selected KEYAutomaticGetriebeMitSchaltwippen hide off KEYSerienlenkrad
+	    case selected_or "KEYF07FZA*" hide off KEYInterieurleistenFinelineAnthrazit,KEYInterieurleistenSatinsilberMatt,KEYInterieurleistenEscheMaser on KEYIndividualInterieurleistenLederbezogen 
+	    case selected_or "KEYF07FZA*" on S0775	 
+	    case selected P0X02,P0X08,P0X11,P0U83,P0W07,P0P34,P0W44,P0P13,P0P63 on S0508
+	    $include 'rules\StandardIndividual.inf'
+          </>
+        </>
+
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion
+
+          <class type="528i">
+            <id>528i</id>             
+            <*class type="DEF" ref="F07LCI">
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge234"
+              SA100  "KEYInterieurleistenSatinsilberMatt"
+              DELETE "KEYAdaptiveDrive"
+            </>
+            <:KEYS>
+              <SZ61>
+              <SZ62>
+            </>
+          </>
+
+
+          <class type="535i">
+            <id>535i</id>             
+            <*class type="DEF" ref="F07LCI">
+            <:AUTOSCRIPT>
+              SA100 "KEYFelge234"
+              SA100 "KEYInterieurleistenSatinsilberMatt"                
+            </>
+            <:KEYS>
+              <5M21>
+              <5M22>
+              <5M23>
+            </>
+          </>
+
+          <class type="535i xDrive">
+            <id>x535i</id>             
+            <*class type="DEF" ref="F07LCI">
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge234" 
+              SA100  "KEYInterieurleistenSatinsilberMatt"             
+              DELETE "KEYParkassistent"              
+            </>
+            <:KEYS>
+              <5M41>
+              <5M42>
+              <5M43>
+            </>
+          </>
+
+          <class type="550i">
+            <id>550i</id>             
+            <*class type="DEF" ref="F07LCI">
+            <:AUTOSCRIPT>
+              SA100 "KEYFelge272"
+              SA100 "KEYInterieurleistenEscheMaser"             
+              SA100 "KEYAktiveSitzverstellung"
+              SA100 "KEYKlimaautomatik4Zonen"
+              SA100 "KEYAmbientesLicht"
+              DELETE "KEYKlimaautomatik"
+            </>            
+            <:KEYS>
+              <5M61>
+              <5M62>
+              <5M63>            
+            </>
+          </>
+
+          <class type="550i xDrive">
+            <id>x550i</id>             
+            <*class type="DEF" ref="F07LCI">
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge272"
+              SA100  "KEYInterieurleistenEscheMaser"  
+              SA100  "KEYAktiveSitzverstellung"
+              SA100  "KEYKlimaautomatik4Zonen"
+              SA100  "KEYAmbientesLicht" 
+              DELETE "KEYKlimaautomatik" 
+              DELETE "KEYParkassistent"              
+            </>
+            <:KEYS>
+              <5M01>
+              <5M02>
+              <5M03>
+              <5M81>
+            </>
+          </>
+          
+          <class type="520d">
+            <id>520d</id>             
+            <*class type="DEF" ref="F07LCI">
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge234" 
+              SA100  "KEYInterieurleistenSatinsilberMatt" 
+              DELETE "KEYAdaptiveDrive"             
+            </>
+            <:KEYS>
+              <5N21>
+              <5N22>
+            </>
+          </>         
+
+          <class type="530d">
+            <id>530d</id>             
+            <*class type="DEF" ref="F07LCI">
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge234"
+              SA100  "KEYF07FAWAT" 
+              SA100  "KEYInterieurleistenSatinsilberMatt"              
+            </>
+            <:KEYS>
+              <5N41>
+              <5N42>        
+            </>
+          </>
+
+          <class type="530d xDrive">
+            <id>x530d</id>             
+            <*class type="DEF" ref="F07LCI">
+            <:AUTOSCRIPT> 
+              SA100  "KEYFelge234" 
+              SA100  "KEYInterieurleistenSatinsilberMatt"             
+              DELETE "KEYParkassistent"              
+            </>
+            <:KEYS>
+              <5N61>
+              <5N62>            
+            </>
+          </>
+
+          <class type="535d">
+            <id>535d</id>             
+            <*class type="DEF" ref="F07LCI">
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge234"
+              SA100  "KEYInterieurleistenSatinsilberMatt" 
+              SA100  "KEYKlimaautomatik4Zonen"             
+              DELETE "KEYKlimaautomatik"              
+            </>
+            <:KEYS>
+              <5N81>
+              <5N82>              
+            </>
+          </>
+
+          <class type="535d xDrive">
+            <id>x535d</id>             
+            <*class type="DEF" ref="F07LCI">
+            <:AUTOSCRIPT> 
+              SA100  "KEYFelge234"
+              SA100  "KEYInterieurleistenSatinsilberMatt" 
+              SA100  "KEYKlimaautomatik4Zonen"             
+              DELETE "KEYKlimaautomatik" 
+              DELETE "KEYParkassistent"              
+            </>
+            <:KEYS>
+              <5N01>
+              <5N02>
+            </>
+          </>
+
+$endif
+
+
+        </>
+
+      </>
+

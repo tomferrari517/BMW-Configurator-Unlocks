@@ -1,0 +1,218 @@
+
+      <class type="$T[Gran Turismo] (2011-2013)">
+
+        <path>F07</path>
+	<ecode>F07</ecode>
+	<body>PAS</body>
+        <date>from="20110401"</date>
+        <scripting>false</scripting>
+        <defaultpaint>P0354</defaultpaint>
+        <highres>true</highres>
+        <pitch>min=-80 max=80</pitch>
+        <smallicons>1</smallicons>
+        <optiondefinition>1</optiondefinition>
+	<wcwname>Gran Turismo bis 07/13</wcwname>
+
+        <:AUTOSCRIPT>
+
+          var    VARSerienlenkrad = "KEYSerienlenkrad"
+          ON     VARSerienlenkrad
+          ON     "KEYAutomatikgetriebe"
+          ON     "KEYGangWaehlhebelSerie"
+          ON     "P0A85"
+          ON     "KEYAutoStartStop"
+          SA100  "KEYFreisprecheinrichtungMitUSB"
+          SA100  "KEYInterieurleistenSatinsilberMatt"       
+          DELETE "KEYSerienfahrwerk"
+          <:AFTERCLICK>
+	    $include 'rules\StandardIndividual.inf'
+	    case selected "KEYHecktraegerFuerFahrraederHoch" OFF "KEYAnhaengerkupplung"
+	    case selected "KEYHecktraegerFuerFahrraederHoch" OFF "KEYAnhaengerkupplungSchwenkbar"
+          </>
+        </>
+
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion
+
+          <class type="535i">
+          <id>535i</id>            
+            <*class type="DEF" ref="F07">
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge234">
+	      <ON     "KEYF07FAWAT">
+            </>
+            <:KEYS>
+              <SN21>
+              <SN22>
+              <SN23>
+            </>
+          </>
+
+          <class type="535i xDrive">
+          <id>x535i</id>             
+            <*class type="DEF" ref="F07">
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge234">
+	      <ON     "KEYF07FAWAT">
+	      <DELETE "KEYParkassistent">
+            </>
+            <:KEYS>
+             <SP21>
+             <SP22>
+             <SP23>          
+            </>
+          </>
+
+          <class type="550i">
+          <id>550i</id>             
+            <*class type="DEF" ref="F07">
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge272">
+	      SA100  "KEYF07FLCEW"
+	      SA100  "KEYAktiveSitzverstellung"
+	      SA100  "KEYKlimaautomatik4Zonen"            
+              SA100  "KEYInterieurleistenEscheMaser"
+	      SA100  "KEYKomfortzugang"
+	      SA100  "KEYAmbientesLicht"              
+	      DELETE "KEYF07FAWAT"
+	      DELETE "KEYKlimaautomatik"	      
+            </>
+            <:KEYS>
+              <SN41>
+              <SN42>
+              <SN43>
+              <SN01>
+              <SN02>
+              <SN03>                   
+            </>
+          </>
+
+          <class type="550i xDrive">
+          <id>x550i</id>             
+            <*class type="DEF" ref="F07">
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge272">
+              SA100  "KEYInterieurleistenEscheMaser"
+	      SA100  "KEYF07FLCEW"
+	      SA100  "KEYAktiveSitzverstellung"
+	      SA100  "KEYKlimaautomatik4Zonen"
+	      SA100  "KEYKomfortzugang"
+	      SA100  "KEYAmbientesLicht"
+	      DELETE "KEYParkassistent"
+	      DELETE "KEYKlimaautomatik"
+	      DELETE "KEYF07FAWAT"	      
+            </>
+            <:KEYS>
+              <SP41>
+              <SP42>
+              <SP43>
+              <SP01>
+              <SP02>
+              <SP03>        
+              <SZ41>
+            </>
+          </>
+          
+          <class type="520d">
+          <id>520d</id>             
+            <*class type="DEF" ref="F07">
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge234">
+	      <ON     "KEYF07FAWAT">
+	      <DELETE "KEYAdaptiveDrive">
+	      <DELETE "KEYRueckfahrkameraTopView">
+            </>
+            <:KEYS>
+              <XC01>
+              <XC02>
+            </>
+          </>            
+
+         <class type="525d">
+          <id>525d</id>            
+           <*class type="DEF" ref="F07">
+           <:AUTOSCRIPT>
+              <ON     "KEYFelge234">
+	        <ON     "KEYF07FAWAT">
+           </>
+           <:KEYS>
+             <SZ01>
+              <SZ02>
+           </>
+          </>
+
+          <class type="530d">
+          <id>530d</id>             
+            <*class type="DEF" ref="F07">
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge234">
+	      <ON     "KEYF07FAWAT">
+            </>
+            <:KEYS>
+              <SN61>
+              <SN62>
+              <XC61>
+              <XC62>               
+            </>
+          </>
+
+          <class type="530d xDrive">
+          <id>x530d</id>             
+            <*class type="DEF" ref="F07">
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge234">
+	      <ON     "KEYF07FAWAT">
+	      <DELETE "KEYParkassistent">	      
+            </>
+            <:KEYS>
+              <SP61>
+              <SP62>
+              <XC21>
+              <XC22>               
+            </>
+          </>
+
+          <class type="535d">
+          <id>535d</id>             
+            <*class type="DEF" ref="F07">
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge234">
+	      <SA100  "KEYKlimaautomatik4Zonen">
+	      <SA100  "KEYF07FAWAT">
+	      <DELETE "KEYKlimaautomatik">	      
+            </>
+            <:KEYS>
+              <SN81>
+              <SN82>
+              <XC81>
+              <XC82>   
+            </>
+          </>
+
+          <class type="535d xDrive">
+            <id>x535d</id>   
+            <*class type="DEF" ref="F07">
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge234">
+	      <SA100  "KEYKlimaautomatik4Zonen">
+	      <DELETE "KEYKlimaautomatik">
+	      <ON     "KEYF07FAWAT">
+	      <DELETE "KEYParkassistent">	      
+            </>
+            <:KEYS>
+             <SP81>
+             <SP82>
+             <XC41>
+             <XC42>              
+            </>
+          </>
+
+
+$endif
+
+
+        </>
+
+      </>
+

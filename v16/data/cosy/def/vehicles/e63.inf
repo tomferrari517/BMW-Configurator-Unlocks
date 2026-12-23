@@ -1,0 +1,72 @@
+$T [ "00000000", "99999999" ]
+$P [ "6er\E63Coupe\" ]
+$D [ "paint=P0475" "fabric=FLCSW" ]
+
+$C [
+     "exterieur" $F [ "P0A35" "P0470" "P0A39" "P0354" "P0A08" "P0A14" "P0440" "P0475" "P0894" "P0A13" "P0A07" "P0300" "P0668" ] $V [ "frontseite" [ 45 ] "heckseite" [ 225 ]  ]
+     "interieur" $F [ "FFCAT" "FFCCH" "FLCGE" "FLCCH" "FLCSW" "FLEGE" "FLELF" "FLESW" ] $V [ "Driverdoor" ]
+     "walkaround" $F ["P0A35" "P0470" "P0A39" "P0354" "P0A08" "P0A14" "P0440" "P0475" "P0894" "P0A13" "P0A07" "P0300" "P0668"] $V [ "000" [ 0 ] "010" [ 10 ] "020" [ 20 ] "030" [ 30 ] "040" [ 40 ] "050" [ 50 ] "060" [ 60 ] "070" [ 70 ] "080" [ 80 ] "090" [ 90 ] "100" [ 100 ] "110" [ 110 ] "120" [ 120 ] "130" [ 130 ] "140" [ 140 ] "150" [ 150 ] "160" [ 160 ] "170" [ 170 ] "180" [ 180 ] "190" [ 190 ] "200" [ 200 ] "210" [ 210 ] "220" [ 220 ] "230" [ 230 ] "240" [ 240 ] "250" [ 250 ] "260" [ 260 ] "270" [ 270 ] "280" [ 280 ] "290" [ 290 ] "300" [ 300 ] "310" [ 310 ] "320" [ 320 ] "330" [ 330 ] "340" [ 340 ]  "350" [ 350 ]  ]
+   ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+
+$S [ #021 "*"  [ "$S25 'KEYECEVersion'" ] ]
+
+$S [ #030 "*"  "S0434"  [ "$S 'KEYInterieurleistenRutheniumPerlglanz'" ] ]
+$S [ #031 "*"  "S0436"  [ "$S 'KEYInterieurleistenBirkeMaserDunkel'" ] ]
+$S [ #032 "*"  "S0437"  [ "$S 'KEYInterieurleistenBirkeMaserHell'" ] ]
+
+
+$S [ #101 "walkaround" [ "$L 'base' +i" ] ]
+$S [ #102 "interieur"   [ "$L 'scheiben' +u" ] ]
+
+$S [ #110 "*" [ "$S25 'KEYInterieurleistenRutheniumPerlglanz'" ] ]
+
+$S [ #118 "*" [ "$L 'options\felgenbasis' +I" ] ]
+
+
+ ;630i
+{?( vehicle=eh3 )
+  $S [ #120 "*" [ "$L 'options\MDNiereSchwarz' +U" ] ]
+  $S [ #121 "*" [ "$S25 'KEYFelge117'" ] ]
+
+ ;645i
+ ?( vehicle=eh7 )
+  $S [ #120 "*" [ "$S25 'KEYFelge118'" ] ]
+
+ ;650i
+ ?( vehicle=eh1 )
+  $S [ #120 "*" [ "$L 'options\MDAuspuffOval' +U" ] ]
+  $S [ #121 "*" [ "$S25 'KEYFelge118'" ] ]
+}
+
+
+$S [ #201 "*" [ "$C" ] ]
+
+$S [ #205 "walkaround" "KEYECEVersion" [ "$L 'options\KEYECEVersion' +i" ] ]
+
+$S [ #210 "interieur" "FFCAT" [ "$L 'gurterueckwand' #M $C 'GurterueckwandBasaltgrau'" "$L 'saeulen' #M $C 'SaeulenHimmelgrau'" ] ]
+$S [ #211 "interieur" "FFCCH" [ "$L 'gurterueckwand' #M $C 'GurterueckwandBasaltgrau'" "$L 'saeulen' #M $C 'SaeulenHimmelgrau'" ] ]
+$S [ #212 "interieur" "FLCGE" [ "$L 'gurterueckwand' #M $C 'GurterueckwandCreambeige'" "$L 'saeulen' #M $C 'SaeulenCreambeige'" ] ]
+$S [ #213 "interieur" "FLCCH" [ "$L 'gurterueckwand' #M $C 'GurterueckwandBasaltgrau'" "$L 'saeulen' #M $C 'SaeulenHimmelgrau'" ] ]
+$S [ #214 "interieur" "FLCSW" [ "$L 'gurterueckwand' #M $C 'GurterueckwandBasaltgrau'" "$L 'saeulen' #M $C 'SaeulenHimmelgrau'" ] ]
+$S [ #215 "interieur" "FLEGE" [ "$L 'gurterueckwand' #M $C 'GurterueckwandCreambeige'" "$L 'saeulen' #M $C 'SaeulenCreambeige'" ] ]
+$S [ #216 "interieur" "FLELF" [ "$L 'gurterueckwand' #M $C 'GurterueckwandBasaltgrau'" "$L 'saeulen' #M $C 'SaeulenHimmelgrau'" ] ]
+$S [ #217 "interieur" "FLESW" [ "$L 'gurterueckwand' #M $C 'GurterueckwandBasaltgrau'" "$L 'saeulen' #M $C 'SaeulenHimmelgrau'" ] ]
+
+
+$S [ #219 "interieur" "FFCCH" [ "$L 'options\mask-pearl' #M $C" "$L 'options\mask-finolino' #M $C" ] ]
+$S [ #221 "interieur" "FLCSW" [ "$L 'options\mask-dakota' #M $C" ] ]
+$S [ #223 "interieur" "FLESW" [ "$L 'options\mask-pearl' #M $C" ] ]
+$S [ #225 "interieur" "FFCAT" [ "$L 'options\mask-pearl' #M $C" "$L 'options\mask-finolino' #M $C" ] ]
+$S [ #227 "interieur" "FLELF" [ "$L 'options\mask-pearl' #M $C" ] ]
+$S [ #229 "interieur" "FLCCH" [ "$L 'options\mask-dakota' #M $C" ] ]
+$S [ #231 "interieur" "FLEGE" [ "$L 'options\mask-pearl' #M $C" ] ]
+$S [ #233 "interieur" "FLCGE" [ "$L 'options\mask-dakota' #M $C" ] ]
+$S [ #234 "frontseite"     "KEYGruenkeilfrontscheibe" [ "$L 'options\KEYGruenkeilfrontscheibe' +I"  ] ]
+$S [ #235 "exterieur" "KEYShadowline" [ "$L 'options\KEYShadowline' +U"  ] ]
+$S [ #237 "exterieur" "KEYParkDistanceControl" [ "$L 'options\KEYParkDistanceControl' #M $C"  ] ]
+
+$O [ "KEYFelge117" [2] "KEYFelge118" [2] "KEYFelge120" [2] "KEYFelge92" [2] "KEYFelge121" [2] "KEYFelge218" [2]
+     "KEYParkDistanceControl" "KEYGruenkeilfrontscheibe" "KEYShadowline" [513 ] "S0434" "KEYInterieurleistenRutheniumPerlglanz" [1025 ] "S0436" "KEYInterieurleistenBirkeMaserDunkel" [1025 ] "S0437" "KEYInterieurleistenBirkeMaserHell" [1025 ]
+  "KEYUSVersion" [768] "KEYECEVersion" [768]]

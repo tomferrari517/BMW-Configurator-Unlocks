@@ -1,0 +1,497 @@
+    <class type="E92LCICoupe">
+
+      <name>Coupé</name>
+
+      <:VIEWS>
+        <:frontseite>
+          <angle>45</angle>
+          <pov>FRONTSIDE</pov>
+          <bodyframe>bw=2560 bh=1536 x=398 y=556 w=1643 h=679</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>6500</w>
+            <h>6500</h>
+            <x>1300</x>
+            <y>2300</y>
+            <sharp>50</sharp>
+          </>
+        </>
+        <:seite>
+          <angle>90</angle>
+          <pov>SIDE</pov>
+          <bodyframe>bw=2560 bh=1536 x=326 y=548 w=1997 h=657</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>7200</w>
+            <h>7200</h>
+            <x>1400</x>
+            <y>1200</y>
+            <sharp>50</sharp>
+          </>
+        </>
+        <:heckseite>
+          <angle>225</angle>
+          <pov>REARSIDE</pov>
+          <bodyframe>bw=2560 bh=1536 x=330 y=546 w=1679 h=717</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>6500</w>
+            <h>6500</h>
+            <x>1300</x>
+            <y>2200</y>
+            <sharp>50</sharp>
+          </>
+        </>
+$ifdef COSY        
+        <:driverdoor>
+          <angle>90</angle>
+          <pov>DRIVERDOOR</pov>
+         <bodyframe>x=0 y=0 w=1000 h=600</bodyframe>
+        </>
+$endif        
+        <:interior>
+          <angle>180</angle>
+          <pov>DASHBOARD</pov>
+         <bodyframe>x=0 y=0 w=1000 h=600</bodyframe>  
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>10000</w>
+            <h>5000</h>
+            <x>0</x>
+            <y>3600</y>
+          </>         
+        </>
+        <:centerpano>
+          <angle>0</angle>
+          <pov>CENTERPANO</pov>
+          <bodyframe>x=0 y=0 w=4320 h=1200</bodyframe>
+        </>
+        <:walkaround>
+          <pov>WALKAROUND</pov>
+          <bodyframe>x=0 y=0 w=2560 h=1536</bodyframe>
+        </>
+      </>
+
+      <:COMPONENTS>
+
+        P0354
+        P0475
+        P0A52
+        P0A51
+        P0A53
+        P0381
+        P0A61
+        P0300
+        P0668
+        P0A81
+        P0896
+        P0A17
+        P0A76
+        P0A82
+        P0A96
+
+
+	CATInterieurfarben
+	
+        KEYE92FAWAD
+        KEYE92FAWAT
+
+	KEYE92FFHAT
+
+$ifdef ABNAHMEVERSION        
+        KEYE92FKAGE
+        KEYE92FKAGESportsitz
+        KEYE92FKASW
+        KEYE92FKASWSportsitz
+$endif        
+
+	KEYE92FLCAD
+	KEYE92FLCADSportsitz
+	KEYE92FLCD1
+	KEYE92FLCD1Sportsitz
+	KEYE92FLCCX
+	KEYE92FLCCXSportsitz
+	KEYE92FLCD3
+	KEYE92FLCD3Sportsitz
+	KEYE92FLCGE
+	KEYE92FLCGESportsitz
+	KEYE92FLCSW
+	KEYE92FLCSWSportsitz
+
+        KEYE92FLRD4
+        KEYE92FLRCC
+        
+        KEYE92FANATSportsitz
+	
+	
+$ifdef COSY
+
+        KEYFelge157
+        KEYFelge189
+        KEYFelge193
+        KEYFelge230
+        KEYFelge338
+        KEYFelge339
+        KEYFelge340
+        KEYFelge342
+        KEYFelge360
+        KEYFelge313
+        KEYFelge313FerricGrey
+        KEYFelge225
+        
+$endif        
+
+?ACC    CATPerformance
+?ACC    <:KEYPerformanceBremse>
+?ACC      <name2>#PF_BREMSE</name2>
+?ACC      <parent>CATPerformance</parent>
+?ACC    </>
+?ACC    <:KEYPerformanceFahrwerk>
+?ACC       <visibility>detail</visibility>
+?ACC      <parent>CATPerformance</parent>
+?ACC     </>
+?ACC    <:KEYPerformanceAussenspiegelkappenCarbon>
+?ACC      <parent>CATPerformance</parent>
+?ACC    </>
+?ACC    <:KEYPerformanceFrontsplitterCarbon>
+?ACC      <parent>CATPerformance</parent>
+?ACC    </>
+?ACC    <:KEYPerformanceNiere>
+?ACC      <parent>CATPerformance</parent>
+?ACC    </>
+?ACC    <:KEYPerformanceHeckspoilerCarbon>
+?ACC      <parent>CATPerformance</parent>
+?ACC    </>
+?ACC    <:KEYPerformanceDomstrebe>
+?ACC      <parent>CATPerformance</parent>
+?ACC    </>
+?ACC    <:KEYPerformanceDekorstreifen>
+?ACC      <parent>CATPerformance</parent>
+?ACC    </>
+?ACC    <:KEYPerformanceAuspuff>
+?ACC      <parent>CATPerformance</parent>
+?ACC    </>
+?ACC    <:KEYPerformanceLufteinlass>
+?ACC      <parent>CATPerformance</parent>
+?ACC    </>
+?ACC    <:KEYPerformancePowerKit>
+?ACC      <parent>CATPerformance</parent>
+?ACC    </>
+?ACC    <:KEYPerformanceTuereinstiegsleistenEdelstahl>
+?ACC      <parent>CATPerformance</parent>
+?ACC    </>
+
+
+
+$ifdef COSY
+        GASchaltgetriebe
+        KEYAutomatikgetriebe
+        KEYSportautomatikDoppelkupplungsgetriebe
+$endif
+        
+        CATSchaltknauf
+        KEYSchaltknaufSerie
+        KEYAnhaengerkupplung
+        KEYEdelstahlpedale
+        KEYFrontkamera
+        KEYGeschwindigkeitsregelung
+        KEYHandbremsgriffLeder
+        KEYHandbremsgriffNussbaumwurzel
+        KEYHandbremsgriffPappelMaser
+        KEYHandbremsgriffPerlglanzChrom
+        KEYHandbremsgriffSchwarz
+        KEYInterieurleistenAluminiumGlaciersilber
+        KEYInterieurleistenPappelMaserGrau
+        KEYInterieurleistenPappelMaserNatur
+        KEYInterieurleistenTitanHell
+        KEYKlimaanlage
+        KEYLeseleuchte
+        KEYMAluFussstuetze
+        KEYMHandbremsgriff
+        KEYMLederschaltknauf
+        KEYMLedersportschaltknauf
+        KEYNebelscheinwerfer
+        KEYRadioBusinessCD
+        KEYRueckfahrkamera
+        KEYSchaltknaufDekorspangeDiamantSchwarz
+        KEYSchaltknaufDekorspangeNussbaumwurzel
+        KEYSchaltknaufDekorspangePappelMaser
+        KEYSchaltknaufDekorspangePerlglanzChrom
+        KEYSerienHandbremsgriff
+        KEYWaehlhebelDekorspangeDiamantSchwarz
+        KEYWaehlhebelDekorspangeNussbaumwurzel
+        KEYWaehlhebelDekorspangePappelMaser
+        KEYWaehlhebelDekorspangePerlglanzChrom
+?ACC    <:KEYPerformanceSchaltknauf>
+?ACC      <parent>CATSchaltknauf</parent>
+?ACC    </>
+        
+?ACC    CATWaehlhebel
+        KEYWaehlhebelDekorspangeTitanMatt    
+        
+
+
+	KEYGlasschiebedach
+	KEYParkDistanceControl
+	KEYParkDistanceControlHinten
+        KEYAnhaengerkupplungSchwenkbar
+        KEYMAerodynamikpaket
+        KEYIndividualHochglanzShadowline
+        KEYChromeLineExterieur
+        KEYLEDLichtelemente
+        KEYModellschriftzugEntfall
+        KEYIndividualSonnenschutzverglasung
+;?ACC    KEYAufsatzteileFront
+;?ACC    KEYAufsatzteileMAerodynamikpaket
+?ACC    KEYHeckspoiler
+;?ACC    KEYHeckspoilerCarbon
+;?ACC    KEYDiffusor
+?ACC    KEYSchmutzfaenger
+?ACC    KEYCarCoverOutdoorFrontscheibe
+?ACC    KEYDomstrebe
+?ACC    KEYRadschraubensicherung
+
+?ACC    CATInterieurleisten
+
+        KEYInterieurleistenSatinsilberMatt
+        KEYInterieurleistenAluminiumGlaciersilberDunkel
+        KEYInterieurleistenNussbaumwurzel
+        KEYInterieurleistenNussbaumHell
+        KEYInterieurleistenBambus
+        KEYInterieurleistenAluminiumFeinschliff
+        KEYInterieurleistenSchwarz
+?ACC    <:KEYPerformanceInterieurleistenCarbon>
+?ACC      <parent>CATInterieurleisten</parent>
+?ACC    </>        
+
+        CATLenkraederMultifunktion
+?ACC    <:KEYSerienlenkrad>
+?ACC      <parent>CATLenkraederMultifunktion</parent>
+?ACC    </>        
+        KEYSportlenkradMitSchaltwippen
+?COSY   KEYLederlenkrad
+?ACC    <:KEYLenkradLederSportDekorblendeChrom>
+?ACC      <parent>CATLenkraederMultifunktion</parent>
+?ACC    </>
+?ACC    <:KEYSportlenkradDekorblendeSchwarzHochglaenzend>
+?ACC      <parent>CATLenkraederMultifunktion</parent>
+?ACC    </>
+;        KEYSportlenkradDekorblendeTitanMatt
+;        KEYSportlenkradDekorblendeSchwarz
+;        <:KEYSportlenkradDekorblendeNussbaumwurzel>
+;          <parent>CATLenkraeder</parent>
+;        </>
+;        <:KEYSportlenkradDekorblendePappelMaser>
+;          <parent>CATLenkraeder</parent>
+;        </>
+        <:KEYMLederlenkrad>
+          <btn>type=radio deselect=false</btn>
+          <iconfile>KEYSportlenkradDekorblendeLederSchwarz</iconfile>
+          <parent>CATLenkraederMultifunktion</parent>
+        </>
+?ACC    <:KEYPerformanceLenkrad12Uhr>
+?ACC      <parent>CATLenkraederMultifunktion</parent>
+?ACC    </>        
+;?ACC    KEYSportlenkradDekorblendeLederSchwarz
+?ACC    KEYPerformanceSportvordersitze
+?ACC    KEYPerformanceSchalthebelbalg
+?ACC    KEYPerformanceHandbremsbalg
+?ACC    KEYAluFussstuetze
+?ACC 	KEYAlupedale
+?COSY   KEYMultifunktionslenkrad       
+        KEYAktiveGeschwindigkeitsregelung
+
+	KEYRadioProfessional
+	KEYHifiLautsprechersystem
+        KEYHarmanKardonSurroundSoundSystem	
+	KEYIndividualHighEndAudioSystem
+;?ACC    KEYMultimediatasche	
+
+        KEYKlimaautomatik
+
+        KEYBordmonitor
+	KEYNavigationssystemBusiness
+	KEYNavigationssystemProfessional
+        KEYTVFunktion
+        KEYInternet
+        KEYNavigationPortablePro
+        KEYNavigationPortablePlus
+
+;        KEYArmauflageVerschiebbar
+	KEYSonnenrolloHeckscheibe
+
+        KEYHillDecentControl
+        KEYSitzheizung
+        KEYAblagenpaket
+        KEYRaucherpaket
+     	KEYInnenspiegelAutoAbblendend
+    	KEYIntegrierteUniversalfernbedienung
+     	KEYInnenspiegelKompass
+     	KEYRegensensor
+     	KEYAlarmanlage
+     	KEYAirbagabschaltung
+?ACC    KEYJuniorseatRucksack
+     	
+?ACC    CATDachsysteme
+?ACC     KEYGrundtraeger
+?ACC     KEYSnowboardhalterung
+?ACC     <:KEYGepaeckkorb>
+?ACC       <visibility>detail</visibility>
+?ACC     </>
+?ACC     KEYTragrohrerhoehung
+?ACC     KEYDachbox320
+?ACC     <:KEYDachbox>
+?ACC      <name>BMW Dachbox 350, abschließbar</name>
+?ACC     </>   
+?ACC     KEYDachbox640
+        
+
+?ACC	CATGepaeckraum
+
+?ACC	 KEYLadekantenSchutzmatte
+?ACC     KEYShoecase
+?ACC     KEYMobilitySet
+?ACC	 <:KEYHecktraegerFuerFahrraeder>
+?ACC       <visibility></visibility>
+?ACC     </>
+?ACC     KEYErweiterungDrittesFahrrad
+
+?ACC	CATKindersitze
+
+?ACC	  KEYBabyseat
+?ACC	  KEYJuniorseat
+?ACC	  KEYJuniorseatII
+?ACC	  KEYJuniorseatII_III
+     	
+     	
+
+        
+        <:KEYSportsitz>
+         <group>OTHER</group>
+         <btn></btn>
+        </>
+        
+        <S07MS>
+        <S0337>
+
+	CTRLICSReflection
+
+// --------------------------------------------------------------
+// SABI Umfänge
+// --------------------------------------------------------------
+
+$ifdef SABI
+
+	P0X03
+	P0S34
+	P0X04
+	P0S58
+
+?C      %SPACER [ INDIVIDUAL ]
+
+	KEYFelge152
+	KEYFelge228
+
+?C      %SPACER [ INDIVIDUAL ]
+
+        category
+        <KEYE92FZACM>    
+        <KEYE92FZACMSportsitz> 
+        <KEYE92FZBCM>  
+        <KEYE92FZBCMSportsitz>             
+	endcategory
+	
+        category
+        <KEYE92FZAP2>                      
+        <KEYE92FZAP2Sportsitz>            
+        <KEYE92FZBP2>  
+        <KEYE92FZBP2Sportsitz>             
+	endcategory
+
+	category
+?NOSABI <KEYE92FZAF3>                      
+?NOSABI <KEYE92FZAF3Sportsitz>            
+?NOSABI <KEYE92FZBF3>  
+?NOSABI <KEYE92FZBF3Sportsitz>             
+	endcategory
+
+	category
+        <KEYE92FZAC8>                      
+        <KEYE92FZAC8Sportsitz>
+        <KEYE92FZBC8>         
+        <KEYE92FZBC8Sportsitz>             
+	endcategory
+
+	category
+        <KEYE92FZAWT>                      
+        <KEYE92FZAWTSportsitz>
+?NOSABI <KEYE92FZBWT>
+?NOSABI <KEYE92FZBWTSportsitz>             
+	endcategory
+
+	category
+?NOSABI <KEYE92FZACR>                      
+?NOSABI <KEYE92FZACRSportsitz>
+?NOSABI <KEYE92FZBCR>
+?NOSABI <KEYE92FZBCRSportsitz>             
+	endcategory
+
+?C      %SPACER [ INDIVIDUAL ]
+
+	KEYIndividualInterieurleistenPianolackSchwarzMitIntarsie
+     	KEYIndividualInterieurleistenEucalyptusRotbraun
+     	KEYIndividualInterieurleistenMuschelahornAnthrazit
+
+?C      %SPACER [ INDIVIDUAL ]
+
+        <class type="OPTION" name="RADIOLenkraeder">
+          <group>INTERIEUR</group>
+          <viewgroup>INDIVIDUAL</viewgroup>
+          <btn>type=radio deselect=false</btn>
+          <name>BMW Individual Lederlenkradkranz mit Holzintarsie</name>
+          <file>KEYIndividualLederlenkrad</file>
+          <:KEYS>
+            <KEYIndividualLederlenkrad>
+          </>
+          <:SCRIPTS>
+            <:ON>
+              NEEDS_OR [ "KEYIndividualInterieurleistenPianolackSchwarz", "KEYIndividualInterieurleistenEucalyptusRotbraun", "KEYIndividualInterieurleistenMuschelahornAnthrazit" ] ?ON "%AUTOINSERT"
+            </>
+          </>
+          <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+        </>
+       
+        <class type="OPTION" name="RADIOLenkraeder">
+          <group>INTERIEUR</group>
+          <viewgroup>INDIVIDUAL</viewgroup>
+          <btn>type=radio deselect=false</btn>
+          <name>BMW Individual Lederlenkradkranz mit Lederintarsie</name>
+          <file>KEYIndividualLederlenkradLederIntarsie</file>
+          <:KEYS>
+            <KEYIndividualLederlenkradLederIntarsie>
+          </>
+          <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+        </>
+
+?C      %SPACER [ INDIVIDUAL ]
+
+        KEYIndividualDachhimmelAnthrazit
+
+$endif
+
+	
+// --------------------------------------------------------------
+// ACCESSORIES Umfänge
+// --------------------------------------------------------------
+
+$ifdef A
+; $include 'aftersales\E92LCICoupe.inf'
+$endif
+
+      </>
+
+    </>

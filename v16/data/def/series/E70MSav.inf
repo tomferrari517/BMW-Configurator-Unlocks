@@ -1,0 +1,85 @@
+
+      <class type="X5 M (2009-2013)">
+
+        <driverdoorpath>E70Driverdoor</driverdoorpath>
+        <dashboardpath>E70Dashboard</dashboardpath>
+        <path>E70</path>
+	<ecode>E70LCIM</ecode>
+	<xcode>E70MLCI</xcode>	
+	<body>SAV</body>
+        <date>from="19000101"</date>
+        <scripting>false</scripting>
+        <defaultpaint>P0354</defaultpaint>
+        <ident>E70MSAV</ident>
+        <imagewidth>2000</imagewidth>
+        <imageheight>1200</imageheight>
+        <highres>true</highres>
+        <smallicons>1</smallicons>
+        <optiondefinition>1</optiondefinition>
+	<wcwname>X5 M bis 08/13</wcwname>        
+
+        <:AUTOSCRIPT>
+
+          <ON   "P0B05">
+          <ON   "KEYE70FLKA9Sport">
+          <ON   "KEYFelge299">
+          <SA100 "KEYKlimaautomatik">
+          <SA100 "KEYXenonscheinwerfer">
+          <SA100 "KEYScheinwerferwaschanlage">
+?date<20091101 <SA100 "KEYNavigationssystemProfessional">          
+          <:AFTERCLICK>
+?COSY	    $include 'rules\StandardIndividual.inf'
+	    ;hide "KEYAktiveSitzbelueftung"
+	    ;case selected [ "KEYE70FZACMKomfort", "KEYE70FZBCMKomfort", "KEYE70FZAP3Komfort", "KEYE70FZBP3Komfort", "KEYE70FZAP1Komfort", "KEYE70FZAF3Komfort", "KEYE70FZAC8Komfort", "KEYE70FZBC8Komfort" ] do show KEYAktiveSitzbelueftung
+          </>
+        </>
+
+// ======================================================================================================
+// ECE Section
+// ======================================================================================================
+
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion
+
+          <class type="X5 M">
+            <id>xmX5</id>             
+            <:AUTOSCRIPT>
+              <ON    "KEYInterieurleistenLederCarbonstrukturSchwarz">
+              <SA100 "KEYTeileWagenfarbe">
+            </>
+            <*class type="DEF" ref="E70MSav">
+            <:KEYS>
+              <GY01>
+              <GY02>
+              <GY03>
+            </>
+          </>
+
+$endif
+
+$ifdef DEFINE_USVersion
+
+          <class type=" ">
+            <:AUTOSCRIPT>
+              <SA100 "KEYTeileWagenfarbe">
+              <SA100 "KEYUSVersion">
+              <ON "KEYFelge209">
+              <var    VARSerienfelge = "KEYFelge209">
+              <ON "KEYInterieurleistenLederCarbonstrukturSchwarz">
+            </>
+            <*class type="DEF" ref="E70MSav">
+            <:KEYS>
+              <1066>
+              <1166>
+              <12XK>
+              <13XK>
+            </>
+          </>
+
+$endif
+
+        </>
+
+      </>
+

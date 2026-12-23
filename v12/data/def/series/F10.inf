@@ -1,0 +1,374 @@
+
+      <class type="$T[Limousine]">
+
+        <path>F10</path>
+	<ecode>F10</ecode>
+	<body>Limousine</body>
+        <date>from="19000101"</date>
+        <scripting>false</scripting>
+        <defaultpaint>P0354</defaultpaint>
+        <highres>true</highres>
+        <pitch>min=-80 max=80</pitch>
+        <smallicons>1</smallicons>
+        <optiondefinition>1</optiondefinition>
+        <ident>F10</ident>
+
+        <:AUTOSCRIPT>
+          var   VARSerienlenkrad = "KEYSerienlenkrad"
+          ON    VARSerienlenkrad
+          ON    "GASchaltgetriebe"
+          ON    "P0A52"
+          ON    "KEYF10FLCDF"
+          <:AFTERCLICK>
+	    $include 'rules\StandardIndividual.inf'
+	    case selected "KEYHecktraegerFuerFahrraederHoch" OFF "KEYAnhaengerkupplung"
+	    case selected "KEYHecktraegerFuerFahrraederHoch" OFF "KEYAnhaengerkupplungSchwenkbar"
+          </>
+        </>
+
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion
+
+
+          <class type="520i">
+            <*class type="DEF" ref="F10">
+?ACC        <tireinfo>f10-2</tireinfo>           
+            <:AUTOSCRIPT>
+              ON     "KEYFelge236"
+              ON     "KEYInterieurleistenSchwarz"
+              DELETE "KEYAdaptiveDrive"
+              DELETE "KEYDynamicDrive"
+            </>
+            <:KEYS>
+             <XG11>
+             <XG12>
+            </>
+          </>
+
+
+          <class type="523i">
+          <*class type="DEF" ref="F10">
+ ?ACC     <tireinfo>f10-2</tireinfo>
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge236">
+              <ON     "KEYInterieurleistenSchwarz">
+              <HIDE   "KEYAdaptiveDrive">
+            </>
+            <:KEYS>
+              <FP31>
+              <FP32>
+              <FS11>
+              <FS12>
+            </>
+          </>
+
+          <class type="528i">
+            <*class type="DEF" ref="F10">
+?ACC        <tireinfo>f10-2</tireinfo>
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge236">
+              <ON     "KEYInterieurleistenSchwarz">
+              <HIDE   "KEYAdaptiveDrive">
+            </>
+            <:KEYS>
+              <FR11>
+              <FR12>
+              <FR13>
+              <FS51>
+              <FS52>
+            </>
+          </>
+          
+          <class type="528i xDrive">
+            <*class type="DEF" ref="F10">
+?ACC        <tireinfo>f10-2</tireinfo>
+            <:AUTOSCRIPT>
+              ON     "KEYFelge236"
+              ON     "KEYInterieurleistenSchwarz"
+              DELETE "KEYAdaptiveDrive"
+              DELETE "KEYDynamicDrive"
+	      HIDE   "GASchaltgetriebe"
+	      ON     "KEYAutomatikgetriebe"
+              HIDE   "KEYIntegralAktivlenkung"
+              HIDE   "KEYParkassistent"
+              DELETE "KEYMSportfahrwerk"
+            </>
+            <:KEYS>
+              <XH31>
+              <XH32>
+              <XH53>
+            </>
+          </>  
+          
+
+          <class type="530i">
+            <*class type="DEF" ref="F10">
+?ACC        <tireinfo>f10-4</tireinfo>           
+            <:AUTOSCRIPT>
+              ON     "KEYFelge236"
+              ON     "KEYInterieurleistenSchwarz"
+              DELETE "KEYAdaptiveDrive"
+              DELETE "KEYDynamicDrive"
+            </>
+            <:KEYS>
+              <FR11>
+              <FR12>
+              <FR13>
+              <FS51>
+              <FS52>
+              <XH71>
+              <XH72>
+            </>
+          </>
+          
+          
+
+          <class type="535i">
+            <*class type="DEF" ref="F10">
+ ?ACC       <tireinfo>f10-6</tireinfo>
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge236">
+              <ON     "KEYInterieurleistenSchwarz">
+              <SA100  "KEYKlimaautomatik">
+            </>
+            <:KEYS>
+              <FR71>
+              <FR72>
+              <FR73>
+            </>
+          </>
+
+          <class type="535i xDrive">
+            <*class type="DEF" ref="F10">
+   ?ACC     <tireinfo>f10-6</tireinfo>
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge236">
+              <ON     "KEYInterieurleistenSchwarz">
+	      <HIDE   "GASchaltgetriebe">
+	      <ON     "KEYAutomatikgetriebe">
+              <HIDE   "KEYIntegralAktivlenkung">
+              <HIDE   "KEYParkassistent">
+              <DELETE "KEYMSportfahrwerk">
+              <SA100  "KEYKlimaautomatik">
+            </>
+            <:KEYS>
+              <FU71>
+              <FU72>
+              <FU73>
+            </>
+          </>
+
+          <class type="550i">
+            <*class type="DEF" ref="F10">
+?ACC        <tireinfo>f10-8</tireinfo>
+            <:AUTOSCRIPT>
+              <HIDE   "CATSchaltknauf">
+              <ON     "KEYFelge328">
+              <HIDE   "KEYFelge327", "KEYFelge363", "KEYFelge236">
+              <ON     "KEYInterieurleistenEscheMaser">
+	      <HIDE   "KEYF10FAWAT">
+	      <HIDE   "KEYF10FAWDF">
+	      <HIDE   "KEYF10FK8*">
+	      <HIDE   "GASchaltgetriebe">
+	      <ON     "KEYAutomatikgetriebe">
+	      <DELETE "KEYKlimaautomatik">
+	      <SA100  "KEYKlimaautomatik4Zonen">
+	      <SA100  "KEYAmbientesLicht">
+            </>
+            <:KEYS>
+              <FR91>
+              <FR92>
+              <FR93>
+            </>
+          </>
+
+          <class type="550i xDrive">
+            <*class type="DEF" ref="F10">
+?ACC        <tireinfo>f10-8</tireinfo>            
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge328">
+              <ON     "KEYInterieurleistenEscheMaser">
+	      <HIDE   "KEYF10FAWAT">
+	      <HIDE   "KEYF10FAWDF">
+	      <HIDE   "KEYF10FK8*">
+	      <HIDE   "GASchaltgetriebe">
+	      <ON     "KEYAutomatikgetriebe">
+	      <DELETE "KEYKlimaautomatik">
+	      <SA100  "KEYKlimaautomatik4Zonen">
+	      <SA100  "KEYAmbientesLicht">
+	      <DELETE "KEYMSportfahrwerk">
+              <OFF "KEYMSportfahrwerk">
+              <HIDE   "KEYIntegralAktivlenkung">
+              <HIDE   "KEYParkassistent">
+              <DELETE "KEYMSportfahrwerk">
+            </>
+            <:KEYS>
+              <FU91>
+              <FU92>
+              <FU93>
+            </>
+          </>
+
+          <class type="520d">
+            <*class type="DEF" ref="F10">
+ ?ACC       <tireinfo>f10-1</tireinfo>
+            <:AUTOSCRIPT>
+              ON     "KEYFelge236"
+              ON     "KEYInterieurleistenSchwarz"
+              DELETE "KEYAdaptiveDrive"
+              DELETE "KEYDynamicDrive"
+            </>
+            <:KEYS>
+              <FW11>
+              <FW12>
+            </>
+          </>
+
+          <class type="525d">
+            <*class type="DEF" ref="F10">
+ ?ACC       <tireinfo>f10-3</tireinfo>
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge236">
+              <ON     "KEYInterieurleistenSchwarz">
+              DELETE "KEYAdaptiveDrive"
+              DELETE "KEYDynamicDrive"
+            </>
+            <:KEYS>
+              <FW31>
+              <FW32>
+              <XA31>
+              <XA32>
+            </>
+          </>
+
+          <class type="525d xDrive">
+            <*class type="DEF" ref="F10">
+ ?ACC       <tireinfo>f10-3</tireinfo>            
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge236">
+              <ON     "KEYInterieurleistenSchwarz">
+               DELETE "KEYAdaptiveDrive"
+               DELETE "KEYDynamicDrive"
+	      <HIDE   "GASchaltgetriebe">
+	      <ON     "KEYAutomatikgetriebe">
+              <HIDE   "KEYIntegralAktivlenkung">
+              <HIDE   "KEYParkassistent">
+              <DELETE "KEYMSportfahrwerk">
+            </>
+            <:KEYS>
+             <XA11>
+             <XA12>
+            </>
+          </>
+
+          <class type="530d">
+            <*class type="DEF" ref="F10">
+ ?ACC       <tireinfo>f10-5</tireinfo>
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge236">
+              <ON     "KEYInterieurleistenSchwarz">
+            </>
+            <:KEYS>
+              <FW51>
+              <FW52>
+              <XA51>
+              <XA52>
+            </>
+          </>
+
+          <class type="530d xDrive">
+            <*class type="DEF" ref="F10">
+ ?ACC       <tireinfo>f10-5</tireinfo>           
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge236">
+              <ON     "KEYInterieurleistenSchwarz">
+	      <HIDE   "GASchaltgetriebe">
+	      <ON     "KEYAutomatikgetriebe">
+              <HIDE   "KEYIntegralAktivlenkung">
+              <HIDE   "KEYParkassistent">
+              <DELETE "KEYMSportfahrwerk">
+            </>
+            <:KEYS>
+              <FV31>
+              <FV32>
+            </>
+          </>
+
+          <class type="535d">
+            <*class type="DEF" ref="F10">
+ ?ACC       <tireinfo>f10-7</tireinfo>           
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge236">
+              <ON     "KEYInterieurleistenSchwarz">
+              <SA100  "KEYKlimaautomatik">
+            </>
+            <:KEYS>
+              <FW71>
+              <FW72>
+              <XA71>
+              <XA72>
+            </>
+          </>
+
+          <class type="535d xDrive">
+            <*class type="DEF" ref="F10">
+ ?ACC       <tireinfo>f10-7</tireinfo> 
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge236">
+              <ON     "KEYInterieurleistenSchwarz">
+	      <HIDE   "GASchaltgetriebe">
+	      <ON     "KEYAutomatikgetriebe">
+              <HIDE   "KEYIntegralAktivlenkung">
+              <HIDE   "KEYParkassistent">
+              <DELETE "KEYMSportfahrwerk">
+              <SA100  "KEYKlimaautomatik">
+            </>
+            <:KEYS>
+             <XA91>
+             <XA92>
+            </>
+          </>
+
+          <class type="ActiveHybrid 5">
+            <*class type="DEF" ref="F10">
+?ACC        <tireinfo>f10-6</tireinfo>
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge236">
+              <ON     "KEYInterieurleistenSchwarz">
+              <HIDE   "GASchaltgetriebe">
+              <ON     "KEYAutomatikgetriebe">
+              <DELETE "KEYMSportfahrwerk">
+              <SA100  "KEYKlimaautomatik">
+            </>
+            <:KEYS>
+              <FZ91>
+              <FZ92>
+              <FZ93>
+            </>
+          </>
+           <class type="M5">
+            <*class type="DEF" ref="F10">
+?ACC        <tireinfo>f10-8</tireinfo>
+            <:AUTOSCRIPT>
+              <HIDE   "CATSchaltknauf">
+              <ON     "KEYFelge343">
+              <HIDE   "KEYFelge327", "KEYFelge363", "KEYFelge236", "KEYFelge328">
+              <ON     "KEYInterieurleistenSchwarz">
+              <ON     "KEYMLederlenkrad">
+              <HIDE   "GASchaltgetriebe">
+              <ON     "KEYAutomatikgetriebe">
+              <SA100  "KEYKlimaautomatik4Zonen">
+            </>
+            <:KEYS>
+              <FV91>
+              <FV92>
+              <FV93>
+            </>
+          </>
+
+$endif
+
+        </>
+      </>
+

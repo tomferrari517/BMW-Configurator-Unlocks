@@ -1,0 +1,262 @@
+
+      <class type="COMPONENTS">
+
+        P0300
+        P0668
+        P0354
+        P0475
+        P0A52
+        P0A72
+        P0A90
+        P0A89
+        P0A96
+        P0A43
+        P0A76
+        P0A84
+        P0896
+        P0416
+        
+?ACC    CATInterieurfarben        
+
+        KEYF01FARAT
+        KEYF01FLCSW
+        KEYF01FLCSWSport
+        KEYF01FLCSWKomfort
+        KEYF01FLCDF
+        KEYF01FLCDFSport
+        KEYF01FLCDFKomfort
+        KEYF01FLCCX
+        KEYF01FLCCXSport
+        KEYF01FLCCXKomfort
+        KEYF01FLCDH
+        KEYF01FLCDHSport
+        KEYF01FLCDHKomfort
+        KEYF01FLCD5
+        KEYF01FLCD5Sport
+        KEYF01FLCD5Komfort
+        KEYF01FLCDE
+        KEYF01FLCDESport
+        KEYF01FLCDEKomfort
+        KEYF01FLCDK
+        KEYF01FLCDKSport
+        KEYF01FLCDKKomfort
+        KEYF01FNASWKomfort
+        KEYF01FNADHKomfort
+        KEYF01FNACXKomfort
+        KEYF01FNAD5Komfort
+
+$ifdef COSY
+     	KEYFelge233
+     	KEYFelge234
+     	KEYFelge253
+     	KEYFelge252
+     	KEYFelge254
+     	KEYFelge235
+     	KEYFelge250
+     	KEYFelge251
+$endif
+     
+        <:KEYSerienlenkrad>
+          <name>Lederlenkrad</name>
+        </>
+        KEYSportlenkrad
+        KEYAnhaengerkupplung
+        KEYFussmattenAvenue
+        KEYGangwaehlhebelEscheAnthrazit
+        KEYGangwaehlhebelFineline
+        KEYGummiFussmattenAnthrazitF01
+        KEYGummiFussmattenBeigeF01
+        KEYInterieurleistenEscheMaserAnthrazit
+        KEYInterieurleistenEscheMaserHochglaenzend
+        KEYInterieurleistenFinelineHochglaenzend
+        KEYInterieurleistenFinelineNatur
+        KEYInterieurleistenNussbaumwurzelMitIntarsien
+        KEYInternet
+        KEYKlimaautomatik
+        KEYKomfortsitz
+        KEYMAerodynamikpaket
+        KEYMLederlenkrad
+        KEYNavigationssystemBusiness
+        KEYNavigationssystemProfessional
+        KEYParkDistanceControl
+        KEYRaucherpaket
+        KEYRueckfahrkamera
+        KEYSerienlenkrad
+        KEYSerienwaehlhebel
+        KEYSitzheizung
+        KEYSonnenrolloHeckSeitenscheibe
+        KEYSportlenkrad
+        KEYSportsitz
+        KEYTVFunktion
+        KEYVeloursFussmatten
+        KEYLederlenkradEdelholzapplikation
+
+
+        CATInterieurleisten
+     	
+     	<:KEYInterieurleistenEscheMaserHochglaenzend>
+     	  <parent>CATInterieurleisten</parent>
+     	</>
+     	<:KEYInterieurleistenFinelineHochglaenzend>
+     	  <parent>CATInterieurleisten</parent>
+     	</>
+?date>20090301	<:KEYInterieurleistenAluminiumFeinschliff>
+?date>20090301	  <parent>CATInterieurleisten</parent>
+?date>20090301	</>
+     	<:KEYInterieurleistenEscheMaserAnthrazit>
+     	  <parent>CATInterieurleisten</parent>
+     	</>
+     	<:KEYInterieurleistenFinelineNatur>
+     	  <parent>CATInterieurleisten</parent>
+     	</>
+     	<:KEYInterieurleistenNussbaumwurzelMitIntarsien>
+          <visibility>false</visibility>
+     	  <parent>CATInterieurleisten</parent>
+        </>
+       
+     
+        
+	KEYIndividualDachhimmelAnthrazit
+	KEYIndividualSonnenschutzverglasung
+	KEYIndividualHochglanzShadowLine
+	
+	
+        KEYMAerodynamikpaket
+	KEYAnhaengerkupplungSchwenkbar	
+	KEYParkDistanceControl
+	KEYModellschriftzugEntfall 
+	KEYDachzierleistenWagenfarbe
+	KEYGraukeilfrontscheibe
+;	KEYKlimakomfortfrontscheibe
+	KEYGlasschiebedach
+
+        KEYBelederteITafel
+	
+	KEYBordmonitor 
+	KEYNavigationssystemProfessional
+	KEYTVFunktion
+	KEYInternet
+	KEYRueckfahrkamera
+	KEYSideView
+
+	KEYKeramikapplikationBedienelemente
+	KEYAktiveGeschwindigkeitsregelung
+	KEYAktiveGeschwindigkeitsregelungMitStopGo
+	KEYSpurverlassenswarnung
+	KEYSpurwechselwarnung
+	KEYFernlichtassistent
+	KEYNightVisionMitPersonenerkennung
+	KEYAktivsitz
+	KEYKomfortsitz
+	KEYAktiveSitzbelueftung
+	KEYKomfortsitzeImFond
+	KEYSitzheizung
+	KEYLenkradheizung
+$ifdef COSY	
+	KEYSonnenrolloHeckscheibe
+	KEYSonnenrolloHeckSeitenscheibe
+$endif	
+	KEYAlarmanlage
+	KEYIntegrierteUniversalfernbedienung
+
+	KEYKomfortzugang
+	KEYRaucherpaket
+	KEYHeadUpDisplay
+	KEYAirbagabschaltung
+	KEYHifisystemProfessional
+	KEYFondentertainment
+	KEYFondentertainmentProfessional
+	
+$ifdef ACC
+ 
+         KEYCarCoverOutdoor
+         <:KEYSchmutzfaenger>
+          <visibility>detail</visibility>
+         </>
+         KEYRadschraubensicherung
+         KEYSchneeketten
+         
+        CATWaehlhebel
+         KEYSerienwaehlhebel
+         KEYGangwaehlhebelFineline
+         KEYGangwaehlhebelEscheAnthrazit         
+         
+         KEYEdelstahlPedale
+         KEYBeleuchteteEinstiegsleiste
+         <:KEYLeseleuchte>
+          <visibility>detail</visibility>
+         </>          
+         KEYLEDlampe
+         
+;         KEYSonnenschutzHeckscheibe
+;         KEYSonnenschutzSeitenscheibenHinten
+         
+         KEYAccessoryControlMenu
+         KEYMultimediaChanger
+        <:KEYUSBAudioSchnittstelle>
+          <visibility>detail</visibility>
+        </> 
+         KEYCDAufbewahrungstasche
+?ACC    <:KEYFreisprecheinrichtungBluetooth>
+?ACC      <visibility>detail</visibility>
+?ACC    </>
+         KEYInfrarotkopfhoerer
+          
+        CATFussmatten		
+         KEYGummiFussmattenBeigeF01
+         KEYGummiFussmattenAnthrazitF01
+         KEYFussmattenAvenue
+         
+        CATKindersitze
+        KEYBabyseat
+        KEYJuniorseat
+        KEYJuniorseatII
+        KEYJuniorseatII_III
+        KEYJuniorseatRucksack  
+
+        CATDachsysteme
+         KEYGrundtraeger
+         KEYTragrohrerhoehung
+         KEYUniversalhalterung
+         KEYGepaeckkorb
+         KEYSkiSnowboardhalterung
+         KEYSurfboardhalterung
+         KEYDachbox320
+          <:KEYDachbox>
+            <name>BMW Dachbox 350, abschlieﬂbar</name>
+          </>
+         KEYDachbox640
+         KEYTourenradhalterung
+         KEYRennradhalterung
+         KEYFahrradlift
+         KEYUniversallift
+         
+        CATGepaeckraum
+         KEYGepaeckraumFaltbox
+         KEYGepaeckraumSpanngurte
+         KEYGepaeckraumwanne
+         KEYGepaeckraumBodennetz
+         KEYGepaeckraumformmatte
+;         KEYLadekantenschutzfolie
+         KEYAntirutschmatte
+;         KEYLaderaumschutzdecke
+         KEYLadekantenschutzmatte
+         KEYGepaeckraumwendematte       
+         KEYHecktraegerFuerFahrraeder
+         KEYLehnentasche
+;         KEYGetraenkehalterModul
+;         KEYStaufachmodul
+         KEYShoeCase
+         KEYCleanbag
+         KEYKuehltasche
+         KEYFondschutzdecke
+         KEYHundesicherheitsgeschirr
+
+
+         KEYKleiderbuegel
+
+
+
+$endif         
+
+      </COMPONENTS>

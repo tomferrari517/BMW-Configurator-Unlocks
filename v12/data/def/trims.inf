@@ -1,0 +1,2130 @@
+
+$macro TRIM_F20 [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYSportsitz"
+	    SHOW "KEYSerienlenkrad"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF20&KEY>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_F20_SPORT [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+        <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON      "KEYSportsitz"
+	    SHOW "KEYSerienlenkrad"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF20&KEY~Sport>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_F20_LEDER [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF  "KEYSportsitz"
+	    case selected "KEYSerienlenkrad" on "KEYLederlenkrad" 
+	    hide "KEYSerienlenkrad"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF20&KEY>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_F20_LEDER_SPORT [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON      "KEYSportsitz"
+	    case selected "KEYSerienlenkrad" on "KEYLederlenkrad" 
+	    hide "KEYSerienlenkrad"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF20&KEY~Sport>
+        </>
+      </>
+$endmacro
+
+
+$macro TRIM_F25 [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF25&KEY>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_F25_SPORT [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON      "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF25&KEY~Sport>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_F07 [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYSportsitz"
+	    OFF      "KEYKomfortsitz"
+	    HIDE     "KEYAktiveSitzbelueftung"
+	    OFF      "KEYAktiveSitzbelueftung"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF07&KEY>
+        </>
+      </>
+$endmacro
+
+
+$macro TRIM_F07_SPORT [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON       "KEYSportsitz"
+	    OFF      "KEYKomfortsitz"
+	    SHOW     "KEYAktiveSitzbelueftung"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF07&KEY~Sport>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_F07_KOMFORT [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON        "KEYKomfortsitz"
+	    OFF       "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF07&KEY~Komfort>
+        </>
+      </>
+$endmacro
+
+
+
+
+$macro TRIM_E84 [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE84&KEY>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E84_SPORT [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON      "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE84&KEY~Sport>
+        </>
+      </>
+$endmacro
+
+
+
+$macro TRIM_E70 [ TYP, NAME, KEY  ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYSportsitz"
+	    OFF      "KEYKomfortsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE70&KEY>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E70_SPORT [ TYP, NAME, KEY  ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF     "KEYKomfortsitz"
+	    ON      "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE70&KEY~Sport>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E70_KOMFORT [ TYP, NAME, KEY  ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON  "KEYKomfortsitz"
+	    OFF "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE70&KEY~Komfort>
+          <KEYE70&KEY~KOMFORT>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E71 [ TYP, NAME, KEY  ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYSportsitz"
+	    OFF      "KEYKomfortsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE71&KEY>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E71_SPORT [ TYP, NAME, KEY  ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>      
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF     "KEYKomfortsitz"
+	    ON      "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE71&KEY~Sport>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E71_KOMFORT [ TYP, NAME, KEY  ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>      
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON     "KEYKomfortsitz"
+	    OFF      "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE71&KEY~Komfort>
+        </>
+      </>
+$endmacro
+
+
+$macro TRIM_E83_Facelift [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <iconfile>&KEY</iconfile>
+        <:KEYS>
+          <&KEY>
+          <KEYE83LCI&KEY>
+        </>
+        <:VIEWS>
+          <interior>2</interior>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E83_Facelift_S [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF     "KEYKomfortsitz"
+	    ON      "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <iconfile>&KEY</iconfile>
+        <class type="KEYS">
+          <&KEY>
+          <KEYE83LCI&KEY~Sportsitz>
+        </>
+        <:VIEWS>
+          <interior>2</interior>
+        </>
+      </>
+$endmacro
+
+
+$macro TRIM_E92 [ TYP, NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE92&KEY>
+        </>
+        <:VIEWS>
+          <interior>2</interior>
+          <centerpano>1</centerpano>
+          <front>1</front>
+          <heck>1</heck>
+          <seite>1</seite>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E92_S [ TYP, NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON       "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE92&KEY~Sportsitz>
+        </>
+        <:VIEWS>
+          <interior>2</interior>
+          <centerpano>1</centerpano>
+          <front>1</front>
+          <heck>1</heck>
+          <seite>1</seite>
+        </>
+      </>
+$endmacro
+
+
+$macro TRIM_E93 [ TYP, NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE93&KEY>
+        </>
+        <:VIEWS>
+          <interior>2</interior>
+          <centerpano>1</centerpano>
+          <front>1</front>
+          <heck>1</heck>
+          <seite>1</seite>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E93_S [ TYP, NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON       "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE93&KEY~Sportsitz>
+        </>
+        <:VIEWS>
+          <interior>2</interior>
+          <centerpano>1</centerpano>
+          <front>1</front>
+          <heck>1</heck>
+          <seite>1</seite>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E81E87LCI [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE81E87LCI&KEY>
+        </>
+      </>
+$endmacro
+
+
+$macro TRIM_E81E87LCI_S [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON       "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE81E87LCI&KEY~Sportsitz>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E82 [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE82&KEY>
+        </>
+      </>
+$endmacro
+
+
+$macro TRIM_E82_S [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON       "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE82&KEY~Sportsitz>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E88 [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE88&KEY>
+        </>
+      </>
+$endmacro
+
+
+$macro TRIM_E88_S [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON       "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE88&KEY~Sportsitz>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E8X [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF "KEYSportsitz"
+	    SHOW "KEYSerienlenkrad"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE8X&KEY>
+        </>
+      </>
+$endmacro
+
+
+$macro TRIM_E8X_S [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON "KEYSportsitz"
+	    SHOW "KEYSerienlenkrad"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE8X&KEY~Sportsitz>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E8XLEDER [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF "KEYSportsitz"
+	    HIDE "KEYSerienlenkrad"
+	    case selected [ KEYSerienlenkrad ] ON KEYSportlenkrad
+           </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE8XLEDER&KEY>
+        </>
+      </>
+$endmacro
+
+
+$macro TRIM_E8XLEDER_S [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON "KEYSportsitz"
+	    HIDE "KEYSerienlenkrad"
+ 	    case selected [ KEYSerienlenkrad ] ON KEYSportlenkrad
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE8XLEDER&KEY~Sportsitz>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E63LCI [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE63LCI&KEY>
+        </>
+        <:VIEWS>
+          <interior>2</interior>
+          <centerpano>1</centerpano>
+          <front>1</front>
+          <heck>1</heck>
+          <seite>1</seite>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E63LCI_S [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON       "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE63LCI&KEY~Sportsitz>
+        </>
+        <:VIEWS>
+          <interior>2</interior>
+          <centerpano>1</centerpano>
+          <front>1</front>
+          <heck>1</heck>
+          <seite>1</seite>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E60E61LCI [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYSportsitz"
+	    OFF      "KEYKomfortsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE60LCI&KEY>
+        </>
+      </>
+$endmacro
+
+
+$macro TRIM_E60E61LCI_S [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON       "KEYSportsitz"
+	    OFF      "KEYKomfortsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE60LCI&KEY~_SPORT>
+        </>
+      </>
+$endmacro
+
+
+$macro TRIM_E85LCI [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <file>&KEY</file>
+        <iconfile>&KEY</iconfile>
+        <class type="KEYS">
+          <&KEY>
+          <KEYE85LCI&KEY>
+        </>
+        <:SCRIPTS>
+          <:SELECT>
+            OFF "KEYSportsitz"
+          </>
+        </>
+        <class type="VIEWS">
+          <interior>2</interior>
+?C        <centerpano>1</centerpano>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E85LCI_SPORT [ NAME, KEY ]
+      <:OPTION name="RADIOPolster">
+        <parent>CATInterieurfarben</parent>
+        <group>INTERIEUR</group>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <file>&KEY-KEYSportsitz</file>
+        <iconfile>&KEY</iconfile>
+        <code>&KEY</code>
+        <class type="KEYS">
+          <&KEY>
+          <KEYE85LCI&KEY-KEYSportsitz>
+        </>
+        <:SCRIPTS>
+          <:SELECT>
+            ON "KEYSportsitz"
+          </>
+        </>
+        <class type="VIEWS">
+          <interior>2</interior>
+?C        <centerpano>1</centerpano>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E90 [ NAME, KEY ]
+
+    <class type="OPTION" name="RADIOPolsterung">
+        <group>INTERIEUR</group>
+        <parent>CATInterieurfarben</parent>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <name>&NAME</name>
+        <btn>type=radio</btn>
+        <file>&KEY</file>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+            <OFF "KEYSportsitz">
+          </>
+        </SCRIPTS>
+        <class type="KEYS">
+          <KEYE90&KEY>
+          <&KEY>
+        </>
+        <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+      </>
+
+$endmacro
+
+$macro TRIM_E90Sport [ NAME, KEY ]
+
+    <class type="OPTION" name="RADIOPolsterung">
+        <group>INTERIEUR</group>
+        <parent>CATInterieurfarben</parent>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <name>&NAME</name>
+        <btn>type=radio</btn>
+        <file>&KEY</file>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+            <ON  "KEYSportsitz">
+          </>
+        </SCRIPTS>
+        <class type="KEYS">
+          <KEYE90&KEY-Sport>
+          <&KEY>
+        </>
+        <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+      </>
+
+$endmacro
+
+
+$macro TRIM_E65_LCI [ NAME, KEY ]
+      <:OPTION name="RADIOPolsterE65_LCI">
+        <group>INTERIEUR</group>
+        <parent>CATInterieurfarben</parent>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+            <OFF  "KEYKomfortsitz", "KEYKlimasitz">
+            <HIDE "KEYKomfortsitz", "KEYKlimasitz">
+          </>
+        </SCRIPTS>
+        <class type="KEYS">
+          <&KEY>
+          <KEYE65LCI&KEY>
+        </>
+        <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+      </>
+$endmacro
+
+$macro TRIM_E65_LCI_SPORT [ NAME, KEY ]
+      <:OPTION name="RADIOPolsterE65_LCI">
+        <group>INTERIEUR</group>
+        <parent>CATSportsitze</parent>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+            <OFF  "KEYKomfortsitz", "KEYKlimasitz">
+            <HIDE "KEYKomfortsitz", "KEYKlimasitz">
+          </>
+        </SCRIPTS>
+        <class type="KEYS">
+          <&KEY>
+          <KEYE65LCI&KEY>
+        </>
+        <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+      </>
+$endmacro
+
+$macro TRIM_E65_LCI_U6 [ NAME, KEY ]
+      <:OPTION name="RADIOPolsterE65_LCI">
+        <group>INTERIEUR</group>
+        <parent>CATInterieurfarben</parent>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+            <SHOW "KEYKomfortsitz", "KEYKlimasitz">
+          </>
+        </SCRIPTS>
+        <class type="KEYS">
+          <&KEY>
+          <KEYE65LCI&KEY>
+        </>
+        <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+      </>
+$endmacro
+
+
+$macro E46_POLSTER [ NAME, KEYCODE ]
+
+    <class type="OPTION" name="RADIOPolsterung">
+      <group>INTERIEUR</group>
+      <parent>CATInterieurfarben</parent>
+      <name>&NAME</name>
+      <UINameIdentifier>UIUpholstery</UINameIdentifier>
+      <btn>type=radio</btn>
+      <iconfile>&KEYCODE</iconfile>
+      <code>&KEYCODE</code>
+      <:KEYS>
+        <KEYE46&KEYCODE>
+        <&KEYCODE>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </OPTION>
+
+$endmacro
+
+
+$macro E53_POLSTER [ NAME, KEYCODE ]
+
+    <class type="OPTION" name="RADIOPolsterung">
+      <group>INTERIEUR</group>
+      <parent>CATInterieurfarben</parent>
+      <name>&NAME</name>
+      <UINameIdentifier>UIUpholstery</UINameIdentifier>
+      <btn>type=radio</btn>
+      <iconfile>&KEYCODE</iconfile>
+      <code>&KEYCODE</code>
+      <:KEYS>
+        <KEYE53&KEYCODE>
+        <&KEYCODE>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </OPTION>
+
+$endmacro
+
+
+$macro E63_POLSTER [ NAME, KEY ]
+
+    <class type="OPTION" name="RADIOPolsterung">
+      <group>INTERIEUR</group>
+      <parent>CATInterieurfarben</parent>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <iconfile>&KEY</iconfile>
+        <code>&KEY</code>
+        <class type="KEYS">
+          <KEYE63&KEY>
+          <&KEY>
+        </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+      </>
+$endmacro
+
+
+$macro E83_POLSTER [ NAME, KEY ]
+
+    <class type="OPTION" name="RADIOPolsterung">
+      <group>INTERIEUR</group>
+      <parent>CATInterieurfarben</parent>
+      <UINameIdentifier>UIUpholstery</UINameIdentifier>
+      <name>&NAME</name>
+      <btn>type=radio</btn>
+      <iconfile>&KEY</iconfile>
+      <code>&KEY</code>
+      <class type="KEYS">
+        <KEYE83&KEY>
+        <&KEY>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+      </>
+$endmacro
+
+$macro E85_POLSTER [ NAME, KEYCODE ]
+
+    <class type="OPTION" name="RADIOPolsterung">
+      <group>INTERIEUR</group>
+      <parent>CATInterieurfarben</parent>
+      <name>&NAME</name>
+      <UINameIdentifier>UIUpholstery</UINameIdentifier>
+      <btn>type=radio</btn>
+      <iconfile>&KEYCODE</iconfile>
+      <code>&KEYCODE</code>
+      <:KEYS>
+        <KEYE85&KEYCODE>
+        <&KEYCODE>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </OPTION>
+
+$endmacro
+
+
+$macro E65_POLSTER [ NAME, KEYCODE ]
+
+    <class type="OPTION" name="RADIOPolsterung">
+      <group>INTERIEUR</group>
+      <parent>CATInterieurfarben</parent>
+      <UINameIdentifier>UIUpholstery</UINameIdentifier>
+      <name>&NAME</name>
+      <btn>type=radio</btn>
+      <iconfile>&KEYCODE</iconfile>
+      <code>&KEYCODE</code>
+      <:KEYS>
+        <KEYE65&KEYCODE>
+        <&KEYCODE>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </OPTION>
+
+$endmacro
+
+$macro E60_POLSTER [ NAME, KEYCODE ]
+
+    <class type="OPTION" name="RADIOPolsterung">
+      <group>INTERIEUR</group>
+      <parent>CATInterieurfarben</parent>
+      <UINameIdentifier>UIUpholstery</UINameIdentifier>
+      <name>&NAME</name>
+      <btn>type=radio</btn>
+      <iconfile>&KEYCODE</iconfile>
+      <code>&KEYCODE</code>
+      <:KEYS>
+        <KEYE60&KEYCODE>
+        <&KEYCODE>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </OPTION>
+
+$endmacro
+
+$macro TRIM_F01 [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <group>INTERIEUR</group>
+        <parent>CATInterieurfarben</parent>        
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYKomfortsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF01&KEY>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_F01_KOMFORT [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <group>INTERIEUR</group>
+        <parent>CATInterieurfarben</parent>   
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON      "KEYKomfortsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF01&KEY~Komfort>
+          <KEYF01&KEY~KOMFORT>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E89 [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <group>INTERIEUR</group>
+        <parent>CATInterieurfarben</parent>  
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE89&KEY>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_E89_SPORT [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <group>INTERIEUR</group>
+        <parent>CATInterieurfarben</parent>  
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON      "KEYSportsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYE89&KEY~Sport>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_F10 [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <group>INTERIEUR</group>
+        <parent>CATInterieurfarben</parent> 
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYSportsitz"
+	    OFF      "KEYKomfortsitz"
+	    HIDE     "KEYAktiveSitzbelueftung"
+	    OFF      "KEYAktiveSitzbelueftung"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF10&KEY>
+        </>
+      </>
+$endmacro
+
+
+$macro TRIM_F10_SPORT [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <group>INTERIEUR</group>
+        <parent>CATInterieurfarben</parent> 
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON       "KEYSportsitz"
+	    OFF      "KEYKomfortsitz"
+	    SHOW     "KEYAktiveSitzbelueftung"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF10&KEY~Sport>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_F10_KOMFORT [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <group>INTERIEUR</group>
+        <parent>CATInterieurfarben</parent> 
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON        "KEYKomfortsitz"
+	    OFF       "KEYSportsitz"
+	    SHOW      "KEYAktiveSitzbelueftung"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF10&KEY~Komfort>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_F10_SPORTLEDER [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <group>INTERIEUR</group>
+        <parent>CATInterieurfarben</parent> 
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON       "KEYSportsitz"
+	    OFF      "KEYKomfortsitz"
+	    SHOW     "KEYAktiveSitzbelueftung"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF10&KEY~Sport>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_F10_SPORTSTOFF [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <group>INTERIEUR</group>
+        <parent>CATInterieurfarben</parent> 
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON       "KEYSportsitz"
+	    OFF      "KEYKomfortsitz"
+	    HIDE     "KEYAktiveSitzbelueftung"
+	    OFF      "KEYAktiveSitzbelueftung"
+	    OFF      "KEYFondentertainment"
+	    OFF      "KEYFondentertainmentProfessional"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF10&KEY~Sport>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_F12 [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <group>INTERIEUR</group>
+        <parent>CATInterieurfarben</parent>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    OFF      "KEYSportsitz"
+	    OFF      "KEYKomfortsitz"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF12&KEY>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_F12_SPORTLEDER [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <group>INTERIEUR</group>
+        <parent>CATInterieurfarben</parent>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON       "KEYSportsitz"
+	    OFF      "KEYKomfortsitz"
+	    SHOW     "KEYAktiveSitzbelueftung"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF12&KEY~Sport>
+        </>
+      </>
+$endmacro
+
+$macro TRIM_F12_KOMFORT [ NAME, KEY, VIEWGROUP = 'POLSTER' ]
+      <:OPTION name="RADIOPolster">
+        <group>INTERIEUR</group>
+        <parent>CATInterieurfarben</parent>
+        <name>&NAME</name>
+        <UINameIdentifier>UIUpholstery</UINameIdentifier>
+        <btn>type=radio</btn>
+        <code>&KEY</code>
+        <:SCRIPTS>
+          <:SELECT>
+	    ON        "KEYKomfortsitz"
+	    OFF       "KEYSportsitz"
+	    SHOW      "KEYAktiveSitzbelueftung"
+          </>
+        </SCRIPTS>
+        <:KEYS>
+          <&KEY>
+          <KEYF12&KEY~Komfort>
+        </>
+      </>
+$endmacro
+
+
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <category>CATInterieurfarben</category>
+    <name>Interieurfarben</name>
+    <file>CATInterieurfarben</file>
+    <:KEYS>
+      <CATInterieurfarben>
+    </>
+  </>
+
+<:TRIMS>
+
+    %E60_POLSTER [ "Schwarz",        FxxSW ]
+    %E60_POLSTER [ "Grau",           FxxAD ]
+    %E60_POLSTER [ "Beige",          FxxBA ]
+    %E60_POLSTER [ "Amethyst",       FxxRH ]
+    %E60_POLSTER [ "Trüffelbraun",   FxxTE ]
+    %E60_POLSTER [ "Kastanienbraun", FxxRK ]
+    %E60_POLSTER [ "Anthrazit",      FxxAT ]
+
+    %E46_POLSTER [ "Schwarz", FxxSW ]
+    %E46_POLSTER [ "Grau", FxxTT ]
+    %E46_POLSTER [ "Anthrazit", FxxAT ]
+    %E46_POLSTER [ "Hellbeige", FxxHC ]
+    %E46_POLSTER [ "Naturbraun", FxxNG ]
+    %E46_POLSTER [ "Brombeer", FxxBB ]
+    %E46_POLSTER [ "Lightgelb", FxxLT ]
+    %E46_POLSTER [ "Lavanda", FxxSE ]
+    %E46_POLSTER [ "Orange", FxxPP ]
+    %E46_POLSTER [ "Poeticblue", FxxAU ]
+    %E46_POLSTER [ "Taninrot", FxxTD ]
+    %E46_POLSTER [ "Traumrot", FxxTL ]
+    %E46_POLSTER [ "Topasblau", FxxTO ]
+    %E46_POLSTER [ "Pistazie", FxxPI ]
+    %E46_POLSTER [ "Technograu", FxxTF ]
+    %E46_POLSTER [ "Mysticblau", FxxMF ]
+    %E46_POLSTER [ "Schwarzgrau", FxxTM ]
+    %E46_POLSTER [ "Kieselgrau", FxxKA ]
+
+    %E53_POLSTER [ "Schwarz", FxxSW ]
+    %E53_POLSTER [ "Grau", FxxTT ]
+    %E53_POLSTER [ "Anthrazit", FxxAT ]
+    %E53_POLSTER [ "Hellbeige", FxxHC ]
+    %E53_POLSTER [ "Pastellgrün", FxxSK ]
+    %E53_POLSTER [ "Lavagrau", FxxKW ]
+    %E53_POLSTER [ "Trüffelbraun", FxxTE ]
+    %E53_POLSTER [ "Dunkelgrau", FxxDG ]
+
+    %E63_POLSTER [ "Creambeige", FxxGE ]
+    %E63_POLSTER [ "Chateau",    FxxCH ]
+    %E63_POLSTER [ "Schwarz",    FxxSW ]
+    %E63_POLSTER [ "Schilf",     FxxLF ]
+
+    %E83_POLSTER [ "Anthrazit", FxxAT ]
+    %E83_POLSTER [ "Grau", FxxAD ]
+    %E83_POLSTER [ "Schwarz", FxxSW ]
+    %E83_POLSTER [ "Terracotta", FxxAZ ]
+    %E83_POLSTER [ "Graublau", FxxGC ]
+    %E83_POLSTER [ "Sandbeige hell", FxxBZ ]
+    %E83_POLSTER [ "Schilfgrün", FxxSZ ]
+
+    %E85_POLSTER [ "Anthrazit", FxxAT ]
+    %E85_POLSTER [ "Messing", FxxAC ]
+    %E85_POLSTER [ "Maledivenblau", FxxMD ]
+    %E85_POLSTER [ "Perlgrau", FxxPF ]
+    %E85_POLSTER [ "Schwarz", FxxSW ]
+    %E85_POLSTER [ "Traumrot", FxxTL ]
+    %E85_POLSTER [ "Traumrot", FxxT5 ]
+    %E85_POLSTER [ "Beige", FxxAB ]
+
+    %E65_POLSTER [ "Schwarz", FxxSW ]
+    %E65_POLSTER [ "Flanellgrau", FxxFA ]
+    %E65_POLSTER [ "Flanellgrau/Basaltgrau", FxxFA1 ]
+    %E65_POLSTER [ "Beige/Basaltgrau", FxxBA ]
+    %E65_POLSTER [ "Beige/Dunkelbeige", FxxBT ]
+    %E65_POLSTER [ "Steingrün", FxxGN ]
+    %E65_POLSTER [ "Naturbraun/Nachtblau", FxxNG ]
+    %E65_POLSTER [ "Naturbraun/Nachtblau/Schwarz", FxxNG1 ]
+    %E65_POLSTER [ "Naturbraun/Schwarz", FxxNB ]
+    %E65_POLSTER [ "Anthrazit", FxxAT ]
+    %E65_POLSTER [ "Kaschmirbraun", FxxKB ]
+    %E65_POLSTER [ "Creambeige", FxxGE ]
+
+
+      %TRIM_E90 [ "Stoff Fluid Anthrazit",  FALAT ]
+      %TRIM_E90 [ "Stoff Fluid Grau",       FALAD ]
+      %TRIM_E90 [ "Stoff Fluid Beige",      FALB4 ]
+
+      %TRIM_E90 [ "Stoff/Lederkombination Anthrazit",   FFFAT ]
+      %TRIM_E90 [ "Stoff/Lederkombination Blau",        FFFB5 ]
+      %TRIM_E90 [ "Stoff-/Lederkombination Quarzgrau",   FFFB6 ]
+
+      %TRIM_E90 [ "Leder Dakota Schwarz",   FLCSW ]
+      %TRIM_E90 [ "Leder Dakota Grau",      FLCAD ]
+      %TRIM_E90 [ "Leder Dakota Beige",     FLCB4 ]
+      %TRIM_E90 [ "Leder Dakota Lemon",     FLCB7 ]
+      %TRIM_E90 [ "Leder Dakota Terra",     FLCB8 ]
+
+      %TRIM_E90Sport [ "Stoff Fluid Anthrazit, Sportsitz", FALAT ]
+      %TRIM_E90Sport [ "Stoff Fluid Grau, Sportsitz",      FALAD ]
+      %TRIM_E90Sport [ "Stoff Fluid Beige, Sportsitz",     FALB4 ]
+
+      %TRIM_E90Sport [ "Stoff/Lederkombination Anthrazit, Sportsitz", FFFAT ]
+      %TRIM_E90Sport [ "Stoff/Lederkombination Blau, Sportsitz",      FFFB5 ]
+      %TRIM_E90Sport [ "Stoff/Lederkombination Quarzgrau, Sportsitz", FFFB6 ]
+
+      %TRIM_E90Sport [ "Leder Dakota Schwarz, Sportsitz", FLCSW ]
+      %TRIM_E90Sport [ "Leder Dakota Grau, Sportsitz",    FLCAD ]
+      %TRIM_E90Sport [ "Leder Dakota Beige, Sportsitz",   FLCB4 ]
+      %TRIM_E90Sport [ "Leder Dakota Lemon, Sportsitz",   FLCB7 ]
+      %TRIM_E90Sport [ "Leder Dakota Terra, Sportsitz",   FLCB8 ]
+
+      %TRIM_E65_LCI [ "Stoff Anthrazit/Schwarz",          FH5AT ]
+      %TRIM_E65_LCI [ "Stoff Flanellgrau/Flanellgrau",    FH5FA ]
+
+      %TRIM_E65_LCI_U6 [ "Leder Nasca Schwarz/Schwarz",         FU6SW ]
+      %TRIM_E65_LCI_U6 [ "Leder Nasca Flanellgrau/Basaltgrau",  FU6FA ]
+      %TRIM_E65_LCI_U6 [ "Leder Nasca Beige/Dunkelbeige",       FU6BA ]
+      %TRIM_E65_LCI_U6 [ "Leder Nasca Naturbraun/Schwarz",      FU6NB ]
+      %TRIM_E65_LCI_U6 [ "Leder Nasca Lavablau/Schwarz",        FU6MC ]
+      %TRIM_E65_LCI_U6 [ "Leder Nasca Creambeige/Schwarz",      FU6GE ]
+
+      %TRIM_E65_LCI [ "Vollleder Club Schwarz/Schwarz",         FU7SW ]
+      %TRIM_E65_LCI [ "Vollleder Club Creambeige/Schwarz",      FU7GE ]
+      %TRIM_E65_LCI [ "Vollleder Club Flanellgrau/Basaltgrau",  FU7FA ]
+      %TRIM_E65_LCI [ "Vollleder Club Naturbraun/Schwarz",      FU7NB ]
+
+      %TRIM_E65_LCI_SPORT [ "Leder Nasca Schwarz/Schwarz, Sportsitz",         FV7SW ]
+      %TRIM_E65_LCI_SPORT [ "Leder Nasca Flanellgrau/Basaltgrau, Sportsitz",  FV7FA ]
+      %TRIM_E65_LCI_SPORT [ "Leder Nasca Creambeige/Schwarz, Sportsitz",      FV7GE ]
+      %TRIM_E65_LCI_SPORT [ "Leder Nasca Lavablau/Schwarz, Sportsitz",        FV7MC ]
+      %TRIM_E65_LCI_SPORT [ "Leder Nasca Naturbraun/Schwarz, Sportsitz",      FV7NB ]
+     
+      %TRIM_E85LCI [ "Stoff/Sensatec-Kombination Free Spirit Anthrazit/Schwarz", FAAAT ]
+      %TRIM_E85LCI [ "Leder/Sportfaser Active Sports Montegoblau/Schwarz", FFAE9 ]
+      %TRIM_E85LCI [ "Leder/Sportfaser Active Sports Schwarz/Schwarz", FFASW ]
+      %TRIM_E85LCI [ "Kunstleder Schwarz/Schwarz", FKASW ]
+      %TRIM_E85LCI [ "Leder Oregon Beige/Beige", FLAAB ]
+      %TRIM_E85LCI [ "Leder Oregon Perlgrau/Schwarz", FLAPF ]
+      %TRIM_E85LCI [ "Leder Oregon Schwarz/Schwarz", FLASW ]
+      %TRIM_E85LCI [ "Leder Oregon Traumrot/Schwarz", FLAT5 ]
+      %TRIM_E85LCI [ "Vollleder New England Beige/Beige", FLBAB ]
+      %TRIM_E85LCI [ "Vollleder New England Sattelbraun/Schwarz", FLBD3 ]
+      %TRIM_E85LCI [ "Vollleder New England Schwarz/Schwarz", FLBSW ]
+      %TRIM_E85LCI [ "Vollleder New England Traumrot/Schwarz", FLBT5 ]
+
+      %TRIM_E85LCI_SPORT [ "Stoff/Sensatec-Kombination Free Spirit Anthrazit/Schwarz, Sportsitz", FFAAT ]
+      %TRIM_E85LCI_SPORT [ "Leder/Sportfaser Active Sports Montegoblau/Schwarz, Sportsitz", FFAE9 ]
+      %TRIM_E85LCI_SPORT [ "Leder/Sportfaser Active Sports Schwarz/Schwarz, Sportsitz", FFASW ]
+      %TRIM_E85LCI_SPORT [ "Leder Oregon Beige/Beige, Sportsitz", FLAAB ]
+      %TRIM_E85LCI_SPORT [ "Leder Oregon Perlgrau/Schwarz, Sportsitz", FLAPF ]
+      %TRIM_E85LCI_SPORT [ "Leder Oregon Schwarz/Schwarz, Sportsitz", FLASW ]
+      %TRIM_E85LCI_SPORT [ "Leder Oregon Traumrot/Schwarz, Sportsitz", FLAT5 ]
+      %TRIM_E85LCI_SPORT [ "Vollleder New England Beige/Beige, Sportsitz", FLBAB ]
+      %TRIM_E85LCI_SPORT [ "Vollleder New England Sattelbraun/Schwarz, Sportsitz", FLBD3 ]
+      %TRIM_E85LCI_SPORT [ "Vollleder New England Schwarz/Schwarz, Sportsitz", FLBSW ]
+      %TRIM_E85LCI_SPORT [ "Vollleder New England Traumrot/Schwarz, Sportsitz", FLBT5 ]
+
+      %TRIM_E92 [ "ALAT", "Stoff Fluid Anthrazit",                    FALAT ]
+      %TRIM_E92 [ "ALAD", "Stoff Fluid Grau",                         FALAD ]
+
+      %TRIM_E92 [ "FHAT", "Stoff/Lederkombination Pearlpoint Anthrazit/Schwarz, Sportsitz", FFHAT ]
+
+      %TRIM_E92 [ "KASW", "Sensatec Schwarz",                         FKASW, LayerSensatec,   FKASW ]
+      %TRIM_E92 [ "KAGE", "Sensatec Creambeige",                      FKAGE, LayerSensatec,   FKAGE ]
+
+      %TRIM_E92 [ "LCSW", "Leder Dakota Schwarz",                     FLCSW, LayerDakota,     FLCSW ]
+      %TRIM_E92 [ "LCAD", "Leder Dakota Grau",                        FLCAD, LayerDakota,     FLCAD ]
+      %TRIM_E92 [ "LCD1", "Leder Dakota Korallrot",                   FLCD1, LayerDakota,     FLCD1 ]
+      %TRIM_E92 [ "LCD2", "Leder Dakota Jadegrau",                    FLCD2, LayerDakota,     FLCD2 ]
+      %TRIM_E92 [ "LCD3", "Leder Dakota Sattelbraun",                 FLCD3, LayerDakota,     FLCD3 ]
+      %TRIM_E92 [ "LCGE", "Leder Dakota Creambeige",                  FLCGE, LayerDakota,     FLCGE ]
+      %TRIM_E92 [ "LCCX", "Leder Dakota Oyster/Schwarz",              FLCCX, LayerDakota,     FLCCX ]
+
+      %TRIM_E92 [ "LRSW", "Leder Walknappa Schwarz",                   FLRSW, LayerWalknappa,  FLRSW ]
+      %TRIM_E92 [ "LRGE", "Leder Walknappa Creambeige",                FLRGE, LayerWalknappa,  FLRGE ]
+      %TRIM_E92 [ "LRD4", "Leder Walknappa Camel",                     FLRD4, LayerWalknappa,  FLRD4 ]
+      %TRIM_E92 [ "LRCC", "Leder Walknappa Creambeige/Schwarz",        FLRCC, LayerWalknappa,  FLRCC ]
+      %TRIM_E92 [ "AWAD", "Stoff Diagonal Grau",                       FAWAD, LayerDiagonal,   FAWAD ]
+      %TRIM_E92 [ "AWAT", "Stoff Diagonal Anthrazit/Schwarz",          FAWAT, LayerDiagonal,   FAWAT ]
+
+
+
+      %TRIM_E92_S [ "ALAT", "Stoff Fluid Anthrazit, Sportsitz",       FALAT, LayerFluid,      FLCSW ]
+      %TRIM_E92_S [ "ALAD", "Stoff Fluid Grau, Sportsitz",            FALAD, LayerFluid,      FLCAD ]
+
+      %TRIM_E92_S [ "KASW", "Sensatec Schwarz, Sportsitz",            FKASW, LayerSensatec,   FKASW ]
+      %TRIM_E92_S [ "KAGE", "Sensatec Creambeige, Sportsitz",         FKAGE, LayerSensatec,   FKAGE ]
+
+      %TRIM_E92_S [ "LCSW", "Leder Dakota Schwarz, Sportsitz",        FLCSW, LayerDakota,     FLCSW ]
+      %TRIM_E92_S [ "LCAD", "Leder Dakota Grau, Sportsitz",           FLCAD, LayerDakota,     FLCAD ]
+      %TRIM_E92_S [ "LCD1", "Leder Dakota Korallrot, Sportsitz",      FLCD1, LayerDakota,     FLCD1 ]
+      %TRIM_E92_S [ "LCD2", "Leder Dakota Jadegrau, Sportsitz",       FLCD2, LayerDakota,     FLCD2 ]
+      %TRIM_E92_S [ "LCD3", "Leder Dakota Sattelbraun, Sportsitz",    FLCD3, LayerDakota,     FLCD3 ]
+      %TRIM_E92_S [ "LCGE", "Leder Dakota Creambeige, Sportsitz",     FLCGE, LayerDakota,     FLCGE ]
+      %TRIM_E92_S [ "LCCX", "Leder Dakota Oyster/Schwarz, Sportsitz", FLCCX, LayerDakota,     FLCCX ]
+      
+      %TRIM_E92_S [ "LCNL", "Leder Dakota Schwarz/Kontraststeppung blau, Sportsitz", LayerDakota, FLCNL ]
+      %TRIM_E92_S [ "ANAT", "Blue Shadow/Alcantara Anthrazit, Sportsitz",   LayerAlcantara,  FANAT ]
+      %TRIM_E92_S [ "ANNK", "Blue Shadow/Alcantara Anthrazit, Kontraststeppung blau, Sportsitz", LayerAlcantara, FANNK ]
+
+
+
+      %TRIM_E83_Facelift [ "Stoff Twill Grau", FAVAD ]
+      %TRIM_E83_Facelift [ "Stoff Twill Anthrazit", FAVAT ]
+      %TRIM_E83_Facelift [ "Leder Nevada Terracotta", FLUAZ ]
+      %TRIM_E83_Facelift [ "Leder Nevada Sandbeige", FLUF4 ]
+      %TRIM_E83_Facelift [ "Leder Nevada Schwarz", FLUSW ]
+      %TRIM_E83_Facelift [ "Leder Nevada Grau", FLUAD ]
+      %TRIM_E83_Facelift [ "Leder Nevada Tabak", FLUF1 ]
+      %TRIM_E83_Facelift [ "Leder Nevada Sandbeige", FLUSN ]
+      %TRIM_E83_Facelift [ "Stoff-/Lederkombination Pearlpoint Anthrazit", FGDAT ]
+      %TRIM_E83_Facelift [ "Stoff-/Lederkombination Pearlpoint Sandbeige", FGDSN ]
+
+      %TRIM_E83_Facelift_S [ "Stoff Twill Anthrazit, Sportsitz", FAVAT ]
+      %TRIM_E83_Facelift_S [ "Stoff Twill Grau, Sportsitz", FAVAD ]
+      %TRIM_E83_Facelift_S [ "Leder Nevada Terracotta, Sportsitz", FLUAZ ]
+      %TRIM_E83_Facelift_S [ "Leder Nevada Sandbeige, Sportsitz", FLUF4 ]
+      %TRIM_E83_Facelift_S [ "Leder Nevada Schwarz, Sportsitz", FLUSW ]
+      %TRIM_E83_Facelift_S [ "Leder Nevada Grau, Sportsitz", FLUAD ]
+      %TRIM_E83_Facelift_S [ "Leder Nevada Tabak, Sportsitz", FLUF1 ]
+      %TRIM_E83_Facelift_S [ "Leder Nevada Sandbeige, Sportsitz", FLUSN ]
+      %TRIM_E83_Facelift_S [ "Stoff-/Lederkombination Pearlpoint Anthrazit, Sportsitz", FGDAT ]
+      %TRIM_E83_Facelift_S [ "Stoff-/Lederkombination Pearlpoint Sandbeige, Sportsitz", FGDSN ]
+
+      %TRIM_E70 [ "AVAT", "Stoff Twill Anthrazit/Schwarz", FAVAT ]
+      %TRIM_E70 [ "KCSW", "Sensatec Schwarz", FKCSW ]
+
+      %TRIM_E70 [ "LUSW", "Leder Nevada Schwarz", FLUSW  ]
+      %TRIM_E70 [ "LUB4", "Leder Nevada Beige", FLUB4 ]
+      %TRIM_E70 [ "LUAD", "Leder Nevada Grau", FLUAD ]
+      %TRIM_E70 [ "LUD3", "Leder Nevada Sattelbraun/Schwarz", FLUD3 ]
+      %TRIM_E70 [ "LUD4", "Leder Nevada Camel/Schwarz", FLUD4 ]
+      %TRIM_E70 [ "LUF1", "Leder Nevada Tabak", FLUF1 ]
+      %TRIM_E70 [ "LUCX", "Leder Nevada Oyster", FLUCX ]
+      %TRIM_E70 [ "LUEZ", "Leder Nevada Zimtbraun", FLUEZ ]
+
+      %TRIM_E70_KOMFORT [ "LVSW", "Leder Nevada perforiert Schwarz, Komfortsitz", FLVSW ]
+      %TRIM_E70_KOMFORT [ "LVB4", "Leder Nevada perforiert Beige, Komfortsitz", FLVB4 ]
+     
+      %TRIM_E70_SPORT [ "LUSW", "Leder Nevada Schwarz, Sportsitz", FLUSW  ]
+      %TRIM_E70_SPORT [ "LUB4", "Leder Nevada Beige, Sportsitz", FLUB4 ]
+      %TRIM_E70_SPORT [ "LUAD", "Leder Nevada Grau, Sportsitz", FLUAD ]
+      %TRIM_E70_SPORT [ "LUD3", "Leder Nevada Sattelbraun/Schwarz, Sportsitz", FLUD3 ]
+      %TRIM_E70_SPORT [ "LUD4", "Leder Nevada Camel/Schwarz, Sportsitz", FLUD4 ]
+      %TRIM_E70_SPORT [ "LUF1", "Leder Nevada Tabak, Sportsitz", FLUF1 ]
+      %TRIM_E70_SPORT [ "LUCX", "Leder Nevada Oyster, Sportsitz", FLUCX ]      
+      %TRIM_E70_SPORT [ "LUEZ", "Leder Nevada Zimtbraun, Sportsitz", FLUEZ ]      
+      
+      %TRIM_E70_KOMFORT [ "LUSW", "Leder Nevada Schwarz, Komfortsitz", FLUSW  ]
+      %TRIM_E70_KOMFORT [ "LUB4", "Leder Nevada Beige, Komfortsitz", FLUB4 ]
+      %TRIM_E70_KOMFORT [ "LUAD", "Leder Nevada Grau, Komfortsitz", FLUAD ]
+      %TRIM_E70_KOMFORT [ "LUD3", "Leder Nevada Sattelbraun/Schwarz, Komfortsitz", FLUD3 ]
+      %TRIM_E70_KOMFORT [ "LUD4", "Leder Nevada Camel/Schwarz, Komfortsitz", FLUD4 ]
+      %TRIM_E70_KOMFORT [ "LUF1", "Leder Nevada Tabak, Komfortsitz", FLUF1 ]
+      %TRIM_E70_KOMFORT [ "LUCX", "Leder Nevada Oyster, Komfortsitz", FLUCX ]      
+      %TRIM_E70_KOMFORT [ "LUEZ", "Leder Nevada Zimtbraun, Komfortsitz", FLUEZ ]      
+      
+      %TRIM_E70_SPORT [ "NASW", "Exclusivleder Nappa Schwarz, Sportsitz", FNASW  ]
+      %TRIM_E70_SPORT [ "NAB4", "Exclusivleder Nappa Beige, Sportsitz", FNAB4 ]
+      %TRIM_E70_SPORT [ "NAF1", "Exclusivleder Nappa Tabak, Sportsitz", FNAF1 ]
+     
+      %TRIM_E70_KOMFORT [ "NASW", "Exclusivleder Nappa Schwarz, Komfortsitz", FNASW  ]
+      %TRIM_E70_KOMFORT [ "NAB4", "Exclusivleder Nappa Beige, Komfortsitz", FNAB4 ]
+      %TRIM_E70_KOMFORT [ "NAF1", "Exclusivleder Nappa Tabak, Komfortsitz", FNAF1 ]
+      %TRIM_E70_KOMFORT [ "NAU9", "Exklusivleder Nappa mit erweiterten Umfängen Carrara Shades/Schwarz, Komfortsitz", FNAU9 ]
+      
+
+      
+      %TRIM_E93 [ "ALAT", "Stoff Fluid Anthrazit",                    FALAT, LayerFluid,      FALAT ]
+      %TRIM_E93 [ "ALAD", "Stoff Fluid Grau",                         FALAD, LayerFluid,      FALAD ]
+      %TRIM_E93 [ "AWAD", "Stoff Diagonal Grau",                      FAWAD, LayerDiagonal,   FAWAD ]
+      %TRIM_E93 [ "AWAT", "Stoff Diagonal Anthrazit/Schwarz",         FAWAT, LayerDiagonal,   FAWAT ] 
+      %TRIM_E93 [ "LCSW", "Leder Dakota Schwarz",                     FLCSW, LayerDakota,     FLCSW ]
+      %TRIM_E93 [ "LCAD", "Leder Dakota Grau",                        FLCAD, LayerDakota,     FLCAD ]
+      %TRIM_E93 [ "LCD1", "Leder Dakota Korallrot",                   FLCD1, LayerDakota,     FLCD1 ]
+      %TRIM_E93 [ "LCD2", "Leder Dakota Jadegrau",                    FLCD2, LayerDakota,     FLCD2 ]
+      %TRIM_E93 [ "LCD3", "Leder Dakota Sattelbraun",                 FLCD3, LayerDakota,     FLCD3 ]
+      %TRIM_E93 [ "LCGE", "Leder Dakota Creambeige",                  FLCGE, LayerDakota,     FLCGE ]
+      %TRIM_E93 [ "LCCX", "Leder Dakota Oyster/Schwarz",              FLCCX, LayerDakota,     FLCCX ]
+
+      %TRIM_E93 [ "LRSW", "Leder Walknappa Schwarz",                  FLRSW, LayerWalknappa,  FLRSW ]
+      %TRIM_E93 [ "LRGE", "Leder Walknappa Creambeige",               FLRGE, LayerWalknappa,  FLCGE ]
+      %TRIM_E93 [ "LRD4", "Leder Walknappa Camel",                    FLRD4, LayerWalknappa,  FLRD4 ]
+      %TRIM_E93 [ "LRCC", "Leder Walknappa Creambeige/Schwarz",       FLRCC, LayerWalknappa,  FLRCC ]      
+
+      %TRIM_E93 [ "FHAT", "Stoff/Lederkombination Pearlpoint Anthrazit/Schwarz Sportsitz", FFHAT, LayerPearlpoint,    FFHAT ]
+      %TRIM_E93 [ "KASW", "Sensatec Schwarz",              FKASW, LayerSensatec,   FKASW ]
+      %TRIM_E93 [ "KAGE", "Sensatec Creambeige",           FKAGE, LayerSensatec,   FKAGE ]
+
+      %TRIM_E93_S [ "ANAT", "Stoff Blue Shadow/Alcantara Anthrazit, Sportsitz",    FANAT ]
+ 
+      %TRIM_E93_S [ "ALAT", "Stoff Fluid Anthrazit, Sportsitz",                    FALAT ]
+      %TRIM_E93_S [ "ALAD", "Stoff Fluid Grau, Sportsitz",                         FALAD ]
+
+      %TRIM_E93_S [ "LCSW", "Leder Dakota Schwarz, Sportsitz",                      FLCSW ]
+      %TRIM_E93_S [ "LCAD", "Leder Dakota Grau, Sportsitz",                         FLCAD ]
+      %TRIM_E93_S [ "LCD1", "Leder Dakota Korallrot, Sportsitz",                    FLCD1 ]
+      %TRIM_E93_S [ "LCD2", "Leder Dakota Jadegrau, Sportsitz",                     FLCD2 ]
+      %TRIM_E93_S [ "LCD3", "Leder Dakota Sattelbraun, Sportsitz",                  FLCD3 ]
+      %TRIM_E93_S [ "LCGE", "Leder Dakota Creambeige, Sportsitz",                   FLCGE ]
+      %TRIM_E93_S [ "LCCX", "Leder Dakota Oyster/Schwarz, Sportsitz",               FLCCX ]
+      %TRIM_E93_S [ "LCNL", "Leder Dakota Schwarz/Kontraststeppung blau, Sportsitz",FLCNL ]
+      
+      %TRIM_E93_S [ "KASW", "Sensatec Schwarz, Sportsitz", FKASW ]
+      %TRIM_E93_S [ "KAGE", "Sensatec Creambeige, Sportsitz", FKAGE ]
+      %TRIM_E93_S [ "ANNK", "Stoff Blue Shadow/Alcantara Anthrazit/Kontraststeppung blau, Sportsitz",  FANNK ]
+
+
+
+
+
+      
+
+      %TRIM_E81E87LCI [ "Stoff Network Anthrazit",       FAUAT ] 
+      %TRIM_E81E87LCI [ "Stoff Network Monacoblau",      FAUD9 ] 
+      %TRIM_E81E87LCI [ "Stoff Network Cranberryrot",    FAUF8 ]  
+      %TRIM_E81E87LCI [ "Stoff Elektra Anthrazit",       FEAAT ]  
+      %TRIM_E81E87LCI [ "Stoff Elektra Alaskagrau",      FEAAL ]
+      %TRIM_E81E87LCI [ "Leder Boston Schwarz",          FLWSW ]
+      %TRIM_E81E87LCI [ "Leder Boston Alaskagrau",       FLWAL ]
+      %TRIM_E81E87LCI [ "Leder Boston Lemon",            FLWB7 ]
+      %TRIM_E81E87LCI [ "Leder Boston Beige",            FLWA5 ]
+      %TRIM_E81E87LCI [ "Leder Boston Terra",            FLWB8 ]
+    
+      %TRIM_E81E87LCI_S [ "Stoff Network Anthrazit, Sportsitz",                             FAUAT ] 
+      %TRIM_E81E87LCI_S [ "Stoff Network Monacoblau, Sportsitz",                            FAUD9 ] 
+      %TRIM_E81E87LCI_S [ "Stoff Network Cranberryrot, Sportsitz",                          FAUF8 ]  
+      %TRIM_E81E87LCI_S [ "Stoff/Lederkombination Pearlpoint Anthrazit/Schwarz, Sportsitz", FFHAT ] 
+      %TRIM_E81E87LCI_S [ "Stoff/Lederkombination Pearlpoint Orange/Schwarz, Sportsitz",    FFHF5 ]
+      %TRIM_E81E87LCI_S [ "Leder Boston Schwarz, Sportsitz",                                FLWSW ]
+      %TRIM_E81E87LCI_S [ "Leder Boston Alaskagrau, Sportsitz",                             FLWAL ]
+      %TRIM_E81E87LCI_S [ "Leder Boston Lemon, Sportsitz",                                  FLWB7 ]
+      %TRIM_E81E87LCI_S [ "Leder Boston Beige, Sportsitz",                                  FLWA5 ]
+      %TRIM_E81E87LCI_S [ "Leder Boston Terra, Sportsitz",                                  FLWB8 ]
+      %TRIM_E81E87LCI_S [ "Stoff/Sensatec-Kombination Flashpoint, Sportsitz",               FGCSW ]
+     
+      %TRIM_E60E61LCI [ "Stoff Linea Anthrazit",                                         FALAT ]
+      %TRIM_E60E61LCI [ "Stoff Linea Grau",                                              FALAD ]
+      %TRIM_E60E61LCI [ "Stoff Linea Beige",                                             FALBA ]
+      %TRIM_E60E61LCI [ "Leder Dakota Grau",                                             FLCAD ]
+      %TRIM_E60E61LCI [ "Leder Dakota Beige",                                            FLCBA ]
+      %TRIM_E60E61LCI [ "Leder Dakota Creambeige",                                       FLCGE ]
+      %TRIM_E60E61LCI [ "Leder Dakota Naturbraun",                                       FLCNG ]
+      %TRIM_E60E61LCI [ "Leder Dakota Dunkelblau",                                       FLCCU ]
+      %TRIM_E60E61LCI [ "Leder Dakota Schwarz",                                          FLCSW ]
+      %TRIM_E60E61LCI [ "Leder Nasca Schwarz",                                          FU6SW ]
+      %TRIM_E60E61LCI [ "Leder Nasca Beige",                                            FU6BA ]
+
+      %TRIM_E60E61LCI_S [ "Stoff Linea Anthrazit, Sportsitz",                              FALAT ]
+      %TRIM_E60E61LCI_S [ "Stoff Linea Grau, Sportsitz",                                   FALAD ]
+      %TRIM_E60E61LCI_S [ "Stoff Linea Beige, Sportsitz",                                  FALBA ]
+      %TRIM_E60E61LCI_S [ "Stoff-/Lederkombination 'Reflex' Anthrazit/Schwarz, Sportsitz", FFLAT ]      
+      %TRIM_E60E61LCI_S [ "Stoff-/Lederkombination 'Reflex' Grau, Sportsitz",              FFLAT ]      
+      %TRIM_E60E61LCI_S [ "Leder Dakota Grau, Sportsitz",                                  FLCAD ]
+      %TRIM_E60E61LCI_S [ "Leder Dakota Beige, Sportsitz",                                 FLCBA ]
+      %TRIM_E60E61LCI_S [ "Leder Dakota Creambeige, Sportsitz",                            FLCGE ]
+      %TRIM_E60E61LCI_S [ "Leder Dakota Naturbraun, Sportsitz",                            FLCNG ]
+      %TRIM_E60E61LCI_S [ "Leder Dakota Dunkelblau, Sportsitz",                            FLCCU ]
+      %TRIM_E60E61LCI_S [ "Leder Dakota Schwarz, Sportsitz",                               FLCSW ]
+      %TRIM_E60E61LCI_S [ "Stoff-/Lederkombination 'Flashlight' Anthrazit, Sportsitz",     FGGAT ] 
+      
+      %TRIM_E82 [ "Stoff Network Anthrazit",      FAUAT ] 
+      %TRIM_E82 [ "Stoff Network Monacoblau",     FAUD9 ] 
+      %TRIM_E82 [ "Stoff Elektra Anthrazit",      FEAAT ]  
+      %TRIM_E82 [ "Leder Boston Schwarz",         FLWSW ]
+      %TRIM_E82 [ "Leder Boston Alaskagrau",      FLWAL ]
+      %TRIM_E82 [ "Leder Boston Lemon",           FLWB7 ]
+      %TRIM_E82 [ "Leder Boston Beige",           FLWA5 ]
+      %TRIM_E82 [ "Leder Boston Terra",           FLWB8 ]
+      %TRIM_E82 [ "Leder Boston Korallrot",       FLWD1 ]
+
+      %TRIM_E82_S [ "Stoff Network Anthrazit, Sportsitz",                    FAUAT ] 
+      %TRIM_E82_S [ "Stoff Network Monacoblau, Sportsitz",                   FAUD9 ] 
+      %TRIM_E82_S [ "Stoff/Lederkombination Pearlpoint Anthrazit/Schwarz, Sportsitz", FFHAT ] 
+      %TRIM_E82_S [ "Stoff/Lederkombination Pearlpoint Orange/Schwarz, Sportsitz",    FFHF5 ]
+      %TRIM_E82_S [ "Stoff/Lederkombination Pearlpoint Beige/Beige, Sportsitz",       FFHF6 ]
+      %TRIM_E82_S [ "Leder Boston Schwarz, Sportsitz",                       FLWSW ]
+      %TRIM_E82_S [ "Leder Boston Alaskagrau, Sportsitz",                    FLWAL ]
+      %TRIM_E82_S [ "Leder Boston Lemon, Sportsitz",                         FLWB7 ]
+      %TRIM_E82_S [ "Leder Boston Beige, Sportsitz",                         FLWA5 ]
+      %TRIM_E82_S [ "Leder Boston Terra, Sportsitz",                         FLWB8 ]
+      %TRIM_E82_S [ "Leder Boston Korallrot, Sportsitz"                      FLWD1 ]
+      %TRIM_E82_S [ "Stoff/Sensatec-Kombination Flashpoint, Sportsitz",      FGCSW ]
+
+      %TRIM_E88 [ "Stoff Network Anthrazit",       FAUAT ] 
+      %TRIM_E88 [ "Stoff Network Monacoblau",      FAUD9 ] 
+      %TRIM_E88 [ "Stoff Elektra Anthrazit",       FEAAT ]  
+      %TRIM_E88 [ "Leder Boston  Schwarz",         FLWSW ]
+      %TRIM_E88 [ "Leder Boston  Alaskagrau",      FLWAL ]
+      %TRIM_E88 [ "Leder Boston  Lemon",           FLWB7 ]
+      %TRIM_E88 [ "Leder Boston  Beige",           FLWA5 ]
+      %TRIM_E88 [ "Leder Boston  Terra",           FLWB8 ]
+      %TRIM_E88 [ "Leder Boston  Korallrot",       FLWD1 ]
+     
+      %TRIM_E88_S [ "Stoff Network Anthrazit, Sportsitz",                             FAUAT ] 
+      %TRIM_E88_S [ "Stoff Network Monacoblau, Sportsitz",                            FAUD9 ] 
+      %TRIM_E88_S [ "Stoff/Lederkombination Pearlpoint Anthrazit/Schwarz, Sportsitz", FFHAT ] 
+      %TRIM_E88_S [ "Stoff/Lederkombination Pearlpoint Orange/Schwarz, Sportsitz",    FFHF5 ]
+      %TRIM_E88_S [ "Stoff/Lederkombination Pearlpoint Beige/Beige, Sportsitz",       FFHF6 ]
+      %TRIM_E88_S [ "Leder Boston Schwarz, Sportsitz",                                FLWSW ]
+      %TRIM_E88_S [ "Leder Boston Alaskagrau, Sportsitz",                             FLWAL ]
+      %TRIM_E88_S [ "Leder Boston Lemon, Sportsitz",                                  FLWB7 ]
+      %TRIM_E88_S [ "Leder Boston Beige, Sportsitz",                                  FLWA5 ]
+      %TRIM_E88_S [ "Leder Boston Terra, Sportsitz",                                  FLWB8 ]
+      %TRIM_E88_S [ "Leder Boston Korallrot, Sportsitz"                               FLWD1 ]
+      %TRIM_E88_S [ "Stoff/Sensatec-Kombination Flashpoint, Sportsitz",               FGCSW ]
+      
+      %TRIM_E8X [ "Stoff Network Anthrazit",       FAUAT ] 
+      %TRIM_E8X [ "Stoff Network Monacoblau",      FAUD9 ] 
+      %TRIM_E8X [ "Stoff Network Cranberryrot",    FAUF8 ]
+      %TRIM_E8X [ "Stoff Network Magmabraun",      FAUDR ]  
+      %TRIM_E8X [ "Stoff Elektra Anthrazit",       FEAAT ]  
+      %TRIM_E8X [ "Stoff Elektra Alaskagrau",      FEAAL ]
+      %TRIM_E8X [ "Sensatec Schwarz",              FKASW ]
+
+      %TRIM_E8XLEDER [ "Leder Boston Schwarz",          FLWSW ]
+      %TRIM_E8XLEDER [ "Leder Boston Alaskagrau",       FLWAL ]
+      %TRIM_E8XLEDER [ "Leder Boston Lemon",            FLWB7 ]
+      %TRIM_E8XLEDER [ "Leder Boston Savannabeige",     FLWB4 ]
+      %TRIM_E8XLEDER [ "Leder Boston Beige",            FLWA5 ]
+      %TRIM_E8XLEDER [ "Leder Boston Terra",            FLWB8 ]
+      %TRIM_E8XLEDER [ "Leder Boston Korallrot",        FLWD1 ]
+      %TRIM_E8XLEDER [ "Leder Boston Oyster",           FLWCX ]
+
+    
+      %TRIM_E8X_S [ "Stoff Network Anthrazit, Sportsitz",                                       FAUAT ] 
+      %TRIM_E8X_S [ "Stoff Network Monacoblau, Sportsitz",                                      FAUD9 ] 
+      %TRIM_E8X_S [ "Stoff Network Cranberryrot, Sportsitz",                                    FAUF8 ]
+      %TRIM_E8X_S [ "Stoff Network Magmabraun], $T[Sportsitz",                                  FAUDR ] 
+      %TRIM_E8X_S [ "Polster 'Pearlpoint' mit Stoff/Leder Anthrazit/Schwarz, Sportsitz",        FFHAT ] 
+      %TRIM_E8X_S [ "Polster 'Pearlpoint' mit Stoff/Leder Orange/Schwarz, Sportsitz",           FFHF5 ]
+      %TRIM_E8X_S [ "Polster 'Pearlpoint' mit Stoff/Leder Magmabraun, Sportsitz",               FFHDR ]
+      %TRIM_E8X_S [ "Polster 'Pearlpoint' mit Stoff/Leder Beige/Beige, Sportsitz",              FFHF6 ]
+      %TRIM_E8X_S [ "Stoff/Sensatec-Kombination 'Flashpoint', Sportsitz",                       FGCSW ]
+      %TRIM_E8X_S [ "Stoff/Sensatec-Kombination 'Flashpoint' Kontraststeppung blau, Sportsitz", FGCNL ]
+      %TRIM_E8X_S [ "Sensatec Schwarz, Sportsitz",                                              FKASW ]
+      
+      %TRIM_E8XLEDER_S [ "Leder Boston Schwarz, Sportsitz",                       FLWSW ]
+      %TRIM_E8XLEDER_S [ "Leder Boston Alaskagrau, Sportsitz",                    FLWAL ]
+      %TRIM_E8XLEDER_S [ "Leder Boston Lemon, Sportsitz",                         FLWB7 ]
+      %TRIM_E8XLEDER_S [ "Leder Boston Beige, Sportsitz",                         FLWA5 ]
+      %TRIM_E8XLEDER_S [ "Leder Boston Terra, Sportsitz",                         FLWB8 ]
+      %TRIM_E8XLEDER_S [ "Leder Boston Schwarz Kontraststeppung blau, Sportsitz", FLWNL ]
+      %TRIM_E8XLEDER_S [ "Leder Boston Savannabeige, Sportsitz",                  FLWB4 ]
+      %TRIM_E8XLEDER_S [ "Leder Boston Korallrot, Sportsitz"                      FLWD1 ]
+      %TRIM_E8XLEDER_S [ "Leder Boston Oyster, Sportsitz"                         FLWCX ]
+      
+      %TRIM_E8XLEDER_S [ "Leder Boston Schwarz, Kontraststeppung Orange/Schwarz, Sportsitz",   FLWNZ ]      
+
+      %TRIM_E63LCI [ "Stoff/Lederkombination Finolino Anthrazit", FFCAT ]
+      %TRIM_E63LCI [ "Leder Dakota Creambeige",                   FLCGE ]
+      %TRIM_E63LCI [ "Leder Dakota Chateau",                      FLCCH ]
+      %TRIM_E63LCI [ "Leder Dakota Schwarz",                      FLCSW ]
+      %TRIM_E63LCI [ "Leder Pearl Creambeige",                    FLEGE ]
+      %TRIM_E63LCI [ "Leder Pearl Schwarz",                       FLESW ]
+      %TRIM_E63LCI [ "Leder Pearl Chateau",                       FLECH ]
+      %TRIM_E63LCI [ "Leder Pearl Sattelbraun hell",              FLED5 ]
+
+      %TRIM_E63LCI_S [ "Leder Dakota Creambeige, Sportsitz",      FLCGE ]
+      %TRIM_E63LCI_S [ "Leder Dakota Chateau, Sportsitz",         FLCCH ]
+      %TRIM_E63LCI_S [ "Leder Dakota Schwarz, Sportsitz",         FLCSW ]
+      %TRIM_E63LCI_S [ "Leder Pearl Creambeige, Sportsitz",       FLEGE ]
+      %TRIM_E63LCI_S [ "Leder Pearl Schwarz, Sportsitz",          FLESW ]
+      %TRIM_E63LCI_S [ "Leder Pearl Chateau, Sportsitz",          FLECH ]
+      %TRIM_E63LCI_S [ "Leder Pearl Sattelbraun hell, Sportsitz"  FLED5 ]
+      
+      %TRIM_E71 [ "AVAT", "Stoff Twill Anthrazit/Schwarz", FAVAT ]
+
+      %TRIM_E71 [ "LUSW", "Leder Nevada Schwarz", FLUSW  ]
+      %TRIM_E71 [ "LUB4", "Leder Nevada Beige", FLUB4 ]
+      %TRIM_E71 [ "LUD3", "Leder Nevada Sattelbraun/Schwarz", FLUD3 ]
+      %TRIM_E71 [ "LUCH", "Leder Nevada Chateau/Schwarz", FLUCH ]
+      %TRIM_E71 [ "LUCX", "Leder Nevada Oyster/Schwarz", FLUCX ]
+
+      %TRIM_E71 [ "LVSW", "Leder Nevada perforiert Schwarz, Komfortsitz", FLVSW ]
+      %TRIM_E71 [ "LVB4", "Leder Nevada perforiert Beige, Komfortsitz",   FLVB4 ]
+      %TRIM_E71_SPORT [ "LUSW", "Leder Nevada Schwarz, Sportsitz",             FLUSW ]
+      %TRIM_E71_SPORT [ "LUB4", "Leder Nevada Beige, Sportsitz",               FLUB4 ]
+      %TRIM_E71_SPORT [ "LUD3", "Leder Nevada Sattelbraun/Schwarz, Sportsitz", FLUD3 ]
+      %TRIM_E71_SPORT [ "LUCH", "Leder Nevada Chateau/Schwarz, Sportsitz",     FLUCH ]
+      %TRIM_E71_SPORT [ "LUCX", "Leder Nevada Oyster/Schwarz, Sportsitz",      FLUCX ]
+
+      %TRIM_E71_KOMFORT [ "LUSW", "Leder Nevada Schwarz, Komfortsitz",             FLUSW ]
+      %TRIM_E71_KOMFORT [ "LUB4", "Leder Nevada Beige, Komfortsitz",               FLUB4 ]
+      %TRIM_E71_KOMFORT [ "LUD3", "Leder Nevada Sattelbraun/Schwarz, Komfortsitz", FLUD3 ]
+      %TRIM_E71_KOMFORT [ "LUCH", "Leder Nevada Chateau/Schwarz, Komfortsitz",     FLUCH ]
+      %TRIM_E71_KOMFORT [ "LUCX", "Leder Nevada Oyster, Komfortsitz",              FLUCX ]
+
+
+
+      %TRIM_E71_SPORT [ "NASW", "Exclusivleder Nappa Schwarz, Sportsitz", FNASW ]
+      %TRIM_E71_SPORT [ "NAB4", "Exclusivleder Nappa Beige, Sportsitz",   FNAB4 ]
+
+      %TRIM_E71_KOMFORT [ "NASW", "Exclusivleder Nappa Schwarz, Komfortsitz", FNASW  ]
+      %TRIM_E71_KOMFORT [ "NAB4", "Exclusivleder Nappa Beige, Komfortsitz", FNAB4 ] 
+      %TRIM_E71_KOMFORT [ "NANW", "Exclusivleder Nappa Elfenbeinweiß/Schwarz, Komfortsitz", FNANW ] 
+
+      
+      %TRIM_E71_SPORT [ "GHSW", "Alcantara/Lederkombination Schwarz/Schwarz, Sportsitz", FGHSW ]
+      %TRIM_E71_SPORT [ "GHCH", "Alcantara/Lederkombination Chateau/Schwarz, Sportsitz", FGHCH ]
+      
+      
+      
+      
+      
+      
+      %TRIM_F01 [ "Leder Dakota Schwarz", FLCSW ]
+      %TRIM_F01 [ "Leder Dakota Venetobeige", FLCDF ]
+      %TRIM_F01 [ "Leder Dakota Oyster", FLCCX ]
+      %TRIM_F01 [ "Leder Dakota Sattelbraun hell", FLCD5 ]
+      %TRIM_F01 [ "Leder Dakota Everestgrau", FLCDE ]
+      %TRIM_F01_KOMFORT [ "Exlusivleder Nappa mit erweiterten Umfängen Oyster, Komfortsitz", FNADH ]
+      %TRIM_F01_KOMFORT [ "Exlusivleder Nappa mit erweiterten Umfängen Oyster/Schwarz, Komfortsitz", FNACX ]
+      %TRIM_F01_KOMFORT [ "Exlusivleder Nappa mit erweiterten Umfängen Schwarz, Komfortsitz", FNASW ]
+      %TRIM_F01_KOMFORT [ "Leder Dakota Schwarz, Komfortsitz", FLCSW ]
+      %TRIM_F01_KOMFORT [ "Leder Dakota Venetobeige, Komfortsitz", FLCDF ]
+      %TRIM_F01_KOMFORT [ "Leder Dakota Oyster, Komfortsitz", FLCCX ]
+      %TRIM_F01_KOMFORT [ "Leder Dakota Sattelbraun hell, Komfortsitz", FLCD5 ]
+      %TRIM_F01_KOMFORT [ "Leder Dakota Everestgrau, Komfortsitz", FLCDE ]
+      
+      
+      %TRIM_E90 [ "Stoff Vertex Anthrazit", FEBAT ]
+      %TRIM_E90 [ "Stoff Vertex Grau",      FEBAD ]
+      %TRIM_E90 [ "Stoff Vertex Beige",     FEBB4 ]
+      %TRIM_E90 [ "Stoff-/Lederkombination Impuls Anthrazit",     FFMAT ]
+      %TRIM_E90 [ "Stoff-/Lederkombination Impuls Braun/Schwarz", FFMCN ]
+      %TRIM_E90 [ "Leder Dakota Oyster",      FLCCX ]
+      %TRIM_E90 [ "Leder Dakota Rotbraun",    FLCCZ ]
+      %TRIM_E90 [ "Leder Dakota Sattelbraun", FLCD3 ]
+      
+      %TRIM_E90Sport [ "Stoff Vertex Anthrazit, Sportsitz", FEBAT ]
+      %TRIM_E90Sport [ "Stoff Vertex Grau, Sportsitz",      FEBAD ]
+      %TRIM_E90Sport [ "Stoff Vertex Beige, Sportsitz",     FEBB4 ]
+      %TRIM_E90Sport [ "Stoff-/Lederkombination Impuls Anthrazit, Sportsitz",     FFMAT ]
+      %TRIM_E90Sport [ "Stoff-/Lederkombination Impuls Braun/Schwarz, Sportsitz", FFMCN ]
+      %TRIM_E90Sport [ "Leder Dakota Oyster, Sportsitz",      FLCCX ]
+      %TRIM_E90Sport [ "Leder Dakota Rotbraun, Sportsitz",    FLCCZ ]
+      %TRIM_E90Sport [ "Leder Dakota Sattelbraun, Sportsitz", FLCD3 ]
+      
+      
+      %TRIM_E89 [ "Stoff Panama anthrazit/schwarz", FASAT ]
+      %TRIM_E89 [ "Leder Kansas schwarz", FLYSW ]
+      %TRIM_E89 [ "Leder Kansas canberrabeige", FLYCY ]
+      %TRIM_E89 [ "Leder Kansas korallrot", FLYD1 ]
+      %TRIM_E89 [ "Leder Kansas schwarz mit erweiterter Lederausstattung", FPASW ]
+      %TRIM_E89 [ "Leder Kansas canberrabeige mit erweiterter Lederausstattung", FPACY ]
+      %TRIM_E89 [ "Leder Kansas korallrot mit erweiterter Lederausstattung", FPAD1 ]
+      
+      %TRIM_E89_SPORT [ "Stoff Panama anthrazit, Sportsitz", FASAT ]
+      %TRIM_E89_SPORT [ "Leder Kansas schwarz, Sportsitz", FLYSW ]
+      %TRIM_E89_SPORT [ "Leder Kansas canberrabeige, Sportsitz", FLYCY ]
+      %TRIM_E89_SPORT [ "Leder Kansas korallrot, Sportsitz", FLYD1 ]
+      %TRIM_E89_SPORT [ "Leder Kansas schwarz mit erweiterter Lederausstattung, Sportsitz", FPASW ]
+      %TRIM_E89_SPORT [ "Leder Kansas canberrabeige mit erweiterter Lederausstattung, Sportsitz", FPACY ]
+      %TRIM_E89_SPORT [ "Leder Kansas korallrot mit erweiterter Lederausstattung, Sportsitz", FPAD1 ]
+      %TRIM_E89_SPORT [ "Exclusivleder Nappa elfenbeinweiss mit erweiterter Lederausstattung, Sportsitz", FLZEW ]      
+      
+      
+      %TRIM_E84 [ "Stoff Median Anthrazit/Schwarz", FAXDN ]
+      %TRIM_E84 [ "Stoff Median Vermilionrot/Schwarz", FAXBY ]
+      %TRIM_E84 [ "Stoff Median Meridiangold/Schwarz", FAXDS ]
+      
+      %TRIM_E84 [ "Stoff Elektra Anthrazit/Schwarz", FEAAT]
+      %TRIM_E84 [ "Stoff Elektra Beige/Beige", FEAB4 ]  
+      
+      %TRIM_E84 [ "Leder Nevada Schwarz/Schwarz", FLUSW ]  
+      %TRIM_E84 [ "Leder Nevada Beige/Beige", FLUB4 ]
+      %TRIM_E84 [ "Leder Nevada Magmabraun/Schwarz", FLUDR ]
+      %TRIM_E84 [ "Leder Nevada Rotbraun/Schwarz", FLUCZ ]
+      
+      %TRIM_E84 [ "Sensatec Schwarz/Schwarz", FKCSW ]
+      %TRIM_E84 [ "Sensatec Beige/Beige", FKCB4 ]   
+      
+      %TRIM_E84_SPORT [ "Stoff Median Anthrazit/Schwarz, Sportsitz", FAXDN ] 
+      %TRIM_E84_SPORT [ "Stoff Median Vermilionrot/Schwarz, Sportsitz", FAXBY ]
+      %TRIM_E84_SPORT [ "Stoff Median Meridiangold/Schwarz, Sportsitz", FAXDS ]
+      
+      %TRIM_E84_SPORT [ "Sensatec Schwarz/Schwarz, Sportsitz", FKCSW ]
+      %TRIM_E84_SPORT [ "Sensatec Beige/Beige, Sportsitz", FKCB4 ]
+      
+      %TRIM_E84_SPORT [ "Leder Nevada Schwarz/Schwarz, Sportsitz", FLUSW ]  
+      %TRIM_E84_SPORT [ "Leder Nevada Beige/Beige, Sportsitz", FLUB4 ]
+      %TRIM_E84_SPORT [ "Leder Nevada Oyster/Schwarz, Sportsitz", FLUDP ]
+      %TRIM_E84_SPORT [ "Leder Nevada Magmabraun/Schwarz, Sportsitz", FLUDR ]
+      %TRIM_E84_SPORT [ "Leder Nevada Rotbraun/Schwarz, Sportsitz", FLUCZ ] 
+      
+      
+      %TRIM_F07         [ "Stoff Diagonal Anthrazit", FAWAT ]
+      
+      %TRIM_F07         [ "Leder Dakota Schwarz", FLCSW ]
+      %TRIM_F07         [ "Leder Dakota Everestgrau", FLCDE ]
+      %TRIM_F07         [ "Leder Dakota Venetobeige", FLCDF ]
+      %TRIM_F07         [ "Leder Dakota Elfenbeinweiss/Schwarz", FLCEW ]
+      %TRIM_F07         [ "Leder Dakota Elfenbeinweiss/Elfenbeinweiss", FLCEX ]
+      %TRIM_F07         [ "Leder Dakota Zimtbraun/Schwarz", FLCEZ ]
+      %TRIM_F07_SPORT   [ "Leder Dakota Schwarz, Sportsitz", FLCSW ]
+      %TRIM_F07_SPORT   [ "Leder Dakota Everestgrau, Sportsitz", FLCDE ]
+      %TRIM_F07_SPORT   [ "Leder Dakota Venetobeige, Sportsitz", FLCDF ]
+      %TRIM_F07_SPORT   [ "Leder Dakota Elfenbeinweiss/Schwarz, Sportsitz", FLCEW ]
+      %TRIM_F07_SPORT   [ "Leder Dakota Elfenbeinweiss/Elfenbeinweiss, Sportsitz", FLCEX ]
+      %TRIM_F07_SPORT   [ "Leder Dakota Zimtbraun/Schwarz, Sportsitz", FLCEZ ]
+      %TRIM_F07_KOMFORT [ "Leder Dakota Schwarz, Komfortsitz", FLCSW ]
+      %TRIM_F07_KOMFORT [ "Leder Dakota Everestgrau, Komfortsitz", FLCDE ]
+      %TRIM_F07_KOMFORT [ "Leder Dakota Venetobeige, Komfortsitz", FLCDF ]
+      %TRIM_F07_KOMFORT [ "Leder Dakota Elfenbeinweiss/Schwarz, Komfortsitz", FLCEW ]
+      %TRIM_F07_KOMFORT [ "Leder Dakota Elfenbeinweiss/Elfenbeinweiss, Komfortsitz", FLCEX ]
+      %TRIM_F07_KOMFORT [ "Leder Dakota Zimtbraun/Schwarz, Komfortsitz", FLCEZ ]
+
+      %TRIM_F07_SPORT   [ "Stoff-/Lederkombination Layer Anthrazit/Schwarz, Sportsitz", FFNAT ]
+      %TRIM_F07_SPORT   [ "Stoff-/Lederkombination Layer Elfenbeinweiss/Schwarz, Sportsitz", FFNEW ]
+      
+      %TRIM_F07_KOMFORT [ "Exlusivleder Nappa mit erweiterten Umfängen Schwarz, Komfortsitz", FNASW ]
+      %TRIM_F07_KOMFORT [ "Exlusivleder Nappa mit erweiterten Umfängen Elfenbeinweiss, Komfortsitz", FNAEW ]
+      %TRIM_F07_KOMFORT [ "Exlusivleder Nappa mit erweiterten Umfängen Zimtbraun, Komfortsitz", FNAEZ ]
+      
+     
+     
+      %TRIM_F10            [ "Stoff Diagonal Anthrazit", FAWAT ]
+      %TRIM_F10            [ "Stoff Diagonal Venetobeige", FAWDF ]
+      %TRIM_F10            [ "Leder Dakota Schwarz", FLCSW ]
+      %TRIM_F10            [ "Leder Dakota Oyster/Schwarz", FLCCX ]
+      %TRIM_F10            [ "Leder Dakota Everestgrau", FLCDE ]
+      %TRIM_F10            [ "Leder Dakota Venetobeige", FLCDF ]
+      %TRIM_F10            [ "Leder Dakota Oyster/Oyster dunkel", FLCDH ]
+      %TRIM_F10            [ "Leder Dakota Zimtbraun/Schwarz", FLCEZ ]
+      %TRIM_F10_SPORTLEDER [ "Leder Dakota Schwarz, Sportsitz", FLCSW ]
+      %TRIM_F10_SPORTLEDER [ "Leder Dakota Oyster/Schwarz, Sportsitz", FLCCX ]
+      %TRIM_F10_SPORTLEDER [ "Leder Dakota Everestgrau, Sportsitz", FLCDE ]
+      %TRIM_F10_SPORTLEDER [ "Leder Dakota Venetobeige, Sportsitz", FLCDF ]
+      %TRIM_F10_SPORTLEDER [ "Leder Dakota Oyster/Oyster dunkel, Sportsitz", FLCDH ]
+      %TRIM_F10_SPORTLEDER [ "Leder Dakota Zimtbraun/Schwarz, Sportsitz", FLCEZ ]
+      %TRIM_F10_KOMFORT    [ "Leder Dakota Schwarz, Komfortsitz", FLCSW ]
+      %TRIM_F10_KOMFORT    [ "Leder Dakota Oyster/Schwarz, Komfortsitz", FLCCX ]
+      %TRIM_F10_KOMFORT    [ "Leder Dakota Everestgrau, Komfortsitz", FLCDE ]
+      %TRIM_F10_KOMFORT    [ "Leder Dakota Venetobeige, Komfortsitz", FLCDF ]
+      %TRIM_F10_KOMFORT    [ "Leder Dakota Oyster/Oyster dunkel, Komfortsitz", FLCDH ]
+      %TRIM_F10_KOMFORT    [ "Leder Dakota Zimtbraun/Schwarz, Komfortsitz", FLCEZ ]
+      
+      %TRIM_F10_KOMFORT    [ "Exlusivleder Nappa mit erweiterten Umfängen Schwarz, Komfortsitz", FNASW ]
+      %TRIM_F10_KOMFORT    [ "Exlusivleder Nappa mit erweiterten Umfängen Oyster, Komfortsitz", FNACX ]  
+      
+      %TRIM_F10_SPORTSTOFF [ "Polster 'Tudor' mit Stoff/Leder Anthrazit/Schwarz, Sportsitz", FFPAT ]
+      %TRIM_F10_SPORTSTOFF [ "Stoff Grey Shadow/Alcantara Anthrazit/Schwarz, Sportsitz", FAZAT ]
+      
+      
+      %TRIM_F25 [ "Stoff Ribbon Anthrazit/Schwarz", FAYAT ]
+      %TRIM_F25 [ "Stoff Ribbon Beige/Beige", FAYB4 ]
+      %TRIM_F25 [ "Leder Nevada Beige/Beige", FLUB4 ]
+      %TRIM_F25 [ "Leder Nevada Oyster/Schwarz", FLUCX ]
+      %TRIM_F25 [ "Leder Nevada Rotbraun/Schwarz", FLUCZ ]
+      %TRIM_F25 [ "Leder Nevada Schwarz/Schwarz", FLUSW ]
+      %TRIM_F25 [ "Leder Nevada Havanna/Schwarz", FLUBK ]
+      %TRIM_F25 [ "Sensatec Beige/Beige", FKCB4 ]
+      %TRIM_F25 [ "Sensatec Schwarz/Schwarz", FKCSW ]
+      
+
+      %TRIM_F25_SPORT [ "Stoff Ribbon Anthrazit/Schwarz, Sportsitz", FAYAT ]
+      %TRIM_F25_SPORT [ "Stoff Ribbon Beige/Beige, Sportsitz", FAYB4 ]
+      %TRIM_F25_SPORT [ "Polster Pearlpoint mit Stoff/Leder Anthrazit/Schwarz, Sportsitz", FFHAT ]      
+      %TRIM_F25_SPORT [ "Polster Pearlpoint mit Stoff/Leder Oyster/Schwarz, Sportsitz", FFHCX ]      
+      %TRIM_F25_SPORT [ "Leder Nevada Beige/Beige, Sportsitz", FLUB4 ]
+      %TRIM_F25_SPORT [ "Leder Nevada Oyster/Schwarz, Sportsitz", FLUCX ]
+      %TRIM_F25_SPORT [ "Leder Nevada Rotbraun/Schwarz, Sportsitz", FLUCZ ]
+      %TRIM_F25_SPORT [ "Leder Nevada Schwarz/Schwarz, Sportsitz", FLUSW ]
+      %TRIM_F25_SPORT [ "Leder Nevada Havanna/Schwarz, Sportsitz", FLUBK ]
+      %TRIM_F25_SPORT [ "Sensatec Beige/Beige, Sportsitz", FKCB4 ]
+      %TRIM_F25_SPORT [ "Sensatec Schwarz/Schwarz, Sportsitz", FKCSW ] 
+      
+      
+      %TRIM_F12    [ "Leder Dakota Elfenbeinweiss", FLCEX ]
+      %TRIM_F12    [ "Leder Dakota Schwarz", FLCSW ]
+      %TRIM_F12    [ "Leder Dakota Zimtbraun/Schwarz", FLCEZ ]
+      
+      %TRIM_F12_SPORTLEDER    [ "Leder Dakota Elfenbeinweiss, Sportsitz", FLCEX]
+      %TRIM_F12_SPORTLEDER    [ "Leder Dakota Schwarz, Sportsitz", FLCSW]
+      %TRIM_F12_SPORTLEDER    [ "Leder Dakota Zimtbraun/Schwarz, Sportsitz", FLCEZ]
+      
+      %TRIM_F12_KOMFORT    [ "Leder Dakota Elfenbeinweiss, Komfortsitz", FLCEX]
+      %TRIM_F12_KOMFORT    [ "Leder Dakota Schwarz, Komfortsitz", FLCSW]
+      %TRIM_F12_KOMFORT    [ "Leder Dakota Zimtbraun/Schwarz, Komfortsitz", FLCEZ]
+      
+      %TRIM_F12_KOMFORT    [ "Exklusivleder Nappa mit erweiterten Umfängen Vermilionrot/Schwarz, Komfortsitz", FNABY]
+      %TRIM_F12_KOMFORT    [ "Exklusivleder Nappa mit erweiterten Umfängen Elfenbeinweiss, Komfortsitz", FNAEX]
+      %TRIM_F12_KOMFORT    [ "Exklusivleder Nappa mit erweiterten Umfängen Zimtbraun/Schwarz, Komfortsitz", FNAEZ]
+      %TRIM_F12_KOMFORT    [ "Exklusivleder Nappa mit erweiterten Umfängen Schwarz, Komfortsitz", FNASW]
+
+      ; --- M6 (F12M/F13M) interiors, unlock tweak; names are my own labels ---
+      %TRIM_F12    [ "Leder Merino Silverstone, M", FLKA9 ]
+      %TRIM_F12    [ "Leder Merino Schwarz, M", FLKSW ]
+      %TRIM_F12    [ "Leder Merino Sakhirorange, M", FLKDA ]
+      %TRIM_F12    [ "Leder Merino Silverstone, M, erweitert", FX3A9 ]
+      %TRIM_F12    [ "Leder Merino Schwarz, M, erweitert", FX3SW ]
+      %TRIM_F12    [ "Leder Merino Sakhirorange, M, erweitert", FX3DA ]
+      
+      %TRIM_F20 [ "Stoff 'Move' Anthrazit/Schwarz", FBDAT ]
+      %TRIM_F20 [ "Stoff-/Lederkombination 'Metro' Silber/Perlgrau Schwarz", FCALJ ]
+      %TRIM_F20 [ "Stoff-/Lederkombination 'Metro' Petrol/Schwarz Schwarz", FCALK ]
+      %TRIM_F20 [ "Stoff-/Lederkombination 'Metro' Silber/Schwarz Schwarz", FCAH6 ]
+      %TRIM_F20 [ "Sensatec Schwarz/Schwarz", FKCSW ]
+
+      %TRIM_F20_SPORT [ "Stoff 'Move' Anthrazit/Schwarz, Sportsitz", FBDAT ]
+      %TRIM_F20_SPORT [ "Stoff 'Track' Anthrazit Akzent Grau/Schwarz, Sportsitz", FBEL1 ]
+      %TRIM_F20_SPORT [ "Stoff 'Track' Anthrazit Akzent Rot/Schwarz, Sportsitz", FBEL2 ]
+      %TRIM_F20_SPORT [ "Stoff-/Lederkombination 'Metro' Silber/Perlgrau Schwarz, Sportsitz", FCALJ ]
+      %TRIM_F20_SPORT [ "Stoff-/Lederkombination 'Metro' Petrol/Schwarz Schwarz, Sportsitz", FCALK ]
+      %TRIM_F20_SPORT [ "Stoff-/Lederkombination 'Metro' Silber/Schwarz Schwarz, Sportsitz", FCAH6 ]
+      %TRIM_F20_SPORT [ "Sensatec Schwarz/Schwarz, Sportsitz", FKCSW ]
+
+      %TRIM_F20_LEDER [ "Leder Dakota Oyster/Oyster", FLCDH ]
+      %TRIM_F20_LEDER [ "Leder Dakota Schwarz Akzent Rot/Schwarz", FLCL3 ]
+      %TRIM_F20_LEDER [ "Leder Dakota Everestgrau Akzent Schwarz/Schwarz", FLCL4 ]
+      %TRIM_F20_LEDER [ "Leder Dakota Korallrot Akzent Schwarz/Schwarz", FLCL5 ]
+      %TRIM_F20_LEDER [ "Leder Dakota Perlgrau Akzent Schwarz/Schwarz", FLCL7 ]
+      %TRIM_F20_LEDER [ "Leder Dakota Schwarz/Schwarz", FLCSW ]
+
+      %TRIM_F20_LEDER_SPORT [ "Leder Dakota Oyster/Oyster, Sportsitz", FLCDH ]
+      %TRIM_F20_LEDER_SPORT [ "Leder Dakota Schwarz Akzent Rot/Schwarz, Sportsitz", FLCL3 ]
+      %TRIM_F20_LEDER_SPORT [ "Leder Dakota Everestgrau Akzent Schwarz/Schwarz, Sportsitz", FLCL4 ]
+      %TRIM_F20_LEDER_SPORT [ "Leder Dakota Korallrot Akzent Schwarz/Schwarz, Sportsitz", FLCL5 ]
+      %TRIM_F20_LEDER_SPORT [ "Leder Dakota Perlgrau Akzent Schwarz/Schwarz, Sportsitz", FLCL7 ]
+      %TRIM_F20_LEDER_SPORT [ "Leder Dakota Schwarz/Schwarz, Sportsitz", FLCSW ]
+      %TRIM_F20_LEDER_SPORT [ "Stoff-Hexagon/Alcantara mit M Keder und Kontrastnaht in Königsblau, Sportsitz", FHAAT ]      
+     
+
+            
+
+</>
+

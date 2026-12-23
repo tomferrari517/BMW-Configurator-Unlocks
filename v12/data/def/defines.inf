@@ -1,0 +1,23 @@
+
+$define PERFORMANCE = 0
+
+$define DEFINE_COSY = 0
+$define DEFINE_ACC  = 1
+
+$define DEFINE_ECEVersion = 1
+$define DEFINE_USVersion  = 1
+
+$define SABI = 1
+$define NOSABI = 1
+
+$define ACC  = 1
+$define COSY = 0
+
+$ifdef DEFINE_COSY
+$define MAKRO_ON_SCHALTGETRIEBE = 'ON "GASchaltgetriebe"'
+$endif
+
+$ifdef DEFINE_ACC
+$define MAKRO_ON_SCHALTGETRIEBE = 'ON "KEYSerienschaltknauf"'
+$endif
+

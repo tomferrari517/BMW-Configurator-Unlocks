@@ -1,0 +1,267 @@
+
+      <class type="$T[Coupé]">
+
+        <path>E82LCI</path>
+	<ecode>E82</ecode>
+	<body>LIM</body>
+        <defaultpaint>P0A18</defaultpaint>
+        <scripting>false</scripting>
+        <imagewidth>2000</imagewidth>
+        <imageheight>1200</imageheight>
+        <highres>true</highres>
+        <smallicons>1</smallicons>
+        <pitch>min=-80 max=80</pitch>
+        <ident>E82LCI</ident>
+
+        <:AUTOSCRIPT>
+          ON     "P0A79"
+          ON     "GASchaltgetriebe"
+          var    VARSerienlenkrad = "KEYSerienlenkrad"
+          ON     VARSerienlenkrad
+          HIDE   "KEYSportautomatikDoppelkupplungsgetriebe"
+          DELETE "KEYSerienfahrwerk"
+?ACC      ON     "KEYSchaltknaufSerie" 
+          
+        </>
+
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion
+
+          <class type="120i">
+          <tireinfo>e82lci-3</tireinfo>
+            <date>from="20110301" to="99991231"</date>
+            <proddate>from="20110301" to="99991231"</proddate>
+            <:AUTOSCRIPT>
+              <HIDE   "KEYFLWB4*">
+              <ON     "KEYInterieurleistenSatinsilberMatt">
+              <ON     "KEYFelge222">
+?ACC          <DELETE "KEYPerformanceLufteinlass"> 
+?ACC          <DELETE "KEYPerformancePowerKit">  
+?ACC          <DELETE "KEYPerformanceDomstrebeAlu">
+?ACC          <DELETE "KEYPerformanceDomstrebe">               
+            </>
+            <*class type="DEF" ref="E82LCI">
+            <:KEYS>
+              <UC11>
+              <UC12>
+              <UC51>
+              <UC52>
+            </>
+          </>
+
+          <class type="125i">
+            <tireinfo>e82lci-5</tireinfo>
+            <date>from="20110301" to="99991231"</date>
+            <proddate>from="20110301" to="99991231"</proddate>
+            <:AUTOSCRIPT>
+              <HIDE  "KEYFLWB4*">
+              <ON    "KEYInterieurleistenSatinsilberMatt">              
+              <SA100 "KEYChromeLineExterieur">
+              <HIDE  "KEYE82FEAAT">
+              <ON    "KEYE82FAUAT">
+              <ON    "KEYFelge256">
+              <HIDE  "KEYSerienlenkrad">
+              var    VARSerienlenkrad = "KEYSportlenkrad"
+              ON     VARSerienlenkrad
+              <SA100 "KEYNebelscheinwerfer">
+              <SA100 "KEYKlimaanlage">
+              <HIDE  "KEYFelge360">
+              <HIDE  "KEYPerformancePowerKit">              
+            </>
+            <*class type="DEF" ref="E82LCI">
+            <:KEYS>
+              <UC31>
+              <UC32>
+              <UP93>
+              <UP73>
+            </>
+          </>
+
+          <class type="135i">
+            <tireinfo>e82lci-6</tireinfo>
+            <date>from="20110301" to="99991231"</date>
+            <proddate>from="20110301" to="99991231"</proddate>
+            <:AUTOSCRIPT>
+              <HIDE   "KEYFLWB4*">
+              <ON     "KEYInterieurleistenAluminiumAkzentschliff">
+              <HIDE   "KEYInterieurleistenSatinsilberMatt">
+              <SA100  "KEYChromeLineExterieur">
+              <HIDE   "KEYFelge360">
+              <ON     "KEYFelge264">
+              <ON     "KEYE8XFAUATSportsitz">      
+              <HIDE   "KEYE8XFEAAT", "KEYE8XFAUAT", "KEYE8XFAUDR", "KEYE8XLEDERFLWSW", "KEYE8XLEDERFLWAL", "KEYE8XLEDERFLWB7", "KEYE8XLEDERFLWB4", "KEYE8XLEDERFLWCX", "KEYE8XLEDERFLWA5", "KEYE8XLEDERFLWB8", "KEYE8XLEDERFLWD1", "KEYE8XFKASW">
+              <HIDE   "KEYSerienlenkrad">
+              var     VARSerienlenkrad = "KEYSportlenkrad"
+              ON      VARSerienlenkrad
+	      <SA100  "KEYKlimaanlage">
+	      <SA100  "KEYMAerodynamikpaket">
+	      <HIDE   "KEYNebelscheinwerfer">
+	      <HIDE   "KEYAnhaengerkupplung">
+              <DELETE "KEYAutomatikgetriebe">
+              <SHOW   "KEYSportautomatikDoppelkupplungsgetriebe">
+              <SA100  "KEYMSportfahrwerk">
+?ACC          <DELETE "GAWaehlhebel">  
+?ACC          <DELETE "KEYWaehlhebelDekorspangeSchwarzHochglaenzend">
+?ACC          <DELETE "KEYMAerodynamikpaket">
+?ACC          <DELETE "KEYPerformanceLufteinlass">  
+?ACC          <DELETE "KEYPerformanceDomstrebeAlu">
+?ACC          <DELETE "KEYPerformanceDomstrebe">
+?ACC          <DELETE "KEYHecktraegerFuerFahrraeder">
+?ACC          <DELETE "KEYAnhaengeraussenspiegel">
+?ACC	      <DELETE "KEYHecktraegerFuerFahrraederHoch">
+?ACC          <DELETE "KEYSkiSnowboardhalterungfuerHecktraeger">
+            </>
+            <*class type="DEF" ref="E82LCI">
+            <:KEYS>
+              <UC91>
+              <UC92>
+              <UC93>
+            </>
+          </>
+
+          <class type="118d">
+          <tireinfo>e82lci-1</tireinfo>
+            <date>from="20110301" to="99991231"</date>
+            <proddate>from="20110301" to="99991231"</proddate>
+            <:AUTOSCRIPT>
+              <HIDE "KEYFLWB4*">
+              <ON   "KEYInterieurleistenSatinsilberMatt">
+              <ON   "KEYFelge229">
+              <HIDE "KEYSportlenkradMitSchaltwippen">
+              <HIDE "KEYMLederlenkradMitSchaltwippenUndMultifunktion">
+?ACC          <HIDE "KEYPerformanceAuspuff">
+?ACC          <HIDE "KEYPerformanceLufteinlass">
+?ACC          <HIDE "KEYPerformancePowerKit">              
+            </>
+            <*class type="DEF" ref="E82LCI">
+            <:KEYS>
+              <UR11>
+              <UR12>
+            </>
+          </>
+
+          <class type="120d">
+            <tireinfo>e82lci-2</tireinfo>
+            <date>from="20110301" to="99991231"</date>
+            <proddate>from="20110301" to="99991231"</proddate>
+            <:AUTOSCRIPT>
+              <HIDE "KEYFLWB4*">
+              <ON   "KEYInterieurleistenSatinsilberMatt">
+              <ON   "KEYFelge222">
+?ACC          <HIDE "KEYPerformanceAuspuff">
+?ACC          <HIDE "KEYPerformanceLufteinlass">
+?ACC          <HIDE "KEYPerformancePowerKit">              
+            </>
+            <*class type="DEF" ref="E82LCI">
+            <:KEYS>
+              <UR31>
+              <UR32>
+            </>
+          </>
+
+          <class type="123d">
+            <tireinfo>e82lci-4</tireinfo>
+            <date>from="20110301" to="99991231"</date>
+            <proddate>from="20110301" to="99991231"</proddate>
+            <:AUTOSCRIPT>
+              <HIDE  "KEYFLWB4*">
+              <ON    "KEYInterieurleistenSatinsilberMatt">              
+              <SA100 "KEYChromeLineExterieur">
+              <HIDE  "KEYE82FEAAT">
+              <ON    "KEYE82FAUAT">
+              <ON    "KEYFelge256">
+              <HIDE  "KEYSerienlenkrad">
+              var    VARSerienlenkrad = "KEYSportlenkrad"
+              ON     VARSerienlenkrad
+              <SA100 "KEYNebelscheinwerfer">
+              <SA100 "KEYKlimaanlage">
+              <HIDE  "KEYFelge360">
+?ACC          <HIDE  "KEYPerformanceAuspuff">
+?ACC          <HIDE  "KEYPerformanceLufteinlass">  
+?ACC          <HIDE  "KEYPerformancePowerKit">              
+            </>
+            <*class type="DEF" ref="E82LCI">
+            <:KEYS>
+              <UR51>
+              <UR52>
+            </>
+          </>
+
+          <class type="1M">
+            <*class type="DEF" ref="E82LCI">
+            <date>from="20110301" to="99991231"</date>
+            <proddate>from="20110301" to="99991231"</proddate>
+            <defaultpaint>P0B44</defaultpaint>
+              <:AUTOSCRIPT>
+                <ON     "P0B44">
+                <ON     "KEYFelge359">
+                <ON     "KEYMLederlenkrad">
+              </>
+            <:KEYS>
+              UR91
+              UR92
+              UR93
+            </>
+          </>
+
+$endif
+
+$ifdef DEFINE_USVersion
+
+          <class type="128i">
+            <:AUTOSCRIPT>
+              <HIDE  "KEYInterieurleistenAluminiumAkzentschliff">
+              <HIDE  "KEYKlimaanlage">
+              <HIDE  "KEYSerienlenkrad">
+	      <HIDE  "KEYAnhaengerkupplung">
+              <ON    "KEYInterieurleistenPappelMaserGrau">
+              <ON    "KEYFelge256">
+              var    VARSerienlenkrad = "KEYSportlenkrad"
+              ON     VARSerienlenkrad
+              <SA100 "KEYChromeLineExterieur">
+	      <SA100 "KEYKlimaautomatik">
+	      <SA100 "KEYMAerodynamikpaket">
+              <SA100 "KEYGraukeilfrontscheibe">
+	      <SA100 "KEYNebelscheinwerfer">
+	      <HIDE    "KEYFelge360">
+            </>
+            <*class type="DEF" ref="E82LCI">
+            <:KEYS>
+              <121A>              
+              <121B>              
+            </>
+          </>
+
+          <class type="135i">
+            <:AUTOSCRIPT>
+              <HIDE  "KEYInterieurleistenAluminiumAkzentschliff">
+              <HIDE  "KEYKlimaanlage">
+              <HIDE  "KEYSerienlenkrad">
+	      <HIDE  "KEYAnhaengerkupplung">
+              <ON    "KEYInterieurleistenPappelMaserGrau">
+              <ON    "KEYFelge264">
+              var    VARSerienlenkrad = "KEYSportlenkrad"
+              ON     VARSerienlenkrad
+              <SA100 "KEYChromeLineExterieur">
+	      <SA100 "KEYKlimaautomatik">
+	      <SA100 "KEYMAerodynamikpaket">
+              <SA100 "KEYGraukeilfrontscheibe">
+	      <SA100 "KEYNebelscheinwerfer">
+              <SA100 "KEYXenonscheinwerfer">
+              <SA100 "KEYRegensensor">
+              <SA100 "KEYGeschwindigkeitsregelung">
+              <HIDE  "KEYFelge360">          
+            </>
+            <*class type="DEF" ref="E82LCI">
+            <:KEYS>
+              <121C>
+            </>
+          </>
+
+$endif
+
+        </>
+
+      </>
+

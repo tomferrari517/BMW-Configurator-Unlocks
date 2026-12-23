@@ -1,0 +1,393 @@
+      <class type="$T[Limousine]">
+
+	<path>G11</path>
+	<ecode>G11</ecode>
+	<body>LIMOUSINE</body>
+	<date>from="20150701"</date>
+        <scripting>false</scripting>
+        <imagewidth>2000</imagewidth>
+        <imageheight>1200</imageheight>
+        <highres>true</highres>
+        <pitch>min=-80 max=80</pitch>
+        <smallicons>1</smallicons>
+	<wcwname>Limousine ab 07/15</wcwname>        
+
+        <:AUTOSCRIPT>
+
+          hidegroup "TRANSPORT"          
+          var    VARSerienlenkrad = "KEYSerienlenkrad"
+          ON     VARSerienlenkrad
+          SA100  "KEYSerienlenkrad"         
+          SA100  "KEYAutomatikgetriebe"
+          SA100  "KEYG11FLCSW"
+          SA100  "KEYHifiLautsprechersystem" 
+          SA100  "KEYRadioProfessional"
+          KILL   "P0B41", "P0416"
+          DELETE "KEYG11FLCMI*"
+
+          <:AFTERCLICK>
+            case selected_or "KEYG11FZB*" on S04UR
+ 	    $include 'rules\StandardIndividual.inf'
+          </>
+        </>        
+
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion       
+
+          <class type="730i">
+            <id>730i</id> 
+            <:AUTOSCRIPT>
+              SA100  "P0C27"
+              SA100  "KEYFelge618"
+              SA100  "KEYInterieurleistenFinelineHochglaenzendBlendeAlu"              
+              DELETE "KEYAutomaticGetriebeMitSchaltwippen" 
+              DELETE "KEYPanoramaglasdach"             
+              DELETE "KEYPanoramaglasdachSkyLounge"
+              DELETE "KEYExecutiveLoungeFondkonsole" 
+              DELETE "KEYErweiterteFondklimatisierung"              
+              DELETE "KEYFerngesteuertesParken"
+              DELETE "KEYAnhaengerkupplungSchwenkbar"
+              DELETE "KEYExecutiveDrivePro"
+            </>
+            <*class type="DEF" ref="G11">
+            <:KEYS>
+              <7A01>
+              <7A02>
+            </>
+          </> 
+          
+          <class type="740i">
+            <id>740i</id>           
+            <:AUTOSCRIPT>
+              SA100  "P0C27"
+              SA100  "KEYFelge618"
+              SA100  "KEYInterieurleistenFinelineHochglaenzendBlendeAlu"
+              DELETE "KEYAutomaticGetriebeMitSchaltwippen" 
+              DELETE "KEYPanoramaglasdach"
+              DELETE "KEYPanoramaglasdachSkyLounge" 
+              DELETE "KEYExecutiveLoungeFondkonsole"
+              DELETE "KEYErweiterteFondklimatisierung"
+              DELETE "KEYExecutiveLoungeSeating"
+              DELETE "KEYFerngesteuertesParken"
+            </>
+            <*class type="DEF" ref="G11">
+            <:KEYS>
+              <7A21>
+              <7A22>
+            </>
+          </> 
+          
+          <class type="740e">
+            <id>740e</id>  
+            <:AUTOSCRIPT>
+              SA100  "P0A83"
+              SA100  "KEYFelge618"               
+              SA100  "KEYInterieurleistenFinelineHochglaenzendBlendeAlu"
+              DELETE "KEYSportAutomatikgetriebe"              
+              DELETE "KEYPanoramaglasdach"
+              DELETE "KEYPanoramaglasdachSkyLounge" 
+              DELETE "KEYExecutiveLoungeFondkonsole"
+              DELETE "KEYErweiterteFondklimatisierung"
+              DELETE "KEYExecutiveLoungeSeating"
+              DELETE "KEYFerngesteuertesParken"
+              DELETE "KEYAnhaengerkupplungSchwenkbar" 
+              DELETE "KEYExecutiveDrivePro" 
+              DELETE "KEYStandheizung"
+            </>
+            <*class type="DEF" ref="G11">
+            <:KEYS>
+              <7D01>
+              <7D02>
+            </>
+          </>  
+          
+          <class type="750i">
+            <id>750i</id>  
+            <:AUTOSCRIPT>
+              SA100  "P0C27"             
+              SA100  "KEYInterieurleistenFinelineHochglaenzendBlendeAlu"
+              DELETE "KEYAutomaticGetriebeMitSchaltwippen"              
+              DELETE "KEYPanoramaglasdach"
+              DELETE "KEYPanoramaglasdachSkyLounge" 
+              DELETE "KEYExecutiveLoungeFondkonsole"
+              DELETE "KEYErweiterteFondklimatisierung"
+              DELETE "KEYExecutiveLoungeSeating"
+              DELETE "KEYFerngesteuertesParken"              
+            </>
+            <*class type="DEF" ref="G11">
+            <:KEYS>
+              <7A81>
+              <7A82>
+            </>
+          </>           
+          
+          <class type="750i xDrive">
+            <id>x750i</id>            
+            <:AUTOSCRIPT>
+              SA100  "P0C27"            
+              SA100  "KEYFelge619"
+              SA100  "KEYInterieurleistenFinelineHochglaenzendBlendeAlu"              
+              SA100  "KEYGlasschiebedach"             
+              DELETE "KEYAutomaticGetriebeMitSchaltwippen"
+              DELETE "KEYPanoramaglasdach"  
+              DELETE "KEYPanoramaglasdachSkyLounge"
+              DELETE "KEYExecutiveLoungeFondkonsole"  
+              DELETE "KEYErweiterteFondklimatisierung" 
+              DELETE "KEYExecutiveLoungeSeating" 
+              DELETE "KEYFerngesteuertesParken"              
+            </>
+            <*class type="DEF" ref="G11">
+            <:KEYS>
+              <7B01>
+              <7B02>
+              <7B03>              
+            </>
+          </>
+
+          <class type="730Li">
+            <id>730Li</id>  
+            <:AUTOSCRIPT>
+              SA100  "P0A90"
+              SA100  "KEYFelge618"               
+              SA100  "KEYInterieurleistenFinelineHochglaenzendBlendeAlu"
+              SA100  "KEYGlasschiebedach" 
+              SA100  "KEYSonnenrolloHeckscheibe"                              
+              DELETE "KEYAutomaticGetriebeMitSchaltwippen"
+              DELETE "KEYFelge645Bicolor", "KEYFelge618"              
+              DELETE "KEYFerngesteuertesParken"
+              DELETE "KEYAnhaengerkupplungSchwenkbar" 
+              DELETE "KEYExecutiveDrivePro"              
+            </>
+            <*class type="DEF" ref="G11">
+            <:KEYS>
+              <7E01>
+              <7E02>
+            </>
+          </> 
+          
+          <class type="740Li">
+            <id>740Li</id>            
+  	    <ecode>G12</ecode>          
+            <:AUTOSCRIPT>
+              SA100  "P0A90"            
+              SA100  "KEYFelge618" 
+              SA100  "KEYInterieurleistenFinelineHochglaenzendBlendeAlu"              
+              SA100  "KEYGlasschiebedach" 
+              SA100  "KEYSonnenrolloHeckscheibe"                
+              DELETE "KEYAutomaticGetriebeMitSchaltwippen"
+              DELETE "KEYFerngesteuertesParken"              
+            </>
+            <*class type="DEF" ref="G11">
+            <:KEYS>
+              <7E21>
+              <7E22>
+              <7E23>              
+            </>
+          </>
+          
+          <class type="740Li xDrive">
+            <id>x740Li</id>             
+  	    <ecode>G12</ecode>          
+            <:AUTOSCRIPT>
+              SA100  "P0A90"            
+              SA100  "KEYFelge618" 
+              SA100  "KEYInterieurleistenFinelineHochglaenzendBlendeAlu"              
+              SA100  "KEYGlasschiebedach" 
+              SA100  "KEYSonnenrolloHeckscheibe" 
+              DELETE "KEYFelge629Bicolor"               
+              DELETE "KEYAutomaticGetriebeMitSchaltwippen"
+            </>
+            <*class type="DEF" ref="G11">
+            <:KEYS>
+              <7E41>
+              <7E42>
+              <7E43>            
+            </>
+          </>            
+          
+          <class type="740Le">
+            <id>740Le</id>  
+            <:AUTOSCRIPT>
+              SA100  "P0A83"
+              SA100  "KEYFelge618"               
+              SA100  "KEYInterieurleistenFinelineHochglaenzendBlendeAlu"
+              SA100  "KEYGlasschiebedach"
+              SA100  "KEYSonnenrolloHeckscheibe"                              
+              DELETE "KEYSportAutomatikgetriebe"
+              DELETE "KEYFelge629Bicolor"              
+              DELETE "KEYFerngesteuertesParken" 
+              DELETE "KEYAnhaengerkupplungSchwenkbar"               
+              DELETE "KEYStandheizung"  
+              DELETE "KEYErweiterteFondklimatisierung"
+              DELETE "KEYExecutiveDrivePro"               
+            </>
+            <*class type="DEF" ref="G11">
+            <:KEYS>
+              <7J01>
+              <7J02>
+            </>
+          </>
+          
+          <class type="750Li">
+            <id>750Li</id>  
+            <:AUTOSCRIPT>
+              SA100  "P0A90"
+              SA100  "KEYFelge619"                             
+              SA100  "KEYInterieurleistenFinelineHochglaenzendBlendeAlu"
+              SA100  "KEYGlasschiebedach" 
+              SA100  "KEYSonnenrolloHeckscheibe"                 
+              DELETE "KEYAutomaticGetriebeMitSchaltwippen"
+              DELETE "KEYFelge645Bicolor", "KEYFelge618" 
+              DELETE "KEYFerngesteuertesParken"                
+            </>
+            <*class type="DEF" ref="G11">
+            <:KEYS>
+              <7F01>
+              <7F02>
+            </>
+          </>            
+                    
+          <class type="750Li xDrive">
+            <id>x750Li</id>            
+  	    <ecode>G12</ecode>          
+            <:AUTOSCRIPT>
+              SA100  "P0A90"             
+              SA100  "KEYFelge619"
+              SA100  "KEYInterieurleistenFinelineHochglaenzendBlendeAlu"              
+              SA100  "KEYGlasschiebedach"  
+              SA100  "KEYSonnenrolloHeckscheibe"  
+              SA100  "KEYHifiLautsprechersystem"               
+              DELETE "KEYAutomaticGetriebeMitSchaltwippen"
+              DELETE "KEYFerngesteuertesParken"              
+            </>
+            <*class type="DEF" ref="G11">
+            <:KEYS>
+              <7F21>
+              <7F22>
+              <7F23> 
+              <7H21>              
+            </>
+          </>  
+          
+          <class type="730d">
+            <id>730d</id>            
+            <:AUTOSCRIPT>
+              SA100  "P0C27"            
+              SA100  "KEYFelge618"  
+              SA100  "KEYInterieurleistenFinelineHochglaenzendBlendeAlu"              
+              DELETE "KEYAutomaticGetriebeMitSchaltwippen"
+              DELETE "KEYPanoramaglasdach" 
+              DELETE "KEYPanoramaglasdachSkyLounge" 
+              DELETE "KEYExecutiveLoungeFondkonsole"  
+              DELETE "KEYErweiterteFondklimatisierung" 
+              DELETE "KEYExecutiveLoungeSeating"              
+            </>
+            <*class type="DEF" ref="G11">
+            <:KEYS>
+              <7C21>
+              <7C22>
+            </>
+          </> 
+          
+          <class type="730d xDrive">
+            <id>x730d</id>              
+            <:AUTOSCRIPT>
+              SA100  "P0C27"            
+              SA100  "KEYFelge618"   
+              SA100  "KEYInterieurleistenFinelineHochglaenzendBlendeAlu"              
+              DELETE "KEYAutomaticGetriebeMitSchaltwippen"
+              DELETE "KEYPanoramaglasdach" 
+              DELETE "KEYPanoramaglasdachSkyLounge" 
+              DELETE "KEYExecutiveLoungeFondkonsole"
+              DELETE "KEYErweiterteFondklimatisierung"
+              DELETE "KEYExecutiveLoungeSeating"   
+              DELETE "KEYFerngesteuertesParken"              
+            </>
+            <*class type="DEF" ref="G11">
+            <:KEYS>
+              <7C41>
+              <7C42>
+            </>
+          </> 
+          
+          <class type="740d xDrive">
+            <id>x740d</id>           
+            <:AUTOSCRIPT>
+              SA100  "P0C27"            
+              SA100  "KEYFelge618"   
+              SA100  "KEYInterieurleistenFinelineHochglaenzendBlendeAlu"              
+              DELETE "KEYAutomaticGetriebeMitSchaltwippen"
+              DELETE "KEYPanoramaglasdach" 
+              DELETE "KEYPanoramaglasdachSkyLounge" 
+              DELETE "KEYExecutiveLoungeFondkonsole"
+              DELETE "KEYFelge629Bicolor" 
+              DELETE "KEYErweiterteFondklimatisierung"
+              DELETE "KEYExecutiveLoungeSeating"   
+            </>
+            <*class type="DEF" ref="G11">
+            <:KEYS>
+              <7C61>
+              <7C62>
+            </>
+          </>             
+          
+          <class type="730Ld">
+            <id>730Ld</id>              
+  	    <ecode>G12</ecode>          
+            <:AUTOSCRIPT>
+              SA100  "P0A90"         
+              SA100  "KEYFelge618"
+              SA100  "KEYInterieurleistenFinelineHochglaenzendBlendeAlu"               
+              SA100  "KEYGlasschiebedach" 
+              SA100  "KEYSonnenrolloHeckscheibe" 
+              SA100  "KEYHifiLautsprechersystem"               
+              DELETE "KEYAutomaticGetriebeMitSchaltwippen"
+            </>
+            <*class type="DEF" ref="G11">
+            <:KEYS>
+              <7G41>
+              <7G42>
+            </>
+          </>         
+          
+          <class type="730Ld xDrive">
+            <id>x730Ld</id>              
+  	    <ecode>G12</ecode>          
+            <:AUTOSCRIPT>
+              SA100  "P0A90"             
+              SA100  "KEYFelge618" 
+              SA100  "KEYInterieurleistenFinelineHochglaenzendBlendeAlu"               
+              SA100  "KEYGlasschiebedach"  
+              SA100  "KEYSonnenrolloHeckscheibe"               
+              DELETE "KEYAutomaticGetriebeMitSchaltwippen"
+              DELETE "KEYFerngesteuertesParken"              
+            </>
+            <*class type="DEF" ref="G11">
+            <:KEYS>
+              <7G61>
+              <7G62>
+            </>
+          </> 
+          
+          <class type="740Ld xDrive">
+            <id>x740Ld</id>    
+            <:AUTOSCRIPT>
+              SA100  "P0A90"             
+              SA100  "KEYInterieurleistenFinelineHochglaenzendBlendeAlu"
+              SA100  "KEYGlasschiebedach"  
+              SA100  "KEYSonnenrolloHeckscheibe"               
+              DELETE "KEYAutomaticGetriebeMitSchaltwippen"
+              DELETE "KEYFerngesteuertesParken"               
+            </>
+            <*class type="DEF" ref="G11">
+            <:KEYS>
+              <7G81>
+              <7G82>
+            </>
+          </>                     
+     
+$endif
+
+        </>
+      </>

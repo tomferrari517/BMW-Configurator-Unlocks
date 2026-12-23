@@ -1,0 +1,240 @@
+$T [ "00000000", "99999999" ]
+$P [ "Z4\E85FaceliftMRoadster\" ]
+$D [ "paint=P0405" "fabric=FLSSW" ]
+
+
+$C [
+     "exterieur"  $F [ "P0A52" "P0416" "P0445" "P0453" "P0S23" "P0354" "P0475" "P0A35" "P0A08" "P0A30" "P0A32" "P0300" "P0405" ] $V [ "frontseite" [ 45 ] "seite" [ 90 ] "heckseite" [ 225 ]  ]
+     "interieur"  $F [ "FLPCM" "FLPCR" "FLPF2" "FLPF3" "FLLCM" "FLLCR" "FLLF2" "FLLF3" "FNBC3" "FNBC4" "FNBC5" "FNBC9" "FLSSW" "FLSA8" "FLSIM" "FLSD6" "FLTSW" "FLTA8" ] $V [ "*Z4\E85FaceliftDriverdoor" [ 90 ] "*Z4\E85FaceliftDashboard" [ 180 ]  ]
+     "centerpano" $F [ "FLPCM" "FLPCR" "FLPF2" "FLPF3" "FLLCM" "FLLCR" "FLLF2" "FLLF3" "FNBC3" "FNBC4" "FNBC5" "FNBC9" "FLSSW" "FLSA8" "FLSIM" "FLSD6" "FLTSW" "FLTA8" ] $V [ "*Z4\e85centerpano"  ]
+   ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+$S [ #021 "*" [ "$S25 'KEYECEVersion'" ] ]
+
+$S [ #106 "*"  [ "$I+ 'POV=OPEN'  $S-150 'KEYVerdeckSchwarz' $S-150 'KEYVerdeckGrau' $S-150 'KEYVerdeckDunkelbeige' $S 'KEYVerdeckOffen'" ] ]
+$S [ #107 "*"  [ "$I+ 'POV=CLOSE' $S25 'KEYVerdeckSchwarz' $S 'KEYVerdeckGeschlossen'" ] ]
+
+; BT91/BT92
+
+$S [ #112 "*" [ "$S25 'KEYVerdeckSchwarz'" "$S25 'KEYVerdeckOffen'" ] ]
+$S [ #113 "*" [ "$S25 'KEYMLederlenkrad'" ] ]
+$S [ #114 "*" [ "$S25 'KEYMLederschaltknauf'" ] ]
+$S [ #115 "*" [ "$S25 'KEYInterieurleistenAluminiumLaengsschliff'" ] ]
+$S [ #116 "*" [ "$S25 'KEYFelge224'" ] ]
+$S [ #117 "*" [ "$S25 'KEYRadioBusiness'" ] ]
+
+$S [ #120 "*" [ "$S 'KEYXenonscheinwerfer'" ] ]
+$S [ #121 "*" [ "$S 'KEYScheinwerferwaschanlage'" ] ]
+$S [ #122 "*" [ "$S 'KEYMLederlenkrad'" ] ]
+$S [ #123 "*" [ "$S 'KEYMultifunktionslenkrad'" ] ]
+$S [ #124 "*" [ "$S 'KEYNebelscheinwerfer'" ] ]
+$S [ #125 "*" [ "$S 'KEYKlimaautomatik'" ] ]
+$S [ #126 "*" [ "$S 'KEYBordcomputer'" ] ]
+$S [ #127 "*" [ "$S 'KEYFahrdynamikControl'" ] ]
+
+{?( vehicle=0830 )
+$S [ #128 "*" [ "$S 'KEYUSVersion'" "$S 'KEYGruenkeilfrontscheibe'" ] ]
+}
+
+
+
+$S [ #132 "*" "S04MR" [ "$S25 'KEYInterieurleistenHexagon'" ] ]
+$S [ #133 "*" "S04MY" [ "$S25 'KEYInterieurleistenLederSchwarz'" ] ]
+$S [ #134 "*" "S04ME" [ "$S25 'KEYInterieurleistenNussbaumMadeiraRotbraun'" ] ]
+
+$S [ #150 "*" [ "$L 'options\MDMRoadster' +U" ] ]
+$S [ #151 "*" [ "$L 'options\SpeedometerTubes' +U" ] ]
+$S [ #152 "*" [ "$L 'options\MDSitzheizungDummy' +U" ] ]
+
+$S [ #201 "exterieur" [ "$C" ] ]
+$S [ #203 "*" [ "$L 'paintmask' #M $Z" ] ]
+
+$S [ #204 "*" [ "$L 'weltbasemask' #M" ] ]
+
+$S [ #211 "*" "FLTA8" [ "$C 'WeltSchwarz'" "$L 'welttopmask' #M $C 'WeltSepangBronze'"  ] ]
+; gilt für normale und Individual-Ausstattungen
+$S [ #212 "*"         [ "$I- 'fabric=FLTA8' $C 'WeltSchwarz' $L 'welttopmask' #M $C 'WeltSchwarz'"  ] ]
+
+
+$S [ #220 "*" "KEYMLederschaltknauf" [ "$L 'options\KEYMLederschaltknauf' #M $C 'WeltSchwarz'" ] ]
+$S [ #225 "*" "KEYVeloursFussmatten" [ "$L 'options\KEYVeloursFussmatten' #M $C 'WeltSchwarz'" ] ]
+
+$S [ #231 "*"  "KEYInterieurleistenAluminiumLaengsschliff"  [ "$L 'options\KEYInterieurleistenAluminiumLaengsschliff' +u " ] ]
+$S [ #232 "*"  "KEYInterieurleistenHexagon"                 [ "$L 'options\KEYInterieurleistenHexagon' +u " ] ]
+$S [ #233 "*"  "KEYInterieurleistenLederSchwarz"            [ "$L 'options\KEYInterieurleistenLederSchwarz' +u " ] ]
+$S [ #234 "*"  "KEYInterieurleistenNussbaumMadeiraRotbraun" [ "$L 'options\KEYInterieurleistenNussbaumMadeiraRotbraun' +u " ] ]
+
+$S [ #237 "*"  "KEYIndividualInterieurleistenPianolackSchwarz" [ "$L 'options\KEYIndividualInterieurleistenPianolackSchwarz' +u" ] ]
+$S [ #237 "*"  "KEYIndividualEdelholzausfuehrungMahagoni"      [ "$L 'options\KEYIndividualEdelholzausfuehrungMahagoni' +u" ] ]
+
+$S [ #238 "*"  "KEYIndividualInterieurleistenLeder" [ "$L 'options\KEYIndividualInterieurleistenPianolackSchwarz' +u" ] ]
+
+$S [ #239 "*"  "FLPCM" [ "$I+ 'sa=KEYIndividualInterieurleistenLeder' $L 'options\KEYIndividualInterieurleistenLeder--FLPCM-KEYSportsitz' +u" ] ]
+$S [ #239 "*"  "FLPCR" [ "$I+ 'sa=KEYIndividualInterieurleistenLeder' $L 'options\KEYIndividualInterieurleistenLeder--FLPCR-KEYSportsitz' +u" ] ]
+$S [ #239 "*"  "FLPF2" [ "$I+ 'sa=KEYIndividualInterieurleistenLeder' $L 'options\KEYIndividualInterieurleistenLeder--FLPF2-KEYSportsitz' +u" ] ]
+$S [ #239 "*"  "FLPF3" [ "$I+ 'sa=KEYIndividualInterieurleistenLeder' $L 'options\KEYIndividualInterieurleistenLeder--FLPF3-KEYSportsitz' +u" ] ]
+$S [ #239 "*"  "FLLCM" [ "$I+ 'sa=KEYIndividualInterieurleistenLeder' $L 'options\KEYIndividualInterieurleistenLeder--FLLCM-KEYSportsitz' +u" ] ]
+$S [ #239 "*"  "FLLCR" [ "$I+ 'sa=KEYIndividualInterieurleistenLeder' $L 'options\KEYIndividualInterieurleistenLeder--FLLCR-KEYSportsitz' +u" ] ]
+$S [ #239 "*"  "FLLF2" [ "$I+ 'sa=KEYIndividualInterieurleistenLeder' $L 'options\KEYIndividualInterieurleistenLeder--FLLF2-KEYSportsitz' +u" ] ]
+$S [ #239 "*"  "FLLF3" [ "$I+ 'sa=KEYIndividualInterieurleistenLeder' $L 'options\KEYIndividualInterieurleistenLeder--FLLF3-KEYSportsitz' +u" ] ]
+$S [ #239 "*"  "FNBC3" [ "$I+ 'sa=KEYIndividualInterieurleistenLeder' $L 'options\KEYIndividualInterieurleistenLeder--FNBC3-KEYSportsitz' +u" ] ]
+$S [ #239 "*"  "FNBC4" [ "$I+ 'sa=KEYIndividualInterieurleistenLeder' $L 'options\KEYIndividualInterieurleistenLeder--FNBC4-KEYSportsitz' +u" ] ]
+$S [ #239 "*"  "FNBC5" [ "$I+ 'sa=KEYIndividualInterieurleistenLeder' $L 'options\KEYIndividualInterieurleistenLeder--FNBC5-KEYSportsitz' +u" ] ]
+$S [ #239 "*"  "FNBC9" [ "$I+ 'sa=KEYIndividualInterieurleistenLeder' $L 'options\KEYIndividualInterieurleistenLeder--FNBC9-KEYSportsitz' +u" ] ]
+
+$S [ #244 "centerpano"  "FLLCM"			  [ "$L 'options\KEYUeberrollbuegel-FLLCM' +u" ] ]
+$S [ #244 "centerpano"  "FLLCR"			  [ "$L 'options\KEYUeberrollbuegel-FLLCR' +u" ] ]
+$S [ #244 "centerpano"  "FLLF2"			  [ "$L 'options\KEYUeberrollbuegel-FLLF2' +u" ] ]
+$S [ #244 "centerpano"  "FLLF3"			  [ "$L 'options\KEYUeberrollbuegel-FLLF3' +u" ] ]
+
+$S [ #246 "*"  "KEYAblagenpaket"                  [ "$L 'options\KEYAblagenpaket' +u" ] ]
+$S [ #247 "*"  "KEYGeschwindigkeitsregelung"      [ "$L 'options\KEYGeschwindigkeitsregelung' +u" ] ]
+$S [ #248 "*"  "KEYBordcomputer"                  [ "$L 'options\KEYBordcomputer' +u" ] ]
+
+$S [ #250 "*"  "KEYSchaltgetriebe"                [ "$L 'options\KEYSchaltgetriebe-NoPaint' +u" "$I+ 'sa=KEYChromlineInterieur' $L 'options\KEYChromlineInterieur--KEYSchaltgetriebe' +u" ] ]
+$S [ #252 "*"  "KEYMLederschaltknauf"             [ "$L 'options\KEYMLederschaltknauf-NoPaint' +u" ] ]
+
+;Front: Windschutz - Verdeck - Sitze
+;Heck:  Sitze - Windschutz - Verdeck
+;Pano:  Verdeck - Windschutz - Sitze
+
+$S [ #257 "frontseite"  "KEYWindschutz"         [ "$L 'options\KEYWindschutz' +u" ] ]
+
+$S [ #259 "*" "KEYVerdeckOffen" [ "$G #277" ] ]
+$S [ #260 "frontseite"             "KEYVerdeckSchwarz"     [ "$L 'options\KEYVerdeck-NoPaint' +u" "$L 'options\KEYVerdeckSchwarz' #m"     "$C 'verdeckschwarz'" "$L 'options\KEYVerdeck--paintmask' #m $Z" ] ]
+$S [ #261 "frontseite"             "KEYVerdeckDunkelbeige" [ "$L 'options\KEYVerdeck-NoPaint' +u" "$L 'options\KEYVerdeckDunkelbeige' #M $C 'verdeckdunkelbeige'" "$L 'options\KEYVerdeck--paintmask' #m $Z" ] ]
+$S [ #262 "frontseite"             "KEYVerdeckGrau"        [ "$L 'options\KEYVerdeck-NoPaint' +u" "$L 'options\KEYVerdeckGrau' #m"        "$C 'verdeckgrau'" "$L 'options\KEYVerdeck--paintmask' #m $Z" ] ]
+$S [ #263 "*Z4\e85centerpano" "KEYVerdeckSchwarz"     [ "$L 'options\KEYVerdeck-NoPaint' +u" "$L 'options\KEYVerdeckSchwarz' #m"     "$C 'verdeckschwarz'" "$L 'options\KEYVerdeck--paintmask' #m $Z" ] ]
+$S [ #264 "*Z4\e85centerpano" "KEYVerdeckDunkelbeige" [ "$L 'options\KEYVerdeck-NoPaint' +u" "$L 'options\KEYVerdeckDunkelbeige' #M $C 'verdeckdunkelbeige'" "$L 'options\KEYVerdeck--paintmask' #m $Z" ] ]
+$S [ #265 "*Z4\e85centerpano" "KEYVerdeckGrau"        [ "$L 'options\KEYVerdeck-NoPaint' +u" "$L 'options\KEYVerdeckGrau' #m"        "$C 'verdeckgrau'" "$L 'options\KEYVerdeck--paintmask' #m $Z" ] ]
+$S [ #266 "*Z4\E85FaceliftDriverdoor" "KEYVerdeckSchwarz"     [ "$L 'options\KEYVerdeck-NoPaint' +u"  ] ]
+$S [ #267 "*Z4\E85FaceliftDriverdoor" "KEYVerdeckDunkelbeige" [ "$L 'options\KEYVerdeck-NoPaint' +u"  ] ]
+$S [ #268 "*Z4\E85FaceliftDriverdoor" "KEYVerdeckGrau"        [ "$L 'options\KEYVerdeck-NoPaint' +u"  ] ]
+$S [ #270 "interieur"   [ "$L 'options\KEYVerdeck--scheiben' +u" ] ]
+$S [ #271 "centerpano"  [ "$L 'options\KEYVerdeck--scheiben' +u" ] ]
+
+$S [ #278 "*Z4\e85centerpano"  "KEYWindschutz"         [ "$L 'options\KEYWindschutz' +u" ] ]
+
+$S [ #280 "*"  "KEYRadioBusiness"                 [ "$L 'options\KEYRadioBusiness' +u" ] ]
+$S [ #281 "*"  "KEYNavigationssystemBusiness"     [ "$L 'options\KEYNavigationssystemBusiness' +u" ] ]
+$S [ #282 "*"  "KEYNavigationssystemProfessional" [ "$L 'options\KEYNavigationssystemProfessional' +u" ] ]
+$S [ #283 "*"  "KEYTVFunktion"                    [ "$L 'options\KEYTVFunktion' +u" ] ]
+
+$S [ #310 "*"  "KEYParkDistanceControlHinten" [ "$L 'options\KEYParkDistanceControl' #M $C"  ] ]
+$S [ #311 "*" "KEYScheinwerferwaschanlage"    [ "$L 'options\KEYScheinwerferwaschanlage' #M $C"  ] ]
+
+
+$S [ #315 "frontseite" [ "$I+ 'pov=close' $V 'VERDECK=--KEYVerdeck-NoPaint'" ] ]
+$S [ #316 "frontseite" "KEYVerdeckGeschlossen" [ "$I- 'pov=open' $V 'VERDECK=--KEYVerdeck-NoPaint'" ] ]
+
+$S [ #320 "exterieur" [ "$L 'options\FLTSW-KEYSportsitz@VERDECK@' +u" ] ]
+
+$S [ #330 "*" "FLTA8" [ "$L 'options\FLTA8-KEYSportsitz@VERDECK@' +u"  ] ]
+$S [ #330 "*" "FLTSW" [ "$L 'options\FLTSW-KEYSportsitz@VERDECK@' +u"  ] ]
+$S [ #330 "*" "FLSSW" [ "$L 'options\FLSSW-KEYSportsitz@VERDECK@' +u"  ] ]
+$S [ #330 "*" "FLSA8" [ "$L 'options\FLSA8-KEYSportsitz@VERDECK@' +u"  ] ]
+$S [ #330 "*" "FLSIM" [ "$L 'options\FLSIM-KEYSportsitz@VERDECK@' +u"  ] ]
+$S [ #330 "*" "FLSD6" [ "$L 'options\FLSD6-KEYSportsitz@VERDECK@' +u"  ] ]
+
+;Individual Serien- und Sportsitz
+$S [ #335 "*" "FLPCM" [ "$L 'options\FLPCM-KEYSportsitz@VERDECK@' +u"  ] ]
+$S [ #335 "*" "FLPCR" [ "$L 'options\FLPCR-KEYSportsitz@VERDECK@' +u"  ] ]
+$S [ #335 "*" "FLPF2" [ "$L 'options\FLPF2-KEYSportsitz@VERDECK@' +u"  ] ]
+$S [ #335 "*" "FLPF3" [ "$L 'options\FLPF3-KEYSportsitz@VERDECK@' +u"  ] ]
+$S [ #335 "*" "FLLCM" [ "$L 'options\FLLCM' +u" "$L 'options\FLPCM-KEYSportsitz@VERDECK@' +u"  ] ]
+$S [ #335 "*" "FLLCR" [ "$L 'options\FLLCR' +u" "$L 'options\FLPCR-KEYSportsitz@VERDECK@' +u"  ] ]
+$S [ #335 "*" "FLLF2" [ "$L 'options\FLLF2' +u" "$L 'options\FLPF2-KEYSportsitz@VERDECK@' +u"  ] ]
+$S [ #335 "*" "FLLF3" [ "$L 'options\FLLF3' +u" "$L 'options\FLPF3-KEYSportsitz@VERDECK@' +u"  ] ]
+;Individual nur Sportsitz
+$S [ #335 "*" "FNBC3" [ "$L 'options\FNBC3-KEYSportsitz@VERDECK@' +u"  ] ]
+$S [ #335 "*" "FNBC4" [ "$L 'options\FNBC4-KEYSportsitz@VERDECK@' +u"  ] ]
+$S [ #335 "*" "FNBC5" [ "$L 'options\FNBC5-KEYSportsitz@VERDECK@' +u"  ] ]
+$S [ #335 "*" "FNBC9" [ "$L 'options\FNBC9-KEYSportsitz@VERDECK@' +u"  ] ]
+
+$S [ #336 "frontseite"  "FLLCM" [ "$L 'options\KEYUeberrollbuegel-FLLCM-KEYSportsitz@VERDECK@' +u" ] ]
+$S [ #336 "frontseite"  "FLLCR" [ "$L 'options\KEYUeberrollbuegel-FLLCR-KEYSportsitz@VERDECK@' +u" ] ]
+$S [ #336 "frontseite"  "FLLF2" [ "$L 'options\KEYUeberrollbuegel-FLLF2-KEYSportsitz@VERDECK@' +u" ] ]
+$S [ #336 "frontseite"  "FLLF3" [ "$L 'options\KEYUeberrollbuegel-FLLF3-KEYSportsitz@VERDECK@' +u" ] ]
+
+$S [ #337 "heckseite" "FLLCM" [ "$L 'options\FLLCM' +u" ] ]
+$S [ #337 "heckseite" "FLLCR" [ "$L 'options\FLLCR' +u" ] ]
+$S [ #337 "heckseite" "FLLF2" [ "$L 'options\FLLF2' +u" ] ]
+$S [ #337 "heckseite" "FLLF3" [ "$L 'options\FLLF3' +u" ] ]
+
+$S [ #373 "heckseite"  "KEYWindschutz"         [ "$L 'options\KEYWindschutz' +u" ] ]
+
+$S [ #374 "*" "KEYVerdeckOffen" [ "$G #381" ] ]
+$S [ #375 "heckseite"              "KEYVerdeckSchwarz"     [ "$L 'options\KEYVerdeck-NoPaint' +u" "$L 'options\KEYVerdeckSchwarz' #M $C 'verdeckschwarz'" "$L 'options\KEYVerdeck--paintmask' #m $Z" ] ]
+$S [ #376 "heckseite"              "KEYVerdeckDunkelbeige" [ "$L 'options\KEYVerdeck-NoPaint' +u" "$L 'options\KEYVerdeckDunkelbeige' #M $C 'verdeckdunkelbeige'" "$L 'options\KEYVerdeck--paintmask' #m $Z" ] ]
+$S [ #377 "heckseite"              "KEYVerdeckGrau"        [ "$L 'options\KEYVerdeck-NoPaint' +u" "$L 'options\KEYVerdeckGrau' #M $C 'verdeckgrau'" "$L 'options\KEYVerdeck--paintmask' #m $Z" ] ]
+$S [ #378 "*Z4\E85FaceliftDriverdoor" "KEYVerdeckSchwarz"     [ "$L 'options\KEYVerdeckSchwarz' #M $C 'verdeckschwarz'" ] ]
+$S [ #379 "*Z4\E85FaceliftDriverdoor" "KEYVerdeckDunkelbeige" [ "$L 'options\KEYVerdeckDunkelbeige' #M $C 'verdeckdunkelbeige'" ] ]
+$S [ #380 "*Z4\E85FaceliftDriverdoor" "KEYVerdeckGrau"        [ "$L 'options\KEYVerdeckGrau' #M $C 'verdeckgrau'" ] ]
+
+
+$S [ #382 "*" "KEYMLederlenkrad"         [ "$L 'options\KEYMLederlenkrad' +u" ] ]
+$S [ #385 "*" "KEYIndividualLederlenkrad" [ "$I+ 'sa=KEYIndividualEdelholzausfuehrungMahagoni' $L 'options\KEYIndividualLederlenkrad--KEYIndividualEdelholzausfuehrungMahagoni'      +u" ] ]
+$S [ #386 "*" "KEYIndividualLederlenkrad" [ "$I- 'sa=KEYIndividualEdelholzausfuehrungMahagoni' $L 'options\KEYIndividualLederlenkrad--KEYIndividualInterieurleistenPianolackSchwarz' +u" ] ]
+;Sonderfall M: Multifunktion für M- und Individuallenkrad gleich
+$S [ #388 "*" "KEYMultifunktionslenkrad"  [ "$L 'options\KEYMLederlenkrad--KEYMultifunktionslenkrad' +u" ] ]
+
+$S [ #469 "*" "KEYECEVersion" [ "$L 'options\KEYECEVersion-lack' #m $C" "$L 'options\KEYECEVersion' +u" ] ]
+$S [ #469 "*" "KEYUSVersion" [ "$L 'options\KEYUSVersion' +u" ] ]
+
+; --------------------------------------------
+; Spiegelung nur noch für Driverdoor zulassen
+; --------------------------------------------
+$S [ #909 "*" [ "$D #910" ] ]
+$S [ #911 "*" [ "$I+ 'pov=driverdoor' $RS" ] ]
+
+$O [ 
+	"KEYECEVersion" [1792]
+	"KEYUSVersion" [1792] 
+	"KEYSchaltgetriebe" [512]
+	"KEYMLederlenkrad" [768] 
+	"S04MR"  
+	"S04MY"  
+	"S04ME"
+	"KEYAblagenpaket" [1]  
+	"KEYVeloursFussmatten" [1]  
+	"KEYAlarmanlage" [1]  
+	"KEYBordcomputer" [1] 
+	"KEYGeschwindigkeitsregelung" [1]  
+	"KEYFahrdynamikControl" [1]  
+	"KEYAirbagabschaltung" [1]  
+	"KEYGruenkeilfrontscheibe"  [1]
+	"KEYRadioBusiness" [1536]  
+	"KEYNavigationssystemBusiness" [1536]  
+	"KEYNavigationssystemProfessional" [1536]  
+	"KEYTVFunktion" [1536]  
+	"KEYSitzheizung" [1]  
+	"KEYKlimaanlage" [1]  
+	"KEYKlimaautomatik" [1]  
+	"KEYVerdeckSchwarz" [1280]  
+	"KEYVerdeckGrau" [1280]  
+	"KEYVerdeckDunkelbeige" [1280]
+	"KEYVerdeckGeschlossen" [256]  
+	"KEYVerdeckOffen" [256]  
+	"KEYParkDistanceControl" [1]  
+	"KEYWindschutz" [1]  
+	"KEYXenonscheinwerfer" [1]  
+	"KEYScheinwerferwaschanlage" [1] 
+	"KEYMultifunktionslenkrad"
+	"KEYFelge225" [3] 
+	"KEYInterieurleistenHexagon" [1024] 
+	"KEYInterieurleistenAluminiumLaengsschliff" [1024] 
+	"KEYInterieurleistenLederSchwarz" [1024] 
+	"KEYInterieurleistenNussbaumMadeiraRotbraun" [1024] 
+	"KEYMLederschaltknauf" [ 512 ]
+	"KEYIndividualInterieurleistenPianolackSchwarz" [1024] 
+	"KEYIndividualEdelholzausfuehrungMahagoni" [1024] 
+	"KEYIndividualInterieurleistenLeder" 
+	"KEYIndividualLederlenkrad" [768]
+
+]
+
+
+
+
+

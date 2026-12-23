@@ -1,0 +1,80 @@
+$T [ "00000000", "99999999" ]
+$P [ "3er\E46FaceliftLimousine\" ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+
+$C [
+     "exterieur" $F [ "P0354" "P0300" "P0438" "P0668" "P0317" "P0372" "P0430" "P0475" "P0442" "P0A07" "P0A08" "P0897" "P0335" "P0894" "P0405" "P0364" "P0400" ] $V [ "frontseite" [ 45 ] "heckseite" [ 225 ]  ]
+     "interieur" $F [ "FH9AT" "FH9TT" ] $V [ "*3er\E46FaceliftDriverdoor\StoffJacquardUni" ]
+     "interieur" $F [ "FG7AT" ] $V [ "*3er\E46FaceliftDriverdoor\StoffLaserAlcantara" ]
+     "interieur" $F [ "FV8TM" "FV8MF" ] $V [ "*3er\E46FaceliftDriverdoor\StoffLederkombinationScritto" ]
+     "interieur" $F [ "FN6SW" "FN6TT" "FN6NG" "FN6HC" ] $V [ "*3er\E46FaceliftDriverdoor\LederMontana" ]
+     "interieur" $F [ "FE9HC" ] $V [ "*3er\E46FaceliftDriverdoor\StoffLederMaglia" ]
+     "interieur" $F [ "FJ1AT" ] $V [ "*3er\E46FaceliftDriverdoor\StoffTex2000" ]
+     "interieur" $F [ "FV5SW" "FV5LT" ] $V [ "*3er\E46FaceliftDriverdoor\ExclusivlederNappa" ]
+     "interieur" $F [ "FV3KA" "FV3TM" ] $V [ "*3er\E46FaceliftDriverdoor\LederChameleon" ]
+   ]
+
+$S [ #110 "exterieur" [ "$L 'options\felgenbasis' +I" ] ]
+
+{?( vehicle=as7 | vehicle=ay1 | vehicle=ay3 | vehicle=az1 | vehicle=eu5 | vehicle=eu7 | vehicle=ey1 | vehicle=ey3 | vehicle=er1 | vehicle=er5 )
+  $S [ #112 "*" [ "$L 'overlays\ovl-1-rohr' +I" ] ]
+  $S [ #113 "*" [ "$S25 'KEYStahlfelge'" ] ]
+
+?( vehicle=ay7 | vehicle=az7 | vehicle=et7 | vehicle=ey7  )
+  $S [ #112 "*" [ "$L 'overlays\ovl-1-rohr' +I" ] ]
+  $S [ #113 "*" [ "$S25 'KEYStahlfelge'" ] ]
+  $S [ #114 "*" [ "$S25 'KEYNebelscheinwerfer'" ] ]
+
+?( vehicle=et1 | vehicle=et3 | vehicle=eu3 | vehicle=ev1 | vehicle=ev3   )
+  $S [ #112 "*" [ "$L 'overlays\ovl-chrom' +I", "$L 'overlays\ovl-1-rohr' +I" ] ]
+  $S [ #113 "*" [ "$S25 'KEYFelge46'" ] ]
+  $S [ #114 "*" [ "$S25 'KEYNebelscheinwerfer'" "$S25 'KEYTeileWagenfarbe'" ] ]
+
+?( vehicle=et5 | vehicle=ev5 | vehicle=ew5 )
+  $S [ #112 "*" [ "$L 'overlays\ovl-330-nopaint' +I", "$L 'overlays\ovl-330-submask' -M", "$L 'overlays\ovl-chrom' +I" ] ]
+  $S [ #113 "*" [ "$S25 'KEYFelge44'" ] ]
+  $S [ #114 "*" [ "$S25 'KEYNebelscheinwerfer'" "$S25 'KEYTeileWagenfarbe'" ] ]
+
+?( vehicle=ed7 | vehicle=ed9 | vehicle=ej9 | vehicle=er9 | vehicle=es9 | vehicle=ev9 )
+  $S [ #112 "*" [ "$L 'overlays\ovl-chrom' +I", "$L 'overlays\ovl-330-nopaint' +I" ] ]
+  $S [ #113 "*" [ "$S25 'KEYFelge44'" ] ]
+  $S [ #114 "*" [ "$S25 'KEYNebelscheinwerfer'" "$S25 'KEYTeileWagenfarbe'" ] ]
+}
+
+
+$S [ #201 "*" [ "$C" ] ]
+
+$S [ #210 "interieur" "FH9AT" [ "$L 'polster' #M $C" ] ]
+$S [ #211 "interieur" "FH9TT" [ "$L 'polster' #M $C" ] ]
+
+$S [ #212 "interieur" "FG7AT" [ "$L 'lack' #M $Z"  ] ]
+
+$S [ #213 "interieur" "FV8TM" [ "$L 'polster' #M $C" "$L 'lack' #M $Z" ] ]
+$S [ #214 "interieur" "FV8MF" [ "$L 'polster' #M $C" "$L 'lack' #M $Z" ] ]
+
+$S [ #215 "interieur" "FN6SW" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" "$L 'abc' #M $C 'ABCGrau'" "$L 'lack' #M $Z" ] ]
+$S [ #216 "interieur" "FN6TT" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikGrau'" "$L 'abc' #M $C 'ABCGrau'" "$L 'lack' #M $Z" ] ]
+$S [ #217 "interieur" "FN6NG" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" "$L 'abc' #M $C 'ABCBeige'" "$L 'lack' #M $Z" ] ]
+$S [ #218 "interieur" "FN6HC" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikBeige'" "$L 'abc' #M $C 'ABCBeige'" "$L 'lack' #M $Z" ] ]
+
+$S [ #219 "interieur" "FJ1AT" [ "$L 'polster' #M $C" "$L 'lackmask' #M $Z" ] ]
+
+$S [ #220 "interieur" "FV5SW" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" "$L 'abc' #M $C 'ABCGrau'" "$L 'lack' #M $Z" ] ]
+$S [ #221 "interieur" "FV5LT" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" "$L 'abc' #M $C 'ABCSchwarz'" "$L 'lack' #M $Z" ] ]
+
+$S [ #222 "interieur" "FV3KA" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" "$L 'abc' #M $C 'ABCGrau'" "$L 'lack' #M $Z" ] ]
+$S [ #223 "interieur" "FV3TM" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" "$L 'abc' #M $C 'ABCGrau'" "$L 'lack' #M $Z" ] ]
+
+
+$S [ #224 "exterieur" "KEYTeileWagenfarbe" [ "$L 'options\KEYTeileWagenfarbe' #M $C"  ] ]
+$S [ #226 "frontseite" "KEYNebelscheinwerfer" [ "$L 'options\KEYNebelscheinwerfer' +I"  ] ]
+$S [ #227 "exterieur" "S0337" [ "$L 'options\KEYSportpaket' #M $C"  "$L 'options\KEYSportpaket-nopaint' +I" "$S-150 'KEYNebelscheinwerfer'" ] ]
+$S [ #229 "exterieur" "KEYWeisseBlinker" [ "$L 'options\KEYWeisseBlinker' +I"  ] ]
+$S [ #231 "exterieur" "KEYIndividualHochglanzShadowline" [ "$L 'options\KEYIndividualHochglanzShadowline' +U"  ] ]
+$S [ #233 "*"  "S0438"  [ "$L 'options\S0438' +u " ] ]
+
+$O [ "KEYInterieurleistenMoongrey"
+"KEYInterieurleistenTitanII"  "S0438"  "KEYInterieurleistenAluBlackCube"  "KEYInterieurleistenAluCubeSilber"  "KEYStahlfelge" [2] "KEYFelge46" [2] "KEYFelge137" [2] "KEYFelge53" [2] "KEYFelge45" [2] "KEYFelge98" [2]
+"KEYFelge44" [2] "KEYFelge96" [2] "KEYFelge68" [2] "KEYFelge135" [2] "KEYFelge119" [2] "KEYFelge136" [2] "KEYFelge152" [2] "KEYNebelscheinwerfer" "KEYTeileWagenfarbe" [1 ] "KEYWeisseBlinker"
+"KEYIndividualHochglanzShadowline" [513 ] "S0337" [1 ]  ]

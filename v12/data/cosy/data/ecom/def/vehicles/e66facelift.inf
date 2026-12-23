@@ -1,0 +1,317 @@
+$T [ "00000000", "99999999" ]
+$P [ "7er\E66Facelift\" ]
+$D [ "paint=P0472" "fabric=FU6SW" ]
+
+$S [ #001 "*" [ "$D #300", "$D #400" ] ]
+
+$C [ "exterieur" $F [ "P0440" "P0416" "P0354" "P0475" "P0482" "P0472" "P0481" "P0A36" "P0A35" "P0A43" "P0A38" "P0A39" "P0300" "P0668" ] $V [ "frontseite" [ 45 ] "seite" [90] "heckseite" [ 225 ]  ]
+     "interieur" $F [ "FH5AT" "FH5FA" "FU6SW" "FU6FA" "FU6BA" "FU6NB" "FU6MC" "FU6GE" "FU7SW" "FU7GE" "FU7FA" "FU7NB" "FV7SW" "FV7FA" "FV7GE" "FV7MC" "FV7NB" "ZX3EH" "ZX3GB" ] $V [ "*7er\E65FaceliftDriverdoor" [90]  "*7er\E65FaceliftDashboard" [180] ]
+     "centerpano" $F [ "FH5AT" "FH5FA" "FU6SW" "FU6FA" "FU6BA" "FU6NB" "FU6MC" "FU6GE" "FU7SW" "FU7GE" "FU7FA" "FU7NB" "FV7SW" "FV7FA" "FV7GE" "FV7MC" "FV7NB" "ZX3EH" "ZX3GB" ] $V [ "*7er\E65FaceliftCenterpano" [0] ]
+   ]
+
+$S [ #005 "*" [ "$I+ 'vehicle=0879 | vehicle=0876' $S 'KEYUSVersion'" "$V 'USVERSION=--KEYUSVersion'" ] ]
+$S [ #006 "heckseite" "KEYUSVersion" [ "$P '7er\E65FaceliftUS\'" ] ]
+$S [ #007 "seite" "KEYUSVersion" [ "$P '7er\E66FaceliftUS\'" ] ] 
+
+
+$S [ #021 "*"  [ "$S25 'KEYECEVersion'" ] ]
+
+$S [ #095 "*7er\E65FaceliftDashboard" "KEYUSVersion" [ "$D #100" "$L 'image@USVERSION@*' #i" ] ]
+
+$S [ #102 "interieur"   [ "$L 'scheiben' +u" ] ]
+$S [ #103 "centerpano"  [ "$L 'scheiben' +u" ] ]
+
+$S [ #108 "*" "S0354" [ "$S 'KEYGruenkeilfrontscheibe'" ] ]
+$S [ #108 "*" "S0437" [ "$S 'KEYEdelholzEscheHell'" ] ]
+$S [ #108 "*" "S0438" [ "$S 'KEYEdelholzEscheDunkel'" ] ]
+$S [ #108 "*" "S0453" [ "$S 'KEYKlimasitz'" ] ]
+$S [ #108 "*" "S0456" [ "$S 'KEYKomfortsitz'" ] ]
+$S [ #108 "*" "S04AH" [ "$S 'KEYEdelholzAmerikanischNussbaum'" ] ]
+$S [ #108 "*" "S0760" [ "$S 'KEYIndividualHochglanzShadowLine'" ] ]
+$S [ #108 "*" "S0775" [ "$S 'KEYIndividualDachhimmelAnthrazit'" ] ]
+$S [ #108 "*" "S0776" [ "$S 'KEYIndividualDachhimmelAlcantaraAnthrazit'" ] ]
+
+ ;730Li, 740Li, 750Li, 730Ld
+{?( vehicle=hn2 | vehicle=hn6 | vehicle=hn8 | vehicle=hm4 )
+  $S [ #112 "*" [ "$S25 'KEYEdelholzAmerikanischNussbaum'" ] ]
+  $S [ #113 "*" [ "$S25 'KEYFelge165'" ] ]
+  $S [ #114 "*" [ "$S25 'KEYSerienlenkrad'" ] ]
+
+ ;760Li
+ ?( vehicle=hn0 )
+  $S [ #112 "*" [ "$S25 'KEYEdelholzNussbaumwurzelIntarsien'" ] ]
+  $S [ #113 "*" [ "$S25 'KEYFelge91'" ] ]
+  $S [ #114 "*" [ "$S25 'KEYSerienlenkrad'" ] ]
+  $S [ #115 "*" [ "$S25 'KEYKomfortsitz'" ] ]
+  $S [ #116 "*" [ "$S25 'KEYKlimaautomatik'" ] ]
+  $S [ #117 "*" [ "$S25 'KEYGruenkeilfrontscheibe'" ] ]
+  $S [ #118 "*" [ "$S25 'KEYParkDistanceControl'" ] ]
+  $S [ #119 "*" [ "$S25 'KEYNavigationssystemProfessional'" ] ]
+
+ ;750Li
+ ?( vehicle=0879 )
+  $S [ #112 "*" [ "$S25 'KEYEdelholzAmerikanischNussbaum'" ] ]
+  $S [ #113 "*" [ "$S25 'KEYFelge175'" ] ]
+  $S [ #114 "*" [ "$S25 'KEYSerienlenkrad'" ] ]
+  $S [ #115 "*" [ "$S   'KEYUSVersion'" ] ] 
+
+ ;760Li
+ ?( vehicle=0876 )
+  $S [ #109 "*" [ "$S25 'KEYIndividualDachhimmelAlcantaraAnthrazit'" ] ] 
+  $S [ #110 "*" [ "$S25 'KEYGetraenkehalter'" "$S 'KEYLenkradheizung'" ] ] 
+  $S [ #111 "*" [ "$S   'KEYUSVersion'" ] ] 
+  $S [ #112 "*" [ "$S25 'KEYEdelholzNussbaumwurzelIntarsien'" ] ]
+  $S [ #113 "*" [ "$S25 'KEYFelge89'" ] ]
+  $S [ #114 "*" [ "$S25 'KEYSerienlenkrad'" ] ]
+
+
+}
+
+$S [ #120 "*" "S0XD1" [ "$S 'KEYVeloursFussmatten' $S 'KEYIndividualBicolorLenkrad' $S50 'KEYIndividualInterieurleistenPianolackSchwarz' $S50 'KEYIndividualDachhimmelAnthrazit' $S50 'KEYFelge231'" ] ]
+$S [ #120 "*" "S0XD2" [ "$S 'KEYVeloursFussmatten' $S 'KEYIndividualBicolorLenkrad' $S50 'KEYEdelholzEscheDunkel'              $S50 'KEYIndividualDachhimmelAnthrazit' $S50 'KEYFelge231'" ] ]
+$S [ #120 "*" "S0XD3" [ "$S 'KEYVeloursFussmatten' $S 'KEYIndividualBicolorLenkrad' $S50 'KEYEdelholzEscheDunkel'              $S50 'KEYIndividualDachhimmelAnthrazit' $S50 'KEYFelge231'" ] ]
+$S [ #120 "*" "S0XD4" [ "$S 'KEYVeloursFussmatten' $S 'KEYIndividualBicolorLenkrad' $S50 'KEYIndividualInterieurleistenPianolackSchwarz' $S50 'KEYIndividualDachhimmelAnthrazit' $S50 'KEYFelge231'" ] ]
+
+ ;760i Edition Sonderbehandlung
+{?( vehicle=hl0 )
+  $S [ #121 "*" [ "$I 'sa=s0xd1 | sa=S0xd2 | sa=s0xd3 | sa=s0xd4' $S75 'KEYIndividualDachhimmelAlcantaraAnthrazit'" ] ]
+}
+
+$S [ #135 "*" "KEYUSVersion" [ "$S25 'KEYKomfortsitz'" "$S25 'KEYKlimaautomatik'" "$S25 'KEYGruenkeilfrontscheibe'" "$S25 'KEYParkDistanceControl'" "$S25 'KEYNavigationssystemProfessional'" "$S 'KEYSitzheizung'" "$S 'KEYVeloursfussmatten'"  ] ]
+
+$S [ #150 "*" [ "$L 'options\felgenbasis' +I" ] ]
+
+{?( vehicle=hn0 | vehicle=0876 )
+  $S [ #201 "*" [ "$L 'options\v12-overlay' +I -M" ] ]
+}
+
+$S [ #202 "*" [ "$C" ] ]
+
+$S [ #204 "*7er\E65FaceliftDriverdoor" "KEYUSVersion" [ "$L 'options\KEYUSVersion' +u" ] ] 
+
+; Editionssitze
+$S [ #208 "*" "ZX3EH" [ "$L 'dachhimmel' #M $C 'da-anthrazit'" "$L 'asaeulen' #M $C 'as-schwarz'"     "$L 'bsaeulen' #M $C 'bs-schwarz'"     "$L 'mittelkonsole' #M $C 'mi-ecru'"        "V 'MITTELKONSOLE=mi-ecru'"        "$L 'teppich' #M $C 'te-schwarz'"     "$L 'itafeloben' #M $C 'it-schwarz'"     "$L 'tuer' #M $C 'tu-ecru'"      "$L 'itafelunten' #M $C 'iu-ecru'"      "$L 'tuerunten' #M $C 'tv-ecru'"      "$L 'options\KEYTuerObenSchwarz' +u" "$I+ 'sa=KEYVeloursfussmatten' $L 'options\KEYVeloursfussmatten-NoPaint' +u $L 'options\KEYVeloursfussmatten' #m $C 'ZX3EH'" ] ]
+$S [ #209 "*" "ZX3GB" [ "$L 'dachhimmel' #M $C 'da-anthrazit'" "$L 'asaeulen' #M $C 'as-schwarz'"     "$L 'bsaeulen' #M $C 'bs-schwarz'"     "$L 'mittelkonsole' #M $C 'mi-goldbraun'"   "V 'MITTELKONSOLE=mi-goldbraun'"   "$L 'teppich' #M $C 'te-schwarz'"     "$L 'itafeloben' #M $C 'it-schwarz'"     "$L 'tuer' #M $C 'tu-goldbraun'" "$L 'itafelunten' #M $C 'iu-goldbraun'" "$L 'tuerunten' #M $C 'tv-goldbraun'" "$L 'options\KEYTuerObenSchwarz' +u" "$I+ 'sa=KEYVeloursfussmatten' $L 'options\KEYVeloursfussmatten-NoPaint' +u $L 'options\KEYVeloursfussmatten' #m $C 'ZX3GB'" ] ]
+
+; normale Sitze
+$S [ #210 "*" "FH5AT" [ "$L 'dachhimmel' #M $C 'da-steingrau'" "$L 'asaeulen' #M $C 'as-schwarz'"     "$L 'bsaeulen' #M $C 'bs-schwarz'"     "$L 'mittelkonsole' #M $C 'mi-schwarz'"     "V 'MITTELKONSOLE=mi-schwarz'"     "$L 'teppich' #M $C 'te-schwarz'"     "$L 'itafeloben' #M $C 'it-schwarz'"     "$L 'tuer' #M $C 'tu-schwarz'"      "$L 'itafelunten' #M $C 'iu-schwarz'"     "$L 'tuerunten' #M $C 'tv-schwarz'"     ] ]
+$S [ #211 "*" "FH5FA" [ "$L 'dachhimmel' #M $C 'da-steingrau'" "$L 'asaeulen' #M $C 'as-flanellgrau'" "$L 'bsaeulen' #M $C 'bs-flanellgrau'" "$L 'mittelkonsole' #M $C 'mi-flanellgrau'" "V 'MITTELKONSOLE=mi-flanellgrau'" "$L 'teppich' #M $C 'te-flanellgrau'" "$L 'itafeloben' #M $C 'it-basaltgrau'"  "$L 'tuer' #M $C 'tu-flanellgrau'"  "$L 'itafelunten' #M $C 'iu-flanellgrau'" "$L 'tuerunten' #M $C 'tv-flanellgrau'" ] ]
+$S [ #212 "*" "FU6SW" [ "$L 'dachhimmel' #M $C 'da-steingrau'" "$L 'asaeulen' #M $C 'as-steingrau'"   "$L 'bsaeulen' #M $C 'bs-schwarz'"     "$L 'mittelkonsole' #M $C 'mi-schwarz'"     "V 'MITTELKONSOLE=mi-schwarz'"     "$L 'teppich' #M $C 'te-schwarz'"     "$L 'itafeloben' #M $C 'it-schwarz'"     "$L 'tuer' #M $C 'tu-schwarz'"      "$L 'itafelunten' #M $C 'iu-schwarz'"     "$L 'tuerunten' #M $C 'tv-schwarz'"     ] ]
+$S [ #213 "*" "FU6FA" [ "$L 'dachhimmel' #M $C 'da-steingrau'" "$L 'asaeulen' #M $C 'as-steingrau'"   "$L 'bsaeulen' #M $C 'bs-flanellgrau'" "$L 'mittelkonsole' #M $C 'mi-flanellgrau'" "V 'MITTELKONSOLE=mi-flanellgrau'" "$L 'teppich' #M $C 'te-flanellgrau'" "$L 'itafeloben' #M $C 'it-basaltgrau'"  "$L 'tuer' #M $C 'tu-flanellgrau'"  "$L 'itafelunten' #M $C 'iu-flanellgrau'" "$L 'tuerunten' #M $C 'tv-flanellgrau'" ] ]
+$S [ #214 "*" "FU6BA" [ "$L 'dachhimmel' #M $C 'da-beige'"     "$L 'asaeulen' #M $C 'as-beige'"       "$L 'bsaeulen' #M $C 'bs-beige'"       "$L 'mittelkonsole' #M $C 'mi-beige'"       "V 'MITTELKONSOLE=mi-beige'"       "$L 'teppich' #M $C 'te-beige'"       "$L 'itafeloben' #M $C 'it-dunkelbeige'" "$L 'tuer' #M $C 'tu-beige'"        "$L 'itafelunten' #M $C 'iu-dunkelbeige'" "$L 'tuerunten' #M $C 'tv-beige'"       ] ]
+$S [ #215 "*" "FU6NB" [ "$L 'dachhimmel' #M $C 'da-beige'"     "$L 'asaeulen' #M $C 'as-beige'"       "$L 'bsaeulen' #M $C 'bs-naturbraun'"  "$L 'mittelkonsole' #M $C 'mi-naturbraun'"  "V 'MITTELKONSOLE=mi-naturbraun'"  "$L 'teppich' #M $C 'te-naturbraun'"  "$L 'itafeloben' #M $C 'it-schwarz'"     "$L 'tuer' #M $C 'tu-naturbraun'"   "$L 'itafelunten' #M $C 'iu-schwarz'"     "$L 'tuerunten' #M $C 'tv-naturbraun'"  ] ]
+$S [ #216 "*" "FU6MC" [ "$L 'dachhimmel' #M $C 'da-anthrazit'" "$L 'asaeulen' #M $C 'as-anthrazit'"   "$L 'bsaeulen' #M $C 'bs-lavablau'"    "$L 'mittelkonsole' #M $C 'mi-schwarz'"     "V 'MITTELKONSOLE=mi-schwarz'"     "$L 'teppich' #M $C 'te-schwarz'"     "$L 'itafeloben' #M $C 'it-schwarz'"     "$L 'tuer' #M $C 'tu-lavablau'"     "$L 'itafelunten' #M $C 'iu-schwarz'"     "$L 'tuerunten' #M $C 'tv-schwarz'"     ] ]
+$S [ #217 "*" "FU6GE" [ "$L 'dachhimmel' #M $C 'da-anthrazit'" "$L 'asaeulen' #M $C 'as-anthrazit'"   "$L 'bsaeulen' #M $C 'bs-creambeige'"  "$L 'mittelkonsole' #M $C 'mi-schwarz'"     "V 'MITTELKONSOLE=mi-schwarz'"     "$L 'teppich' #M $C 'te-schwarz'"     "$L 'itafeloben' #M $C 'it-schwarz'"     "$L 'tuer' #M $C 'tu-creambeige'"   "$L 'itafelunten' #M $C 'iu-schwarz'"     "$L 'tuerunten' #M $C 'tv-schwarz'"     ] ]
+$S [ #218 "*" "FU7SW" [ "$L 'dachhimmel' #M $C 'da-steingrau'" "$L 'asaeulen' #M $C 'as-steingrau'"   "$L 'bsaeulen' #M $C 'bs-schwarz'"     "$L 'mittelkonsole' #M $C 'mi-schwarz'"     "V 'MITTELKONSOLE=mi-schwarz'"     "$L 'teppich' #M $C 'te-schwarz'"     "$L 'itafeloben' #M $C 'it-schwarz'"     "$L 'tuer' #M $C 'tu-schwarz'"      "$L 'itafelunten' #M $C 'iu-schwarz'"     "$L 'tuerunten' #M $C 'tv-schwarz'"     ] ]
+$S [ #219 "*" "FU7GE" [ "$L 'dachhimmel' #M $C 'da-anthrazit'" "$L 'asaeulen' #M $C 'as-anthrazit'"   "$L 'bsaeulen' #M $C 'bs-creambeige'"  "$L 'mittelkonsole' #M $C 'mi-schwarz'"     "V 'MITTELKONSOLE=mi-schwarz'"     "$L 'teppich' #M $C 'te-schwarz'"     "$L 'itafeloben' #M $C 'it-schwarz'"     "$L 'tuer' #M $C 'tu-creambeige'"   "$L 'itafelunten' #M $C 'iu-schwarz'"     "$L 'tuerunten' #M $C 'tv-creambeige'"  ] ]
+$S [ #220 "*" "FU7FA" [ "$L 'dachhimmel' #M $C 'da-steingrau'" "$L 'asaeulen' #M $C 'as-steingrau'"   "$L 'bsaeulen' #M $C 'bs-flanellgrau'" "$L 'mittelkonsole' #M $C 'mi-flanellgrau'" "V 'MITTELKONSOLE=mi-flanellgrau'" "$L 'teppich' #M $C 'te-flanellgrau'" "$L 'itafeloben' #M $C 'it-basaltgrau'"  "$L 'tuer' #M $C 'tu-flanellgrau'"  "$L 'itafelunten' #M $C 'iu-flanellgrau'" "$L 'tuerunten' #M $C 'tv-flanellgrau'" ] ]
+$S [ #221 "*" "FU7NB" [ "$L 'dachhimmel' #M $C 'da-beige'"     "$L 'asaeulen' #M $C 'as-beige'"       "$L 'bsaeulen' #M $C 'bs-naturbraun'"  "$L 'mittelkonsole' #M $C 'mi-naturbraun'"  "V 'MITTELKONSOLE=mi-naturbraun'"  "$L 'teppich' #M $C 'te-naturbraun'"  "$L 'itafeloben' #M $C 'it-schwarz'"     "$L 'tuer' #M $C 'tu-naturbraun'"   "$L 'itafelunten' #M $C 'iu-schwarz'"     "$L 'tuerunten' #M $C 'tv-naturbraun'"  ] ]
+$S [ #222 "*" "FV7SW" [ "$L 'dachhimmel' #M $C 'da-steingrau'" "$L 'asaeulen' #M $C 'as-schwarz'"     "$L 'bsaeulen' #M $C 'bs-schwarz'"     "$L 'mittelkonsole' #M $C 'mi-schwarz'"     "V 'MITTELKONSOLE=mi-schwarz'"     "$L 'teppich' #M $C 'te-schwarz'"     "$L 'itafeloben' #M $C 'it-schwarz'"    "$L 'tuer' #M $C 'tu-schwarz'"      "$L 'itafelunten' #M $C 'iu-schwarz'"     "$L 'tuerunten' #M $C 'tv-schwarz'" "$S50 'KEYSportlenkrad'" "$S50 'KEYEdelholzVavonaGrauMatt'" ] ]
+$S [ #223 "*" "FV7FA" [ "$L 'dachhimmel' #M $C 'da-steingrau'" "$L 'asaeulen' #M $C 'as-flanellgrau'" "$L 'bsaeulen' #M $C 'bs-flanellgrau'" "$L 'mittelkonsole' #M $C 'mi-flanellgrau'" "V 'MITTELKONSOLE=mi-flanellgrau'" "$L 'teppich' #M $C 'te-flanellgrau'" "$L 'itafeloben' #M $C 'it-basaltgrau'" "$L 'tuer' #M $C 'tu-flanellgrau'"  "$L 'itafelunten' #M $C 'iu-flanellgrau'" "$L 'tuerunten' #M $C 'tv-flanellgrau'" "$S50 'KEYSportlenkrad'" "$S50 'KEYEdelholzVavonaGrauMatt'"] ]
+$S [ #224 "*" "FV7GE" [ "$L 'dachhimmel' #M $C 'da-anthrazit'" "$L 'asaeulen' #M $C 'as-anthrazit'"   "$L 'bsaeulen' #M $C 'bs-creambeige'"  "$L 'mittelkonsole' #M $C 'mi-schwarz'"     "V 'MITTELKONSOLE=mi-schwarz'"     "$L 'teppich' #M $C 'te-schwarz'"     "$L 'itafeloben' #M $C 'it-schwarz'"    "$L 'tuer' #M $C 'tu-creambeige'"   "$L 'itafelunten' #M $C 'iu-schwarz'"     "$L 'tuerunten' #M $C 'tv-schwarz'" "$S50 'KEYSportlenkrad'" "$S50 'KEYEdelholzVavonaGrauMatt'"] ]
+$S [ #225 "*" "FV7MC" [ "$L 'dachhimmel' #M $C 'da-anthrazit'" "$L 'asaeulen' #M $C 'as-anthrazit'"   "$L 'bsaeulen' #M $C 'bs-lavablau'"    "$L 'mittelkonsole' #M $C 'mi-schwarz'"     "V 'MITTELKONSOLE=mi-schwarz'"     "$L 'teppich' #M $C 'te-schwarz'"     "$L 'itafeloben' #M $C 'it-schwarz'"    "$L 'tuer' #M $C 'tu-schwarz'"      "$L 'itafelunten' #M $C 'iu-schwarz'"     "$L 'tuerunten' #M $C 'tv-schwarz'" "$S50 'KEYSportlenkrad'" "$S50 'KEYEdelholzVavonaGrauMatt'"] ]
+$S [ #226 "*" "FV7NB" [ "$L 'dachhimmel' #M $C 'da-beige'"     "$L 'asaeulen' #M $C 'as-beige'"       "$L 'bsaeulen' #M $C 'bs-naturbraun'"  "$L 'mittelkonsole' #M $C 'mi-naturbraun'"  "V 'MITTELKONSOLE=mi-naturbraun'"  "$L 'teppich' #M $C 'te-naturbraun'"  "$L 'itafeloben' #M $C 'it-schwarz'"    "$L 'tuer' #M $C 'tu-naturbraun'"   "$L 'itafelunten' #M $C 'iu-schwarz'"     "$L 'tuerunten' #M $C 'tv-naturbraun'" "$S50 'KEYSportlenkrad'" "$S50 'KEYEdelholzVavonaGrauMatt'"] ]
+
+{?( vehicle=hn0 | vehicle=0876 )
+  $S [ #227 "*" "FV7GE" [ "$L 'asaeulen' #M $C 'as-creambeige'" ] ]
+}
+
+$S [ #228 "*" "KEYIndividualDachhimmelAlcantaraAnthrazit" [ "$L 'options\KEYIndividualDachhimmelAlcantaraAnthrazit' +U" ] ]
+$S [ #228 "*" "KEYIndividualDachhimmelAnthrazit" [ "$L 'options\KEYIndividualDachhimmelAnthrazit' +U" ] ]
+
+$S [ #230 "*" "KEYEdelholzAmerikanischNussbaum"  [ "$L 'options\S04AH' +u" "$L 'options\KEYEdelholzAmerikanischNussbaum' +u"] ]
+$S [ #230 "*" "KEYEdelholzEscheHell"  [ "$L 'options\S0437' +u" "$L 'options\KEYEdelholzEscheHell' +u " ] ]
+$S [ #230 "*" "KEYEdelholzEscheDunkel"  [ "$L 'options\S0438' +u" "$L 'options\KEYEdelholzEscheDunkel' +u " ] ]
+$S [ #230 "*" "KEYEdelholzVavonaGrauMatt" [ "$L 'options\KEYEdelholzVavonaGrauMatt' +U"  ] ]
+$S [ #230 "*" "KEYEdelholzNussbaumwurzelIntarsien" [ "$L 'options\KEYEdelholzNussbaumwurzelIntarsien' +U"  ] ]
+$S [ #230 "*" "KEYInterieurleistenNussbaumDunkel" [ "$L 'options\KEYInterieurleistenNussbaumDunkel' +U"  ] ]
+$S [ #230 "*" "KEYIndividualInterieurleistenPianolackSchwarz" [ "$L 'options\KEYInterieurleistenPianolackSchwarz' +U"  ] ]
+$S [ #231 "*" "CtrlNoTrims" [ "$L 'options\KEYInterieurleistenPianolackSchwarz' &X'brightness=-256' +U" ] ]
+
+$S [ #233 "*" "KEYVeloursfussmatten" [ "" ] ]
+
+$S [ #237 "*" "KEYSonnenrolloHeckSeitenscheibe" [ "$L 'options\KEYSonnenrolloHeckSeitenscheibe' +u" ] ]
+$S [ #237 "*" "KEYSonnenrolloHeckscheibe"       [ "$L 'options\KEYSonnenrolloHeckscheibe' +u" ] ]
+
+$S [ #240 "*" "FH5AT" [ "$L 'options\mask-fh5' #M $C" "$G #260" ] ]
+$S [ #240 "*" "FH5FA" [ "$L 'options\mask-fh5' #M $C" "$G #260" ] ]
+$S [ #240 "*" "FU7NB" [ "$L 'options\mask-fu7' #M $C" "$G #260" ] ]
+$S [ #240 "*" "FU7FA" [ "$L 'options\mask-fu7' #M $C" "$G #260" ] ]
+$S [ #240 "*" "FU7SW" [ "$L 'options\mask-fu7' #M $C" "$G #260" ] ]
+$S [ #240 "*" "FU7GE" [ "$L 'options\mask-fu7' #M $C" "$G #260" ] ]
+$S [ #240 "*" "FV7FA" [ "$L 'options\mask-fv7' #M $C" "$G #260" ] ]
+$S [ #240 "*" "FV7GE" [ "$L 'options\mask-fv7' #M $C" "$G #260" ] ]
+$S [ #240 "*" "FV7NB" [ "$L 'options\mask-fv7' #M $C" "$G #260" ] ]
+$S [ #240 "*" "FV7MC" [ "$L 'options\mask-fv7' #M $C" "$G #260" ] ]
+$S [ #240 "*" "FV7SW" [ "$L 'options\mask-fv7' #M $C" "$G #260" ] ]
+$S [ #240 "*" "ZX3EH" [ "$L 'options\mask-merino' #M $C 'ZX3EH'" "$G #260" ] ]
+$S [ #240 "*" "ZX3GB" [ "$L 'options\mask-merino' #M $C 'ZX3GB'" "$G #260" ] ]
+$S [ #242 "*"         [ "$L 'options\mask-fu6' #M"  ] ]
+
+$S [ #250 "*" "KEYKomfortsitz" [ "$L 'options\KEYKomfortsitz' +U" "$L 'options\mask-fu6--KEYKomfortsitz' #M"  ] ]
+$S [ #250 "*" "KEYKlimasitz"   [ "$L 'options\mask-fu6--KEYKlimasitz' #M"  ] ]
+$S [ #251 "interieur" [ "$C" ] ]
+$S [ #252 "centerpano" [ "$C" ] ]
+
+$S [ #275 "interieur"  "KEYGetraenkehalter" [ "$L 'options\KEYGetraenkehalter' #M $C '@MITTELKONSOLE@'" "$L 'options\KEYGetraenkehalter-NoPaint' +u" ] ]
+$S [ #276 "centerpano" "KEYGetraenkehalter" [ "$L 'options\KEYGetraenkehalter' +u" ] ]
+$S [ #277 "interieur"  "KEYLenkradheizung"  [ "$L 'options\KEYLenkradheizung' +u" ] ]
+
+$S [ #279 "*" "KEYAktiveGeschwindigkeitsregelung" [ "$L 'options\KEYAktiveGeschwindigkeitsregelung' +u" ] ]
+$S [ #280 "*" "KEYSerienlenkrad"                  [ "$L 'options\KEYSerienlenkrad-NoPaint' +u" "$L 'options\KEYSerienlenkrad' #m" ] ]
+$S [ #280 "*" "KEYSportlenkrad"                   [ "$L 'options\KEYSportlenkrad-NoPaint'  +u" "$L 'options\KEYSportlenkrad' #m" ] ]
+$S [ #280 "*" "KEYHolzLederLenkradEscheHell"      [ "$L 'options\KEYSerienlenkrad' #m" ] ]
+$S [ #280 "*" "KEYHolzLederLenkradEscheDunkel"    [ "$L 'options\KEYSerienlenkrad' #m" ] ]
+$S [ #280 "*" "KEYIndividualBicolorLenkrad"       [ "$L 'options\KEYIndividualBicolorLenkrad-NoPaint' +u" "$L 'options\KEYIndividualBicolorLenkrad' #m" ] ]
+
+
+$S [ #290 "*" "FV7FA" [ "$V 'EXTPOLSTER=fv7fa'" "$I+ 'view=interieur' $C 'le-basaltgrau'" ] ]
+$S [ #290 "*" "FV7GE" [ "$V 'EXTPOLSTER=fv7ge'" "$I+ 'view=interieur' $C 'le-schwarz'" ] ]
+$S [ #290 "*" "FU7NB" [ "$V 'EXTPOLSTER=fu7nb'" "$I+ 'view=interieur' $C 'le-schwarz'" ] ]
+$S [ #290 "*" "FU6BA" [ "$V 'EXTPOLSTER=fu6ba'" "$I+ 'view=interieur' $C 'le-dunkelbeige'" ] ]
+$S [ #290 "*" "FU6FA" [ "$V 'EXTPOLSTER=fu6fa'" "$I+ 'view=interieur' $C 'le-basaltgrau'" ] ]
+$S [ #290 "*" "FU6GE" [ "$V 'EXTPOLSTER=fu6ge'" "$I+ 'view=interieur' $C 'le-schwarz'" ] ]
+$S [ #290 "*" "FU7FA" [ "$V 'EXTPOLSTER=fu7fa'" "$I+ 'view=interieur' $C 'le-basaltgrau'" ] ]
+$S [ #290 "*" "FV7NB" [ "$V 'EXTPOLSTER=fu7nb'" "$I+ 'view=interieur' $C 'le-schwarz'" ] ]
+$S [ #290 "*" "FV7MC" [ "$V 'EXTPOLSTER=fv7mc'" "$I+ 'view=interieur' $C 'le-schwarz'" ] ]
+$S [ #290 "*" "FV7SW" [ "$V 'EXTPOLSTER=fv7sw'" "$I+ 'view=interieur' $C 'le-schwarz'" ] ]
+$S [ #290 "*" "FU6MC" [ "$V 'EXTPOLSTER=fu6mc'" "$I+ 'view=interieur' $C 'le-schwarz'" ] ]
+$S [ #290 "*" "FU7SW" [ "$V 'EXTPOLSTER=fv7sw'" "$I+ 'view=interieur' $C 'le-schwarz'" ] ]
+$S [ #290 "*" "FU6NB" [ "$V 'EXTPOLSTER=fu6nb'" "$I+ 'view=interieur' $C 'le-schwarz'" ] ]
+$S [ #290 "*" "FU7GE" [ "$V 'EXTPOLSTER=fu7ge'" "$I+ 'view=interieur' $C 'le-schwarz'" ] ]
+$S [ #290 "*" "FH5AT" [ "$V 'EXTPOLSTER=fh5at'" "$I+ 'view=interieur' $C 'le-schwarz'" ] ]
+$S [ #290 "*" "FU6SW" [ "$V 'EXTPOLSTER=fu6sw'" "$I+ 'view=interieur' $C 'le-schwarz'" ] ]
+$S [ #290 "*" "FH5FA" [ "$V 'EXTPOLSTER=fh5fa'" "$I+ 'view=interieur' $C 'le-basaltgrau'" ] ]
+$S [ #290 "*" "ZX3EH" [ "$V 'EXTPOLSTER=zx3eh'" "$I+ 'view=interieur' $C 'ZX3EH'" ] ]
+$S [ #290 "*" "ZX3GB" [ "$V 'EXTPOLSTER=zx3gb'" "$I+ 'view=interieur' $C 'ZX3GB'" ] ]
+
+$S [ #291 "exterieur" [ "$I- 'sa=KEYUSVersion' $L 'options\@EXTPOLSTER@' +u" ] ]
+
+$S [ #300 "*" "KEYHolzLederLenkradEscheHell"   [ "$L 'options\KEYHolzLederLenkradEscheHell'   +u" ] ]
+$S [ #300 "*" "KEYHolzLederLenkradEscheDunkel" [ "$L 'options\KEYHolzLederLenkradEscheDunkel' +u" ] ]
+
+$S [ #314 "*" "KEYKlimaautomatik"    [ "$L 'options\KEYKlimaautomatik' +i" ] ]
+$S [ #315 "*" "KEYNavigationssystemProfessional" [ "$L 'options\KEYNavigationssystemProfessional' +i" ] ]
+$S [ #316 "*" "KEYTVFunktion"        [ "$L 'options\KEYTVFunktion' +i" ] ]
+$S [ #320 "centerpano" [ "$L 'options\KEYIsofix' +i" ] ]
+
+$S [ #350 "*" "KEYGruenkeilfrontscheibe" [ "$L 'options\KEYGruenkeilfrontscheibe' +I" ] ]
+$S [ #351 "exterieur" "KEYIndividualHochglanzShadowLine" [ "$L 'options\KEYIndividualHochglanzShadowLine-NoPaint' +U" "$L 'options\KEYIndividualHochglanzShadowLine' #M $C" ] ]
+$S [ #352 "exterieur" "KEYParkDistanceControl" [ "$L 'options\KEYParkDistanceControl' #m $Ci" ] ]
+$S [ #360 "*" "KEYIntegrierteUniversalfernbedienung" [ "$L 'options\KEYIntegrierteUniversalfernbedienung' +u" ] ]
+
+$S [ #370 "exterieur" "KEYGrundtraeger"        [ "$L 'options\KEYGrundtraeger' +u" ] ]
+$S [ #370 "exterieur" "KEYSkitraeger"          [ "$L 'options\KEYSkitraeger' +u" ] ]
+$S [ #370 "exterieur" "KEYSurfboardhalterung"  [ "$L 'options\KEYSurfboardhalterung' +u" ] ]
+$S [ #370 "exterieur" "KEYSnowboardhalterung"  [ "$L 'options\KEYSnowboardhalterung' +u" ] ]
+$S [ #370 "exterieur" "KEYDachbox"             [ "$L 'options\KEYDachbox' +u" ] ]
+$S [ #370 "exterieur" "KEYGepaeckkorb"         [ "$L 'options\KEYGepaeckkorb' +u" ] ]
+$S [ #370 "exterieur" "KEYRennradhalterung"    [ "$L 'options\KEYRennradhalterung' +u" ] ]
+$S [ #370 "exterieur" "KEYUniversalhalterung"  [ "$L 'options\KEYUniversalhalterung' +u" ] ]
+$S [ #370 "exterieur" "KEYDachbox640"          [ "$L 'options\KEYDachbox640' +u" ] ]
+$S [ #370 "exterieur" "KEYDachboxLackiert"     [ "$L 'options\KEYDachboxLackiert-NoPaint' +u" "$L 'options\KEYDachboxLackiert' #m $C" ] ]
+$S [ #370 "exterieur" "KEYDachboxLackiertLang" [ "$L 'options\KEYDachboxLackiertLang-NoPaint' +u" "$L 'options\KEYDachboxLackiertLang' #m $C" ] ]
+
+$S [ #375 "exterieur" "KEYAnhaengerkupplungSchwenkbar" [ "$L 'options\KEYAnhaengerkupplung' +u" ] ]
+$S [ #376 "exterieur" "KEYAnhaengerkupplung"           [ "$L 'options\KEYAnhaengerkupplung' +u" ] ]
+
+{?( vehicle=0879 )
+   $S [ #380 "exterieur" [ "$L 'options\KEYSchriftzug750Li' +u" ] ]
+ ?( vehicle=0876 )
+   $S [ #380 "exterieur" [ "$L 'options\KEYSchriftzug760Li' +u" "$L 'options\V12-Overlay' +u" ] ] 
+}
+
+
+$S [ #390 "exterieur" "KEYECEVersion" [ "$L 'options\KEYECEVersion' +u" ] ]
+$S [ #390 "exterieur" "KEYUSVersion" [ "$L 'options\KEYUSVersion' +u" ] ]
+
+$S [ #800 "*" [ "$O" ] ]
+
+; --------------------------------------------
+; Spiegelung nur noch für Driverdoor zulassen
+; --------------------------------------------
+$S [ #909 "*" [ "$D #910" ] ]
+$S [ #911 "*" [ "$I+ 'pov=driverdoor' $RS" ] ]
+
+$O [ 
+
+     "KEYIsofix" [1] 
+
+     "KEYFelge*" [2] 
+     "KEYFelge165" [2] 
+     "KEYFelge91" [2] 
+     "KEYFelge174" [2] 
+     "KEYFelge175" [2] 
+     "KEYFelge149" [2] 
+     "KEYFelge176" [2] 
+     "KEYFelge95" [2] 
+     "KEYFelge126" [2] 
+     "KEYFelge89" [2] 
+     "KEYFelge231" [2]
+    
+     "S04AH" [1]  
+     "S0437" [1] 
+     "S0438" [1] 
+     "S0354" 
+     "S0453" 
+     "S0456" 
+     "S0760" [1]
+     "KEYInterieurleistenNussbaumDunkel" [513] 
+     "KEYIndividualInterieurleistenPianolackSchwarz" [513] 
+     "KEYEdelholzAmerikanischNussbaum" [513] 
+     "KEYEdelholzVavonaGrauMatt" [513]  
+     "KEYEdelholzNussbaumwurzelIntarsien" [513] 
+     "KEYEdelholzEscheHell" [513] 
+     "KEYEdelholzEscheDunkel" [513]
+     "KEYIndividualDachhimmelAnthrazit" [1025] 
+     "KEYIndividualDachhimmelAlcantaraAnthrazit" [1025]
+     "KEYAktiveGeschwindigkeitsregelung" [1] 
+     "KEYSerienlenkrad" [257] 
+     "KEYSportlenkrad" [257]  
+     "KEYIndividualBicolorLenkrad" [257] 
+     "KEYIndividualHochglanzShadowLine" [1]
+     "KEYGetraenkehalter" [1] 
+     "KEYKlimaautomatik" 
+     "KEYTVFunktion" 
+     "KEYNavigationssystemProfessional" 
+     "KEYMDLaufwerk" 
+     "KEYKlimasitz" 
+     "KEYKomfortsitz"
+     "KEYCDWechsler" 
+     "KEYFrontkamera" 
+     "KEYRueckfahrkamera" 
+     "KEYHolzLederLenkradEscheHell" [257] 
+     "KEYHolzLederLenkradEscheDunkel" [257]
+     "KEYIntegrierteUniversalfernbedienung" [1] 
+     "KEYGruenkeilfrontscheibe" 
+     "KEYSonnenrolloHeckSeitenscheibe" 
+     "KEYSonnenrolloHeckscheibe"  
+     "KEYUSVersion" [768] 
+     "KEYECEVersion" [768] 
+     "S0XD1" 
+     "S0XD2" 
+     "S0XD3" 
+     "S0XD4" 
+     "KEYVeloursFussmatten"
+     "KEYParkDistanceControl" 
+     "KEYAnhaengerkupplung" [1] 
+     "KEYAnhaengerkupplungSchwenkbar" [1] 
+     "KEYGlasschiebedach" [1] 
+     "KEYLenkradheizung" [1] 
+     "KEYSitzheizung" [1] 
+     "KEYAktiveSitzverstellung" [1] 
+     "KEYAktivSitz" [1]
+     "KEYGrundtraeger" [1280] 
+     "KEYSkitraeger" [1280] 
+     "KEYSurfboardhalterung" [1280] 
+     "KEYSnowboardhalterung" [1280] 
+     "KEYDachbox" [1280] 
+     "KEYGepaeckkorb" [1280] 
+     "KEYRennradhalterung" [1280] 
+     "KEYUniversalhalterung" [1280] 
+     "KEYDachbox640" [1280] 
+     "KEYDachboxLackiert" [1280] 
+     "KEYDachboxLackiertLang" [1280]
+     "CtrlNoTrims"
+ ]
+

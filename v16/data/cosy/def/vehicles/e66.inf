@@ -1,0 +1,60 @@
+$T [ "00000000", "99999999" ]
+$P [ "7er\E66\" ]
+$D [ "paint=P0481" ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+
+$C [
+     "exterieur" $F [ "P0354" "P0430" "P0475" "P0482" "P0892" "P0A36" "P0449" "P0472" "P0481" "P0894" "P0891" "P0317" "P0300" "P0668" "P0896" "P0897" ] $V [ "frontseite" [ 45 ] "heckseite" [ 225 ]  ]
+     "interieur" $F [ "FH5AT" "FH5FA" "FH5KB" ] $V [ "*7er\E65Driverdoor\Stoff" ]
+     "interieur" $F [ "FU6SW" "FU6FA" "FU6BA" "FU6GN" "FU6NG" "FU6NB" ] $V [ "*7er\E65Driverdoor\LederNasca" ]
+     "interieur" $F [ "FU7SW" "FU7FA" "FU7BA" "FU7NG" "FU7NB" "FU7GE" "FU7BT" ] $V [ "*7er\E65Driverdoor\VollederClub" ]
+     "interieur" $F [ "FV7SW" "FV7FA" "FV7GN" "FV7GE" ] $V [ "*7er\E65Driverdoor\LederPearl" ]
+   ]
+
+$S [ #110 "exterieur" [ "$L 'options\felgenbasis' +I" ] ]
+$S [ #112 "*" [ "$S25 'KEYFelge165'" ] ]
+
+{?( vehicle=gl8 )
+  $S [ #115 "*" [ "$L 'options\v12-overlay' +I -M" ] ]
+  $S [ #116 "*" [ "$S50 'KEYFelge91'" ] ]
+}
+
+$S [ #201 "*" [ "$C" ] ]
+
+$S [ #210 "interieur" "FH5AT" [ "$L 'polster' #M $C" "$L 'gurte' #M $C 'GurteSchwarz'"    "$L 'itafeloben' #M $C 'ItafelObenSchwarz'"     "$L 'mittelkonsole' #M $C 'PlastikSchwarz'"     "$L 'abc' #M $C 'ABCSchwarz'"  ] ]
+$S [ #211 "interieur" "FH5FA" [ "$L 'polster' #M $C" "$L 'gurte' #M $C 'GurteBasaltgrau'" "$L 'itafeloben' #M $C 'ItafelObenBasaltgrau'"  "$L 'mittelkonsole' #M $C 'PlastikFlanellgrau'" "$L 'abc' #M $C 'ABCFlanellgrau'"  ] ]
+$S [ #212 "interieur" "FH5KB" [ "$L 'polster' #M $C" "$L 'gurte' #M $C 'GurteSchwarz'"    "$L 'itafeloben' #M $C 'ItafelObenSchwarz'"     "$L 'mittelkonsole' #M $C 'PlastikSchwarz'"     "$L 'abc' #M $C 'ABCSchwarz'" ] ]
+$S [ #213 "interieur" "FU6SW" [ "$L 'polster' #M $C" "$L 'gurte' #M $C 'GurteSchwarz'"    "$L 'itafeloben' #M $C 'ItafelObenSchwarz'"     "$L 'mittelkonsole' #M $C 'PlastikSchwarz'"     "$L 'abc' #M $C 'ABCSchwarz'"     "$L 'lenkrad' #M $C 'LenkradSchwarz'" ] ]
+$S [ #214 "interieur" "FU6FA" [ "$L 'polster' #M $C" "$L 'gurte' #M $C 'GurteBasaltgrau'" "$L 'itafeloben' #M $C 'ItafelObenBasaltgrau'"  "$L 'mittelkonsole' #M $C 'PlastikFlanellgrau'" "$L 'abc' #M $C 'ABCFlanellgrau'" "$L 'lenkrad' #M $C 'LenkradBasaltgrau'" ] ]
+$S [ #215 "interieur" "FU6BA" [ "$L 'polster' #M $C" "$L 'gurte' #M $C 'GurteBeige'"      "$L 'itafeloben' #M $C 'ItafelObenDunkelbeige'" "$L 'mittelkonsole' #M $C 'PlastikBeige'"       "$L 'abc' #M $C 'ABCBeige'"       "$L 'lenkrad' #M $C 'LenkradDunkelbeige'" ] ]
+$S [ #216 "interieur" "FU6GN" [ "$L 'polster' #M $C" "$L 'gurte' #M $C 'GurteBasaltgrau'" "$L 'itafeloben' #M $C 'ItafelObenBasaltgrau'"  "$L 'mittelkonsole' #M $C 'PlastikBasaltgrau'"  "$L 'abc' #M $C 'ABCSteingrau'"   "$L 'lenkrad' #M $C 'LenkradBasaltgrau'" ] ]
+$S [ #217 "interieur" "FU6NG" [ "$L 'polster' #M $C" "$L 'gurte' #M $C 'GurteNaturbraun'" "$L 'itafeloben' #M $C 'ItafelObenNachtblau'"   "$L 'mittelkonsole' #M $C 'PlastikNachtblau'"   "$L 'abc' #M $C 'ABCBeige'"       "$L 'lenkrad' #M $C 'LenkradNachtblau'" ] ]
+$S [ #218 "interieur" "FU6NB" [ "$L 'polster' #M $C" "$L 'gurte' #M $C 'GurteSchwarz'"    "$L 'itafeloben' #M $C 'ItafelObenSchwarz'"     "$L 'mittelkonsole' #M $C 'PlastikSchwarz'"     "$L 'abc' #M $C 'ABCSchwarz'"     "$L 'lenkrad' #M $C 'LenkradSchwarz'" ] ]
+$S [ #219 "interieur" "FU7SW" [ "$L 'polster' #M $C" "$L 'gurte' #M $C 'GurteSchwarz'"    "$L 'itafeloben' #M $C 'ItafelObenSchwarz'"     "$L 'mittelkonsole' #M $C 'PlastikSchwarz'"     "$L 'abc' #M $C 'ABCSteingrau'"   "$L 'lenkrad' #M $C 'LenkradSchwarz'" ] ]
+$S [ #220 "interieur" "FU7FA" [ "$L 'polster' #M $C" "$L 'gurte' #M $C 'GurteBasaltgrau'" "$L 'itafeloben' #M $C 'ItafelObenBasaltgrau'"  "$L 'mittelkonsole' #M $C 'PlastikFlanellgrau'" "$L 'abc' #M $C 'ABCFlanellgrau'" "$L 'lenkrad' #M $C 'LenkradBasaltgrau'"  ] ]
+$S [ #221 "interieur" "FU7BA" [ "$L 'polster' #M $C" "$L 'gurte' #M $C 'GurteBeige'"      "$L 'itafeloben' #M $C 'ItafelObenBasaltgrau'"  "$L 'mittelkonsole' #M $C 'PlastikBasaltgrau'"  "$L 'abc' #M $C 'ABCBeige'"       "$L 'lenkrad' #M $C 'LenkradBasaltgrau'"  ] ]
+$S [ #222 "interieur" "FU7NG" [ "$L 'polster' #M $C" "$L 'gurte' #M $C 'GurteNaturbraun'" "$L 'itafeloben' #M $C 'ItafelObenNachtblau'"   "$L 'mittelkonsole' #M $C 'PlastikNachtblau'"   "$L 'abc' #M $C 'ABCBeige'"       "$L 'lenkrad' #M $C 'LenkradNachtblau'"  ] ]
+$S [ #223 "interieur" "FU7NB" [ "$L 'polster' #M $C" "$L 'gurte' #M $C 'GurteSchwarz'"    "$L 'itafeloben' #M $C 'ItafelObenSchwarz'"     "$L 'mittelkonsole' #M $C 'PlastikSchwarz'"     "$L 'abc' #M $C 'ABCSchwarz'"     "$L 'lenkrad' #M $C 'LenkradSchwarz'"  ] ]
+$S [ #224 "interieur" "FU7GE" [ "$L 'polster' #M $C" "$L 'gurte' #M $C 'GurteCream'"      "$L 'itafeloben' #M $C 'ItafelObenSchwarz'"     "$L 'mittelkonsole' #M $C 'PlastikSchwarz'"     "$L 'abc' #M $C 'ABCAnthrazit'"   "$L 'lenkrad' #M $C 'LenkradSchwarz'"  ] ]
+$S [ #225 "interieur" "FU7BT" [ "$L 'polster' #M $C" "$L 'gurte' #M $C 'GurteBeige'"      "$L 'itafeloben' #M $C 'ItafelObenDunkelbeige'" "$L 'mittelkonsole' #M $C 'PlastikBeige'"       "$L 'abc' #M $C 'ABCBeige'"       "$L 'lenkrad' #M $C 'LenkradDunkelbeige'"  ] ]
+$S [ #226 "interieur" "FV7SW" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'MittelkonsoleSchwarz'"     "$L 'teppich' #M $C 'TeppichAnthrazit'"   "$L 'gurte' #M $C 'GurteSchwarz'"    "$L 'itafel' #M $C 'ItafelSchwarz'"  ] ]
+$S [ #227 "interieur" "FV7FA" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'MittelkonsoleFlanellgrau'" "$L 'teppich' #M $C 'TeppichFlanellgrau'" "$L 'gurte' #M $C 'GurteBasaltgrau'" "$L 'itafel' #M $C 'ItafelBasaltgrau'"  ] ]
+$S [ #228 "interieur" "FV7GN" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'MittelkonsoleBasaltgrau'"  "$L 'teppich' #M $C 'TeppichSteingruen'"  "$L 'gurte' #M $C 'GurteBasaltgrau'" "$L 'itafel' #M $C 'ItafelBasaltgrau'"  ] ]
+$S [ #229 "interieur" "FV7GE" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'MittelkonsoleSchwarz'"     "$L 'teppich' #M $C 'TeppichAnthrazit'"   "$L 'gurte' #M $C 'GurteCreamBeige'" "$L 'itafel' #M $C 'ItafelSchwarz'"  ] ]
+
+$S [ #230 "interieur" [ "$L 'lack' #M $Z" ] ]
+
+$S [ #231 "exterieur" "KEYWeisseBlinker" [ "$L 'options\KEYWeisseBlinker' +I"  ] ]
+$S [ #232 "*"  "S0437"  [ "$L 'options\S0437' +u " ] ]
+$S [ #233 "*"  "S0438"  [ "$L 'options\S0438' +u " ] ]
+
+; --------------------------------------------
+; Spiegelung nur noch für Driverdoor zulassen
+; --------------------------------------------
+$S [ #909 "*" [ "$D #910" ] ]
+$S [ #911 "*" [ "$I+ 'pov=driverdoor' $RS" ] ]
+
+$O [ "KEYFelge90" [2] "KEYFelge91" [2] "KEYFelge92" [2] "KEYFelge93" [2] "KEYFelge94" [2] "KEYFelge95" [2]
+     "KEYFelge126" [2] "KEYFelge149" [2] "KEYFelge152" [2] "KEYFelge165" [2]
+     "KEYWeisseBlinker" "S0437"  "S0438"  "KEYEdelholzKirscheHell"  "KEYEdelholzKirscheDunkel"   ]

@@ -1,0 +1,20 @@
+$T [ "00000000", "99999999" ]
+$P [ "X5\E5346is\" ]
+$D [ "paint=P0354" ]
+
+$C [
+     "exterieur" $F [ "P0354" "P0475" "P0335" "P0405" ] $V [ "frontseite" [ 45 ] "heckseite" [ 225 ]  ]
+     "interieur" $F [ "FF2SV" "FF2RS" ] $V [ "SportiveMTexturAlcantaraLederNappa" ]
+     "interieur" $F [ "FN5SW" "FN5IM" ] $V [ "SpiritLederNappa" ]
+   ]
+
+
+$S [ #101 "SpiritLederNappa"                   "FN5IM" [ "$L 'options\FN5IM' #I" ] ]
+$S [ #102 "SportiveMTexturAlcantaraLederNappa" "FF2RS" [ "$L 'options\FF2RS' #I" ] ]
+
+$S [ #110 "exterieur" [ "$L 'options\felgenbasis' +I" ] ]
+
+$S [ #312 "exterieur" "KEYIndividualSonnenschutzverglasung" [ "$L 'options\KEYIndividualSonnenschutzverglasung' +U"  ] ]
+$S [ #314 "exterieur" "KEYTrittbrett" [ "$L 'options\KEYTrittbrett' +U"  ] ]
+
+$O [ "KEYIndividualSonnenschutzverglasung" [1 ] "KEYTrittbrett" [1 ] "S0342" [1]  "S0433" [1]  "S0438" [1]   ]

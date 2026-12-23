@@ -1,0 +1,134 @@
+$T [ "20030301", "99999999" ]
+$P [ "3er\E46FaceliftCompact\" ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+
+$C [
+     "exterieur" $F [ "P0476" "P0475" "P0354" "P0442" "P0468" "P0470" "P0A07" "P0A08" "P0300" "P0438" "P0668" "P0317" "P0335" "P0894" "P0379" "P0405" "P0364" "P0430" "P0478" ] $V [ "frontseite" [ 45 ] "heckseite" [ 225 ]  ]
+     "interieur" $F [ "FH2AT" "FH2TT" ] $V [ "StoffFlachgewebe" ]
+     "interieur" $F [ "FH3AT" "FH3PI" "FH3TT" "FH3TO" ] $V [ "StoffLederMonza" ]
+     "interieur" $F [ "FH4AT" "FH4SE" "FH4PP" ] $V [ "StoffKunstlederCalifornia" ]
+     "interieur" $F [ "FN6SW" "FN6AU" "FN6TT" "FN6HC" "FN6TD" ] $V [ "LederMontana" ]
+     "interieur" $F [ "FG7AT" "FG7BL" "FG7OG" "FG7RE" ] $V [ "StoffLaserAlcantara" ]
+   ]
+
+$S [ #110 "exterieur" [ "$L 'options\felgenbasis' +I" ] ]
+$S [ #112 "*"  [ "$I+ 'SA=KEYMAerodynamikpaket'  $S50 'S0337'" ] ]
+$S [ #113 "*"  [ "$I+ 'SA=KEYMAerodynamikpaketII'  $S50 'S0337'" ] ]
+
+{?( vehicle=at3 )
+  $S [ #114 "*" [ "$L 'options\keytitanlineexterieur' +U", "$L 'overlays\ovl-niere-chrom' +U" ] ]
+  $S [ #115 "*" [ "$S25 'KEYTeileWagenfarbe'" "$S25 'KEYNebelscheinwerfer'" ] ]
+  $S [ #116 "*" [ "$S25 'KEYTitanLineExterieur'" ] ]
+  $S [ #117 "*" [ "$S25 'KEYFelge169'" ] ]
+
+ ?else
+  $S [ #114 "*" [ "$L 'options\keyexterieurleistenschwarz' +U", "$L 'overlays\ovl-niere-schwarz' +U", "$L 'overlays\ovl-1-rohr' +U" ] ]
+  $S [ #115 "*" [ "$S25 'KEYStahlfelge'" ] ]
+
+}
+
+$S [ #201 "*" [ "$C" ] ]
+
+$S [ #210 "StoffFlachgewebe" "FH2AT" [ "$L 'polster' #M $C" ] ]
+$S [ #211 "StoffFlachgewebe" "FH2TT" [ "$L 'polster' #M $C" ] ]
+
+$S [ #212 "StoffLederMonza" "FH3AT" [ "$L 'polster' #M $C" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" ] ]
+$S [ #213 "StoffLederMonza" "FH3PI" [ "$L 'polster' #M $C" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" ] ]
+$S [ #214 "StoffLederMonza" "FH3TT" [ "$L 'polster' #M $C" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" "$L 'mittelkonsole' #M $C 'PlastikGrau'" ] ]
+$S [ #215 "StoffLederMonza" "FH3TO" [ "$L 'polster' #M $C" "$L 'itafeloben' #M $C 'ItafelObenTopasblau'" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" ] ]
+
+$S [ #216 "StoffKunstlederCalifornia" "FH4AT" [ "$L 'polster' #M $C" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" ] ]
+$S [ #217 "StoffKunstlederCalifornia" "FH4SE" [ "$L 'polster' #M $C" "$L 'itafeloben' #M $C 'ItafelObenLavenda'" ] ]
+$S [ #218 "StoffKunstlederCalifornia" "FH4PP" [ "$L 'polster' #M $C" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" ] ]
+
+$S [ #219 "LederMontana" "FN6SW" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" "$L 'abc' #M $C 'ABCGrau'" "$L 'teppich' #M $C 'TeppichAnthrazit'" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" ] ]
+$S [ #220 "LederMontana" "FN6AU" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" "$L 'abc' #M $C 'ABCGrau'" "$L 'teppich' #M $C 'TeppichAnthrazit'" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" ] ]
+$S [ #221 "LederMontana" "FN6TT" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikGrau'" "$L 'abc' #M $C 'ABCGrau'" "$L 'teppich' #M $C 'TeppichGrau'" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" ] ]
+$S [ #222 "LederMontana" "FN6HC" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikBeige'" "$L 'abc' #M $C 'ABCBeige'" "$L 'teppich' #M $C 'TeppichBeige'" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" ] ]
+$S [ #223 "LederMontana" "FN6TD" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" "$L 'abc' #M $C 'ABCGrau'" "$L 'teppich' #M $C 'TeppichAnthrazit'" "$L 'itafeloben' #M $C 'ItafelObenRot'" ] ]
+
+
+$S [ #224 "exterieur" "S0337" [ "$L 'options\KEYSportpaket' #M $C" "$L 'options\KEYSportpaket-nopaint' +I" "$S-150 'KEYNebelscheinwerfer'" ] ]
+$S [ #226 "frontseite" "KEYNebelscheinwerfer" [ "$L 'options\KEYNebelscheinwerfer' +I"  ] ]
+$S [ #227 "exterieur" "KEYTitanLineExterieur" [ "$L 'options\KEYTitanLineExterieur' +I"  ] ]
+$S [ #229 "exterieur" "KEYExterieurLeistenSchwarz" [ "$L 'options\KEYExterieurLeistenSchwarz' +I"  ] ]
+$S [ #231 "exterieur" "KEYTeileWagenfarbe" [ "$L 'options\KEYTeileWagenfarbe' #M $C"  ] ]
+$S [ #233 "exterieur" "KEYWeisseBlinker" [ "$L 'options\KEYWeisseBlinker' +I"  ] ]
+$S [ #235 "*"  "S0438"  [ "$L 'options\S0438' +u " ] ]
+
+$O [ "KEYStahlfelge" [2]
+"KEYFelge88" [2] "KEYFelge53" [2] "KEYFelge45" [2] "KEYFelge42" [2] "KEYFelge44" [2] "KEYFelge73" [2] "KEYFelge97" [2] "KEYFelge135" [2] "KEYFelge136" [2] "KEYFelge98" [2]
+"KEYFelge169" [2] "KEYNebelscheinwerfer" "KEYTeileWagenfarbe" [1 ] "KEYWeisseBlinker" "KEYTitanLineExterieur" "KEYExterieurLeistenSchwarz" "S0337" [1 ] "KEYYoungline"  "KEYInterieurleistenWagenfarbe"  "S0438"
+"KEYMAerodynamikpaket"  "KEYMAerodynamikpaketII"   ]
+
+
+{
+; ---------------------------------------------------------
+;   alter Compact
+; ---------------------------------------------------------
+}
+
+$T [ "00000000", "20030228" ]
+$P [ "3er\E46Compact\" ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+
+$C [
+     "exterieur" $F [ "P0476" "P0475" "P0354" "P0442" "P0468" "P0470" "P0300" "P0438" "P0668" "P0317" "P0379" "P0405" "P0364" "P0430" "P0478" ] $V [ "frontseite" [ 45 ] "heckseite" [ 225 ]  ]
+     "interieur" $F [ "FH2AT" "FH2TT" ] $V [ "StoffFlachgewebe" ]
+     "interieur" $F [ "FH3AT" "FH3PI" "FH3TT" "FH3TO" ] $V [ "StoffLederMonza" ]
+     "interieur" $F [ "FH4AT" "FH4SE" "FH4PP" ] $V [ "StoffKunstlederCalifornia" ]
+     "interieur" $F [ "FN6SW" "FN6AU" "FN6TT" "FN6HC" "FN6TD" ] $V [ "LederMontana" ]
+     "interieur" $F [ "FG7AT" "FG7BL" "FG7OG" "FG7RE" ] $V [ "StoffLaserAlcantara" ]
+   ]
+
+$S [ #110 "exterieur" [ "$L 'options\felgenbasis' +I" ] ]
+$S [ #112 "*"  [ "$I+ 'SA=KEYMAerodynamikpaket'  $S50 'S0337'" ] ]
+$S [ #113 "*"  [ "$I+ 'SA=KEYMAerodynamikpaketII'  $S50 'S0337'" ] ]
+
+{?( vehicle=at3 )
+  $S [ #114 "*" [ "$L 'options\keytitanlineexterieur' +U", "$L 'overlays\ovl-niere-chrom' +U" ] ]
+  $S [ #115 "*" [ "$S25 'KEYTeileWagenfarbe'" "$S25 'KEYNebelscheinwerfer'" ] ]
+  $S [ #116 "*" [ "$S25 'KEYTitanLineExterieur'" ] ]
+  $S [ #117 "*" [ "$S25 'KEYFelge169'" ] ]
+
+ ?else
+  $S [ #114 "*" [ "$L 'options\keyexterieurleistenschwarz' +U", "$L 'overlays\overlay-niere-schwarz' +U", "$L 'overlays\ovl-1-rohr' +U" ] ]
+  $S [ #115 "*" [ "$S25 'KEYStahlfelge'" ] ]
+
+}
+
+$S [ #201 "*" [ "$C" ] ]
+
+$S [ #210 "StoffFlachgewebe" "FH2AT" [ "$L 'polster' #M $C" ] ]
+$S [ #211 "StoffFlachgewebe" "FH2TT" [ "$L 'polster' #M $C" ] ]
+
+$S [ #212 "StoffLederMonza" "FH3AT" [ "$L 'polster' #M $C" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" ] ]
+$S [ #213 "StoffLederMonza" "FH3PI" [ "$L 'polster' #M $C" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" ] ]
+$S [ #214 "StoffLederMonza" "FH3TT" [ "$L 'polster' #M $C" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" "$L 'mittelkonsole' #M $C 'PlastikGrau'" ] ]
+$S [ #215 "StoffLederMonza" "FH3TO" [ "$L 'polster' #M $C" "$L 'itafeloben' #M $C 'ItafelObenTopasblau'" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" ] ]
+
+$S [ #216 "StoffKunstlederCalifornia" "FH4AT" [ "$L 'polster' #M $C" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" ] ]
+$S [ #217 "StoffKunstlederCalifornia" "FH4SE" [ "$L 'polster' #M $C" "$L 'itafeloben' #M $C 'ItafelObenLavenda'" ] ]
+$S [ #218 "StoffKunstlederCalifornia" "FH4PP" [ "$L 'polster' #M $C" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" ] ]
+
+$S [ #219 "LederMontana" "FN6SW" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" "$L 'abc' #M $C 'ABCGrau'" "$L 'teppich' #M $C 'TeppichAnthrazit'" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" ] ]
+$S [ #220 "LederMontana" "FN6AU" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" "$L 'abc' #M $C 'ABCGrau'" "$L 'teppich' #M $C 'TeppichAnthrazit'" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" ] ]
+$S [ #221 "LederMontana" "FN6TT" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikGrau'" "$L 'abc' #M $C 'ABCGrau'" "$L 'teppich' #M $C 'TeppichGrau'" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" ] ]
+$S [ #222 "LederMontana" "FN6HC" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikBeige'" "$L 'abc' #M $C 'ABCBeige'" "$L 'teppich' #M $C 'TeppichBeige'" "$L 'itafeloben' #M $C 'ItafelObenSchwarz'" ] ]
+$S [ #223 "LederMontana" "FN6TD" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" "$L 'abc' #M $C 'ABCGrau'" "$L 'teppich' #M $C 'TeppichAnthrazit'" "$L 'itafeloben' #M $C 'ItafelObenRot'" ] ]
+
+
+$S [ #224 "exterieur" "S0337" [ "$L 'options\KEYSportpaket' #M $C" "$L 'options\KEYSportpaket-nopaint' +I" "$S-150 'KEYNebelscheinwerfer'" ] ]
+$S [ #226 "frontseite" "KEYNebelscheinwerfer" [ "$L 'options\KEYNebelscheinwerfer' +I"  ] ]
+$S [ #227 "exterieur" "KEYTitanLineExterieur" [ "$L 'options\KEYTitanLineExterieur' +I"  ] ]
+$S [ #229 "exterieur" "KEYExterieurLeistenSchwarz" [ "$L 'options\KEYExterieurLeistenSchwarz' +I"  ] ]
+$S [ #231 "exterieur" "KEYTeileWagenfarbe" [ "$L 'options\KEYTeileWagenfarbe' #M $C"  ] ]
+$S [ #233 "exterieur" "KEYWeisseBlinker" [ "$L 'options\KEYWeisseBlinker' +I"  ] ]
+$S [ #235 "*"  "S0438"  [ "$L 'options\S0438' +u " ] ]
+
+$O [ "KEYStahlfelge" [2]
+"KEYFelge88" [2] "KEYFelge53" [2] "KEYFelge45" [2] "KEYFelge42" [2] "KEYFelge44" [2] "KEYFelge73" [2] "KEYFelge97" [2] "KEYFelge136" [2] "KEYFelge98" [2]
+"KEYFelge169" [2] "KEYNebelscheinwerfer" "KEYTeileWagenfarbe" [1 ] "KEYWeisseBlinker" "KEYTitanLineExterieur" "KEYExterieurLeistenSchwarz" "S0337" [1 ] "KEYYoungline"  "KEYInterieurleistenWagenfarbe"  "S0438"
+"KEYMAerodynamikpaket"  "KEYMAerodynamikpaketII"   ]

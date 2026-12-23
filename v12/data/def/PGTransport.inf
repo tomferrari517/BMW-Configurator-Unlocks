@@ -1,0 +1,975 @@
+
+//====================================================================
+//
+// Produktgruppe Transport
+//
+//====================================================================
+
+//====================================================================
+// Makros
+//====================================================================
+
+$macro TRANSPORT_STATIC[ NAME, KEY, PARENT = "" ]
+
+  <:OPTION>
+    <group>TRANSPORT</group>
+    <parent>&PARENT</parent>
+    <visibility>detail</visibility>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+  </>
+
+$endmacro
+
+$macro GEPAECKRAUM_STATIC[ NAME, KEY ]
+
+  <class type="OPTION" name="RADIOGepaeckraumsysteme">
+    <parent>CATGepaeckraum</parent>
+    <group>TRANSPORT</group>
+    <btn>type=radio deselect=true</btn>
+    <visibility>detail</visibility>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+  </>
+
+$endmacro
+  
+
+
+$macro TRANSPORT_RADIO_STATIC[ NAME, KEY, RADIOGROUP = "" ]
+
+  <class type="OPTION" name="&RADIOGROUP">
+    <group>TRANSPORT</group>
+    <btn>type=radio deselect=true</btn>
+    <visibility>detail</visibility>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+  </>
+
+$endmacro
+
+$macro TRANSPORT_RADIO[ NAME, KEY, RADIOGROUP = "" ]
+
+  <class type="OPTION" name="&RADIOGROUP">
+    <group>TRANSPORT</group>
+    <btn>type=radio deselect=true</btn>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+  </>
+
+$endmacro
+
+$macro LEHNENTASCHEN_STATIC[ NAME, KEY ]
+
+  <class type="OPTION">
+    <group>TRANSPORT</group>
+    <parent>CATLehnentaschen</parent>
+    <btn>type=radio deselect=true</btn>
+    <visibility>detail</visibility>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+  </>
+
+$endmacro
+
+$macro SCHLUESSELETUI_STATIC[ NAME, KEY ]
+
+  <class type="OPTION">
+    <group>TRANSPORT</group>
+    <parent>CATSchluesseletuis</parent>
+    <btn>type=radio deselect=true</btn>
+    <visibility>detail</visibility>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+  </>
+
+$endmacro
+
+$macro ABLAGETASCHEN_STATIC[ NAME, KEY ]
+
+  <class type="OPTION">
+    <group>TRANSPORT</group>
+    <parent>CATAblagetaschen</parent>
+    <btn>type=radio deselect=true</btn>
+    <visibility>detail</visibility>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+  </>
+
+$endmacro
+
+$macro SKISNOWBOARDTASCHEN_STATIC[ NAME, KEY ]
+
+  <class type="OPTION">
+    <group>TRANSPORT</group>
+    <parent>CATSkiSnowboardtaschen</parent>
+    <btn>type=radio deselect=true</btn>
+    <visibility>detail</visibility>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+  </>
+
+$endmacro
+
+$macro SKISCHUHUNDHELMTASCHEN_STATIC[ NAME, KEY ]
+
+  <class type="OPTION">
+    <group>TRANSPORT</group>
+    <parent>CATSkischuhundHelmtaschen</parent>
+    <btn>type=radio deselect=true</btn>
+    <visibility>detail</visibility>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+  </>
+
+$endmacro
+
+
+
+
+
+
+
+//====================================================================
+// Kategorien
+//====================================================================
+
+  <:OPTION>
+    <group>TRANSPORT</group>
+    <category>CATDachsysteme</category>
+    <name>Roof carrier systems</name>
+    <file>CATDachsysteme</file>
+    <:KEYS>
+      <CATDachsysteme>
+    </>
+  </>
+
+  <:OPTION>
+    <group>TRANSPORT</group>
+    <category>CATGepaeckraum</category>
+    <name>Luggage compartment systems</name>
+    <file>CATGepaeckraum</file>
+    <:KEYS>
+      <CATGepaeckraum>
+    </>
+  </>
+  
+   
+
+
+//====================================================================
+// Optionen
+//====================================================================
+
+     <:OPTION name="RADIODachreling">
+       <btn>type=radio deselect=true</btn>
+       <group>TRANSPORT</group>
+       <name>Roof rails</name>
+       <file>KEYDachreling</file>
+       <:KEYS>
+         <KEYDachreling>
+       </>
+       <:SCRIPTS>
+         <:AFTERDESELECT>
+           <lineif ecode = "E61Facelift" category OFF "CATDachsysteme">
+           <lineif ecode = "E70" category OFF "CATDachsysteme">
+           <lineif ecode = "E83" category OFF "CATDachsysteme">
+           <lineif ecode = "E83Facelift" category OFF "CATDachsysteme">
+           <OFF "KEYZusatzscheinwerfer">
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+
+     <:OPTION name="RADIODachreling">
+       <btn>type=radio deselect=true</btn>
+       <group>TRANSPORT</group>
+       <name>Roof rails, Individual silver</name>
+       <file>KEYDachrelingSilber</file>
+       <:KEYS>
+         <KEYDachrelingSilber>
+       </>
+       <:SCRIPTS>
+         <:AFTERDESELECT>
+           <lineif ecode = "E71" category OFF "CATDachsysteme">
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+     
+     <:OPTION name="RADIODachreling">
+       <btn>type=radio deselect=true</btn>
+       <group>TRANSPORT</group>
+       <name>Roof rails, satin aluminium</name>
+       <file>KEYDachrelingAluminiumSatiniert</file>
+       <:KEYS>
+         <KEYDachrelingAluminiumSatiniert>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </> 
+     
+    <:OPTION name="RADIODachreling">
+      <group>TRANSPORT</group>
+      <btn>type=radio deselect=true</btn>
+      <name>BMW Individual roof rails, high-gloss Shadow Line</name>
+      <file>KEYIndividualDachrelingHochglanzShadowLine</file>
+      <:KEYS>
+        <KEYIndividualDachrelingHochglanzShadowLine>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+    </>     
+
+
+
+
+     %GEPAECKRAUM_STATIC [ "Antirutschmatte", KEYAntirutschmatte ]
+     %GEPAECKRAUM_STATIC [ "Bag holder", KEYGepaeckraumTaschenhalter]
+     %GEPAECKRAUM_STATIC [ "Schublade, ausziehbar", KEYGepaeckraumSchublade ]
+     %GEPAECKRAUM_STATIC [ "Faltbox", KEYGepaeckraumFaltbox ]
+     %GEPAECKRAUM_STATIC [ "Luggage compartment tie-down straps", KEYGepaeckraumVerzurrgurte ]
+     %GEPAECKRAUM_STATIC [ "Luggage compartment tensioning straps", KEYGepaeckraumSpanngurte ]
+     %GEPAECKRAUM_STATIC [ "Luggage compartment fixing straps", KEYGepaeckraumFixiergurte ]
+     %GEPAECKRAUM_STATIC [ "Luggage compartment partition grille", KEYGepaeckraumTrenngitter ]
+     %GEPAECKRAUM_STATIC [ "Luggage compartment partition net", KEYGepaeckraumTrennetz ]
+     %GEPAECKRAUM_STATIC [ "Luggage compartment partition net with cover blind", KEYGepaeckraumTrennetzRollo ]
+     %GEPAECKRAUM_STATIC [ "Luggage compartment tie-down rails", KEYGepaeckraumVerzurrschienen ]
+     %GEPAECKRAUM_STATIC [ "Luggage compartment tray", KEYGepaeckraumWanne ]
+     %GEPAECKRAUM_STATIC [ "Luggage compartment tray Urban Line", KEYGepaeckraumWanneUrbanLine ]
+     %GEPAECKRAUM_STATIC [ "Luggage compartment tray Sport Line", KEYGepaeckraumWanneSportLine ]
+     %GEPAECKRAUM_STATIC [ "Luggage compartment floor net",     KEYGepaeckraumBodennetz ]
+     %GEPAECKRAUM_STATIC [ "Luggage compartment side net", KEYGepaeckraumNetzSeitlich ]
+     %GEPAECKRAUM_STATIC [ "Luggage compartment moulded mat",     KEYGepaeckraumFormmatte ]
+     %GEPAECKRAUM_STATIC [ "Luggage compartment moulded mat Urban Line", KEYGepaeckraumFormmatteUrbanLine ] 
+     %GEPAECKRAUM_STATIC [ "Luggage compartment moulded mat Sport Line", KEYGepaeckraumFormmatteSportLine ]
+     %GEPAECKRAUM_STATIC [ "Luggage compartment reversible floor", KEYWendeboden ]
+     %GEPAECKRAUM_STATIC [ "Luggage compartment tray", KEYUniversalGepaeckraumWanne ]
+     %GEPAECKRAUM_STATIC [ "Load floor, pull-out", KEYLadebodenAusziehbar ]
+     %GEPAECKRAUM_STATIC [ "Cargo area protective blanket", KEYLaderaumSchutzdecke ]
+     %GEPAECKRAUM_STATIC [ "Multifix-System", KEYMultifixSystem ]
+     %GEPAECKRAUM_STATIC [ "Cargo area reversible mat", KEYGepaeckraumwendematte ]
+     %GEPAECKRAUM_STATIC [ "Luggage compartment net", KEYGepaeckraumNetzKante ]
+     %GEPAECKRAUM_STATIC [ "Loading edge protection mat", KEYLadekantenSchutzmatte ]
+     %GEPAECKRAUM_STATIC [ "Storage package for luggage compartment", KEYGepaeckraumAblagenpaket ]
+     %GEPAECKRAUM_STATIC [ "Storage net in luggage compartment", KEYAblagenetzGepaeckraum ]
+     %GEPAECKRAUM_STATIC [ "Loading edge protective film", KEYLadekantenSchutzfolie ]
+     %GEPAECKRAUM_STATIC [ "Adaptives Befestigungssystem", KEYAdaptivesBefestigungssystem ]
+     %GEPAECKRAUM_STATIC [ "Loading edge protector", KEYLadekantenschutz ]
+     %GEPAECKRAUM_STATIC [ "Multifunctional luggage compartment moulded mat with folding box", KEYMultifunktionaleGepaeckraumformmattemitFaltbox ]
+     %GEPAECKRAUM_STATIC [ "Klappbox", KEYKlappbox ]
+     %GEPAECKRAUM_STATIC [ "Bicycle holder for the interior", KEYFahrradhalterungInnenraum ]
+
+
+     %TRANSPORT_STATIC [ "Storage net in footwell",    KEYAblagenetzFussraum ]
+     %TRANSPORT_STATIC [ "Storage net in footwell, with warning vest", KEYAblagenetzFussraummitWarnweste ]
+     %TRANSPORT_STATIC [ "Cool bag",               KEYKuehltasche ]
+     %TRANSPORT_STATIC [ "Net for seat backrest", KEYNetzSitzrueckenlehne ]
+     %TRANSPORT_STATIC [ "Staufach-Modul", KEYStaufachModul ]
+     %TRANSPORT_STATIC [ "Inner bag for hard-shell suitcase", KEYInnentasche ]
+     %TRANSPORT_STATIC [ "Fondschutzdecke", KEYFondschutzdecke ]
+     %TRANSPORT_STATIC [ "Kofferset", KEYKoffersetE93 ]
+     %TRANSPORT_STATIC [ "Fondtasche", KEYFondtasche ]
+     %TRANSPORT_STATIC [ "Storage compartment, instrument panel", KEYAblagefachInstrumententafel ]
+     %TRANSPORT_STATIC [ "Clean bag", KEYCleanbag ]
+     %TRANSPORT_STATIC [ "BMW umbrella with LED light", KEYBMWSchirmLEDLeuchte ]     
+     
+
+     %TRANSPORT_STATIC [ "Drink holder module", KEYGetraenkehalterModul ]
+     %TRANSPORT_STATIC [ "Coat hanger",             KEYKleiderbuegel ]
+     %TRANSPORT_STATIC [ "Lehnentasche", KEYLehnentasche ]
+     %TRANSPORT_STATIC [ "Umbrella holder", KEYSchirmkoecher ]
+     %TRANSPORT_STATIC [ "Fondschutzdecke", KEYFondschutzdecke ]
+     %TRANSPORT_STATIC [ "Hundesicherheitsgeschirr", KEYHundesicherheitsgeschirr ]
+     %TRANSPORT_STATIC [ "Shoe Case", KEYShoeCase ]
+
+     %TRANSPORT_STATIC [ "Universal lift and adapter for roof boxes", "KEYUniversallift", "CATDachsysteme" ]
+     %TRANSPORT_STATIC [ "Ski mats for roof boxes 320/460", "KEYSkiauflagenfuerDachboxen", "CATDachsysteme" ]
+
+     %TRANSPORT_STATIC [ "Erste Hilfe Set", KEYErsteHilfeSet ]
+     %TRANSPORT_STATIC [ "Key case", KEYSchluesseletui ]
+     %TRANSPORT_STATIC [ "Warning vest", KEYWarnweste ]
+     %TRANSPORT_STATIC [ "Abschleppstange", KEYAbschleppstange ]
+     %TRANSPORT_STATIC [ "Abschleppseil", KEYAbschleppseil ]
+     %TRANSPORT_STATIC [ "Driver Utility Set", KEYDriverUtilitySet ]
+     %TRANSPORT_STATIC [ "Driver Utility Set Pro", KEYDriverUtilitySetPro ]
+     %TRANSPORT_STATIC [ "Mobility Set", KEYMobilitySet ]
+     %TRANSPORT_STATIC [ "Ski and snowboard bag, high version", KEYSkiSnowboardtascheHigh ]
+     %TRANSPORT_STATIC [ "Ski and snowboard bag", KEYSkiSnowboardtasche ]
+     %TRANSPORT_STATIC [ "Battery charger", KEYBatterieladegeraet ]
+     %TRANSPORT_STATIC [ "Wagenheber-Set", KEYWagenheberSet ]
+     %TRANSPORT_STATIC [ "Interior bag set", KEYTaschensetInterieur ]
+     %TRANSPORT_STATIC [ "Rear storage bag", KEYAblagetascheFond ]
+     %TRANSPORT_STATIC [ "Trailer mirrors", KEYAnhaengeraussenspiegel ]
+     %TRANSPORT_STATIC [ "Brillenetui", KEYBrillenetui ]
+     
+     %TRANSPORT_STATIC [ "Jump leads in original BMW bag", KEYStarthilfekabel ]
+
+
+  <:OPTION>
+    <group>TRANSPORT</group>
+    <category>CATSkischuhundHelmtaschen</category>
+    <name>Ski boot and helmet bags</name>
+    <file>CATSkischuhundHelmtaschen</file>
+    <:KEYS>
+      <CATSkischuhundHelmtaschen>
+    </>
+  </> 
+
+  %SKISCHUHUNDHELMTASCHEN_STATIC [ "Ski boot and helmet bag Urban Line", KEYSkischuhundHelmtascheUrbanLine ]
+  %SKISCHUHUNDHELMTASCHEN_STATIC [ "Ski boot and helmet bag Sport Line", KEYSkischuhundHelmtascheSportLine ]
+
+
+  <:OPTION>
+    <group>TRANSPORT</group>
+    <category>CATSkiSnowboardtaschen</category>
+    <name>Ski and snowboard bags</name>
+    <file>CATSkiSnowboardtaschen</file>
+    <:KEYS>
+      <CATSkiSnowboardtaschen>
+    </>
+  </> 
+
+  %SKISNOWBOARDTASCHEN_STATIC [ "Ski and snowboard bag Urban Line", KEYSkiSnowboardtascheUrbanLine ]
+  %SKISNOWBOARDTASCHEN_STATIC [ "Ski and snowboard bag Sport Line", KEYSkiSnowboardtascheSportLine ]
+
+
+  <:OPTION>
+    <group>TRANSPORT</group>
+    <category>CATAblagetaschen</category>
+    <name>Storage pockets</name>
+    <file>CATAblagetaschen</file>
+    <:KEYS>
+      <CATAblagetaschen>
+    </>
+  </> 
+
+  %ABLAGETASCHEN_STATIC [ "Ablagetasche Fond Urban Line", KEYAblagetascheFondUrbanLine ]
+  %ABLAGETASCHEN_STATIC [ "Ablagetasche Fond Sport Line", KEYAblagetascheFondSportLine ]
+
+  <:OPTION>
+    <group>TRANSPORT</group>
+    <category>CATLehnentaschen</category>
+    <name>Seat-back pockets</name>
+    <file>CATLehnentaschen</file>
+    <:KEYS>
+      <CATLehnentaschen>
+    </>
+  </> 
+  
+  %LEHNENTASCHEN_STATIC [ "Lehnentasche Sport Line", KEYLehnentascheLineSport ]
+  %LEHNENTASCHEN_STATIC [ "Lehnentasche Urban Line", KEYLehnentascheLineUrban ] 
+  
+    <:OPTION>
+      <group>TRANSPORT</group>
+      <category>CATSchluesseletuis</category>
+      <name>Key cases</name>
+      <file>CATSchluesseletuis</file>
+      <:KEYS>
+        <CATSchluesseletuis>
+      </>
+    </> 
+    
+  %SCHLUESSELETUI_STATIC [ "Key case, black", KEYSchluesseletuiSchwarz ]   
+  %SCHLUESSELETUI_STATIC [ "Key case, black/light grey", KEYSchluesseletuiSchwarzHellgrau ]  
+  %SCHLUESSELETUI_STATIC [ "Key case, black/blue", KEYSchluesseletuiSchwarzBlau ]  
+  %SCHLUESSELETUI_STATIC [ "Key case Sport Line", KEYSchluesseletuiLineSport ]
+  %SCHLUESSELETUI_STATIC [ "Key case Urban Line", KEYSchluesseletuiLineUrban ] 
+  
+  
+
+
+     <:OPTION>
+       <group>TRANSPORT</group>
+       <name>Hard-shell suitcase</name>
+       <file>KEYHartschalenkofferE85</file>
+       <:KEYS>
+         <KEYHartschalenkofferE85>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+       <:SCRIPTS>
+          <:ON>
+            <ON "KEYHeckklappentraeger">
+            <ON "KEYGepaeckkorb">
+          </>
+          <:AFTERDESELECT>
+            <ON "KEYGepaeckkorb">
+          </>
+       </>
+     </>
+
+
+     <:OPTION name="RADIOHecktraeger">
+       <group>TRANSPORT</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Tailgate rail</name>
+       <file>KEYHeckklappentraeger</file>
+       <:KEYS>
+         <KEYHeckklappentraeger>
+       </>
+      <:SCRIPTS>
+         <:DESELECT>
+           <OFF "KEYHartschalenkofferE85">
+           <OFF "KEYSkitraeger">
+           <OFF "KEYGepaeckkorb">
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+
+
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <btn>type=radio deselect=true</btn>
+       <name>Base carrier</name>
+       <file>KEYGrundtraeger</file>
+       <:KEYS>
+         <KEYGrundtraeger>
+       </>
+       <:SCRIPTS>
+          <:SELECT>
+           <lineif ecode = "E61Facelift" ON "KEYDachreling">
+           <lineif ecode = "E70" ON "KEYDachreling">
+           <lineif ecode = "E71" ON "KEYDachreling">
+           <lineif ecode = "E83" ON "KEYDachreling">
+           <lineif ecode = "E83Facelift" ON "KEYDachreling"> 
+           <lineif ecode = "F25" ON "KEYDachrelingAluminiumSatiniert">
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <btn>type=radio deselect=true</btn>
+       <name>Universal holder</name>
+       <file>KEYUniversalhalterung</file>
+       <:KEYS>
+         <KEYUniversalhalterung>
+       </>
+       <:SCRIPTS>
+          <:SELECT>
+           <lineif ecode = "E61Facelift" ON "KEYDachreling">
+           <lineif ecode = "E70" ON "KEYDachreling">
+           <lineif ecode = "E71" ON "KEYDachreling">
+           <lineif ecode = "E83" ON "KEYDachreling">
+           <lineif ecode = "E83Facelift" ON "KEYDachreling">
+           <lineif ecode = "F25" ON "KEYDachrelingAluminiumSatiniert">
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <btn>type=radio deselect=true</btn>
+       <name>Racing bike carrier, lockable</name>
+       <file>KEYRennradhalterung</file>
+       <:KEYS>
+         <KEYRennradhalterung>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+       <:SCRIPTS>
+          <:SELECT>
+           <lineif ecode = "E61Facelift" ON "KEYDachreling">
+           <lineif ecode = "E70" ON "KEYDachreling">
+           <lineif ecode = "E71" ON "KEYDachreling">
+           <lineif ecode = "E83" ON "KEYDachreling">
+           <lineif ecode = "E83Facelift" ON "KEYDachreling">
+           <lineif ecode = "F25" ON "KEYDachrelingAluminiumSatiniert">
+         </>
+       </>
+     </>
+
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <btn>type=radio deselect=true</btn>
+       <name>Touring bike carrier, lockable</name>
+       <file>KEYTourenradhalterung</file>
+       <:KEYS>
+         <KEYTourenradhalterung>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+       <:SCRIPTS>
+          <:SELECT>
+           <lineif ecode = "E61Facelift" ON "KEYDachreling">
+           <lineif ecode = "E70" ON "KEYDachreling">
+           <lineif ecode = "E71" ON "KEYDachreling">
+           <lineif ecode = "E83" ON "KEYDachreling">
+           <lineif ecode = "E83Facelift" ON "KEYDachreling">
+           <lineif ecode = "F25" ON "KEYDachrelingAluminiumSatiniert">
+         </>
+       </>
+     </>
+
+     <:OPTION>
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <name>Touring bike carrier, lockable</name>
+       <file>KEYTourenradhalterung</file>
+       <:KEYS>
+         <KEYTourenradhalterungDetailOnly>
+       </>
+      <visibility>detail</visibility>
+     </>
+
+     <:OPTION>
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <name>Racing bike carrier, lockable</name>
+       <file>KEYRennradhalterung</file>
+       <:KEYS>
+         <KEYRennradhalterungDetailOnly>
+       </>
+      <visibility>detail</visibility>
+     </>
+
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <btn>type=radio deselect=true</btn>
+       <name>Surfboard holder</name>
+       <file>KEYSurfboardhalterung</file>
+       <:KEYS>
+         <KEYSurfboardhalterung>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+       <:SCRIPTS>
+          <:SELECT>
+           <lineif ecode = "E61Facelift" ON "KEYDachreling">
+           <lineif ecode = "E70" ON "KEYDachreling">
+           <lineif ecode = "E71" ON "KEYDachreling">
+           <lineif ecode = "E83" ON "KEYDachreling">
+           <lineif ecode = "E83Facelift" ON "KEYDachreling">
+           <lineif ecode = "F25" ON "KEYDachrelingAluminiumSatiniert">
+         </>
+       </>
+     </>
+     
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <btn>type=radio deselect=true</btn>
+       <name>Carrier tube extension for ski and snowboard holder</name>
+       <file>KEYTragrohrerhoehung</file>
+       <:KEYS>
+         <KEYTragrohrerhoehung>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+       <:SCRIPTS>
+          <:SELECT>
+           <lineif ecode = "E61Facelift" ON "KEYDachreling">
+           <lineif ecode = "E70" ON "KEYDachreling">
+           <lineif ecode = "E71" ON "KEYDachreling">
+           <lineif ecode = "E83" ON "KEYDachreling">
+           <lineif ecode = "E83Facelift" ON "KEYDachreling">
+           <lineif ecode = "F25" ON "KEYDachrelingAluminiumSatiniert">
+         </>
+       </>
+     </>     
+
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <btn>type=radio deselect=true</btn>
+       <name>Snowboard holder, lockable</name>
+       <file>KEYSnowboardhalterung</file>
+       <:KEYS>
+         <KEYSnowboardhalterung>
+       </>
+       <:SCRIPTS>
+          <:SELECT>
+           <lineif ecode = "E61Facelift" ON "KEYDachreling">
+           <lineif ecode = "E70" ON "KEYDachreling">
+           <lineif ecode = "E71" ON "KEYDachreling">
+           <lineif ecode = "E83" ON "KEYDachreling">
+           <lineif ecode = "E83Facelift" ON "KEYDachreling">
+           <lineif ecode = "F25" ON "KEYDachrelingAluminiumSatiniert">
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <btn>type=radio deselect=true</btn>
+       <name>Ski and snowboard holder, lockable</name>
+       <iconfile>KEYSnowboardhalterung</iconfile>
+       <file>KEYSkiSnowboardhalterung</file>
+       <:KEYS>
+         <KEYSkiSnowboardhalterung>
+       </>
+       <:SCRIPTS>
+          <:SELECT>
+           <lineif ecode = "E61Facelift" ON "KEYDachreling">
+           <lineif ecode = "E70" ON "KEYDachreling">
+           <lineif ecode = "E71" ON "KEYDachreling">
+           <lineif ecode = "E83" ON "KEYDachreling">
+           <lineif ecode = "E83Facelift" ON "KEYDachreling">
+           <lineif ecode = "F25" ON "KEYDachrelingAluminiumSatiniert">
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+     
+     
+
+     <:OPTION>
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <name>Ski and snowboard holder, lockable</name>
+       <file>KEYSnowboardhalterung</file>
+       <:KEYS>
+         <KEYSnowboardhalterungDetailOnly>
+       </>
+       <visibility>detail</visibility>
+     </>
+
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <btn>type=radio deselect=true</btn>
+       <name>Ski holders, lockable</name>
+       <file>KEYSkitraeger</file>
+       <:KEYS>
+         <KEYSkitraeger>
+       </>
+       <:SCRIPTS>
+          <:SELECT>
+           <lineif ecode = "E61Facelift" ON "KEYDachreling">
+           <lineif ecode = "E70" ON "KEYDachreling">
+           <lineif ecode = "E71" ON "KEYDachreling">
+           <lineif ecode = "E83" ON "KEYDachreling">
+           <lineif ecode = "E83Facelift" ON "KEYDachreling">
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <btn>type=radio deselect=true</btn>
+       <name>BMW roof box, lockable</name>
+       <file>KEYDachbox</file>
+       <:KEYS>
+         <KEYDachbox>
+       </>
+       <:SCRIPTS>
+          <:SELECT>
+           <lineif ecode = "E61Facelift" ON "KEYDachreling">
+           <lineif ecode = "E70" ON "KEYDachreling">
+           <lineif ecode = "E71" ON "KEYDachreling">
+           <lineif ecode = "E83" ON "KEYDachreling">
+           <lineif ecode = "E83Facelift" ON "KEYDachreling">
+           <lineif ecode = "F25" ON "KEYDachrelingAluminiumSatiniert">
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <btn>type=radio deselect=true</btn>
+       <name>BMW roof box 460, lockable</name>
+       <file>KEYDachbox640</file>
+       <:KEYS>
+         <KEYDachbox640>
+       </>
+       <:SCRIPTS>
+          <:SELECT>
+           <lineif ecode = "E61Facelift" ON "KEYDachreling">
+           <lineif ecode = "E70" ON "KEYDachreling">
+           <lineif ecode = "E71" ON "KEYDachreling">
+           <lineif ecode = "E83" ON "KEYDachreling">
+           <lineif ecode = "E83Facelift" ON "KEYDachreling">
+           <lineif ecode = "F25" ON "KEYDachrelingAluminiumSatiniert">
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <btn>type=radio deselect=true</btn>
+       <name>BMW roof box 460, black, lockable</name>
+       <file>KEYDachbox640Schwarz</file>
+       <:KEYS>
+         <KEYDachbox640Schwarz>
+       </>
+       <:SCRIPTS>
+          <:SELECT>
+           <lineif ecode = "E61Facelift" ON "KEYDachreling">
+           <lineif ecode = "E70" ON "KEYDachreling">
+           <lineif ecode = "E71" ON "KEYDachreling">
+           <lineif ecode = "E83" ON "KEYDachreling">
+           <lineif ecode = "E83Facelift" ON "KEYDachreling">
+           <lineif ecode = "F25" ON "KEYDachrelingAluminiumSatiniert">           
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+
+
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <btn>type=radio deselect=true</btn>
+       <name>BMW roof box 320, lockable</name>
+       <file>KEYDachbox320</file>
+       <:KEYS>
+         <KEYDachbox320>
+       </>
+       <:SCRIPTS>
+          <:SELECT>
+           <lineif ecode = "E61Facelift" ON "KEYDachreling">
+           <lineif ecode = "E70" ON "KEYDachreling">
+           <lineif ecode = "E71" ON "KEYDachreling">
+           <lineif ecode = "E83" ON "KEYDachreling">
+           <lineif ecode = "E83Facelift" ON "KEYDachreling">
+           <lineif ecode = "F25" ON "KEYDachrelingAluminiumSatiniert">           
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+     
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <btn>type=radio deselect=true</btn>
+       <name>BMW roof box 320, black, lockable</name>
+       <file>KEYDachbox320Schwarz</file>
+       <:KEYS>
+         <KEYDachbox320Schwarz>
+       </>
+       <:SCRIPTS>
+          <:SELECT>
+           <lineif ecode = "E61Facelift" ON "KEYDachreling">
+           <lineif ecode = "E70" ON "KEYDachreling">
+           <lineif ecode = "E71" ON "KEYDachreling">
+           <lineif ecode = "E83" ON "KEYDachreling">
+           <lineif ecode = "E83Facelift" ON "KEYDachreling">
+           <lineif ecode = "F25" ON "KEYDachrelingAluminiumSatiniert">           
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>     
+     
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <btn>type=radio deselect=true</btn>
+       <name>BMW roof box in body colour</name>
+       <file>KEYDachboxLackiert</file>
+       <:KEYS>
+         <KEYDachboxLackiert>
+       </>
+       <:SCRIPTS>
+          <:SELECT>
+           <lineif ecode = "E61Facelift" ON "KEYDachreling">
+           <lineif ecode = "E70" ON "KEYDachreling">
+           <lineif ecode = "E71" ON "KEYDachreling">
+           <lineif ecode = "E83" ON "KEYDachreling">
+           <lineif ecode = "E83Facelift" ON "KEYDachreling">
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <btn>type=radio deselect=true</btn>
+       <name>BMW ski and roof box in body colour</name>
+       <file>KEYDachboxLackiertLang</file>
+       <:KEYS>
+         <KEYDachboxLackiertLang>
+       </>
+       <:SCRIPTS>
+         <:SELECT>
+           <lineif ecode = "E61Facelift" ON "KEYDachreling">
+           <lineif ecode = "E70" ON "KEYDachreling">
+           <lineif ecode = "E71" ON "KEYDachreling">
+           <lineif ecode = "E83" ON "KEYDachreling">
+           <lineif ecode = "E83Facelift" ON "KEYDachreling">
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <btn>type=radio deselect=true</btn>
+       <name>Luggage basket</name>
+       <file>KEYGepaeckkorb</file>
+       <:KEYS>
+         <KEYGepaeckkorb>
+       </>
+       <:SCRIPTS>
+          <:SELECT>
+           <lineif ecode = "E70" ON "KEYDachreling">
+           <lineif ecode = "E71" ON "KEYDachreling">
+           <lineif ecode = "E83" ON "KEYDachreling">
+           <lineif ecode = "E83Facelift" ON "KEYDachreling">
+           <lineif ecode = "E61Facelift" ON "KEYDachreling">
+           <lineif ecode = "F25" ON "KEYDachrelingAluminiumSatiniert">           
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+
+     <:OPTION name="RADIOTraegersysteme">
+       <group>TRANSPORT</group>
+       <parent>CATDachsysteme</parent>
+       <name>Luggage basket</name>
+       <file>KEYGepaeckkorb</file>
+       <:KEYS>
+         <KEYGepaeckkorbDetailOnly>
+       </>
+       <visibility>detail</visibility>
+     </>
+
+     <:OPTION>
+       <parent>CATDachsysteme</parent>
+       <group>TRANSPORT</group>
+       <name>Bicycle lift</name>
+       <file>KEYFahrradlift</file>
+       <:KEYS>
+         <KEYFahrradlift>
+       </>
+      <visibility>detail</visibility>
+     </>
+
+      <:OPTION name="RADIOHecktraeger">
+       <group>TRANSPORT</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Bicycle carrier for tow bar, lockable</name>
+       <file>KEYHecktraegerFuerFahrraeder</file>
+       <:KEYS>
+         <KEYHecktraegerFuerFahrraeder>
+       </>
+       <:SCRIPTS>
+         <:DESELECT>
+           OFF  "KEYErweiterungDrittesFahrrad"
+         </>
+          <:ZACHARIAS_WILL_DAS_NICHT___SELECT>
+	   ON  "KEYAnhaengerkupplung"
+	   ON  "KEYAnhaengerkupplungSchwenkbar"
+         </>
+       </>
+      <visibility>detail</visibility>
+     </>
+
+      <:OPTION name="RADIOHecktraeger">
+       <group>TRANSPORT</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Rear carrier, lockable</name>               // ohne AHK
+       <file>KEYHecktraegerFuerFahrraederHoch</file>
+       <:KEYS>
+         <KEYHecktraegerFuerFahrraederHoch>
+       </>
+       <:SCRIPTS>
+         <:SELECT>
+           OFF  "KEYAnhaengerkupplung"
+	   OFF  "KEYAnhaengerkupplungSchwenkbar"
+	 </>  
+         <:DESELECT>
+           OFF  "KEYErweiterungDrittesFahrrad"
+         </>
+       </>       
+         <visibility>detail</visibility>
+     </>
+     
+     <:OPTION>
+       <group>TRANSPORT</group>
+       <name>Extension for third bicycle</name>
+       <file>KEYErweiterungDrittesFahrrad</file>
+       <:KEYS>
+         <KEYErweiterungDrittesFahrrad>
+       </>
+       <:SCRIPTS>
+         <:SELECT>
+           lineif ecode="E84"  on  "KEYHecktraegerFuerFahrraeder"
+           lineif ecode="F07"  on  "KEYHecktraegerFuerFahrraeder"
+           lineif ecode="F10"  needs_or  [ "KEYHecktraegerFuerFahrraeder", "KEYHecktraegerFuerFahrraederHoch" ] ?ON "%AUTOINSERT"
+           lineif ecode="F11"  needs_or  [ "KEYHecktraegerFuerFahrraeder", "KEYHecktraegerFuerFahrraederHoch" ] ?ON "%AUTOINSERT"
+           lineif ecode="F25"  needs_or  [ "KEYHecktraegerFuerFahrraeder", "KEYHecktraegerFuerFahrraederHoch" ] ?ON "%AUTOINSERT"
+           lineif ecode="E92LCI"  needs_or  [ "KEYHecktraegerFuerFahrraeder", "KEYHecktraegerFuerFahrraederHoch" ] ?ON "%AUTOINSERT"
+           lineif ecode="E93LCI"  needs_or  [ "KEYHecktraegerFuerFahrraeder", "KEYHecktraegerFuerFahrraederHoch" ] ?ON "%AUTOINSERT"
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+     
+     <:OPTION>
+       <group>TRANSPORT</group>
+       <name>Ski bag</name>
+       <file>KEYSkisack</file>
+       <:KEYS>
+         <KEYSkisack>
+       </>
+      <visibility>detail</visibility>
+     </>
+    
+      <:OPTION name="RADIOHecktraeger">
+       <group>TRANSPORT</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Rear carrier, lockable</name>
+       <file>KEYHecktraeger</file>
+       <:KEYS>
+         <KEYHecktraeger>
+        </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+     
+     
+       <:OPTION name="RADIOHecktraeger">
+       <group>TRANSPORT</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Ski and snowboard holder for rear carrier</name>
+       <file>KEYSkiSnowboardhalterungfuerHecktraeger</file>
+       <:KEYS>
+         <KEYSkiSnowboardhalterungfuerHecktraeger>       
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>      
+     
+
+
+
+
+
+

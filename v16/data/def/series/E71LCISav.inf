@@ -1,0 +1,157 @@
+
+      <class type="X6 (2012-2014)">
+
+        <driverdoorpath>E71LCIDriverdoor</driverdoorpath>
+        <dashboardpath>E71LCIDashboard</dashboardpath>
+	<ecode>E71LCI</ecode>
+        <lcode>E71LCI</lcode>	
+	<body>SAV</body>
+        <date>from="20120401"</date>
+        <scripting>false</scripting>
+        <imagewidth>2000</imagewidth>
+        <imageheight>1200</imageheight>
+        <highres>true</highres>
+        <smallicons>1</smallicons>
+        <pitch>min=-75 max=65</pitch>
+        <optiondefinition>1</optiondefinition>
+        <ident>E71LCISAV</ident>
+	<wcwname>X6 bis 07/14</wcwname>
+		
+        <:AUTOSCRIPT>
+
+          ON     "P0B38"            
+          <var    VARSerienlenkrad = "KEYSerienlenkrad">
+          <ON     VARSerienlenkrad>
+          <SA100  "KEYXenonscheinwerfer">
+          <SA100  "KEYSportlenkrad">
+          <SA100  "KEYHifiLautsprechersystem">
+          <DELETE "P0B05">
+          <DELETE "KEYLeichtMetallRaederAnthrazit">
+          <DELETE "KEYE71FLUNOSport">
+          <:AFTERCLICK>
+?COSY	    $include 'rules\StandardIndividual.inf'
+	    show "KEYLeichtMetallRaederSchwarz"
+	    case deselected [ "KEYFelge214" ] hide off "KEYLeichtMetallRaederSchwarz"    
+          </>
+        </>
+
+// ======================================================================================================
+// ECE Section
+// ======================================================================================================
+
+        <:MOTORS>
+
+
+$ifdef DEFINE_ECEVersion
+
+          <class type="xDrive35i">
+          <id>35i</id>                  
+	  <date>from="20120401" to="99991231"</date>
+          <proddate>from="20120401" to="99991231"</proddate>          
+            <:AUTOSCRIPT>
+              <SA100 "KEYInterieurleistenSatinsilberMatt">
+              <DELETE "KEYE71FGPSWSport">              
+            </>
+            <*class type="DEF" ref="E71LCISav">
+            <:KEYS>
+              <FG21>
+              <FG22>
+              <FG23>
+            </>
+          </>
+          
+          <class type="xDrive50i">
+          <id>50i</id>                 
+	  <date>from="20120401" to="99991231"</date>
+          <proddate>from="20120401" to="99991231"</proddate>          
+	    <:AUTOSCRIPT>
+              <SA100 "KEYGeschwindigkeitsregelungMitBremsfunktion">
+              <SA100 "KEYKlimaautomatik">
+              <SA100 "KEYInterieurleistenEscheMaser">
+              <DELETE "KEYE71FGPSWSport">               
+	    </>
+	    <*class type="DEF" ref="E71LCISav">
+	    <:KEYS>
+              <FG81>
+              <FG82>
+              <FG83>
+	    </>
+          </>
+         
+          
+          <class type="xDrive30d">
+          <id>30d</id>                 
+	  <date>from="20120401" to="99991231"</date>
+          <proddate>from="20120401" to="99991231"</proddate>           
+ 	    <:AUTOSCRIPT>
+              <SA100 "KEYInterieurleistenSatinsilberMatt">
+              <DELETE "KEYE71FGPSWSport">               
+ 	     </>
+ 	     <*class type="DEF" ref="E71LCISav">
+ 	     <:KEYS>
+              <FH61>
+              <FH62>
+ 	    </>
+           </>
+          
+          <class type="xDrive40d">
+          <id>40d</id>                 
+          <date>from="20120401" to="99991231"</date>
+          <proddate>from="20120401" to="99991231"</proddate>
+	    <:AUTOSCRIPT>
+              <SA100 "KEYInterieurleistenSatinsilberMatt">
+              <DELETE "KEYE71FGPSWSport">               
+	    </>
+	    <*class type="DEF" ref="E71LCISav">
+	    <:KEYS>
+              <FH01>
+              <FH02>
+	    </>
+          </>
+          
+          
+          
+          <class type="X6 M50d">
+          <id>xm50d</id>                 
+          <date>from="20120401" to="99991231"</date>
+          <proddate>from="20120401" to="99991231"</proddate>
+	    <:AUTOSCRIPT>                
+             <var    VARSerienlenkrad = "KEYMLederlenkradMitSchaltwippenUndMultifunktion">
+             <ON     VARSerienlenkrad>
+             <SA100  "KEYMLederlenkradMitSchaltwippenUndMultifunktion">
+             <SA100  "KEYE71FGPSWSport">
+             <SA100  "KEYInterieurleistenAluShadowGebuerstet">
+             <SA100  "KEYAdaptiveDrive">
+             <SA100  "KEYGeschwindigkeitsregelungMitBremsfunktion">
+             <SA100  "KEYMLederlenkradMitSchaltwippenUndMultifunktion">
+             <SA100  "KEYKlimaautomatik">
+             <SA100  "KEYIndividualHochglanzShadowline">
+             <SA100  "KEYFelge435">
+             <SA100  "KEYIndividualDachhimmelAnthrazit">
+             <SA100  "KEYXenonscheinwerfer">
+             <SA100  "KEYAktiveSitzverstellung">
+             <SA100  "KEYHifiLautsprechersystem">
+             <KILL   "KEYE71FLUNOSport", "KEYE71FLUSW", "KEYE71FLUD3", "KEYE71FLUB4", "KEYE71FLUBY", "KEYE71FLUCX", "KEYE71FGHSWSport">
+             <DELETE "KEYSpurverlassenswarnung">
+             <KILL   "KEYSportlenkrad", "KEYIndividualLederlenkrad">
+             <DELETE "P0A82", "P0A92", "P0B38", "P0B09", "P0668", "P0B05", "P0B06", "P0A68">
+             <KILL   "KEYFelge424", "KEYFelge232", "KEYFelge258", "KEYFelge214", "KEYFelge259", "KEYFelge214Black", "KEYFelge337", "KEYFelge424", "KEYFelge265", "KEYFelge297">
+             <DELETE "KEYLeichtMetallRaederSchwarz">
+             <DELETE "KEYInterieurleistenSatinsilberMatt", "KEYIndividualInterieurleistenLederbezogen">
+             <DELETE "KEYSpurverlassenswarnung">
+             <KILL   "KEYE71FZACM", "KEYE71FZBCM", "KEYE71FZAP3", "KEYE71FZBP3", "KEYE71FZAP1", "KEYE71FZBC8", "KEYE71FZAC8", "KEYE71FZAP5">
+             <DELETE "KEYLeichtMetallRaederAnthrazit">
+	    </>
+	    <*class type="DEF" ref="E71LCISav">
+	    <:KEYS>
+	      <FH81>
+              <FH82>
+	    </>
+          </>             
+
+$endif
+
+        </>
+
+      </>
+

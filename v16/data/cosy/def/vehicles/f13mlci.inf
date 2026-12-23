@@ -1,0 +1,155 @@
+$T [ "19000101", "99999999" ]
+$P [ "6er\F12LCI\" ]
+$D [ "paint=P0P53" "fabric=FLKSW" "mapframetopath=0" ]
+$V [ "2.1" ]
+
+$C [
+     "exterieur"  $F [ "P0475" "P0A17" "P0A29" "P0A52" "P0300" "P0B51" "P0B50" "P0B41" "P0A89" "P0B65" "P0X02" "P0X03" "P0X04" "P0X10" "P0U21" "P0P13" "P0W07" "P0W91" "P0P53" "P0X11" "P0X16" "P0P63" "P0U91" "P0U83" "P0490" ] $V [ "040" [ 45 ] "090" [ 90 ] "220" [ 225 ] "closeupfelgen" [ 100 ] "nightview" [ 50 ] ]
+     "interieur"  $F [ "FLKA9" "FLKSW" "FLKDA" "FX3A9" "FX3SW" "FX3DA" "FX3D8" "FZBC8" "FZBOW" "FZBP6" "FZBWT" "FZBP5" ] $V [ "driverdoor" [90] "dashboard" [180] "interiorstart" [356] "polster" [357] "closeuppolster" [358] "closeupleisten" [359] "panocube_front" [341] "panocube_left" [342] "panocube_right" [343] "panocube_rear" [344] "panocube_top" [345] "panocube_bottom" [346] ]
+     "centerpano" $F [ "FLKA9" "FLKSW" "FLKDA" "FX3A9" "FX3SW" "FX3DA" "FX3D8" "FZBC8" "FZBOW" "FZBP6" "FZBWT" "FZBP5" ] $V [ "*6er\f12lcicenterpano"  ]
+     "walkaround" $F [ "P0475" "P0A17" "P0A29" "P0A52" "P0300" "P0B51" "P0B50" "P0B41" "P0A89" "P0B65" "P0X02" "P0X03" "P0X04" "P0X10" "P0U21" "P0P13" "P0W07" "P0W91" "P0P53" "P0X11" "P0X16" "P0P63" "P0U91" "P0U83" "P0490" ] $V [ "000" [ 0 ] "010" [ 10 ] "020" [ 20 ] "030" [ 30 ] "040" [ 40 ] "050" [ 50 ] "060" [ 60 ] "070" [ 70 ] "080" [ 80 ] "090" [ 90 ] "100" [ 100 ] "110" [ 110 ] "120" [ 120 ] "130" [ 130 ] "140" [ 140 ] "150" [ 150 ] "160" [ 160 ] "170" [ 170 ] "180" [ 180 ] "190" [ 190 ] "200" [ 200 ] "210" [ 210 ] "220" [ 220 ] "230" [ 230 ] "240" [ 240 ] "250" [ 250 ] "260" [ 260 ] "270" [ 270 ] "280" [ 280 ] "290" [ 290 ] "300" [ 300 ] "310" [ 310 ] "320" [ 320 ] "330" [ 330 ] "340" [ 340 ]  "350" [ 350 ]  ]
+   ]
+
+
+
+$S [ #001 "walkaround" [ "$V 'COSYUSEZMAP=1'" "$V 'COSYSHADOW=fahrzeugschatten'" ] ]
+$S [ #002 "exterieur"  [ "$V 'COSYUSEZMAP=1'"  ] ]
+
+$S [ "polster"        [ "$V 'COSYLAYERLOGIK=driverdoor,interieur'" ] ]
+$S [ "closeuppolster" [ "$V 'COSYLAYERLOGIK=driverdoor,interieur'" ] ]
+$S [ "closeupleisten" [ "$V 'COSYLAYERLOGIK=centerpano,*6er\f12lcicenterpano'" ] ]
+$S [ "interiorstart"  [ "$V 'COSYLAYERLOGIK=centerpano,*6er\f12lcicenterpano'" ] ]
+$S [ "panocube_front"  [ "$V 'COSYLAYERLOGIK=centerpano,*6er\f12lcicenterpano'" ] ]
+$S [ "panocube_left"   [ "$V 'COSYLAYERLOGIK=centerpano,*6er\f12lcicenterpano'" ] ]
+$S [ "panocube_right"  [ "$V 'COSYLAYERLOGIK=centerpano,*6er\f12lcicenterpano'" ] ]
+$S [ "panocube_rear"   [ "$V 'COSYLAYERLOGIK=centerpano,*6er\f12lcicenterpano'" ] ]
+$S [ "panocube_top"    [ "$V 'COSYLAYERLOGIK=centerpano,*6er\f12lcicenterpano'" ] ]
+$S [ "panocube_bottom" [ "$V 'COSYLAYERLOGIK=centerpano,*6er\f12lcicenterpano'" ] ]
+
+
+$S [ "*" [ "$S25 'KEYECEVersion'" ] ]
+$S [ "exterieur"  "define=canadaversion" [ "$S 'KEYUSVersion'" ] ]
+$S [ "walkaround" "define=canadaversion" [ "$S 'KEYUSVersion'" ] ]
+
+$S [ "*" "!sa=KEYMDoppelkupplungsgetriebe" [ "$S25 'KEYMDoppelkupplungsgetriebe'" ] ]
+$S [ "*" "KEYSchaltgetriebeUSA" [ "$S100 'GASchaltgetriebe'" ] ]
+
+
+;M6
+{?( define=NullOptionenModell )
+  $S [ "*" [ "$V 'VARMODEL=_F13M'" "$V 'TACHO=MDTacho_M6'" "$V 'AUSPUFF=GAAbgasanlage-Doppelt'" "$V 'MOTOR=benzin'" "$V 'ABGASANLAGE=rund'" ] ]
+  $S [ "*" [ "$V 'BREMSE=_basis'"  ] ]
+
+ ?( vehicle=6j9 )
+  $S [ "*" [ "$V 'VARMODEL=_F13M'" "$V 'TACHO=MDTacho_M6'" "$V 'AUSPUFF=GAAbgasanlage-Doppelt'" "$V 'MOTOR=benzin'" "$V 'ABGASANLAGE=rund'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge344'" "$V 'BREMSE=_basis'"  ] ]
+  $S [ "*" [ "$I- 'sa=KEYInterieurleistenCarbonFibre' $S25 'KEYInterieurleistenCarbonFibre'" ] ]
+  $S [ "*" [ "$S 'KEYMLederlenkrad'" "$S 'KEYAutoStartStop'" "$S-150 'KEYMSportfahrwerk'"  ] ]
+
+ ?( vehicle=166K )
+  $S [ "*" [ "$V 'VARMODEL=_F13M'" "$V 'TACHO=MDTacho_M6'" "$V 'AUSPUFF=GAAbgasanlage-Doppelt'" "$V 'MOTOR=benzin'" "$V 'ABGASANLAGE=rund'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge344'" "$V 'BREMSE=_basis'"  ] ]
+  $S [ "*" [ "$I- 'sa=KEYInterieurleistenCarbonFibre' $S25 'KEYInterieurleistenCarbonFibre'" ] ]
+  $S [ "*" [ "$S 'KEYMLederlenkrad'" "$S 'KEYAutoStartStop'" "$S-150 'KEYMSportfahrwerk'"  ] ]
+  $S [ "*" [ "$S 'KEYUSVersion'" ] ]
+}
+
+$S [ "*" [ "$V 'ECODE=F13M'" ] ]
+$include "f12m_f13mlci_base.inf"
+
+$O [ 
+
+     "KEYUSVersion"  [256]
+     "KEYECEVersion" [256]
+     
+     "KEYFelge344" [3]
+     "KEYFelge343" [3]
+     "KEYFelge343Black" [3]
+     "KEYFelge601" [3]
+     
+     "KEYFelge408" [3]
+     "KEYFelge409" [3]      
+     
+     "KEYFelge*"   [3]
+     
+
+     "KEYCompetitionpaketM3"
+     "KEYLEDScheinwerferAdaptiv"
+
+
+     "KEYAdaptivesKurvenlicht"
+     "KEYSonnenschutzverglasung"
+     "KEYIndividualSonnenschutzverglasung"
+     "KEYKomfortzugang"
+     "KEYModellschriftzugEntfall"
+     "KEYMCarbonKeramikbremse"
+     "KEYGraukeilfrontscheibe"
+     "KEYIndividualExterieurLineAluminiumSatiniert"
+     "KEYIndividualHochglanzShadowline"
+
+     "KEYInterieurleistenCarbonFibre" [512]
+     "KEYInterieurleistenPappelMaserGrau" [512]
+     "KEYInterieurleistenAmerikanischeEiche" [512]
+     "KEYEdelholzausfuehrungFinelineBraun" [512]
+     "KEYIndividualInterieurleistenPlataneRotbraunDunkel" [512]
+     "KEYIndividualInterieurleistenEscheMaserWeiss" [512]
+     "KEYIndividualInterieurleistenPianolackSchwarz" [512]
+     
+     "GASchaltgetriebe" [768]
+     "KEYMDoppelkupplungsgetriebe" [768]
+     "KEYSchaltgetriebeUSA"
+     
+
+     "KEYSportsitz" [1024]
+     "KEYMultifunktionssitz" [1024]
+    
+     "KEYRueckfahrkamera"
+     "KEYSpurwechselwarnung"
+     "KEYSurroundView"
+     "KEYSpeedLimitInfo"
+     "KEYSonnenrolloHeckscheibe"
+     "KEYKlimaautomatik"
+     "KEYKlimaautomatik4Zonen"
+     "KEYFernlichtassistent"
+     "KEYNightVisionMitPersonenerkennung"
+     "KEYAktiveSitzbelueftung"
+     "KEYAktivsitz"
+     "KEYLenkradheizung"
+     "KEYIntegrierteUniversalfernbedienung"
+     "KEYRaucherpaket"
+     "KEYSkisack"
+
+     "KEYBordmonitor"
+     "KEYNavigationssystemProfessional"
+     "KEYTVFunktion"
+     "KEYTVFunktionAnalog"
+     "KEYBMWApps"
+     "KEYInternet6AR"
+     "KEYDrivingAssistant"
+     "KEYIntelligenterNotruf"
+     "KEYConciergeServices"
+     "KEYConnectedDriveServices"
+     "KEYHeadupDisplay"
+
+     "KEYHifiLautsprechersystem"
+     "KEYHifisystemProfessional"
+     "KEYBangOlufsenSurroundSoundSystem"
+     "KEYHarmanKardonSurroundSoundSystem"
+
+     "KEYIndividualDachhimmelAlcantaraAnthrazit"
+     "KEYIndividualDachhimmelAlcantara"
+     
+     "KEYFahrerassistent"
+     
+     "KEYMSportfahrwerk"
+
+     "KEYAussenspiegelkappenChrom"
+
+     "KEYMPerformanceNiere"
+     "KEYMPerformanceHeckspoilerCarbon"
+
+     "CTRLNoShadow"
+     "CTRLNoTrims"
+     "CTRLNoLicensePlate"
+        
+]

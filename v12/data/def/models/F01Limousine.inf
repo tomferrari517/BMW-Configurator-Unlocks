@@ -1,0 +1,90 @@
+
+    <class type="F01Limousine">
+
+      <name>Limousine</name>
+
+      <:VIEWS>
+        <:frontseite>
+          <angle>45</angle>
+          <pov>FRONTSIDE</pov>
+          <bodyframe>bw=2560 bh=1536 x=322 y=534 w=1850 h=716</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>8400</w>
+            <h>5000</h>
+            <x>600</x>
+            <y>2700</y>
+            <sharp>50</sharp>
+          </>
+        </>
+        <:seite>
+          <angle>45</angle>
+          <pov>SIDE</pov>
+          <bodyframe>bw=2560 bh=1536 x=164 y=530 w=2288 h=686</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>9500</w>
+            <h>5000</h>
+            <x>300</x>
+            <y>2600</y>            
+            <sharp>50</sharp>
+          </>
+        </>
+        <:heckseite>
+          <angle>225</angle>
+          <pov>REARSIDE</pov>
+          <bodyframe>bw=2560 bh=1536 x=294 y=522 w=1866 h=712</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>8400</w>
+            <h>5000</h>
+            <x>500</x>
+            <y>2700</y>
+            <sharp>50</sharp>
+          </>
+        </>
+$ifdef COSY        
+        <:driverdoor>
+          <angle>90</angle>
+          <pov>DRIVERDOOR</pov>
+          <bodyframe>x=0 y=0 w=1000 h=600</bodyframe>
+          <path>DriverDoorFacelift</path>
+        </>
+$endif        
+        <:interior>
+          <angle>0</angle>
+          <pov>DASHBOARD</pov>
+          <bodyframe>x=0 y=0 w=1000 h=600</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>9400</w>
+            <h>5000</h>
+            <x>300</x>
+            <y>3600</y>
+            <sharp>50</sharp>
+          </>
+        </>	
+
+
+        <:centerpano>
+          <angle>0</angle>
+          <pov>CENTERPANO</pov>
+          <bodyframe>x=0 y=0 w=0 h=0</bodyframe>
+        </>
+        <:walkaround>
+          <angle>0</angle>
+          <pov>WALKAROUND</pov>
+          <bodyframe>x=0 y=0 w=1280 h=768</bodyframe>
+        </>
+
+      </>
+
+$include "F0xComponents.inf"
+
+    </>
+
+

@@ -1,0 +1,249 @@
+
+    <:E63CoupeFacelift>
+
+      <name>6er Coupé</name>
+
+      <:VIEWS>
+        <:frontseite>
+          <angle>45</angle>
+          <pov>FRONTSIDE</pov>
+          <bodyframe>bw=2000 bh=1200 x=110 y=266 w=1776 h=728</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>8000</w>
+            <h>8000</h>
+            <x>1000</x>
+            <y>900</y>
+          </>
+        </>
+$ifndef DEFINE_USVersion
+        <:seite>
+          <angle>90</angle>
+          <pov>SIDE</pov>
+          <bodyframe>bw=2000 bh=1200 x=56 y=280 w=1888 h=630</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>8000</w>
+            <h>8000</h>
+            <x>1000</x>
+            <y>500</y>
+          </>
+        </>
+$endif
+        <:heckseite>
+          <angle>225</angle>
+          <pov>REARSIDE</pov>
+          <bodyframe>bw=2000 bh=1200 x=120 y=214 w=1740 h=804</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>8000</w>
+            <h>8000</h>
+            <x>1000</x>
+            <y>1200</y>
+          </>
+        </>
+        <:driverdoor>
+          <angle>90</angle>
+          <pov>DRIVERDOOR</pov>
+          <bodyframe>bw=2000 bh=1200 x=0 y=0 w=2000 h=1200</bodyframe>
+        </>
+        <:interior>
+          <angle>0</angle>
+          <pov>DASHBOARD</pov>
+          <bodyframe>x=0 y=0 w=1000 h=600</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>10000</w>
+            <h>5000</h>
+            <x>0</x>
+            <y>3600</y>
+          </>
+        </>
+$ifndef DEFINE_USVersion
+        <:centerpano>
+          <angle>0</angle>
+          <pov>CENTERPANO</pov>
+          <bodyframe>bw=4320 bh=2160 x=0 y=0 w=4320 h=2160</bodyframe>
+        </>
+$endif
+        <:walkaround>
+          <angle>0</angle>
+          <pov>WALKAROUND</pov>
+          <bodyframe>bw=2560 bh=1536 x=0 y=0 w=2560 h=1536</bodyframe>
+        </>
+      </>
+
+      <:COMPONENTS>
+
+	P0440
+	P0475
+	P0A14
+	P0354
+	P0A13
+	P0A35
+	P0A39
+	P0A52
+	P0A76
+	P0300
+	P0668
+        P0405
+        P0416
+
+?COSY           KEYFelge117
+?COSY           KEYFelge248
+?COSY           KEYFelge266
+?COSY           KEYFelge121
+?COSY           KEYFelge218
+?COSY           KEYFelge249
+
+        <CATInterieurfarben>
+
+        <KEYE63LCIFFCAT>
+        <KEYE63LCIFLCGE>
+        <KEYE63LCIFLCGESportsitz>
+        <KEYE63LCIFLCCH>
+        <KEYE63LCIFLCCHSportsitz>
+        <KEYE63LCIFLCSW>
+        <KEYE63LCIFLCSWSportsitz>
+        <KEYE63LCIFLEGE>
+        <KEYE63LCIFLEGESportsitz>
+        <KEYE63LCIFLESW>
+        <KEYE63LCIFLESWSportsitz>
+        <KEYE63LCIFLECH>
+        <KEYE63LCIFLECHSportsitz>
+        <KEYE63LCIFLED5>
+        <KEYE63LCIFLED5Sportsitz>
+
+        KEYPanoramaglasdach
+        KEYAlarmanlage
+        KEYIndividualHochglanzShadowline
+        KEYAblagenpaket
+        KEYInterieurleistenRutheniumPerlglanz
+        KEYKlimaautomatik
+        KEYNavigationssystemBusiness
+        KEYSerienlenkrad
+        KEYParkDistanceControl
+        KEYGruenkeilfrontscheibe
+?ACC    KEYSchmutzfaenger
+
+        <:CATInterieurleisten>
+          <iconfile>KEYInterieurleistenAluminiumLaengsschliff</iconfile>
+        </>
+      
+        <:KEYInterieurleistenRutheniumGrauMetallic>
+          <btn>type=radio deselect=false</btn>
+        </>
+        <:KEYInterieurleistenAhornMaserHell>
+          <btn>type=radio deselect=false</btn>
+        </>
+        <:KEYInterieurleistenBirkeMaserDunkel>
+          <btn>type=radio deselect=false</btn>
+        </>
+        <:KEYInterieurleistenAluminiumLaengsschliff>
+          <btn>type=radio deselect=false</btn>
+        </>
+
+?COSY   GASchaltgetriebe
+?COSY   KEYSportAutomatikgetriebe
+
+$ifdef ACC
+
+        <:CATSchaltknauf>
+          <iconfile>GASchaltknauf</iconfile>
+        </>
+        GASchaltknauf
+        KEYMLederschaltknauf
+
+        <:CATWaehlhebel>
+          <iconfile>GAWaehlhebel</iconfile>
+        </>
+        GAWaehlhebel
+
+$endif
+
+        <:CATLenkraeder>
+          <iconfile>KEYSportlenkrad</iconfile>
+          <name>Lenkräder</name>
+        </>
+
+        KEYSportlenkrad
+        KEYMLederlenkrad
+
+;        KEYRadioProfessional
+        KEYNavigationssystemProfessional
+        KEYTVFunktion
+        KEYInternet        
+        KEYIndividualHighEndAudioSystem
+
+        KEYAktiveGeschwindigkeitsregelung
+        KEYHeadUpDisplay
+        KEYNightVision
+        KEYSpurverlassenswarnung
+        KEYUniversalfernbedienung
+
+        KEYIndividualDachhimmelAnthrazit
+     
+        KEYAblagenetzBeifahrerseite
+?ACC    KEYGetraenkehalter
+        KEYSitzheizung
+        KEYVeloursfussmatten
+        KEYIntegrierteUniversalfernbedienung
+        KEYLenkradheizung
+        KEYAussenspiegelpaket
+        KEYBelederteITafel
+     
+        <:KEYSportsitz>
+          <visibility>0</visibility>
+        </>
+
+        KEYCarCoverIndoor
+        KEYCarCoverOutdoor
+        
+?ACC    <:KEYFreisprecheinrichtungBluetooth>
+?ACC      <visibility>detail</visibility>
+?ACC    </>
+        KEYiPodSchnittstelle
+
+        CATGepaeckraum
+        KEYGepaeckraumSpanngurte
+        KEYMultifixSystem
+        KEYGepaeckraumFormmatte
+        KEYGepaeckraumBodennetz
+        KEYGepaeckraumFaltbox
+        KEYAntirutschmatte
+        KEYLadekantenSchutzmatte
+        KEYSchirmkoecher
+        KEYHandlampe
+?ACC    <KEYHundesicherheitsgeschirr>
+
+	KEYFondschutzdecke
+        KEYLehnentasche
+        KEYKuehltasche
+        KEYKleiderbuegel
+
+        CATKindersitze
+        KEYBabyseat
+        KEYJuniorseat
+        KEYJuniorseatII
+        KEYJuniorseatIII
+        KEYJuniorseatRucksack
+
+        KEYLeseleuchteDetailOnly
+        KEYFreisprecheinrichtungBluetooth
+        KEYFrontkamera
+        KEYRueckfahrkamera
+        KEYSkisack
+
+        KEYCDWechsler
+
+        KEYEdelstahlpedale
+        KEYAlupedale
+
+      </>
+
+    </>
+

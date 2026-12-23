@@ -1,0 +1,1689 @@
+//====================================================================
+// Makros
+//====================================================================
+
+$macro EXTERIEUR_STATIC[ NAME, KEY ]
+
+  <:OPTION>
+    <group>EXTERIEUR</group>
+    <visibility>detail</visibility>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+  </>
+
+$endmacro
+
+      <:OPTION>
+        <group>EXTERIEUR</group>
+        <name>Exterior items in body colour</name>
+        <file>KEYTeileWagenfarbe</file>
+        <:KEYS>
+          <KEYTeileWagenfarbe>
+          <S0321>
+        </>
+        <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+	<prio>990</prio>
+      </>
+
+     %EXTERIEUR_STATIC [ "Hardtop transport trolley", KEYHardtopTransportwagen ]
+     %EXTERIEUR_STATIC [ "Car cover", KEYCarCover ]          
+     %EXTERIEUR_STATIC [ "Car Cover Indoor", KEYCarCoverIndoor ]
+     %EXTERIEUR_STATIC [ "Car Cover Outdoor", KEYCarCoverOutdoor ]
+     %EXTERIEUR_STATIC [ "Car cover for windscreen and front side windows", KEYCarCoverOutdoorFrontscheibe ]
+     %EXTERIEUR_STATIC [ "Suspension cross-brace", KEYDomstrebe ]
+     %EXTERIEUR_STATIC [ "Snow chains", KEYSchneeketten ]
+     %EXTERIEUR_STATIC [ "Wheel bolt locks", KEYRadschraubensicherung ]
+     %EXTERIEUR_STATIC [ "Hub covers", KEYNabenabdeckung ]
+     %EXTERIEUR_STATIC [ "Paint protection film, edge protection", KEYLackschutzfolieKantenschutz ]
+
+
+     <class type="OPTION" NAME="WeisseBlinker">
+       <group>EXTERIEUR</group>
+       <name>White indicator lights</name>
+       <file>KEYWeisseBlinker</file>
+       <:KEYS>
+         <KEYWeisseBlinker>
+         <S0785>
+       </class>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </class>
+     
+     <:OPTION name="RADIOParkDistanceControl">
+       <group>EXTERIEUR</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Park Distance Control</name>
+       <file>KEYParkDistanceControl</file>
+      <:KEYS>
+         <KEYParkDistanceControl>
+       </>
+       <:VIEWS>
+         <frontseite>2</frontseite>
+         <heckseite>1</heckseite>
+       </>
+     </>  
+     
+ <:OPTION name="RADIOParkDistanceControl">
+   <group>EXTERIEUR</group>
+   <btn>type=radio deselect=true</btn>
+   <name>Park Distance Control at rear</name>
+   <:KEYS>
+     <KEYParkDistanceControlHinten>
+   </>
+   <:VIEWS>
+     <heck>2</heck>
+     <walkaround>1</walkaround>
+   </>
+ </>     
+
+     <class type="OPTION" name="AERODYNAMIK">
+       <group>EXTERIEUR</group>
+       <name>Aerodynamics package</name>
+       <file>KEYAerodynamikpaket</file>
+       <btn>type=radio deselect=true</btn>
+       <:KEYS>
+         <KEYAerodynamikpaket>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "E83Facelift" do NOT [ "KEYTrittbrett" ] ?MSG "%NICHTINVERBINDUNGMIT">
+         </>
+         <:SELECT>
+           <ON   "KEYNebelscheinwerfer">
+           <lineif ecode = "E53" do OFF "KEYTrittbrett">
+           <lineif ecode = "E83" do OFF "KEYTrittbrett">
+           <lineif ecode = "E81" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E82" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E87" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E88" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E82LCI" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E88LCI" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E81" do OFF "KEYPerformanceDiffusorCarbon">
+           <lineif ecode = "E82" do OFF "KEYPerformanceDiffusorCarbon">
+           <lineif ecode = "E87" do OFF "KEYPerformanceDiffusorCarbon">
+           <lineif ecode = "E88" do OFF "KEYPerformanceDiffusorCarbon">
+           <lineif ecode = "E82LCI" do OFF "KEYPerformanceDiffusorCarbon">
+           <lineif ecode = "E88LCI" do OFF "KEYPerformanceDiffusorCarbon">           
+           <lineif ecode = "E83Facelift" do OFF "KEYTrittbrett">
+           <lineif ecode = "E83" do ON "KEYAuspuffrohrblendeChrom">
+         </>
+         <:OFF>
+           <lineif ecode = "E83" do OFF "KEYAuspuffrohrblendeChrom">
+           <OFF "KEYCarbonDiffusorHeck"> ;E85 Facelift + E86
+         </>
+       </>
+     </>
+
+     <class type="OPTION" name="AERODYNAMIK">
+       <group>EXTERIEUR</group>
+       <name>Aerodynamics package II</name>
+       <file>KEYAerodynamikpaketII</file>
+       <btn>type=radio deselect=true</btn>
+       <:KEYS>
+         <KEYAerodynamikpaketII>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+       <:SCRIPTS>
+         <:ON>
+           <ON  "KEYNebelscheinwerfer">
+           <lineif ecode = "E83" do ON "l">
+         </>
+         <:OFF>
+           <lineif ecode = "E83" do OFF "KEYAuspuffrohrblendeChrom">
+         </>
+       </>
+     </>
+
+     <class type="OPTION" name="AERODYNAMIK">
+       <group>EXTERIEUR</group>
+       <name>M aerodynamics package</name>
+       <file>KEYMAerodynamikpaket</file>
+       <btn>type=radio deselect=true</btn>
+       <:KEYS>
+         <KEYMAerodynamikpaket>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <ON  "KEYNebelscheinwerfer">
+           <OFF "KEYTrittbrett">
+           <OFF "KEYXLine">
+           <OFF "KEYXLinePro">
+           <OFF "KEYSchmutzfaenger">
+           <lineif ecode = "E81" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E82" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E87" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E88" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E82LCI" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E88LCI" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E81" do OFF "KEYPerformanceDiffusorCarbon">
+           <lineif ecode = "E82" do OFF "KEYPerformanceDiffusorCarbon">
+           <lineif ecode = "E87" do OFF "KEYPerformanceDiffusorCarbon">
+           <lineif ecode = "E88" do OFF "KEYPerformanceDiffusorCarbon">
+           <lineif ecode = "E82LCI" do OFF "KEYPerformanceDiffusorCarbon">
+           <lineif ecode = "E88LCI" do OFF "KEYPerformanceDiffusorCarbon"> 
+         </>
+         <:OFF>
+          <OFF "KEYAufsatzteileMAerodynamikpaket">
+          <OFF "KEYDiffusor">
+          <OFF "KEYCarbonDiffusorHeck">
+          <OFF "KEYMCarbonDiffusorHeck">          
+          <OFF "KEYMPerformanceSeitenschwellerBadge">
+          <OFF "KEYMPerformanceFrontundHeckstreifen">
+          <OFF "KEYMPerformanceDiffusorLackiert">
+          <OFF "KEYMPerformanceHeckflap">
+          <OFF "KEYMPerformanceFrontsplitterCarbon">
+          <OFF "KEYMPerformanceSeitenschweller">
+          <OFF "KEYMPerformanceFrontaufsatz">
+          <OFF "KEYMPerformanceFrontsplitterLackiert">
+          <lineif ecode = "E81" OFF "KEYAufsatzteileFront">
+          <lineif ecode = "E87" OFF "KEYAufsatzteileFront">
+          <lineif ecode = "E60" OFF "KEYAufsatzteileFront">
+          <lineif ecode = "E61" OFF "KEYAufsatzteileFront">
+          <lineif ecode = "F32" OFF "KEYMPerformanceEndrohrblendeChrom">  
+          <lineif ecode = "F32" OFF "KEYMPerformanceSeitenstreifen3farbig">            
+          <lineif ecode = "F33" OFF "KEYMPerformanceEndrohrblendeChrom">  
+          <lineif ecode = "F26" OFF "KEYMPerformanceAuspuff">
+          <lineif ecode = "F16" OFF "KEYMPerformanceHeckspoilerCarbon">
+          <lineif ecode = "F22" OFF "KEYMPerformanceHeckspoilerCarbon"> 
+          <lineif ecode = "F22" OFF "KEYMPerformanceDiffusorCarbon">  
+          <lineif ecode = "F22" OFF "KEYMPerformanceEndrohrblendeChrom">    
+          <lineif ecode = "F23" OFF "KEYMPerformanceDiffusorCarbon">  
+          <lineif ecode = "F23" OFF "KEYMPerformanceEndrohrblendeChrom">             
+          <lineif ecode = "F10" OFF "KEYMPerformanceEndrohrblende", "KEYMPerformanceAuspuff2Flutig">   
+          <lineif ecode = "F10LCI" OFF "KEYMPerformanceEndrohrblende", "KEYMPerformanceAuspuff2Flutig">    
+          <lineif ecode = "F11" OFF "KEYMPerformanceEndrohrblende", "KEYMPerformanceAuspuff2Flutig">   
+          <lineif ecode = "F11LCI" OFF "KEYMPerformanceEndrohrblende", "KEYMPerformanceAuspuff2Flutig">  
+          <lineif ecode = "F06" OFF "KEYMPerformanceEndrohrblende", "KEYMPerformanceAuspuff2Flutig">    
+          <lineif ecode = "F12" OFF "KEYMPerformanceEndrohrblende", "KEYMPerformanceAuspuff2Flutig">   
+          <lineif ecode = "F13" OFF "KEYMPerformanceEndrohrblende", "KEYMPerformanceAuspuff2Flutig">    
+          <lineif ecode = "F30" OFF "KEYMPerformanceHeckspoiler*">    
+          <lineif ecode = "F31" OFF "KEYMPerformanceHeckspoiler*">                                
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+     
+
+    <:OPTION>
+      <group>EXTERIEUR</group>
+      <category>CATAerodynamikkomponenten</category>
+      <name>Aerodynamic components</name>
+      <file>CATAerodynamikkomponenten</file>
+      <:KEYS>
+        <CATAerodynamikkomponenten>
+      </>
+    </>
+
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Front apron parts</name>
+       <file>KEYAufsatzteileMAerodynamikpaket</file>
+       <:KEYS>
+         <KEYAufsatzteileMAerodynamikpaket>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <NEEDS [ "KEYMAerodynamikpaket", "KEYHeckspoiler" ] ?ON "%AUTOINSERT">
+         </>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+         <seite>1</seite>
+       </>
+     </>
+
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Carbon diffuser for M rear apron</name>
+       <file>KEYDiffusor</file>
+       <:KEYS>
+         <KEYDiffusor>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+         </>
+       </>
+       <:VIEWS>
+	 <heckseite>2</heckseite>
+       </>
+     </>
+
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Carbon diffuser for M rear apron</name>
+;       <visibility>detail</visibility>
+       <file>KEYCarbonDiffusorHeck</file>
+       <:KEYS>
+         <KEYCarbonDiffusorHeck>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <NEEDS [ "KEYAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode="E60" ON "KEYMAerodynamikpaket">
+         </>
+       </>
+       <:VIEWS>
+	 <heckseite>2</heckseite>
+	 <seite>1</seite>
+       </>
+     </>
+
+     <:OPTION name="AERODYNAMIK">
+       <group>EXTERIEUR</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Aerodynamic components</name>
+       <file>KEYAerodynamikKomponenten</file>
+       <:KEYS>
+         <KEYAerodynamikKomponenten>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+
+     <:OPTION name="RADIOHeckspoiler">
+       <group>EXTERIEUR</group>
+       <name>M rear spoiler</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYMHeckspoiler</file>
+       <:KEYS>
+         <KEYMHeckspoiler>
+       </>
+       <:VIEWS>
+	 <heckseite>2</heckseite>
+	 <heck>1</heck>
+         <seite>1</seite>
+       </>
+     </>
+
+     <:OPTION name="RADIOHeckspoiler">
+       <group>EXTERIEUR</group>
+       <name>Rear spoiler</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYHeckspoiler</file>
+       <:KEYS>
+         <KEYHeckspoiler>
+       </>
+       <:SCRIPTS>
+         <:AFTERDESELECT>
+           <lineif ecode = "E90" OFF "KEYAufsatzteileMAerodynamikpaket">
+         </>
+       </>
+       <:VIEWS>
+	 <heckseite>2</heckseite>
+         <seite>1</seite>
+         <heck>1</heck>
+       </>
+     </>
+     
+          <:OPTION name="RADIOHeckspoiler">
+            <group>EXTERIEUR</group>
+            <name>Rear spoiler, carbon</name>
+            <btn>type=radio deselect=true</btn>
+            <file>KEYHeckspoilerCarbon</file>
+            <:KEYS>
+              <KEYHeckspoilerCarbon>
+            </>
+            <:VIEWS>
+     	     <heckseite>2</heckseite>
+     	     <heck>1</heck>
+             <seite>1</seite>
+             <frontseite>1</frontseite>
+            </>
+     </>
+
+
+     <:OPTION name="RADIOAuspuffblenden">
+       <group>EXTERIEUR</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Chrome tailpipe trims</name>
+       <file>KEYAuspuffrohrblendeChrom</file>
+       <:KEYS>
+         <KEYAuspuffrohrblendeChrom>
+       </>
+       <:SCRIPTS>
+         <:ON>
+
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_REAR_VIEWS">
+     </>
+
+     <:OPTION name="RADIOAuspuffblenden">
+       <group>EXTERIEUR</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Chrome tailpipe trims</name>
+       <file>KEYDoppelAuspuffrohrblendeChrom</file>
+       <:KEYS>
+         <KEYDoppelAuspuffrohrblendeChrom>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_REAR_VIEWS">
+     </>
+
+     <:OPTION name="RADIOAuspuffblenden">
+       <group>EXTERIEUR</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Sports rear silencer</name>
+       <file>KEYSportnachschalldaempfer</file>
+       <:KEYS>
+         <KEYSportnachschalldaempfer>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_REAR_VIEWS">
+     </>
+     
+     <:OPTION name="RADIOAuspuffblenden">
+       <group>EXTERIEUR</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Exhaust in the style of an 8-cylinder-engine car</name>
+       <file>KEYAuspuff8ZylinderOptik</file>
+       <:KEYS>
+         <KEYAuspuff8ZylinderOptik>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_REAR_VIEWS">
+     </>     
+
+$ifdef false
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Mud flaps, front</name>
+       <file>KEYSchmutzfaengerVorne</file>
+       <:KEYS>
+         <KEYSchmutzfaengerVorne>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <NOT [ "KEYAerodynamikpaket", "KEYAerodynamikpaketII", "KEYMAerodynamikpaket", "KEYAerodynamikKomponenten", "KEYPerformanceAerodynamikpaket" ] ?MSG "%NICHTINVERBINDUNGMIT">
+         </>
+       </>
+       <:VIEWS>
+	 <frontseite>1</frontseite>
+	 <seite>2</seite>
+	 <heckseite>1</heckseite>
+       </>
+     </>
+
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Mud flaps, rear</name>
+       <file>KEYSchmutzfaengerHinten</file>
+       <:KEYS>
+         <KEYSchmutzfaengerHinten>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <NOT [ "KEYAerodynamikpaket", "KEYAerodynamikpaketII", "KEYMAerodynamikpaket", "KEYAerodynamikKomponenten", "KEYPerformanceAerodynamikpaket" ] ?MSG "%NICHTINVERBINDUNGMIT">
+         </>
+       </>
+       <:VIEWS>
+         <frontseite>1</frontseite>
+         <seite>2</seite>
+         <heckseite>1</heckseite>
+         <heck>1</heck>
+       </>
+     </>
+$endif
+
+
+     <:OPTION name="RADIOExterieurLeisten">
+       <group>EXTERIEUR</group>
+       <btn>type=radio deselect=true</btn>
+       <name>BMW Individual Shadowline high gloss</name>
+       <file>KEYIndividualHochglanzShadowline</file>
+       <:KEYS>
+         <KEYIndividualHochglanzShadowline>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+      </>
+      
+     <:OPTION name="RADIOExterieurLeisten">
+       <group>EXTERIEUR</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Chrome Line Exterior</name>
+        <:KEYS>
+         <KEYChromeLineExterieur>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>  
+     
+     <:OPTION name="RADIOExterieurLeisten">
+       <group>EXTERIEUR</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Exterior trim in satin aluminium</name>
+        <:KEYS>
+         <KEYExterieurumfaengeAluminiumSatiniert>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+     
+     <:OPTION name="RADIOExterieurLeisten">
+       <group>EXTERIEUR</group>
+       <btn>type=radio deselect=true</btn>
+       <name>BMW Individual Exterior Line, satin aluminium</name>
+       <:KEYS>
+         <KEYIndividualExterieurLineAluminiumSatiniert>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>     
+
+      <:OPTION>
+        <group>EXTERIEUR</group>
+        <name>M Sport brakes</name>
+        <:KEYS>
+          <KEYMSportbremse>
+        </>
+        <*class type='VIEWS' ref='DEFAULT_EXTERIOR_VIEWS'>
+      </>      
+
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>White tail lights</name>
+       <file>KEYWeisseHeckleuchten</file>
+       <:KEYS>
+         <KEYWeisseHeckleuchten>
+       </>
+       <:VIEWS>
+	 <heckseite>2</heckseite>
+	 <heck>1</heck>
+         <seite>1</seite>
+       </>
+     </>
+     
+      <:OPTION>
+        <group>EXTERIEUR</group>
+        <name>BMW Individual sun-protection glazing</name>
+        <:KEYS>
+          KEYIndividualSonnenschutzverglasung
+        </>
+        <*class type='VIEWS' ref='DEFAULT_EXTERIOR_VIEWS'>
+      </>         
+
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Roll bar, Chrome Line Anthracite</name>
+       <file>KEYUeberrollschutzChromlineAnthrazit</file>
+       <:KEYS>
+         <KEYUeberrollschutzChromlineAnthrazit>
+       </>
+       <:VIEWS>
+	 <frontseite>1</frontseite>
+         <seite>1</seite>
+	 <heckseite>1</heckseite>
+       </>
+     </>
+
+
+ <class type="OPTION" NAME="VERDECKE_HARDTOPS">
+   <group>EXTERIEUR</group>
+   <btn>type=radio deselect=true</btn>
+   <name>Soft top, black</name>
+   <file>KEYVerdeckSchwarz</file>
+   <:KEYS>
+     <KEYVerdeckSchwarz>
+     <S0388>
+   </>
+   <:SCRIPTS>
+     <:ON>
+       <ON "KEYVerdeckGeschlossen">
+     </>
+   </>
+   <fade>true</fade>
+   <fadetime>500</fadetime>
+ </>
+
+  <class type="OPTION" name="RADIOVerdeckSteuerung">
+    <btn>type=radio</btn>
+    <group>EXTERIEUR</group>
+    <name>Soft top open</name>
+    <cosyrelevant>1</cosyrelevant>
+    <output>0</output>
+;    <sa>false</sa>
+    <file>KEYVerdeckOffen</file>
+    <:KEYS>
+      <KEYVerdeckOffen>
+    </>
+    <fade>true</fade>
+    <fadetime>500</fadetime>
+  </>
+
+  <class type="OPTION" name="RADIOVerdeckSteuerung">
+    <btn>type=radio</btn>
+    <group>EXTERIEUR</group>
+    <name>Soft top closed</name>
+;    <sa>false</sa>
+    <cosyrelevant>1</cosyrelevant>
+    <output>0</output>
+    <file>KEYVerdeckGeschlossen</file>
+    <:KEYS>
+      <KEYVerdeckGeschlossen>
+    </>
+  </>
+
+
+ <class type="OPTION" NAME="VERDECKE_HARDTOPS">
+   <group>EXTERIEUR</group>
+   <btn>type=radio deselect=true</btn>
+   <name>Soft top, grey</name>
+   <file>KEYVerdeckGrau</file>
+   <:KEYS>
+     <KEYVerdeckGrau>
+     <S0389>
+   </>
+   <:SCRIPTS>
+     <:ON>
+       <ON "KEYVerdeckGeschlossen">
+     </>
+   </>
+   <fade>true</fade>
+   <fadetime>500</fadetime>
+ </>
+ 
+ <class type="OPTION" NAME="VERDECKE_HARDTOPS">
+   <group>EXTERIEUR</group>
+   <btn>type=radio deselect=true</btn>
+   <name>Soft top, beige</name>
+   <file>KEYVerdeckBeige</file>
+   <:KEYS>
+     <KEYVerdeckBeige>
+   </>
+   <:SCRIPTS>
+     <:ON>
+       <ON "KEYVerdeckGeschlossen">
+     </>
+   </>
+   <fade>true</fade>
+   <fadetime>500</fadetime>
+ </> 
+
+ <class type="OPTION" NAME="VERDECKE_HARDTOPS">
+   <group>EXTERIEUR</group>
+   <btn>type=radio deselect=true</btn>
+   <name>Soft top, dark beige</name>
+   <file>KEYVerdeckDunkelbeige</file>
+   <:KEYS>
+     <KEYVerdeckDunkelbeige>
+   </>
+   <:SCRIPTS>
+     <:ON>
+       <ON "KEYVerdeckGeschlossen">
+     </>
+   </>
+   <fade>true</fade>
+   <fadetime>500</fadetime>
+ </>
+
+ <class type="OPTION" NAME="VERDECKE_HARDTOPS">
+   <group>EXTERIEUR</group>
+   <btn>type=radio deselect=true</btn>
+   <name>Soft top, anthracite silver effect</name>
+   <file>KEYVerdeckAnthrazitSilbereffekt</file>
+   <:KEYS>
+     <KEYVerdeckAnthrazitSilbereffekt>
+   </>
+   <:SCRIPTS>
+     <:ON>
+       <ON "KEYVerdeckGeschlossen">
+     </>
+   </>
+   <fade>true</fade>
+   <fadetime>500</fadetime>
+ </>
+ 
+ <class type="OPTION" NAME="VERDECKE_HARDTOPS">
+   <group>EXTERIEUR</group>
+   <btn>type=radio deselect=true</btn>
+   <name>Soft top, brown silver effect</name>
+   <:KEYS>
+     <KEYVerdeckBraunSilbereffekt>
+   </>
+   <:SCRIPTS>
+     <:ON>
+       <ON "KEYVerdeckGeschlossen">
+     </>
+   </>
+   <fade>true</fade>
+   <fadetime>500</fadetime>
+ </>
+ 
+
+
+    <class type="OPTION" NAME="VERDECKE_HARDTOPS">
+       <group>EXTERIEUR</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Hardtop</name>
+       <file>KEYHardtop</file>
+       <:SCRIPTS>
+         <:SELECT>
+           <ON "KEYVerdeckGeschlossen">
+         </>
+       </>
+       <:KEYS>
+         <KEYHardtop>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Underride protection</name>
+       <file>KEYUnterfahrschutz</file>
+       <:KEYS>
+         <KEYUnterfahrschutz>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_FRONT_VIEWS">
+     </>
+
+
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Mud flaps</name>
+       <file>KEYSchmutzfaenger</file>
+       <:KEYS>
+         <KEYSchmutzfaenger>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <NOT [ "KEYAerodynamikpaket", "KEYAerodynamikpaketII", "KEYMAerodynamikpaket", "KEYAerodynamikKomponenten", "KEYPerformanceAerodynamikpaket" ] ?MSG "%NICHTINVERBINDUNGMIT">
+         </>
+         <:AFERTCLICK>
+           case selected_or [ "KEYAerodynamikpaket", "KEYAerodynamikpaketII", "KEYMAerodynamikpaket", "KEYAerodynamikKomponenten" ] off self
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Mud flaps</name>
+       <file>KEYSchmutzfaenger</file>
+       <:KEYS>
+         <KEYSchmutzfaengerDetailOnly>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <NOT [ "KEYAerodynamikpaket", "KEYAerodynamikpaketII", "KEYMAerodynamikpaket", "KEYAerodynamikKomponenten" ] ?MSG "%NICHTINVERBINDUNGMIT">
+         </>
+         <:AFERTCLICK>
+           case selected_or [ "KEYAerodynamikpaket", "KEYAerodynamikpaketII", "KEYMAerodynamikpaket", "KEYAerodynamikKomponenten" ] off self
+         </>
+       </>
+       <visibility>detail</visibility>
+     </>
+
+
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Mud flaps</name>
+       <file>KEYSchmutzfaenger</file>
+       <iconfile>KEYSchmutzfaenger</iconfile>
+       <:KEYS>
+         <KEYSchmutzfaengerDetailOnlyUncontrolled>
+         <KEYSchmutzfaengerDetailOnly>
+         <KEYSchmutzfaenger>
+         <KEYSchmutzfaengerVorne>
+         <KEYSchmutzfaengerHinten>
+       </>
+       <visibility>detail</visibility>
+     </>
+
+
+$ifdef false
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Auxiliary headlights</name>
+       <file>KEYZusatzscheinwerfer</file>
+       <:KEYS>
+         <KEYZusatzscheinwerfer>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <NEEDS [ "KEYDachreling" ] ?ON "%AUTOINSERT">
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_FRONT_VIEWS">
+     </>
+$endif
+
+ <:OPTION name="RADIODachreling">
+   <group>EXTERIEUR</group>
+   <btn>type=radio deselect=true</btn>
+   <name>Roof railing</name>
+   <:KEYS>
+     <KEYDachreling>
+       </>
+       <:SCRIPTS>
+         <:DESELECT>
+           OFF KEYGrundtraeger
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+ 
+  <:OPTION name="RADIODachreling">
+    <group>EXTERIEUR</group>
+    <btn>type=radio deselect=true</btn>
+    <name>Roof rails, black</name>
+    <:KEYS>
+      <KEYDachrelingSchwarzFlach>
+       </>
+       <:SCRIPTS>
+         <:DESELECT>
+           OFF KEYGrundtraeger
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+  
+  <:OPTION name="RADIODachreling">
+    <group>EXTERIEUR</group>
+    <btn>type=radio deselect=true</btn>
+    <name>Roof rails, satin aluminium</name>
+      <:KEYS>
+       <KEYDachrelingAluminiumSatiniert>
+       </>
+       <:SCRIPTS>
+         <:DESELECT>
+           OFF KEYGrundtraeger
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+ 
+ <:OPTION name="RADIODachreling">
+   <group>EXTERIEUR</group>
+   <btn>type=radio deselect=true</btn>
+   <name>BMW Individual roof rails, satin aluminium</name>
+   <:KEYS>
+     <KEYIndividualDachrelingAluminiumSatiniert>
+       </>
+       <:SCRIPTS>
+         <:DESELECT>
+           OFF KEYGrundtraeger
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+ 
+      <:OPTION name="RADIODachreling">
+      <group>EXTERIEUR</group>
+      <btn>type=radio deselect=true</btn>
+      <name>BMW Individual roof rails, high-gloss Shadow Line</name>
+      <:KEYS>
+       <KEYIndividualDachrelingHochglanzShadowLine>
+       </>
+       <:SCRIPTS>
+         <:DESELECT>
+           OFF KEYGrundtraeger
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+
+     <:OPTION name="RADIOWindschutz">
+       <group>EXTERIEUR</group>
+       <name>Wind deflector</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYWindschutz</file>
+       <visibility>detail</visibility>
+       <:KEYS>
+         <KEYWindschutz>
+       </>
+     </>
+
+     <:OPTION name="RADIOWindschutz">
+       <group>EXTERIEUR</group>
+       <name>Wind deflector with a printed design</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYWindschutzWellendesign</file>
+       <:KEYS>
+         <KEYWindschutzWellendesign>
+       </>
+     </>
+     
+ <:OPTION>
+   <group>EXTERIEUR</group>
+   <name>Ambient lighting</name>
+   <:KEYS>
+     <KEYAmbientesLicht>
+   </>
+   <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+ </>     
+
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Aluminium running board</name>
+       <file>KEYTrittbrett</file>
+       <:KEYS>
+         <KEYTrittbrett>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "E71" NOT [ "KEYAerodynamikpaket", "KEYMAerodynamikpaket", "KEYPerformanceAerodynamikpaket" ] ?MSG "%NICHTINVERBINDUNGMIT">
+           <lineif ecode = "E70LCI" NOT [ "KEYAerodynamikpaket", "KEYMAerodynamikpaket", "KEYPerformanceAerodynamikpaket" ] ?MSG "%NICHTINVERBINDUNGMIT">
+           <lineif ecode = "E53" NOT [ "KEYAerodynamikpaket", "KEYMAerodynamikpaket" ] ?MSG "%NICHTINVERBINDUNGMIT">
+	   <lineif ecode = "E83" NOT [ "KEYAerodynamikpaket", "KEYMAerodynamikpaket" ] ?MSG "%NICHTINVERBINDUNGMIT">
+	   <lineif ecode = "E83Facelift" NOT [ "KEYAerodynamikpaket", "KEYMAerodynamikpaket" ] ?MSG "%NICHTINVERBINDUNGMIT">
+	   <lineif ecode = "F15" NOT [ "KEYAerodynamikpaket", "KEYMAerodynamikpaket" ] ?MSG "%NICHTINVERBINDUNGMIT">
+	   <lineif ecode = "F16" NOT [ "KEYAerodynamikpaket", "KEYMAerodynamikpaket" ] ?MSG "%NICHTINVERBINDUNGMIT">	   
+         </>
+       </>
+       <:VIEWS>
+         <seite>1</seite>
+	 <frontseite>1</frontseite>
+	 <heckseite>1</heckseite>
+       </>
+     </>
+
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Blackline tail lights</name>
+       <file>KEYHeckleuchtenBlackline</file>
+       <:KEYS>
+         <KEYHeckleuchtenBlackline>
+       </>
+       <:VIEWS>
+	 <heckseite>2</heckseite>       
+         <seite>1</seite>
+       </>       
+     </>
+     
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Tail lights, White Line</name>
+       <file>KEYHeckleuchtenWhiteline</file>
+       <:KEYS>
+         <KEYHeckleuchtenWhiteline>
+       </>
+       <:VIEWS>
+	 <heckseite>2</heckseite>
+         <seite>1</seite>
+       </>
+     </>     
+     
+     
+
+     <:OPTION>
+       <group>TRANSPORT</group>
+       <name>Trailer hitch with detachable ball head</name>
+       <file>KEYAnhaengerkupplung</file>
+       <:KEYS>
+         <KEYAnhaengerkupplung>
+       </>
+       <:SCRIPTS>        
+         <:DESELECT>
+           OFF KEYErweiterungDrittesFahrrad
+           OFF KEYBeladeschieneHecktraegersysteme
+           OFF KEYHecktraegerFuerEBike
+           OFF KEYHecktraegerFuerFahrraeder
+           OFF KEYHecktraegerFuerFahrradEBike
+           OFF KEYFahrradhecktraegerPro
+           OFF KEYFahrradhecktraegerKompakt           
+         </>
+        </>
+       <:VIEWS>
+	 <heckseite>2</heckseite>
+         <seite>1</seite>
+       </>
+     </>
+     
+   <:OPTION>
+   <group>TRANSPORT</group>
+   <name>Trailer tow hitch with electrically operated pivot-mounted tow ball</name>
+   <file>KEYAnhaengerkupplungSchwenkbar</file>
+   <:KEYS>
+     <KEYAnhaengerkupplungSchwenkbar>
+       </>
+       <:SCRIPTS>        
+         <:DESELECT>
+           OFF KEYErweiterungDrittesFahrrad
+           OFF KEYBeladeschieneHecktraegersysteme
+           OFF KEYHecktraegerFuerEBike   
+           OFF KEYHecktraegerFuerFahrraeder  
+           OFF KEYHecktraegerFuerFahrradEBike
+           OFF KEYFahrradhecktraegerPro
+           OFF KEYFahrradhecktraegerKompakt
+         </>
+        </>
+       <:VIEWS>
+     <heckseite>2</heckseite>
+     <seite>1</seite>
+     <walkaround>1</walkaround>
+   </>
+ </>  
+
+
+  <:OPTION>
+    <group>OTHER</group>
+    <file>MDAuspuff-1-Rohr</file>
+    <:KEYS>
+      <MDAuspuff1Rohr>
+    </>
+  </>
+
+  <:OPTION>
+    <group>OTHER</group>
+    <file>MDAuspuff-2-Rohr</file>
+    <:KEYS>
+      <MDAuspuff2Rohr>
+    </>
+  </>
+
+  <:OPTION>
+    <group>OTHER</group>
+    <file>MDAuspuff-2-Rohr-Chrom</file>
+    <:KEYS>
+      <MDAuspuff2RohrChrom>
+    </>
+  </>
+
+  <:OPTION>
+    <group>OTHER</group>
+    <file>MDAuspuff-1-Rohr-D</file>
+    <:KEYS>
+      <MDAuspuff1RohrD>
+    </>
+  </>
+
+  <:OPTION>
+    <group>OTHER</group>
+    <file>MDAuspuff-2-Rohr-D</file>
+    <:KEYS>
+      <MDAuspuff2RohrD>
+    </>
+  </>
+
+  <:OPTION>
+    <group>OTHER</group>
+    <file>MDAuspuff-Doppelflutig</file>
+    <:KEYS>
+      <MDAuspuffDoppelflutig>
+    </>
+  </>
+
+  <:OPTION>
+    <group>OTHER</group>
+    <file>MDAuspuff-Doppelflutig-D</file>
+    <:KEYS>
+      <MDAuspuffDoppelflutigD>
+    </>
+  </>
+  
+  ; BMW Sport Line
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07AC>
+    </>
+  </>  
+
+  ; BMW Urban Line
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07AD>
+    </>
+  </>  
+
+; ---------------------------- Scheinwerfer --------------------------------
+
+  <:OPTION name="RADIONebelscheinwerfer">
+       <group>EXTERIEUR</group>
+       <btn>type=radio deselect=true</btn>        
+       <name>Fog light</name>
+       <file>KEYNebelscheinwerfer</file>
+       <:KEYS>
+         <KEYNebelscheinwerfer>
+       </>
+       <:SCRIPTS>
+         <:OFF>
+           <NOT [ "KEYAerodynamikpaket" ]  ?OFF "%AUTODELETE">
+           <NOT [ "KEYMAerodynamikpaket" ] ?OFF "%AUTODELETE">
+           <NOT [ "KEYPerformanceAerodynamikpaket" ] ?OFF "%AUTODELETE">
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_FRONT_VIEWS">
+     </>
+     
+  <:OPTION name="RADIONebelscheinwerfer">
+       <group>EXTERIEUR</group>
+       <btn>type=radio deselect=true</btn>        
+       <name>LED fog lights</name>
+       <file>KEYLEDNebelscheinwerfer</file>
+       <:KEYS>
+         <KEYLEDNebelscheinwerfer>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>      
+
+  <:OPTION name="RADIOScheinwerfer">
+       <group>EXTERIEUR</group>
+       <btn>type=radio deselect=true</btn>       
+       <name>Xenon light for low and high beam</name>
+       <file>KEYXenonscheinwerfer</file>
+       <:KEYS>
+         <KEYXenonscheinwerfer>     
+       </>
+       <*class type="VIEWS" ref="DEFAULT_FRONT_VIEWS">
+     </>
+     
+  <:OPTION name="RADIOScheinwerfer">
+       <group>EXTERIEUR</group>
+       <btn>type=radio deselect=true</btn>   
+   <name>Adaptive headlights</name>
+   <:KEYS>
+     <KEYAdaptivesKurvenlicht>
+    </> 
+   <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+ </>     
+     
+  <:OPTION name="RADIOScheinwerfer">
+    <group>EXTERIEUR</group>
+    <btn>type=radio deselect=true</btn>
+    <name>Adaptive LED headlights</name>
+   <:KEYS>
+     KEYLEDScheinwerferAdaptiv
+   </>
+  <*class type='VIEWS' ref='DEFAULT_EXTERIOR_VIEWS'>
+  </> 
+  
+  <:OPTION name="RADIOScheinwerfer">
+    <group>EXTERIEUR</group>
+    <btn>type=radio deselect=true</btn>
+    <name>LED headlights</name>
+   <:KEYS>
+     KEYLEDScheinwerfer
+   </>
+  <*class type='VIEWS' ref='DEFAULT_EXTERIOR_VIEWS'>
+  </>  
+       
+
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Headlight cleaning system</name>
+       <file>KEYScheinwerferreinigungsanlage</file>
+       <:KEYS>
+         <KEYScheinwerferreinigungsanlage>
+       </>
+     <*class type="VIEWS" ref="DEFAULT_FRONT_VIEWS">
+     </>
+
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Headlight cleaning system</name>
+       <file>KEYScheinwerferwaschanlage</file>
+       <iconfile>KEYScheinwerferreinigungsanlage</iconfile>
+       <:KEYS>
+         <KEYScheinwerferwaschanlage>
+       </>
+     <*class type="VIEWS" ref="DEFAULT_FRONT_VIEWS">
+     </>
+     
+
+  <:OPTION>
+    <group>EXTERIEUR</group>
+    <name>DAB tuner</name>
+   <:KEYS>
+     KEYDABTuner
+   </>
+  <*class type='VIEWS' ref='DEFAULT_EXTERIOR_VIEWS'>
+  </>     
+
+     <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Carbon attachments for M front apron</name>
+       <file>KEYAufsatzteileFront</file>
+       <:KEYS>
+         <KEYAufsatzteileFront>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "E81" ON "KEYMAerodynamikpaket">
+           <lineif ecode = "E87" ON "KEYMAerodynamikpaket">
+           <lineif ecode = "E60" ON "KEYMAerodynamikpaket">
+           <lineif ecode = "E61" ON "KEYMAerodynamikpaket">
+         </>
+       </>
+       <:VIEWS>
+         <frontseite>2</frontseite>
+         <seite>1</seite>
+       </>
+     </>
+     
+      <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>X Line</name>
+       <file>KEYXLine</file>
+       <iconfile>KEYXLine</iconfile>
+       <:KEYS>
+         <KEYXLine>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <NOT [ "KEYMAerodynamikpaket" ] ?MSG "%NICHTINVERBINDUNGMIT">
+         </>
+       </>
+     <*class type="VIEWS" ref="DEFAULT_FRONT_VIEWS">
+     </>
+     
+      <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>X Line Pro</name>
+       <file>KEYXLinePro</file>
+       <iconfile>KEYXLinePro</iconfile>
+       <:KEYS>
+         <KEYXLinePro>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <NOT [ "KEYMAerodynamikpaket" ] ?MSG "%NICHTINVERBINDUNGMIT">
+         </>
+       </>
+     <*class type="VIEWS" ref="DEFAULT_FRONT_VIEWS">
+     </>     
+     
+     
+      <:OPTION name="RADIOAussenspiegel">
+       <group>EXTERIEUR</group>
+       <name>Exterior mirror caps, X Line</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYAussenspiegelkappenXLine</file>
+       <:KEYS>
+         <KEYAussenspiegelkappenXLine>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>  
+     
+      <:OPTION name="RADIOAussenspiegel">
+       <group>EXTERIEUR</group>
+       <name>Exterior mirror caps, chrome</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYAussenspiegelkappenChrom</file>
+       <:KEYS>
+         <KEYAussenspiegelkappenChrom>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </> 
+     
+      <:OPTION name="RADIOAussenspiegel">
+       <group>EXTERIEUR</group>
+       <name>Exterior mirror caps, matt silver</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYAussenspiegelkappenSilberMatt</file>
+       <:KEYS>
+         <KEYAussenspiegelkappenSilberMatt>
+       </>
+     <*class type="VIEWS" ref="DEFAULT_FRONT_VIEWS">
+     </> 
+     
+      <:OPTION name="RADIOAussenspiegel">
+       <group>EXTERIEUR</group>
+       <name>Exterior mirror caps, carbon</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYAussenspiegelkappenCarbon</file>
+       <:KEYS>
+         <KEYAussenspiegelkappenCarbon>
+       </>
+     <*class type="VIEWS" ref="DEFAULT_FRONT_VIEWS">
+     </>       
+     
+      <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Adaptive LED headlights</name>
+       <file>KEYLEDScheinwerferAdaptiv</file>
+       <:KEYS>
+         <KEYLEDScheinwerferAdaptiv>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>      
+     
+     
+      <:OPTION>
+       <group>EXTERIEUR</group>
+       <name>Front grille in black</name>
+       <file>KEYNiereZiergitterSchwarz</file>
+       <:KEYS>
+         <KEYNiereZiergitterSchwarz>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </> 
+     
+      <:OPTION>
+       <group>EXTERIEUR</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Wheel hub caps, chrome rim</name>
+       <file>KEYNabenabdeckungChromrand</file>
+       <:KEYS>
+         <KEYNabenabdeckungChromrand>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+     
+      <:OPTION>
+       <group>EXTERIEUR</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Facelift rear lights</name>
+       <file>KEYHeckleuchtenFacelift</file>
+       <:KEYS>
+         <KEYHeckleuchtenFacelift>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </> 
+     
+  <:OPTION name="RADIOFahrwerk">
+    <btn>type=radio deselect=true</btn>
+    <group>EXTERIEUR</group>
+    <name>M Sport suspension</name>
+    <file>KEYMSportfahrwerk</file>    
+    <:KEYS>
+      <KEYMSportfahrwerk>
+      S0704
+    </>
+  </> 
+  
+  <:OPTION name="RADIOFahrwerk">
+    <btn>type=radio deselect=true</btn>
+    <group>EXTERIEUR</group>
+    <name>Adaptive M suspension</name>
+    <:KEYS>
+      <KEYAdaptivesMSportfahrwerk>
+    </>
+  </>  
+  
+ <:OPTION>
+   <group>EXTERIEUR</group>
+   <name>Comfort Access</name>
+   <:KEYS>
+     <KEYKomfortzugang>
+   </>
+   <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+ </>  
+  
+     
+  <:OPTION>
+    <group>EXTERIEUR</group>
+    <name>Sun-protection glazing</name>
+    <file>KEYSonnenschutzverglasung</file>    
+    <:KEYS>
+      <KEYSonnenschutzverglasung>
+      S0420
+    </>
+  </>
+  
+ <:OPTION>
+   <group>EXTERIEUR</group>
+   <name>Model badge delete</name>
+   <file>KEYModellschriftzugEntfall</file>       
+   <:KEYS>
+     <KEYModellschriftzugEntfall>
+       </>
+       <:SCRIPTS>
+         <:OFF>
+           <lineif ecode = "F20" OFF "KEYMPerformanceSportstreifen*">      
+           <lineif ecode = "F21" OFF "KEYMPerformanceSportstreifen*">       
+           <lineif ecode = "F20LCI" OFF "KEYMPerformanceSportstreifen*">           
+           <lineif ecode = "F21LCI" OFF "KEYMPerformanceSportstreifen*">                  
+         </>
+       </>
+       <:VIEWS>
+     <heck>2</heck>
+     <seite>1</seite>
+     <walkaround>1</walkaround>
+   </>
+ </>  
+ 
+ <:OPTION>
+   <group>EXTERIEUR</group>
+   <name>Exterior Lines designation, deletion</name>
+   <:KEYS>
+     <KEYEntfallLinesSchriftzugAussen>
+   </>
+   <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+ </>
+ 
+ <:OPTION radio="RADIOFrontscheibe">
+   <group>EXTERIEUR</group>
+   <name>Grey-wedge windscreen</name>
+   <btn>type=radio deselect=true</btn>
+   <:KEYS>
+     <KEYGraukeilfrontscheibe>
+     </>
+    <*class type='VIEWS' ref='DEFAULT_EXTERIOR_VIEWS'>
+   </> 
+   
+ <:OPTION name="RADIOGlasdach">
+   <group>EXTERIEUR</group>
+   <btn>type=radio deselect=true</btn>   
+   <name>Glass roof, electric</name>
+   <:KEYS>
+     <KEYGlasschiebedach>
+   </>
+   <*class type="VIEWS" ref='DEFAULT_EXTERIOR_VIEWS'>
+ </>
+ 
+ <:OPTION name="RADIOGlasdach">
+   <group>EXTERIEUR</group>
+    <btn>type=radio deselect=true</btn>   
+   <name>Panorama glass roof</name>
+   <:KEYS>
+     <KEYPanoramaglasdach>
+     </>   
+   <*class type="VIEWS" ref='DEFAULT_EXTERIOR_VIEWS'>
+ </> 
+   
+          
+// =======================================================================
+// Hidden options
+// =======================================================================
+
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <KEYUSVersion>
+    </>
+  </>
+  
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <KEYECEVersion>
+    </>
+  </>  
+
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S0330>
+    </>
+  </>
+
+
+  ; SA M Sportpaket
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S0337>
+    </>
+  </>
+
+  ; SA Sportpaket
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S0336>
+    </>
+  </>
+
+  ; SA Sportpaket
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07MP>
+    </>
+  </>
+
+  ; SA Edition Exclusive 
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07MC>
+    </>
+  </>
+
+  ; SA Edition Lifestyle 
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07MD>
+    </>
+  </>
+
+  ; SA Limited Sport Edition
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07MS>
+    </>
+  </>
+  
+
+  ; SA M Sport Edition 
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07MH>
+    </>
+  </>
+
+  ; SA Edition Sport 
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07MF>
+    </>
+  </>
+  
+  ; SA Edition 10 Jahre X5 
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07G7>
+    </>
+  </>  
+
+  ; SA M Performance Paket
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07RR>
+    </>
+  </>  
+  
+  ; SA M Performance Paket neu
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S0767>
+    </>
+  </>    
+
+  ; SA Design Pure White mit M Sportpaket
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07MR>
+    </>
+  </>  
+
+  ; SA Design Pure White
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07SL>
+    </>
+  </>  
+
+  ; SA Design Paddock mit M Sportpaket
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07SW>
+    </>
+  </>  
+
+  ; SA Design Paddock
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07SM>
+    </>
+  </>  
+
+  ; SA Design Pure Balance mit M Sportpaket
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07S4>
+    </>
+  </>  
+
+  ; SA Design Pure Balance
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07S3>
+    </>
+  </>
+  
+  ; SA Design Pure Traction mit M Sportpaket
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07HZ>
+    </>
+  </>  
+
+  ; SA Design Pure Traction
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07HY>
+    </>
+  </>    
+
+
+  ; BMW Sport Line
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07AC>
+    </>
+  </>  
+
+  ; BMW Urban Line
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07AD>
+    </>
+  </>
+  
+  ; BMW Modern Line
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07S1>
+    </>
+  </>
+  
+  ; BMW Luxury Line
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07S2>
+    </>
+  </>  
+  
+  ; BMW X Line
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07HW>
+    </>
+  </>
+  
+  ; SA Limited Edition Lifestyle
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07L1>
+    </>
+  </> 
+  
+  ; SA Limited Edition Lifestyle in Verbindung mit M Sportpaket
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07L2>
+    </>
+  </>
+  
+  ; SA Interieurdesign Pure Excellence
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07S5>
+    </>
+  </>
+  
+  ; SA Interieurdesign Pure Experience
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07S6>
+    </>
+  </>
+  
+  ; SA Interieurdesign Pure Excellence in Verbindung mit M Sportpaket
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07S7>
+    </>
+  </>
+  
+  ; SA Interieurdesign Pure Experience in Verbindung mit M Sportpaket
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07S8>
+    </>
+  </>  
+    
+
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <KEYIndividualLackierung>
+    </>
+  </>
+
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <KEYInterieurleistenWagenfarbe>
+    </>
+  </>
+
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <KEYExterieurExclusive>
+    </>
+  </>
+
+ <:OPTION>
+   <group>OTHER</group>
+   <:KEYS>
+     <KEYEditionLifeStyleE53>
+   </>
+ </>
+
+ <:OPTION>
+   <group>OTHER</group>
+   <:KEYS>
+     <KEYEditionExclusivE53>
+   </>
+ </>     
+     
+     
+   $ifdef ABNAHMEVERSION
+  <:OPTION>
+    <group>EXTERIEUR</group>
+    <name>F30 Macke Vision</name>
+    <:KEYS>
+      <CTRLF30MackeVision>
+    </>
+  </>
+$endif 
+  

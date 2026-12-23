@@ -1,0 +1,244 @@
+
+      <class type="X1">
+
+        <path>F48</path>
+	<ecode>F48</ecode>
+	<body>LIM</body>
+        <date>from="20150701"</date>
+        <scripting>false</scripting>
+	<highres>true</highres>
+        <pitch>min=-80 max=80</pitch>
+        <smallicons>1</smallicons>
+        <optiondefinition>1</optiondefinition>
+	<wcwname>X1 ab 07/15</wcwname>
+
+        <:AUTOSCRIPT>
+
+          var    VARSerienlenkrad = "KEYSerienlenkrad"
+          ON     VARSerienlenkrad
+          ON     "KEYSerienlenkrad"
+          SA100  "P0A96"
+          SA100  "KEYInterieurleistenOxidsilberDunkelASH"
+          SA100  "KEYF48FEGAT"
+          SA100  "KEYKlimaanlage"
+          SA100  "KEYNebelscheinwerfer"
+          SA100  "KEYRegensensor"
+          SA100  "KEYMedia"
+          DELETE "KEYF48FCWG4*", "KEYF48FERL2Sport", "KEYF48FPDSW*", "KEYF48FPDOA*", "KEYF48FPDMZ*", "KEYF48FPDL3Sport", "KEYF48FPDOA*", "KEYF48FPDCY*"
+          DELETE "KEYF48FHMATSport", "KEYF48FPDFY*", "KEYF48FPDN4Sport"
+          DELETE "KEYSpiegelkappenSchwarz"
+          DELETE "KEYEdelholzausfuehrungEicheMaserMatt", "KEYInterieurleistenAluminiumLaengsschliffFeinAKM", "KEYInterieurleistenSchwarzHochglaenzendAKM", "KEYInterieurleistenPearlDunkelAPC"
+          DELETE "KEYInterieurleistenAluminiumHexagonAPC", "KEYInterieurleistenAluminiumHexagonABM", "KEYInterieurleistenSchwarzHochglaenzendABM"
+          DELETE "KEYMAerodynamikpaket"
+          DELETE "P0B45"
+          DELETE "KEYEntfallLinesSchriftzugAussen"
+
+          <:AFTERCLICK>
+          show KEYSerienlenkrad
+          case selected_or "KEYF48FLC*", "KEYF48FPD*" hide off KEYSerienlenkrad 
+          case selected_or "KEYF48FLC*", "KEYF48FPD*" case deselected KEYSportlenkrad,KEYMLederlenkrad on KEYSportlenkrad       
+          </>
+        </>
+
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion
+
+          <class type="sDrive18i">
+          <id>18i</id> 
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge560"
+              SA100  "GASchaltgetriebe"
+              DELETE "KEYSportAutomatikgetriebe"
+              DELETE "KEYFelge683"               
+              DELETE "KEYTVFunktion"
+            </>
+            <*class type="DEF" ref="F48SAV">
+            <:KEYS>
+              <HS11>
+              <HS12>
+            </>
+          </> 
+          
+          <class type="sDrive20i">
+          <id>20i</id> 
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge560"
+              SA100  "KEYAutomatikgetriebe"
+              DELETE "GASchaltgetriebe"
+              DELETE "KEYTVFunktion"
+              DELETE "KEYNavigationssystemProfessional"
+            </>
+            <*class type="DEF" ref="F48SAV">
+            <:KEYS>
+              <HS71>
+              <HS72>
+            </>
+          </> 
+          
+          <class type="xDrive20i">
+          <id>x20i</id>
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge560"            
+              SA100  "KEYAutomatikgetriebe"
+              DELETE "GASchaltgetriebe" 
+              DELETE "KEYTVFunktion"              
+            </>
+            <*class type="DEF" ref="F48SAV">
+            <:KEYS>
+              <HS91>
+              <HS92>
+            </>
+          </> 
+          
+
+$ifndef WCW 
+
+          <class type="sDrive25i (nur zur Abnahme US)">
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge560"             
+              SA100  "KEYAutomatikgetriebe"
+              DELETE "GASchaltgetriebe"  
+              DELETE "KEYFelge683"
+              DELETE "KEYTVFunktion"              
+            </>
+            <*class type="DEF" ref="F48SAV">
+            <:KEYS>
+              <HU73>
+            </>
+          </> 
+
+$endif          
+
+          <class type="xDrive25i">
+          <id>x25i</id>
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge560"             
+              SA100  "KEYAutomatikgetriebe"
+              DELETE "GASchaltgetriebe"  
+              DELETE "KEYTVFunktion"              
+            </>
+            <*class type="DEF" ref="F48SAV">
+            <:KEYS>
+              <HT11>
+              <HT12>
+            </>
+          </> 
+
+$ifndef WCW 
+
+          <class type="xDrive28i (nur zur Abnahme US)">
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge560"             
+              SA100  "KEYAutomatikgetriebe"
+              DELETE "GASchaltgetriebe"  
+              DELETE "KEYFelge683"
+              DELETE "KEYTVFunktion"              
+            </>
+            <*class type="DEF" ref="F48SAV">
+            <:KEYS>
+              <HT33>
+            </>
+          </> 
+
+$endif          
+          <class type="sDrive16d">
+          <id>16d</id>
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge560"
+              SA100  "GASchaltgetriebe"
+              DELETE "KEYFelge683"              
+              DELETE "KEYAutomatikgetriebe"
+              DELETE "KEYSportAutomatikgetriebe"                            
+              DELETE "KEYTVFunktion"
+              DELETE "KEYStauassistent"
+              DELETE "KEYDrivingAssistantPlus"
+              DELETE "KEYAktiveGeschwindigkeitsregelungMitStopGo"
+              DELETE "KEYNavigationssystemProfessional"              
+            </>
+            <*class type="DEF" ref="F48SAV">
+            <:KEYS>
+              <HT51>
+              <HT52>
+            </>
+          </> 
+          
+          <class type="sDrive18d">
+          <id>18d</id>
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge683"
+              SA100  "GASchaltgetriebe"
+              DELETE "KEYTVFunktion"   
+              DELETE "KEYNavigationssystemProfessional"              
+            </>
+            <*class type="DEF" ref="F48SAV">
+            <:KEYS>
+              <HT71>
+              <HT72>
+            </>
+          </> 
+          
+          <class type="xDrive18d">
+          <id>x18d</id>
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge560"                         
+              SA100  "GASchaltgetriebe"
+              DELETE "KEYFelge683"                            
+            </>
+            <*class type="DEF" ref="F48SAV">
+            <:KEYS>
+              <HT91>
+              <HT92>
+            </>
+          </>  
+          
+          <class type="sDrive20d">
+          <id>20d</id>
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge560"             
+              SA100  "GASchaltgetriebe"
+              DELETE "KEYFelge683"
+              DELETE "KEYTVFunktion" 
+              DELETE "KEYNavigationssystemProfessional"              
+            </>
+            <*class type="DEF" ref="F48SAV">
+            <:KEYS>
+              <HU11>
+              <HU12>
+            </>
+          </>             
+          
+          <class type="xDrive20d">
+          <id>x20d</id>            
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge560"             
+              SA100  "GASchaltgetriebe"
+              DELETE "KEYFelge683"              
+            </>
+            <*class type="DEF" ref="F48SAV">
+            <:KEYS>
+              <HU31>
+              <HU32>
+            </>
+          </>        
+          
+          <class type="xDrive25d">
+          <id>x25d</id>
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge560"             
+              SA100  "KEYAutomatikgetriebe"
+              DELETE "GASchaltgetriebe"  
+              DELETE "KEYTVFunktion"  
+              DELETE "KEYNavigationssystemProfessional"              
+            </>
+            <*class type="DEF" ref="F48SAV">
+            <:KEYS>
+              <HU51>
+              <HU52>
+            </>
+          </>            
+          
+$endif
+
+        </>
+      </>

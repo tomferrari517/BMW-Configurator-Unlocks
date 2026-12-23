@@ -1,0 +1,27 @@
+$T [ "00000000", "99999999" ]
+$P [ "3er\E46M3Cabrio\" ]
+$D [ "paint=P0A07" ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+
+$C [
+     "exterieur" $F [ "P0354" "P0A07" "P0430" "P0A08" "P0416" "P0445" "P0300" "P0405" "P0448" "P0668" "P0364" "P0386" "P0400" ] $V [ "frontseite" [ 45 ] "heckseite" [ 225 ]  ]
+     "interieur" $F [ "FN5SW" "FN5LS" "FN5IM" "FN5OV" "FN5ZM" "FN5TT" ] $V [ "SpiritLederNappa" ]
+   ]
+
+$S [ #110 "exterieur" [ "$L 'options\felgenbasis' +I" ] ]
+
+$S [ #112 "*"  [ "$I+ 'POV=OPEN'  $S-150 'KEYVerdeckSchwarz' $S-150 'KEYVerdeckDunkelblau' $S-150 'KEYHardtop'" ] ]
+$S [ #113 "*"  [ "$I+ 'POV=CLOSE' $S25   'KEYVerdeckSchwarz'" ] ]
+
+$S [ #201 "*" [ "$C" ] ]
+
+$S [ #210 "SpiritLederNappa" "FN5SW" [ "$L 'polster' #M $C" "$L 'lack' #M $Z" ] ]
+$S [ #211 "SpiritLederNappa" "FN5LS" [ "$L 'polster' #M $C" "$L 'lack' #M $Z" ] ]
+$S [ #212 "SpiritLederNappa" "FN5IM" [ "$L 'polster' #M $C" "$L 'lack' #M $Z" ] ]
+$S [ #213 "SpiritLederNappa" "FN5OV" [ "$L 'polster' #M $C" "$L 'lack' #M $Z" ] ]
+$S [ #214 "SpiritLederNappa" "FN5ZM" [ "$L 'polster' #M $C" "$L 'lack' #M $Z" ] ]
+$S [ #215 "SpiritLederNappa" "FN5TT" [ "$L 'polster' #M $C" "$L 'lack' #M $Z" ] ]
+
+
+$O [ "KEYFelge67" [2] ]

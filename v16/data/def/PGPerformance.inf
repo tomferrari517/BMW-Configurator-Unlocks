@@ -1,0 +1,2493 @@
+
+  <:OPTION>
+    <group>EXTERIEUR</group>
+    <category>CATPerformance</category>
+    <name>Performance</name>
+    <file>CATPerformance</file>
+    <:KEYS>
+      <CATPerformance>
+    </>
+  </>
+
+      <:OPTION name="RADIOAussenspiegel">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW Performance exterior mirror caps in carbon</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYPerformanceAussenspiegelkappenCarbon</file>
+       <:KEYS>
+         <KEYPerformanceAussenspiegelkappenCarbon>
+       </>
+       <:VIEWS>
+         <frontseite>2</frontseite>
+         <seite>1</seite>
+         <heckseite>1</heckseite>
+       </>
+     </>
+     
+      <:OPTION name="RADIOAussenspiegel">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance exterior mirror caps, carbon</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYMPerformanceAussenspiegelkappenCarbon</file>
+       <:KEYS>
+         <KEYMPerformanceAussenspiegelkappenCarbon>
+       </>
+        <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+       </>
+
+       <:OPTION name="RADIOPerformanceBremse">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW Performance braking system</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYPerformanceBremse</file>
+       <:KEYS>
+         <KEYPerformanceBremse>
+       </>
+       <:SCRIPTS>
+         <:ON>
+            if wheelsize < 17 do ?HINT "#PF_BREMSE_II"  return false
+            return true
+         </>
+       </>
+       <:VIEWS>
+         <seite>2</seite>
+         <frontseite>1</frontseite>
+         <heckseite>1</heckseite>
+       </>
+     </>
+     
+       <:OPTION name="RADIOPerformanceBremse">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance brake system, red aluminium fixed caliper</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYMPerformanceBremseRot</file>
+       <:KEYS>
+         <KEYMPerformanceBremseRot>
+       </>
+       <:SCRIPTS>
+       <:ON>
+         <lineif ecode = "F20" NOT KEYRadvollblende_F20,KEYFelge376,KEYFelge377,KEYFelge378,KEYFelge379,KEYFelge380,KEYFelge381,KEYFelge382,KEYFelge383,KEYFelge411,KEYFelge412,KEYFelge411black ?MSG "%NICHTINVERBINDUNGMIT">
+         <lineif ecode = "F21" NOT KEYRadvollblende_F20,KEYFelge376,KEYFelge377,KEYFelge378,KEYFelge379,KEYFelge380,KEYFelge381,KEYFelge382,KEYFelge383,KEYFelge411,KEYFelge412,KEYFelge411black ?MSG "%NICHTINVERBINDUNGMIT">         
+         <lineif ecode = "F32" NOT KEYFelge390,KEYFelge391,KEYFelge393,KEYFelge394,KEYFelge395 ?MSG "%NICHTINVERBINDUNGMIT">    
+         <lineif ecode = "F33" NOT KEYFelge390,KEYFelge391,KEYFelge393,KEYFelge394,KEYFelge395 ?MSG "%NICHTINVERBINDUNGMIT"> 
+         <lineif ecode = "F36" NOT KEYFelge390,KEYFelge391,KEYFelge393,KEYFelge394,KEYFelge395 ?MSG "%NICHTINVERBINDUNGMIT">
+         <lineif ecode = "F30" NOT KEYRadvollblende_F30,KEYFelge306,KEYFelge390,KEYFelge391,KEYFelge392,KEYFelge393,KEYFelge394,KEYFelge395,KEYFelge413,KEYFelge413Black,KEYFelge414 ?MSG "%NICHTINVERBINDUNGMIT">
+         <lineif ecode = "F31" NOT KEYRadvollblende_F30,KEYFelge306,KEYFelge390,KEYFelge391,KEYFelge392,KEYFelge393,KEYFelge394,KEYFelge395,KEYFelge413,KEYFelge413Black,KEYFelge414 ?MSG "%NICHTINVERBINDUNGMIT">             
+         <lineif ecode = "F35" NOT KEYRadvollblende_F30,KEYFelge306,KEYFelge390,KEYFelge391,KEYFelge392,KEYFelge393,KEYFelge394,KEYFelge395,KEYFelge413,KEYFelge413Black,KEYFelge414 ?MSG "%NICHTINVERBINDUNGMIT">
+         <lineif ecode = "F34" NOT KEYRadvollblende_F30,KEYFelge306,KEYFelge390,KEYFelge391,KEYFelge392,KEYFelge393,KEYFelge394,KEYFelge395,KEYFelge413,KEYFelge413Black,KEYFelge414 ?MSG "%NICHTINVERBINDUNGMIT"> 
+         <lineif ecode = "F22" NOT KEYRadvollblende_F22,KEYFelge376,KEYFelge377,KEYFelge378,KEYFelge379,KEYFelge380,KEYFelge381,KEYFelge382,KEYFelge411,KEYFelge411Black ?MSG "%NICHTINVERBINDUNGMIT">   
+         <lineif ecode = "F23" NOT KEYRadvollblende_F22,KEYFelge376,KEYFelge377,KEYFelge378,KEYFelge379,KEYFelge380,KEYFelge381,KEYFelge382,KEYFelge411,KEYFelge411Black ?MSG "%NICHTINVERBINDUNGMIT">                   
+         </>
+       </>
+       <:VIEWS>
+         <seite>2</seite>
+         <frontseite>1</frontseite>
+         <heckseite>1</heckseite>
+       </>
+     </>
+     
+       <:OPTION name="RADIOPerformanceBremse">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance brake system, orange aluminium fixed caliper</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYMPerformanceBremseOrange</file>
+       <:KEYS>
+         <KEYMPerformanceBremseOrange>
+       </>
+       <:SCRIPTS>
+       <:ON>
+         <lineif ecode = "F20" NOT KEYRadvollblende_F20,KEYFelge376,KEYFelge377,KEYFelge378,KEYFelge379,KEYFelge380,KEYFelge381,KEYFelge382,KEYFelge383,KEYFelge411,KEYFelge412,KEYFelge411black ?MSG "%NICHTINVERBINDUNGMIT">
+         <lineif ecode = "F21" NOT KEYRadvollblende_F20,KEYFelge376,KEYFelge377,KEYFelge378,KEYFelge379,KEYFelge380,KEYFelge381,KEYFelge382,KEYFelge383,KEYFelge411,KEYFelge412,KEYFelge411black ?MSG "%NICHTINVERBINDUNGMIT">         
+         <lineif ecode = "F32" NOT KEYFelge390,KEYFelge391,KEYFelge393,KEYFelge394,KEYFelge395 ?MSG "%NICHTINVERBINDUNGMIT">    
+         <lineif ecode = "F33" NOT KEYFelge390,KEYFelge391,KEYFelge393,KEYFelge394,KEYFelge395 ?MSG "%NICHTINVERBINDUNGMIT"> 
+         <lineif ecode = "F36" NOT KEYFelge390,KEYFelge391,KEYFelge393,KEYFelge394,KEYFelge395 ?MSG "%NICHTINVERBINDUNGMIT">
+         <lineif ecode = "F30" NOT KEYRadvollblende_F30,KEYFelge306,KEYFelge390,KEYFelge391,KEYFelge392,KEYFelge393,KEYFelge394,KEYFelge395,KEYFelge413,KEYFelge413Black,KEYFelge414 ?MSG "%NICHTINVERBINDUNGMIT">
+         <lineif ecode = "F31" NOT KEYRadvollblende_F30,KEYFelge306,KEYFelge390,KEYFelge391,KEYFelge392,KEYFelge393,KEYFelge394,KEYFelge395,KEYFelge413,KEYFelge413Black,KEYFelge414 ?MSG "%NICHTINVERBINDUNGMIT">             
+         <lineif ecode = "F35" NOT KEYRadvollblende_F30,KEYFelge306,KEYFelge390,KEYFelge391,KEYFelge392,KEYFelge393,KEYFelge394,KEYFelge395,KEYFelge413,KEYFelge413Black,KEYFelge414 ?MSG "%NICHTINVERBINDUNGMIT">                               
+         <lineif ecode = "F34" NOT KEYRadvollblende_F30,KEYFelge306,KEYFelge390,KEYFelge391,KEYFelge392,KEYFelge393,KEYFelge394,KEYFelge395,KEYFelge413,KEYFelge413Black,KEYFelge414 ?MSG "%NICHTINVERBINDUNGMIT"> 
+         <lineif ecode = "F22" NOT KEYRadvollblende_F22,KEYFelge376,KEYFelge377,KEYFelge378,KEYFelge379,KEYFelge380,KEYFelge381,KEYFelge382,KEYFelge411,KEYFelge411Black ?MSG "%NICHTINVERBINDUNGMIT">   
+         <lineif ecode = "F23" NOT KEYRadvollblende_F22,KEYFelge376,KEYFelge377,KEYFelge378,KEYFelge379,KEYFelge380,KEYFelge381,KEYFelge382,KEYFelge411,KEYFelge411Black ?MSG "%NICHTINVERBINDUNGMIT">                            
+         </>
+       </>
+       <:VIEWS>
+         <seite>2</seite>
+         <frontseite>1</frontseite>
+         <heckseite>1</heckseite>
+       </>
+     </>
+     
+       <:OPTION name="RADIOPerformanceBremse">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance brake system, yellow aluminium fixed caliper</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYMPerformanceBremseGelb</file>
+       <:KEYS>
+         <KEYMPerformanceBremseGelb>
+       </>
+       <:SCRIPTS>
+       <:ON>
+         <lineif ecode = "F20" NOT KEYRadvollblende_F20,KEYFelge376,KEYFelge377,KEYFelge378,KEYFelge379,KEYFelge380,KEYFelge381,KEYFelge382,KEYFelge383,KEYFelge411,KEYFelge412,KEYFelge411black ?MSG "%NICHTINVERBINDUNGMIT">
+         <lineif ecode = "F21" NOT KEYRadvollblende_F20,KEYFelge376,KEYFelge377,KEYFelge378,KEYFelge379,KEYFelge380,KEYFelge381,KEYFelge382,KEYFelge383,KEYFelge411,KEYFelge412,KEYFelge411black ?MSG "%NICHTINVERBINDUNGMIT">         
+         <lineif ecode = "F32" NOT KEYFelge390,KEYFelge391,KEYFelge393,KEYFelge394,KEYFelge395 ?MSG "%NICHTINVERBINDUNGMIT">    
+         <lineif ecode = "F33" NOT KEYFelge390,KEYFelge391,KEYFelge393,KEYFelge394,KEYFelge395 ?MSG "%NICHTINVERBINDUNGMIT">  
+         <lineif ecode = "F36" NOT KEYFelge390,KEYFelge391,KEYFelge393,KEYFelge394,KEYFelge395 ?MSG "%NICHTINVERBINDUNGMIT"> 
+         <lineif ecode = "F30" NOT KEYRadvollblende_F30,KEYFelge306,KEYFelge390,KEYFelge391,KEYFelge392,KEYFelge393,KEYFelge394,KEYFelge395,KEYFelge413,KEYFelge413Black,KEYFelge414 ?MSG "%NICHTINVERBINDUNGMIT">
+         <lineif ecode = "F31" NOT KEYRadvollblende_F30,KEYFelge306,KEYFelge390,KEYFelge391,KEYFelge392,KEYFelge393,KEYFelge394,KEYFelge395,KEYFelge413,KEYFelge413Black,KEYFelge414 ?MSG "%NICHTINVERBINDUNGMIT">             
+         <lineif ecode = "F35" NOT KEYRadvollblende_F30,KEYFelge306,KEYFelge390,KEYFelge391,KEYFelge392,KEYFelge393,KEYFelge394,KEYFelge395,KEYFelge413,KEYFelge413Black,KEYFelge414 ?MSG "%NICHTINVERBINDUNGMIT">  
+         <lineif ecode = "F34" NOT KEYRadvollblende_F30,KEYFelge306,KEYFelge390,KEYFelge391,KEYFelge392,KEYFelge393,KEYFelge394,KEYFelge395,KEYFelge413,KEYFelge413Black,KEYFelge414 ?MSG "%NICHTINVERBINDUNGMIT">
+         <lineif ecode = "F22" NOT KEYRadvollblende_F22,KEYFelge376,KEYFelge377,KEYFelge378,KEYFelge379,KEYFelge380,KEYFelge381,KEYFelge382,KEYFelge411,KEYFelge411Black ?MSG "%NICHTINVERBINDUNGMIT">   
+         <lineif ecode = "F23" NOT KEYRadvollblende_F22,KEYFelge376,KEYFelge377,KEYFelge378,KEYFelge379,KEYFelge380,KEYFelge381,KEYFelge382,KEYFelge411,KEYFelge411Black ?MSG "%NICHTINVERBINDUNGMIT">                            
+         </>
+       </>
+       <:VIEWS>
+         <seite>2</seite>
+         <frontseite>1</frontseite>
+         <heckseite>1</heckseite>
+       </>
+     </> 
+     
+       <:OPTION name="RADIOPerformanceBremse">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance brake system, blue</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYMPerformanceBremseBlau</file>
+       <:KEYS>
+         <KEYMPerformanceBremseBlau>
+       </>
+       <:VIEWS>
+         <seite>2</seite>
+         <frontseite>1</frontseite>
+         <heckseite>1</heckseite>
+       </>
+     </>
+     
+       <:OPTION name="RADIOPerformanceBremse">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance brake system, blue</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYMPerformanceBremse</file>
+       <:KEYS>
+         <KEYMPerformanceBremse>
+       </>
+       <:VIEWS>
+         <seite>2</seite>
+         <frontseite>1</frontseite>
+         <heckseite>1</heckseite>
+       </>
+     </> 
+          
+     
+       <:OPTION name="RADIOPerformanceBremse">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance carbon-ceramic brake system</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYMCarbonKeramikbremse</file>
+       <:KEYS>
+         <KEYMCarbonKeramikbremse>
+       </>
+       <:VIEWS>
+         <seite>2</seite>
+         <frontseite>1</frontseite>
+         <heckseite>1</heckseite>
+       </>
+     </>      
+
+       <:OPTION name="RADIOHeckspoiler">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW Performance rear spoiler in carbon</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYPerformanceHeckspoilerCarbon</file>
+       <:KEYS>
+         <KEYPerformanceHeckspoilerCarbon>
+       </>
+       <:VIEWS>
+         <heckseite>2</heckseite>
+         <frontseite>1</frontseite>
+         <seite>1</seite>
+       </>
+     </>
+     
+       <:OPTION name="RADIOHeckspoiler">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance rear spoiler, carbon</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYMPerformanceHeckspoilerCarbon</file>
+       <:KEYS>
+         <KEYMPerformanceHeckspoilerCarbon>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "F32" needs_and "KEYMAerodynamikpaket","KEYMPerformanceFrontsplitterCarbon" ?ON "%AUTOINSERT">  
+           <lineif ecode = "F22" needs_and "KEYMAerodynamikpaket","KEYMPerformanceFrontsplitterCarbon" ?ON "%AUTOINSERT">                               
+       </>       
+         <:OFF>
+           <lineif ecode = "F22" off "KEYMPerformanceFrontsplitterCarbon">     
+           <lineif ecode = "F23" off "KEYMPerformanceFrontsplitterCarbon">  
+           <lineif ecode = "F32" off "KEYMPerformanceFrontsplitterCarbon">             
+           <lineif ecode = "F35" off "KEYMPerformanceFrontaufsatz">        
+           <lineif ecode = "F30" off "KEYMPerformanceFrontaufsatz"> 
+           <lineif ecode = "F10" off "KEYMPerformanceFrontsplitterCarbon">     
+           <lineif ecode = "F11" off "KEYMPerformanceFrontsplitterCarbon">  
+           <lineif ecode = "F10LCI" off "KEYMPerformanceFrontsplitterCarbon">     
+           <lineif ecode = "F11LCI" off "KEYMPerformanceFrontsplitterCarbon"> 
+           <lineif ecode = "F80" off "KEYMPerformanceFrontaufsatz">    
+           <lineif ecode = "F16" off "KEYMPerformanceFrontsplitterCarbon">               
+         </>
+       </>
+       <:VIEWS>
+         <heckseite>2</heckseite>
+         <seite>1</seite>
+       </>
+     </>
+    
+       <:OPTION name="RADIOHeckspoiler">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance rear spoiler, black</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYMPerformanceHeckspoilerSchwarz</file>
+       <:KEYS>
+         <KEYMPerformanceHeckspoilerSchwarz>
+       </>
+       <:SCRIPTS>
+         <:SELECT>
+           ;<lineif ecode = "F32" needs_and "KEYMAerodynamikpaket","KEYMPerformanceFrontsplitterCarbon" ?ON "%AUTOINSERT">                    
+       </>              
+         <:DESELECT>
+           <lineif ecode = "F20" off "KEYMPerformanceHeckfinnen">
+           <lineif ecode = "F21" off "KEYMPerformanceHeckfinnen">
+           <lineif ecode = "F35" off "KEYMPerformanceFrontaufsatz">        
+           <lineif ecode = "F30" off "KEYMPerformanceFrontaufsatz"> 
+           ;<lineif ecode = "F32" off "KEYMPerformanceFrontsplitterCarbon">
+           <lineif ecode = "F80" off "KEYMPerformanceFrontaufsatz">             
+       </>
+        </>
+       <:VIEWS>
+         <heckseite>2</heckseite>
+         <frontseite>1</frontseite>
+         <seite>1</seite>
+       </>
+     </> 
+     
+       <:OPTION name="RADIOHeckspoiler">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance rear spoiler and rear fins, black</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYMPerformanceHeckspoilerundHeckfinnenSchwarz</file>
+       <:KEYS>
+         <KEYMPerformanceHeckspoilerundHeckfinnenSchwarz>         
+       </>        
+       <:VIEWS>
+         <heckseite>2</heckseite>
+         <frontseite>1</frontseite>
+         <seite>1</seite>
+       </>
+     </> 
+     
+       <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance rear flaps</name>
+       <file>KEYMPerformanceHeckflap</file>
+       <:KEYS>
+         <KEYMPerformanceHeckflap>         
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "F16" needs "KEYMAerodynamikpaket" ?ON "%AUTOINSERT">        
+       </>  
+              </>
+       <:VIEWS>
+         <heckseite>2</heckseite>
+         <frontseite>1</frontseite>
+         <seite>1</seite>
+       </>
+     </> 
+     
+       <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance front attachments</name>
+       <file>KEYMPerformanceAufsatzteileFront</file>
+       <:KEYS>
+         <KEYMPerformanceAufsatzteileFront>         
+       </>        
+       <:VIEWS>
+         <frontseite>1</frontseite> 
+         <seite>1</seite>         
+         <heckseite>2</heckseite>
+       </>
+     </>       
+     
+       <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance rear fins</name>
+       <file>KEYMPerformanceHeckfinnen</file>
+       <:KEYS>
+         <KEYMPerformanceHeckfinnen>         
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "F20" needs "KEYMPerformanceHeckspoilerSchwarz" ?ON "%AUTOINSERT">
+           <lineif ecode = "F21" needs "KEYMPerformanceHeckspoilerSchwarz" ?ON "%AUTOINSERT">           
+       </>
+         <heckseite>2</heckseite>
+         <frontseite>1</frontseite>
+         <seite>1</seite>
+       </>
+     </>        
+
+     <class type="OPTION" name="AERODYNAMIK">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW Performance aerodynamic kit</name>
+       <file>KEYPerformanceAerodynamikpaket</file>
+       <btn>type=radio deselect=true</btn>
+       <:KEYS>
+         <KEYPerformanceAerodynamikpaket>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <OFF "KEYSchmutzfaenger">
+           <OFF "KEYTrittbrett">
+          </>
+         <:DESELECT>
+           <lineif ecode = "E81" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E82" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E87" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E88" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E82LCI" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E88LCI" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <OFF "KEYPerformanceDiffusorCarbon">
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+     
+     <class type="OPTION" name="AERODYNAMIK">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance aerodynamics package</name>
+       <file>KEYMPerformanceAerodynamikpaket</file>
+       <btn>type=radio deselect=true</btn>
+       <:KEYS>
+         <KEYMPerformanceAerodynamikpaket>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "F30" do NEEDS [ "KEYMPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F31" do NEEDS [ "KEYMPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">             
+           <lineif ecode = "F20" do NEEDS [ "KEYMPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F21" do NEEDS [ "KEYMPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">            
+           <OFF "KEYSchmutzfaenger">
+           <OFF "KEYTrittbrett">
+          </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance side sill decals</name>
+       <file>KEYMPerformanceSeitenschwellerBadge</file>
+       <btn>type=radio deselect=true</btn>
+       <:KEYS>
+         <KEYMPerformanceSeitenschwellerBadge>
+       </>
+       <:SCRIPTS>
+         <:ON>      
+           <lineif ecode = "F30" do NEEDS KEYMAerodynamikpaket ?ON "%AUTOINSERT">
+           <lineif ecode = "F31" do NEEDS KEYMAerodynamikpaket ?ON "%AUTOINSERT">   
+           <lineif ecode = "F35" do NEEDS KEYMAerodynamikpaket ?ON "%AUTOINSERT">            
+           <lineif ecode = "F10" do NEEDS KEYMAerodynamikpaket  ?ON "%AUTOINSERT">
+           <lineif ecode = "F10H" do NEEDS KEYMAerodynamikpaket  ?ON "%AUTOINSERT">       
+           <lineif ecode = "F10LCIH" do NEEDS KEYMAerodynamikpaket  ?ON "%AUTOINSERT">                      
+           <lineif ecode = "F11" do NEEDS KEYMAerodynamikpaket  ?ON "%AUTOINSERT">
+           <lineif ecode = "F10LCI" do NEEDS KEYMAerodynamikpaket  ?ON "%AUTOINSERT">
+           <lineif ecode = "F11LCI" do NEEDS KEYMAerodynamikpaket  ?ON "%AUTOINSERT">           
+           <lineif ecode = "F20" do NEEDS KEYMAerodynamikpaket  ?ON "%AUTOINSERT">
+           <lineif ecode = "F21" do NEEDS KEYMAerodynamikpaket  ?ON "%AUTOINSERT">  
+           <lineif ecode = "F22" do NEEDS KEYMAerodynamikpaket  ?ON "%AUTOINSERT">   
+           <lineif ecode = "F23" do NEEDS KEYMAerodynamikpaket  ?ON "%AUTOINSERT">    
+           <lineif ecode = "F32" do NEEDS KEYMAerodynamikpaket  ?ON "%AUTOINSERT">   
+           <lineif ecode = "F33" do NEEDS KEYMAerodynamikpaket  ?ON "%AUTOINSERT"> 
+           <lineif ecode = "F15" do NEEDS KEYMAerodynamikpaket  ?ON "%AUTOINSERT">    
+           <lineif ecode = "G11" do NEEDS KEYMAerodynamikpaket  ?ON "%AUTOINSERT"> 
+           <lineif ecode = "F48" do NEEDS KEYMAerodynamikpaket  ?ON "%AUTOINSERT">               
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>          
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW Performance front splitter, carbon</name>
+       <file>KEYPerformanceFrontsplitterCarbon</file>
+       <:KEYS>
+         <KEYPerformanceFrontsplitterCarbon>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "E81" do NEEDS [ "KEYPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "E82" do NEEDS [ "KEYPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "E87" do NEEDS [ "KEYPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "E88" do NEEDS [ "KEYPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "E82LCI" do NEEDS [ "KEYPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "E88LCI" do NEEDS [ "KEYPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "E92" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "E93" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance front splitter, carbon</name>
+       <file>KEYMPerformanceFrontsplitterCarbon</file>
+       <:KEYS>
+         <KEYMPerformanceFrontsplitterCarbon>
+       </>
+       <:SCRIPTS>      
+         <:ON>
+           <lineif ecode = "F30" do NEEDS [ "KEYMPerformanceAufsatzteileFront" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F31" do NEEDS [ "KEYMPerformanceAufsatzteileFront" ] ?ON "%AUTOINSERT"> 
+           <lineif ecode = "F22" do NEEDS_AND [ "KEYMPerformanceHeckspoilerCarbon","KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT"> 
+           <lineif ecode = "F23" do NEEDS_AND [ "KEYMPerformanceHeckspoilerCarbon","KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">           
+           <lineif ecode = "F10" do NEEDS_AND [ "KEYMAerodynamikpaket", "KEYMPerformanceHeckspoilerCarbon" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F10H" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F10LCIH" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">           
+           <lineif ecode = "F11" do NEEDS_AND [ "KEYMAerodynamikpaket", "KEYMPerformanceHeckspoilerCarbon" ] ?ON "%AUTOINSERT"> 
+           <lineif ecode = "F10LCI" do NEEDS_AND [ "KEYMAerodynamikpaket", "KEYMPerformanceHeckspoilerCarbon" ]?ON "%AUTOINSERT">
+           <lineif ecode = "F11LCI" do NEEDS_AND [ "KEYMAerodynamikpaket", "KEYMPerformanceHeckspoilerCarbon" ]?ON "%AUTOINSERT">                      
+           <lineif ecode = "F20" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F21" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F30" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F31" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">       
+           <lineif ecode = "F32" do NEEDS_AND [ "KEYMAerodynamikpaket", "KEYMPerformanceHeckspoilerCarbon" ] ?ON "%AUTOINSERT"> 
+           <lineif ecode = "F16" do NEEDS_And [ "KEYMAerodynamikpaket", "KEYMPerformanceHeckspoilerCarbon"] ?ON "%AUTOINSERT">            
+       </>
+         <:OFF>
+           <lineif ecode = "F30" off [ "KEYMPerformanceAufsatzteileFront"]>
+           <lineif ecode = "F31" off [ "KEYMPerformanceAufsatzteileFront"]>
+           <lineif ecode = "F32" off [ "KEYMPerformanceHeckspoilerCarbon"]>            
+           <lineif ecode = "F16" off [ "KEYMPerformanceHeckspoilerCarbon"]>    
+           <lineif ecode = "F22" off [ "KEYMPerformanceHeckspoilerCarbon"]>                    
+          </>          
+        </>           
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance front attachment</name>
+       <file>KEYMPerformanceFrontaufsatz</file>
+       <:KEYS>
+         <KEYMPerformanceFrontaufsatz>
+       </>
+       <:SCRIPTS>
+         <:ON>       
+           <lineif ecode = "F30" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F31" do NEEDS [ "KEYMAerodynamikpaket","KEYMPerformanceHeckspoilerSchwarz" ] ?ON "%AUTOINSERT">  
+           <lineif ecode = "F35" do NEEDS [ "KEYMAerodynamikpaket","KEYMPerformanceHeckspoilerCarbon" ] ?ON "%AUTOINSERT">             
+           <lineif ecode = "F30" do NEEDS_OR [ "KEYMPerformanceHeckspoilerSchwarz","KEYMPerformanceHeckspoilerCarbon" ] ?MSG "%NURINVERBINDUNGMIT"> 
+           <lineif ecode = "F80" do NEEDS_OR [ "KEYMPerformanceHeckspoilerSchwarz","KEYMPerformanceHeckspoilerCarbon" ] ?MSG "%NURINVERBINDUNGMIT">              
+          </>        
+        </>           
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>     
+     
+     
+     
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance front splitter, painted</name>
+       <file>KEYMPerformanceFrontsplitterLackiert</file>
+       <:KEYS>
+         <KEYMPerformanceFrontsplitterLackiert>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "F10" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F11" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT"> 
+           <lineif ecode = "F10LCI" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F10H" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F10LCIH" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">           
+           <lineif ecode = "F11LCI" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">              
+           <lineif ecode = "F20" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F21" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F30" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F31" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+       </>
+         <:DESELECT>
+           <lineif ecode = "F30" off [ "KEYMPerformanceAufsatzteileFront" ] >
+           <lineif ecode = "F31" off [ "KEYMPerformanceAufsatzteileFront" ] >         
+          </> 
+        </>           
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+         <seite>1</seite>
+       </>
+     </>    
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance front attachments</name>
+       <file>KEYMPerformanceAufsatzteileFront</file>
+       <:KEYS>
+         <KEYMPerformanceAufsatzteileFront>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "F10" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F10H" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F10LCIH" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">           
+           <lineif ecode = "F11" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">   
+           <lineif ecode = "F10LCI" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F11LCI" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">              
+           <lineif ecode = "F20" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F21" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F30" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F31" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">              
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>     
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance side sill attachments</name>
+       <file>KEYMPerformanceSeitenschweller</file>
+       <:KEYS>
+         <KEYMPerformanceSeitenschweller>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "F30" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F31" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F20" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">           
+           <lineif ecode = "F21" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">   
+           <lineif ecode = "F22" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">           
+           <lineif ecode = "F23" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">                          
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>     
+    
+
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW Performance diffusor in carbon</name>
+       <file>KEYDiffusorCarbon</file>
+       <:KEYS>
+         <KEYPerformanceDiffusorCarbon>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <NEEDS [ "KEYPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">
+         </>
+       </>
+       <:VIEWS>
+	 <heckseite>2</heckseite>
+         <seite>1</seite>
+       </>
+     </>
+     
+<class type="OPTION" name="RADIODiffusoren">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance diffuser</name>
+       <btn>type=radio deselect=true</btn>         
+       <file>KEYMPerformanceDiffusorCarbon</file>
+       <:KEYS>
+         <KEYMPerformanceDiffusorCarbon>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+         </>
+         <:OFF>
+           <OFF "KEYMPerformanceEndrohrblendeChrom">
+         </>         
+       </>
+       <:VIEWS>
+	 <heckseite>2</heckseite>
+         <seite>1</seite>
+       </>
+     </> 
+           
+<class type="OPTION" name="RADIODiffusoren">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance diffuser</name>
+       <btn>type=radio deselect=true</btn>         
+       <file>KEYMPerformanceDiffusorCarbonLow</file>
+       <:KEYS>
+         <KEYMPerformanceDiffusorCarbonLow>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <NOT [ "KEYMAerodynamikpaket" ] ?MSG "%NICHTINVERBINDUNGMIT">
+         </>
+       </>         
+       <:VIEWS>
+	 <heckseite>2</heckseite>
+         <seite>1</seite>
+       </>
+     </>     
+
+     
+<class type="OPTION" name="RADIODiffusoren">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance diffuser</name>
+       <btn>type=radio deselect=true</btn>          
+       <file>KEYMPerformanceDiffusorLackiert</file>
+       <:KEYS>
+         <KEYMPerformanceDiffusorLackiert>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+         </>
+       </>
+       <:VIEWS>
+	 <heckseite>2</heckseite>
+         <seite>1</seite>
+       </>
+     </> 
+     
+<class type="OPTION" name="RADIODiffusoren">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance rear diffuser, black matt</name>
+       <btn>type=radio deselect=true</btn>          
+       <file>KEYMPerformanceDiffusorSchwarz</file>
+       <:KEYS>
+         <KEYMPerformanceDiffusorSchwarz>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+         </>
+       </>
+       <:VIEWS>
+	 <heckseite>2</heckseite>
+         <seite>1</seite>
+       </>
+     </>      
+
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW Performance accent stripes</name>
+       <file>KEYPerformanceDekorstreifen</file>
+       <:KEYS>
+         <KEYPerformanceDekorstreifen>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </>
+     
+<class type="OPTION" name="RADIOAkzentstreifen">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance accent stripes</name>
+       <btn>type=radio deselect=true</btn>         
+       <file>KEYMPerformanceAkzentstreifen</file>
+       <:KEYS>
+         <KEYMPerformanceAkzentstreifen>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </>     
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW Performance sport stripes, black</name>
+       <file>KEYSportstreifenSchwarz</file>
+       <:KEYS>
+         <KEYSportstreifenSchwarz>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <OFF "KEYSportstreifenWeiss">
+         </>
+       </>       
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </> 
+     
+     <class type="OPTION" name="RADIOSportstreifen">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW Performance sport stripes, white</name>
+       <btn>type=radio deselect=true</btn>       
+       <file>KEYSportstreifenWeiss</file>
+       <:KEYS>
+         <KEYSportstreifenWeiss>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <OFF "KEYSportstreifenSchwarz">
+         </>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </> 
+     
+     <class type="OPTION" name="RADIOSportstreifen">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance top stripes, black</name>
+       <btn>type=radio deselect=true</btn>       
+       <file>KEYMPerformanceSportstreifenSchwarz</file>
+       <:KEYS>
+         <KEYMPerformanceSportstreifenSchwarz>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "F20" NEEDS KEYModellschriftzugEntfall ?ON "%AUTOINSERT">          
+           <lineif ecode = "F21" NEEDS KEYModellschriftzugEntfall ?ON "%AUTOINSERT">      
+           <lineif ecode = "F20LCI" NEEDS KEYModellschriftzugEntfall ?ON "%AUTOINSERT">          
+           <lineif ecode = "F21LCI" NEEDS KEYModellschriftzugEntfall ?ON "%AUTOINSERT">                 
+         </>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </>
+     
+     <class type="OPTION" name="RADIOSportstreifen">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+      <btn>type=radio deselect=true</btn>
+       <name>BMW M Performance top stripes, white</name>
+       <file>KEYMPerformanceSportstreifenWeiss</file>
+       <:KEYS>
+         <KEYMPerformanceSportstreifenWeiss>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "F20" NEEDS KEYModellschriftzugEntfall ?ON "%AUTOINSERT">          
+           <lineif ecode = "F21" NEEDS KEYModellschriftzugEntfall ?ON "%AUTOINSERT">      
+           <lineif ecode = "F20LCI" NEEDS KEYModellschriftzugEntfall ?ON "%AUTOINSERT">          
+           <lineif ecode = "F21LCI" NEEDS KEYModellschriftzugEntfall ?ON "%AUTOINSERT">                 
+         </>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </>     
+
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance side stripes, black, with X4 lettering</name>
+       <file>KEYMPerformanceSeitenstreifenX4Schriftzug</file>
+       <:KEYS>
+         <KEYMPerformanceSeitenstreifenX4Schriftzug>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </>
+     
+<class type="OPTION" name="RADIOAkzentstreifen">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance motorsport stripes</name>
+       <btn>type=radio deselect=true</btn>              
+       <file>KEYMPerformanceSeitenstreifen3farbig</file>
+       <:KEYS>
+         <KEYMPerformanceSeitenstreifen3farbig>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "F32" NEEDS KEYMAerodynamikpaket ?ON "%AUTOINSERT">                          
+         </>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </> 
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance motorsport stripes, top</name>
+       <file>KEYMPerformanceTopstreifen3farbig</file>
+       <:KEYS>
+         <KEYMPerformanceTopstreifen3farbig>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </>      
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance side stripes</name>
+       <file>KEYMPerformanceSeitenstreifen</file>
+       <:KEYS>
+         <KEYMPerformanceSeitenstreifen>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </>       
+     
+<class type="OPTION" name="RADIOAkzentstreifen">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance accent stripes, black/silver</name>
+       <btn>type=radio deselect=true</btn>       
+       <file>KEYMPerformanceAkzentstreifenSchwarzSilber</file>
+       <:KEYS>
+         <KEYMPerformanceAkzentstreifenSchwarzSilber>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </> 
+     
+<class type="OPTION" name="RADIOAkzentstreifen">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance accent stripes, black/red</name>
+       <btn>type=radio deselect=true</btn>       
+       <file>KEYMPerformanceAkzentstreifenSchwarzRot</file>
+       <:KEYS>
+         <KEYMPerformanceAkzentstreifenSchwarzRot>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </> 
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance front stripes</name>
+       <file>KEYMPerformanceFrontstreifen</file>
+       <:KEYS>
+         <KEYMPerformanceFrontstreifen>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </>      
+
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance rear stripes</name>
+       <file>KEYMPerformanceHeckstreifen</file>
+       <:KEYS>
+         <KEYMPerformanceHeckstreifen>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </>
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance front and rear stripes</name>
+       <file>KEYMPerformanceFrontundHeckstreifen</file>
+       <:KEYS>
+         <KEYMPerformanceFrontundHeckstreifen>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           < needs "KEYMAerodynamikpaket" ?ON "%AUTOINSERT">       
+        </>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </>       
+
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance motorsport stripes</name>
+       <file>KEYMPerformance3FarbigerStreifen</file>
+       <:KEYS>
+         <KEYMPerformance3FarbigerStreifen>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </>                      
+
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance Track Fix for GoPro cameras</name>
+       <file>KEYMPerformanceTrackFix</file>
+       <:KEYS>
+         <KEYMPerformanceTrackFix>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </>   
+          
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW Performance front grille in black</name>
+       <file>KEYPerformanceNiere</file>
+       <:KEYS>
+         <KEYPerformanceNiere>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+       </>
+     </>
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance front grille in black</name>
+       <file>KEYMPerformanceNiere</file>
+       <:KEYS>
+         <KEYMPerformanceNiere>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+       </>
+     </>     
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW Performance rear fins</name>
+       <file>KEYPerformanceHeckfinnen</file>
+       <:KEYS>
+         <KEYPerformanceHeckfinnen>
+         </> 
+       <:VIEWS>
+	 <heckseite>2</heckseite>
+       </>
+     </>
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance rear fins</name>
+       <file>KEYMPerformanceHeckfinnen</file>
+       <:KEYS>
+         <KEYMPerformanceHeckfinnen>        
+        </>
+       <:VIEWS>
+	 <heckseite>2</heckseite>
+       </>
+     </>     
+
+    
+     <class type="OPTION" name="RADIOInterieurleisten">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+       <parent>CATInterieurleisten</parent>
+$endif
+       <btn>type=radio</btn>
+       <file>KEYPerformanceInterieurleistenCarbon</file>
+       <name>BMW Performance interior trim strips in carbon</name>
+       <:KEYS>
+         <KEYPerformanceInterieurleistenCarbon>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+     </>
+     
+     <class type="OPTION" name="RADIOInterieurleisten">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+       <parent>CATInterieurleisten</parent>
+$endif
+       <btn>type=radio</btn>
+       <file>KEYMPerformanceInterieurleistenCarbon</file>
+       <name>BMW M Performance interior trim, carbon with Alcantara</name>
+       <:KEYS>
+         <KEYMPerformanceInterieurleistenCarbon>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+     </>     
+     
+     
+
+
+    <class type="OPTION" name="RADIOLenkraeder">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+      <btn>type=radio</btn>
+      <file>KEYPerformanceLenkrad</file>
+      <name>BMW Performance sports steering wheel</name>
+      <:SCRIPTS>
+        <:ON>
+         <OFF "KEYMultifunktionslenkrad">
+        </>
+      </>
+      <:KEYS>
+        <KEYPerformanceLenkrad>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>
+ 
+    <class type="OPTION" name="RADIOGetriebe">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+       <parent>CATSchaltknauf</parent>
+$endif
+      <btn>type=radio</btn>
+      <file>KEYPerformanceSchaltknauf</file>
+      <name>BMW Performance gear lever knob</name>
+      <:SCRIPTS>
+        <:SELECT>
+          <ON  "KEYSchaltgetriebe">
+          <OFF "KEYPedaleAutomatik">
+          <OFF "KEYAlupedaleAutomatik">
+          <ON  "KEYPedaleSchaltgetriebe">
+          <lineif FindClassByKey( "KEYAlupedale" )^.Status != "0" do ON "KEYAlupedaleSchaltgetriebe">
+        </>
+      </>
+      <:KEYS>
+        <KEYPerformanceSchaltknauf>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>
+    
+    <class type="OPTION" name="RADIOGetriebe">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+       <parent>CATSchaltknauf</parent>
+$endif
+      <btn>type=radio</btn>
+      <file>KEYMPerformanceSchaltknauf</file>
+      <name>BMW M Performance gear knob</name>
+      <:SCRIPTS>
+        <:SELECT>
+          <ON  "KEYSchaltgetriebe">
+          <OFF "KEYPedaleAutomatik">
+          <OFF "KEYAlupedaleAutomatik">
+          <ON  "KEYPedaleSchaltgetriebe">
+          <lineif FindClassByKey( "KEYAlupedale" )^.Status != "0" do ON "KEYAlupedaleSchaltgetriebe">
+        </>
+         <:ON>
+           <lineif ecode = "F30" do NEEDS [ "KEYKlimaautomatik" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F31" do NEEDS [ "KEYKlimaautomatik" ] ?ON "%AUTOINSERT">             
+           <lineif ecode = "F20" do NEEDS [ "KEYKlimaautomatik" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F21" do NEEDS [ "KEYKlimaautomatik" ] ?ON "%AUTOINSERT">            
+        </>        
+      </>
+      <:KEYS>
+        <KEYMPerformanceSchaltknauf>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>    
+    
+    <class type="OPTION" name="RADIOGetriebe">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+       <parent>CATWaehlhebel</parent>
+$endif
+      <btn>type=radio</btn>
+      <file>KEYPerformanceWaehlhebel</file>
+      <name>BMW Performance selector lever grip</name>
+      <:SCRIPTS>
+        <:SELECT>
+          <OFF "KEYSchaltgetriebe">
+          <ON  "KEYPedaleAutomatik">
+          <ON  "KEYAlupedaleAutomatik">
+          <OFF "KEYPedaleSchaltgetriebe">
+          <lineif FindClassByKey( "KEYAlupedale" )^.Status != "0" do ON "KEYAlupedaleAutomatik">
+        </>
+      </>
+      <:KEYS>
+        <KEYPerformanceWaehlhebel>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </> 
+    
+    <class type="OPTION" name="RADIOGetriebe">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+       <parent>CATWaehlhebel</parent>
+$endif
+      <btn>type=radio</btn>
+      <file>KEYMPerformanceWaehlhebel</file>
+      <name>BMW M Performance selector lever grip</name>
+      <:SCRIPTS>
+        <:SELECT>
+          <OFF "KEYSchaltgetriebe">
+          <ON  "KEYPedaleAutomatik">
+          <ON  "KEYAlupedaleAutomatik">
+          <OFF "KEYPedaleSchaltgetriebe">
+          <lineif FindClassByKey( "KEYAlupedale" )^.Status != "0" do ON "KEYAlupedaleAutomatik">
+        </>
+         <:ON>
+           <lineif ecode = "F30" do NEEDS [ "KEYKlimaautomatik" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F31" do NEEDS [ "KEYKlimaautomatik" ] ?ON "%AUTOINSERT">             
+           <lineif ecode = "F20" do NEEDS [ "KEYKlimaautomatik" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "F21" do NEEDS [ "KEYKlimaautomatik" ] ?ON "%AUTOINSERT">            
+        </>        
+      </>
+      <:KEYS>
+        <KEYMPerformanceWaehlhebel>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>     
+    
+    <class type="OPTION" name="RADIOGetriebe">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+       <parent>CATWaehlhebel</parent>
+$endif
+      <btn>type=radio deselect=true</btn>
+      <file>KEYMPerformanceSportautomatikWaehlhebel</file>
+      <name>BMW M Performance sport automatic transmission selector lever grip</name>
+      <:SCRIPTS>
+        <:SELECT>
+          <OFF "KEYSchaltgetriebe">
+          <ON  "KEYPedaleAutomatik">
+          <ON  "KEYAlupedaleAutomatik">
+          <OFF "KEYPedaleSchaltgetriebe">
+          <lineif FindClassByKey( "KEYAlupedale" )^.Status != "0" do ON "KEYAlupedaleAutomatik">
+        </>
+         <:ON> 
+           <lineif ecode = "F10" do NEEDS [ "KEYSportlenkrad" ] ?ON "%AUTOINSERT"> 
+           <lineif ecode = "F10H" do NEEDS [ "KEYSportlenkrad" ] ?ON "%AUTOINSERT"> 
+           <lineif ecode = "F10LCIH" do NEEDS [ "KEYSportlenkrad" ] ?ON "%AUTOINSERT">          
+           <lineif ecode = "F11" do NEEDS [ "KEYSportlenkrad" ] ?ON "%AUTOINSERT">  
+           <lineif ecode = "F10LCI" do NEEDS [ "KEYSportlenkrad" ] ?ON "%AUTOINSERT"> 
+           <lineif ecode = "F11LCI" do NEEDS [ "KEYSportlenkrad" ] ?ON "%AUTOINSERT">                 
+        </>        
+      </>
+      <:KEYS>
+        <KEYMPerformanceSportautomatikWaehlhebel>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>     
+    
+    
+    
+       <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+      <name>BMW Performance sport seats</name>
+      <file>KEYPerformanceSportvordersitze</file>
+      <:KEYS>
+        <KEYPerformanceSportvordersitze>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>
+    
+       <class type="OPTION" name="RADIOHandbremsgriffe">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+       <parent>CATHandbremsgriffe</parent>
+$endif
+      <btn>type=radio deselect=true</btn>
+      <name>BMW Performance handbrake grip</name>
+      <file>KEYPerformanceHandbremsgriff</file>
+      <:KEYS>
+        <KEYPerformanceHandbremsgriff>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </> 
+    
+       <class type="OPTION" name="RADIOHandbremsgriffe">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+       <parent>CATHandbremsgriffe</parent>
+$endif
+      <btn>type=radio deselect=true</btn>
+      <name>BMW M Performance handbrake grip, carbon with Alcantara boot</name>
+      <file>KEYMPerformanceHandbremsgriff</file>
+      <:KEYS>
+        <KEYMPerformanceHandbremsgriff>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>     
+    
+     
+    
+
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW Performance air intake system</name>
+    <file>KEYPerformanceLufteinlass</file>
+    <:KEYS>
+      <KEYPerformanceLufteinlass>
+    </>
+  </>
+
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+;    <visibility>detail</visibility>
+    <name>BMW Performance chassis</name>
+    <file>KEYPerformanceFahrwerk</file>
+    <:KEYS>
+      <KEYPerformanceFahrwerk>
+    </>
+    <:VIEWS>
+      <seite>2</seite>
+    </>
+  </>
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <name>BMW M Performance suspension</name>
+    <file>KEYMPerformanceFahrwerk</file>
+    <:KEYS>
+      <KEYMPerformanceFahrwerk>
+    </>
+    <:VIEWS>
+      <seite>2</seite>
+    </>
+  </>  
+
+  <:OPTION name="RADIODomstreben">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <btn>type=radio deselect=true</btn>
+    <visibility>detail</visibility>
+    <name>BMW Performance suspension cross-brace in carbon</name>
+    <file>KEYPerformanceDomstrebe</file>
+    <:KEYS>
+      <KEYPerformanceDomstrebe>
+    </>
+  </>
+
+  <:OPTION name="RADIODomstreben">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <btn>type=radio deselect=true</btn>
+    <visibility>detail</visibility>
+    <name>BMW Performance suspension cross-brace in aluminium</name>
+    <file>KEYPerformanceDomstrebeAlu</file>
+    <:KEYS>
+      <KEYPerformanceDomstrebeAlu>
+    </>
+  </>
+
+<:OPTION name="RADIOAuspuffblenden">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <btn>type=radio deselect=true</btn>
+    <name>BMW Performance silencer system</name>
+    <file>KEYPerformanceAuspuff</file>
+    <:KEYS>
+      <KEYPerformanceAuspuff>
+    </>
+    <:VIEWS>
+      <heckseite>2</heckseite>
+      <seite>1</seite>
+    </>    
+  </>
+  
+<:OPTION name="RADIOAuspuff">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <name>BMW M Performance silencer system</name>
+    <file>KEYMPerformanceAuspuff</file>
+    <:KEYS>
+      <KEYMPerformanceAuspuff>
+    </>
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "F30" needs "KEYMPerformanceEndrohrblendeChrom" ?ON "%AUTOINSERT">
+           <lineif ecode = "F31" needs "KEYMPerformanceEndrohrblendeChrom" ?ON "%AUTOINSERT">  
+           <lineif ecode = "F35" needs "KEYMPerformanceEndrohrblendeChrom" ?ON "%AUTOINSERT">  
+           ;<lineif ecode = "F16" needs "KEYMPerformanceEndrohrblendeChrom" ?ON "%AUTOINSERT">           
+           <lineif ecode = "F26" needs "KEYMAerodynamikpaket" ?ON "%AUTOINSERT">             
+       </> 
+        <:OFF>
+           <lineif ecode = "F16" off "KEYMPerformanceEndrohrblendeChrom">          
+       </>
+      </> 
+    <:VIEWS>
+      <heckseite>2</heckseite>
+      <seite>1</seite>
+    </>    
+  </>   
+
+////////////////////// Nur komplett erhältlich für zweiflutig ///////////////////////////////
+  
+  
+<:OPTION name="RADIOAuspuff">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <name>BMW M Performance silencer system</name>
+    <file>KEYMPerformanceAuspuff2Flutig</file>
+    <:KEYS>
+      <KEYMPerformanceAuspuff2Flutig>
+    </>
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "F15" needs_or KEYMPerformanceEndrohrblende,KEYMAerodynamikpaket ?MSG "%NURINVERBINDUNGMIT"> 
+           <lineif ecode = "F16" needs_or KEYMPerformanceEndrohrblende,KEYMAerodynamikpaket ?MSG "%NURINVERBINDUNGMIT">   
+           <lineif ecode = "F10" needs_or KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblende ?MSG "%NURINVERBINDUNGMIT">    
+           <lineif ecode = "F11" needs_or KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblende ?MSG "%NURINVERBINDUNGMIT">
+           <lineif ecode = "F10LCI" needs_or KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblende ?MSG "%NURINVERBINDUNGMIT">    
+           <lineif ecode = "F11LCI" needs_or KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblende ?MSG "%NURINVERBINDUNGMIT">                                 
+           <lineif ecode = "F20" needs_or KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblendeChromPSS ?MSG "%NURINVERBINDUNGMIT"> 
+           <lineif ecode = "F21" needs_or KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblendeChromPSS ?MSG "%NURINVERBINDUNGMIT">
+           <lineif ecode = "F22" needs_or KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblendeChromPSS ?MSG "%NURINVERBINDUNGMIT"> 
+           <lineif ecode = "F23" needs_or KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblendeChromPSS ?MSG "%NURINVERBINDUNGMIT">                                            
+           <lineif ecode = "F30" needs_or KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblendeChromPSS ?MSG "%NURINVERBINDUNGMIT"> 
+           <lineif ecode = "F31" needs_or KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblendeChromPSS ?MSG "%NURINVERBINDUNGMIT"> 
+           <lineif ecode = "F32" needs_or KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblendeChromPSS ?MSG "%NURINVERBINDUNGMIT"> 
+           <lineif ecode = "F33" needs_or KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblendeChromPSS ?MSG "%NURINVERBINDUNGMIT">   
+           <lineif ecode = "F36" needs_or KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblendeChromPSS ?MSG "%NURINVERBINDUNGMIT">  
+           <lineif ecode = "F06" needs_or KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblendeChromPSS,KEYMPerformanceEndrohrblende  ?MSG "%NURINVERBINDUNGMIT">
+           <lineif ecode = "F12" needs_or KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblendeChromPSS,KEYMPerformanceEndrohrblende  ?MSG "%NURINVERBINDUNGMIT">
+           <lineif ecode = "F13" needs_or KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblendeChromPSS,KEYMPerformanceEndrohrblende  ?MSG "%NURINVERBINDUNGMIT">           
+       </>
+         <:OFF>
+           <off KEYMPerformanceEndrohrblendeChromPSS>
+           <off KEYMPerformanceEndrohrblendeCarbonPSS>   
+           <off KEYMPerformanceEndrohrblendeTitanPSS>
+           <lineif ecode = "F06" off "KEYMPerformanceEndrohrblende">  
+           <lineif ecode = "F12" off "KEYMPerformanceEndrohrblende">  
+           <lineif ecode = "F13" off "KEYMPerformanceEndrohrblende">    
+           <lineif ecode = "F10" off "KEYMPerformanceEndrohrblende">   
+           <lineif ecode = "F11" off "KEYMPerformanceEndrohrblende">              
+           <lineif ecode = "F10LCI" off "KEYMPerformanceEndrohrblende">   
+           <lineif ecode = "F11LCI" off "KEYMPerformanceEndrohrblende">  
+       </> 
+        </>          
+    <:VIEWS>
+      <heckseite>2</heckseite>
+      <seite>1</seite>
+    </>    
+  </> 
+  
+  
+<:OPTION name="RADIOAuspuff">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <name>BMW M Performance exhaust system, titanium</name>
+    <file>KEYMPerformanceAbgasanlageTitan</file>
+    <:KEYS>
+      <KEYMPerformanceAbgasanlageTitan>
+    </>
+       <:SCRIPTS>
+         <:ON>
+           <NEEDS_OR KEYMPerformanceEndrohrblendeCarbonPSS,KEYMPerformanceEndrohrblendeChromPSS,KEYMPerformanceEndrohrblendeTitanPSS ?MSG "%NURINVERBINDUNGMIT">                      
+       </> 
+         <:OFF>
+          <lineif ecode = "F80" off "KEYMPerformanceEndrohrblendeCarbonPSS", "KEYMPerformanceEndrohrblendeTitanPSS"> 
+          <lineif ecode = "F82" off "KEYMPerformanceEndrohrblendeCarbonPSS", "KEYMPerformanceEndrohrblendeTitanPSS">                      
+          <lineif ecode = "F83" off "KEYMPerformanceEndrohrblendeCarbonPSS", "KEYMPerformanceEndrohrblendeTitanPSS">    
+          <lineif ecode = "F10M" off "KEYMPerformanceEndrohrblendeCarbonPSS", "KEYMPerformanceEndrohrblendeTitanPSS">                      
+          <lineif ecode = "F10LCIM" off "KEYMPerformanceEndrohrblendeCarbonPSS", "KEYMPerformanceEndrohrblendeTitanPSS"> 
+          <lineif ecode = "F06M" off "KEYMPerformanceEndrohrblendeCarbonPSS", "KEYMPerformanceEndrohrblendeTitanPSS">                      
+          <lineif ecode = "F06MLCI" off "KEYMPerformanceEndrohrblendeCarbonPSS", "KEYMPerformanceEndrohrblendeTitanPSS">  
+          <lineif ecode = "F12M" off "KEYMPerformanceEndrohrblendeCarbonPSS", "KEYMPerformanceEndrohrblendeTitanPSS">                      
+          <lineif ecode = "F12MLCI" off "KEYMPerformanceEndrohrblendeCarbonPSS", "KEYMPerformanceEndrohrblendeTitanPSS">  
+          <lineif ecode = "F13M" off "KEYMPerformanceEndrohrblendeCarbonPSS", "KEYMPerformanceEndrohrblendeTitanPSS">                      
+          <lineif ecode = "F13MLCI" off "KEYMPerformanceEndrohrblendeCarbonPSS", "KEYMPerformanceEndrohrblendeTitanPSS">            
+       </>       
+     </>         
+    <:VIEWS>
+      <heckseite>2</heckseite>
+      <seite>1</seite>
+    </>    
+  </>    
+  
+<:OPTION name="RADIOAuspuffblenden">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <btn>type=radio deselect=true</btn>
+    <name>BMW M Performance tailpipe trim, chrome</name>
+    <file>KEYMPerformanceEndrohrblendeChromPSS</file>
+    <:KEYS>
+      <KEYMPerformanceEndrohrblendeChromPSS>
+    </>
+       <:SCRIPTS>
+         <:ON>
+           <NEEDS KEYMPerformanceAuspuff2Flutig ?ON "%AUTOINSERT">           
+       </>
+         <:DESELECT>
+           <off KEYMPerformanceAuspuff2Flutig> 
+           <off KEYMPerformanceAbgasanlageTitan>           
+       </> 
+        </>   
+       <:VIEWS>
+      <heckseite>2</heckseite>
+      <seite>1</seite>
+    </>    
+  </>   
+  
+<:OPTION name="RADIOAuspuffblenden">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <btn>type=radio deselect=true</btn>
+    <name>BMW M Performance tailpipe trim, carbon</name>
+    <file>KEYMPerformanceEndrohrblendeCarbonPSS</file>
+    <:KEYS>
+      <KEYMPerformanceEndrohrblendeCarbonPSS>
+    </>
+       <:SCRIPTS>
+         <:ON>
+           <NEEDS KEYMPerformanceAuspuff2Flutig ?ON "%AUTOINSERT">
+           <lineif ecode = "F80" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT"> 
+           <lineif ecode = "F82" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">                  
+           <lineif ecode = "F83" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">
+           <lineif ecode = "F10M" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">                  
+           <lineif ecode = "F10LCIM" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT"> 
+           <lineif ecode = "F06M" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">                  
+           <lineif ecode = "F06MLCI" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">                                      
+           <lineif ecode = "F12M" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">                  
+           <lineif ecode = "F12MLCI" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">                                      
+           <lineif ecode = "F13M" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">                  
+           <lineif ecode = "F13MLCI" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">                                                 
+         </>
+         <:DESELECT>
+           <off KEYMPerformanceAuspuff2Flutig>
+           <off KEYMPerformanceAbgasanlageTitan>           
+         </>             
+       </>   
+       <:VIEWS>
+      <heckseite>2</heckseite>
+      <seite>1</seite>
+    </>    
+  </>
+  
+<:OPTION name="RADIOAuspuffblenden">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <btn>type=radio deselect=true</btn>
+    <name>BMW M Performance tailpipe trim, titanium</name>
+    <file>KEYMPerformanceEndrohrblendeTitanPSS</file>
+    <:KEYS>
+      <KEYMPerformanceEndrohrblendeTitanPSS>
+    </>
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "F80" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">
+           <lineif ecode = "F82" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">                  
+           <lineif ecode = "F83" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">
+           <lineif ecode = "F10M" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">                  
+           <lineif ecode = "F10LCIM" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT"> 
+           <lineif ecode = "F06M" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">                  
+           <lineif ecode = "F06MLCI" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">                                      
+           <lineif ecode = "F12M" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">                  
+           <lineif ecode = "F12MLCI" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">                                      
+           <lineif ecode = "F13M" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">                  
+           <lineif ecode = "F13MLCI" needs "KEYMPerformanceAbgasanlageTitan" ?ON "%AUTOINSERT">              
+         </>  
+         <:DESELECT>
+           <off KEYMPerformanceAuspuff2Flutig> 
+           <off KEYMPerformanceAbgasanlageTitan>
+         </>             
+       </>   
+       <:VIEWS>
+      <heckseite>2</heckseite>
+      <seite>1</seite>
+    </>    
+  </>    
+  
+///////////////////////////////////////////////////////////////////////////////////////////////  
+  
+<:OPTION name="RADIOAuspuffblenden">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <btn>type=radio deselect=true</btn>
+    <name>BMW M Performance tailpipe trim, chrome</name>
+    <file>KEYMPerformanceEndrohrblendeChrom</file>
+    <:KEYS>
+      <KEYMPerformanceEndrohrblendeChrom>
+     </> 
+       <:SCRIPTS>
+         <:ON>
+           ;<lineif ecode = "F22" needs_and "KEYMPerformanceDiffusorCarbon", "KEYMAerodynamikpaket" ?ON "%AUTOINSERT">
+           ;<lineif ecode = "F23" needs_and "KEYMPerformanceDiffusorCarbon", "KEYMAerodynamikpaket" ?ON "%AUTOINSERT">            
+          ; <lineif ecode = "F16" needs "KEYMPerformanceAuspuff" ?ON "%AUTOINSERT">               
+        </> 
+         <:OFF>
+           ;<lineif ecode = "F16" off "KEYMPerformanceAuspuff">                  
+        </>         
+       </>       
+       <:VIEWS>
+      <heckseite>2</heckseite>
+      <seite>1</seite>
+    </>    
+  </>  
+  
+<:OPTION name="RADIOAuspuffblenden">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <btn>type=radio deselect=true</btn>
+    <name>BMW M Performance tailpipe trim, 8-cylinder look</name>
+    <file>KEYMPerformanceEndrohrblende</file>
+    <:KEYS>
+      <KEYMPerformanceEndrohrblende>
+     </> 
+       <:SCRIPTS>
+         <:ON>
+           ;<lineif ecode = "F10" needs_and KEYMPerformanceAuspuff2Flutig,KEYMAerodynamikpaket ?ON "%AUTOINSERT">  
+           ;<lineif ecode = "F10LCI" needs KEYMAerodynamikpaket ?ON "%AUTOINSERT">                     
+           ;<lineif ecode = "F11" needs_and KEYMPerformanceAuspuff2Flutig,KEYMAerodynamikpaket ?ON "%AUTOINSERT">                     
+           ;<lineif ecode = "F11LCI" needs_and KEYMPerformanceAuspuff2Flutig,KEYMAerodynamikpaket ?ON "%AUTOINSERT">   
+           <lineif ecode = "F06" needs KEYMPerformanceAuspuff2Flutig ?ON "%AUTOINSERT">                     
+           <lineif ecode = "F12" needs KEYMPerformanceAuspuff2Flutig ?ON "%AUTOINSERT">                     
+           <lineif ecode = "F13" needs KEYMPerformanceAuspuff2Flutig ?ON "%AUTOINSERT">                                
+        </> 
+         <:OFF>
+           ;<lineif ecode = "F10" off KEYMPerformanceAuspuff2Flutig>  
+           ;<lineif ecode = "F10LCI" off KEYMPerformanceAuspuff2Flutig>                   
+           ;<lineif ecode = "F11" off KEYMPerformanceAuspuff2Flutig>                   
+           ;<lineif ecode = "F11LCI" off KEYMPerformanceAuspuff2Flutig> 
+           ;<lineif ecode = "F06" off KEYMPerformanceAuspuff2Flutig>
+           ;<lineif ecode = "F12" off KEYMPerformanceAuspuff2Flutig>
+           ;<lineif ecode = "F13" off KEYMPerformanceAuspuff2Flutig>
+           ;<lineif ecode = "F15" off KEYMPerformanceAuspuff2Flutig>     
+           ;<lineif ecode = "F16" off KEYMPerformanceAuspuff2Flutig>             
+       </>  
+      </>         
+    <:VIEWS>
+      <heckseite>2</heckseite>
+      <seite>1</seite>
+    </>    
+  </>  
+    
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW Performance door entry strips in stainless steel, illuminated</name>
+    <file>KEYPerformanceTuereinstiegsleistenEdelstahl</file>
+    <:KEYS>
+      <KEYPerformanceTuereinstiegsleistenEdelstahl>
+    </>
+  </>  
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW Performance Power Kit</name>
+    <file>KEYPerformancePowerKit</file>
+    <:KEYS>
+      <KEYPerformancePowerKit>
+    </>
+  </>
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW M Performance Power Kit</name>
+    <file>KEYMPerformancePowerKit</file>
+    <:KEYS>
+      <KEYMPerformancePowerKit>
+    </>
+  </>
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW M Performance Power Kit for BMW 530d</name>
+    <file>KEYMPerformancePowerKit530d</file>
+    <:KEYS>
+      <KEYMPerformancePowerKit530d>
+    </>
+  </>  
+  
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW M Performance Power Kit for BMW 520d</name>
+    <file>KEYMPerformancePowerKit520d</file>
+    <:KEYS>
+      <KEYMPerformancePowerKit520d>
+    </>
+  </>    
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW M Performance Power Kit for BMW 535i</name>
+    <file>KEYMPerformancePowerKit535i</file>
+    <:KEYS>
+      <KEYMPerformancePowerKit535i>
+    </>
+  </>  
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW M Performance Power Kit for BMW xDrive30d</name>
+    <file>KEYMPerformancePowerKit30d</file>
+    <:KEYS>
+      <KEYMPerformancePowerKit30d>
+    </>
+  </> 
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW M Performance Power Kit for BMW xDrive35i</name>
+    <file>KEYMPerformancePowerKit35i</file>
+    <:KEYS>
+      <KEYMPerformancePowerKit35i>
+    </>
+  </>
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW M Performance Power Kit for BMW 120d</name>
+    <file>KEYMPerformancePowerKit120d</file>
+    <:KEYS>
+      <KEYMPerformancePowerKit120d>
+    </>
+  </>    
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW M Performance Power Kit for BMW 125i</name>
+    <file>KEYMPerformancePowerKit125i</file>
+    <:KEYS>
+      <KEYMPerformancePowerKit125i>
+    </>
+  </>  
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW M Performance Power Kit for BMW 220d</name>
+    <file>KEYMPerformancePowerKit220d</file>
+    <:KEYS>
+      <KEYMPerformancePowerKit220d>
+    </>
+  </>  
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW M Performance Power Kit for BMW 320d</name>
+    <file>KEYMPerformancePowerKit320d</file>
+    <:KEYS>
+      <KEYMPerformancePowerKit320d>
+    </>
+  </> 
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW M Performance Power Kit for BMW 330d</name>
+    <file>KEYMPerformancePowerKit330d</file>
+    <:KEYS>
+      <KEYMPerformancePowerKit330d>
+    </>
+  </> 
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW M Performance Power Kit for BMW 335i</name>
+    <file>KEYMPerformancePowerKit335i</file>
+    <:KEYS>
+      <KEYMPerformancePowerKit335i>
+    </>
+  </> 
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW M Performance Power Kit for BMW 420d</name>
+    <file>KEYMPerformancePowerKit420d</file>
+    <:KEYS>
+      <KEYMPerformancePowerKit420d>
+    </>
+  </> 
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW M Performance Power Kit for BMW 430d</name>
+    <file>KEYMPerformancePowerKit430d</file>
+    <:KEYS>
+      <KEYMPerformancePowerKit430d>
+    </>
+  </> 
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW M Performance Power Kit for BMW 435i</name>
+    <file>KEYMPerformancePowerKit435i</file>
+    <:KEYS>
+      <KEYMPerformancePowerKit435i>
+    </>
+  </>    
+
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW M Performance mechanical limited-slip differential</name>
+    <file>KEYMPerformanceMechanischesSperrdifferenzial</file>
+    <:KEYS>
+      <KEYMPerformanceMechanischesSperrdifferenzial>
+    </>
+  </>  
+
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW Performance short-shift kit</name>
+    <file>KEYPerformanceSchaltwegverkuerzung</file>
+    <:KEYS>
+      <KEYPerformanceSchaltwegverkuerzung>
+    </>
+  </>   
+  
+
+  
+  
+    <class type="OPTION" name="RADIOLenkraeder">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+      <btn>type=radio</btn>
+      <file>KEYPerformanceLenkrad12Uhr</file>
+      <name>BMW Performance sports steering wheel</name>
+      <:KEYS>
+        <KEYPerformanceLenkrad12Uhr>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>
+
+    <class type="OPTION" name="RADIOLenkraeder">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+      <btn>type=radio</btn>
+      <file>KEYPerformanceLenkradLED</file>
+      <name>BMW Performance sports steering wheel I</name>
+      <:KEYS>
+        <KEYPerformanceLenkradLED>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>
+
+    <class type="OPTION" name="RADIOLenkraeder">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+      <btn>type=radio</btn>
+      <file>KEYMPerformanceLenkradAlcantaraRaceDisplay</file>
+      <name>BMW M Performance steering wheel, Alcantara with carbon trim and Race Display</name>
+      <:KEYS>
+        <KEYMPerformanceLenkradAlcantaraRaceDisplay>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>
+    
+    <class type="OPTION" name="RADIOLenkraeder">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+      <btn>type=radio</btn>
+      <file>KEYMPerformanceLenkradAlcantara</file>
+      <name>BMW M Performance steering wheel, Alcantara with carbon trim</name>
+      <:KEYS>
+        <KEYMPerformanceLenkradAlcantara>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>
+    
+    <class type="OPTION" name="RADIOLenkraeder">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+      <btn>type=radio</btn>
+      <file>KEYMPerformanceLenkradAlcantaraRaceDisplayII</file>
+      <name>BMW M Performance steering wheel II, Alcantara with carbon trim and Race Display</name>
+      <:KEYS>
+        <KEYMPerformanceLenkradAlcantaraRaceDisplayII>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>
+    
+    <class type="OPTION" name="RADIOLenkraeder">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+      <btn>type=radio</btn>
+      <file>KEYMPerformanceLenkradAlcantaraII</file>
+      <name>BMW M Performance steering wheel II, Alcantara with carbon trim</name>
+      <:KEYS>
+        <KEYMPerformanceLenkradAlcantaraII>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>    
+    
+  <:OPTION name="RADIOPedale">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+      <btn>type=radio deselect=true</btn>
+      <name>BMW M Performance pedal covers, stainless steel</name>
+      <file>KEYMPedalauflagenEdelstahl</file>
+      <:KEYS>
+        <KEYMPedalauflagenEdelstahl>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </> 
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+      <btn>type=radio deselect=true</btn>
+      <name>BMW M Performance footrest, stainless steel</name>
+      <file>KEYMFussstuetzeEdelstahl</file>
+      <:KEYS>
+        <KEYMFussstuetzeEdelstahl>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+  
+  <:OPTION name="RADIOPedale">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+      <btn>type=radio</btn>
+      <name>BMW M Performance pedal covers, aluminium</name>
+      <file>KEYMPedalauflagenAluminium</file>
+      <:KEYS>
+        <KEYMPedalauflagenAluminium>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>   
+  
+ <:OPTION name="Radiomatten">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+      <btn>type=radio deselect=true</btn>
+      <name>BMW M Performance floor mats</name>
+      <file>KEYMPerformanceFussmatten</file>
+      <:KEYS>
+        <KEYMPerformanceFussmatten>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>  
+    
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <name>BMW M Performance cut-out trim, carbon</name>
+    <file>KEYMPerformanceAusschnittblendeCarbon</file>
+    <:KEYS>
+      <KEYMPerformanceAusschnittblendeCarbon>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+  </> 
+
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <name>BMW M Performance wheel arch trim, 21-inch</name>
+    <file>KEYMPerformancRadlaufblende21Zoll</file>
+    <:KEYS>
+      <KEYMPerformancRadlaufblende21Zoll>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+  </>   
+  
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW M Performance trim strip</name>
+       <file>KEYMPerformanceZierstab</file>
+       <:KEYS>
+         <KEYMPerformanceZierstab>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+  </>  
+  
+  <:OPTION name="RADIOPedale">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+      <visibility>detail</visibility>
+      <name>BMW M Performance door sill strips, LED</name>
+      <file>KEYMPerformanceEinstiegsleistenLED</file>
+      <:KEYS>
+        <KEYMPerformanceEinstiegsleistenLED>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </> 
+  
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+$endif
+       <name>BMW M Performance Blackline tail lights</name>
+       <file>KEYMPerformanceHeckleuchtenBlackline</file>
+       <:KEYS>
+         <KEYMPerformanceHeckleuchtenBlackline>
+       </>
+       <:VIEWS>
+	 <heckseite>2</heckseite>       
+         <seite>1</seite>
+       </>       
+     </>  
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+$endif
+       <name>BMW M Performance sport brake pads</name>
+       <file>KEYMPerformanceSportbremsbelaege</file>
+       <:KEYS>
+         <KEYMPerformanceSportbremsbelaege>
+       </>
+       <:VIEWS>     
+         <seite>1</seite>	 
+       </>       
+     </> 
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+$endif
+       <name>BMW M Performance sport brake discs</name>
+       <file>KEYMPerformanceSportbremsscheiben</file>
+       <:KEYS>
+         <KEYMPerformanceSportbremsscheiben>
+       </>
+       <:VIEWS>     
+         <seite>1</seite>	 
+       </>       
+     </>
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+$endif
+       <name>BMW M Performance windscreen lettering</name>
+       <file>KEYMPerformanceSchriftzugFrontscheibe</file>
+       <:KEYS>
+         <KEYMPerformanceSchriftzugFrontscheibe>
+       </>
+       <:VIEWS>     
+         <frontseite>1</frontseite>	 
+       </>       
+     </> 
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+$endif
+       <name>BMW M Performance rear window lettering</name>
+       <file>KEYMPerformanceSchriftzugHeckscheibe</file>
+       <:KEYS>
+         <KEYMPerformanceSchriftzugHeckscheibe>
+       </>
+       <:VIEWS>     
+         <heckseite>1</heckseite>	 
+       </>       
+     </>      
+       

@@ -1,0 +1,104 @@
+$T [ "00000000", "99999999" ]
+$P [ "Z4\E85Roadster\" ]
+$D [ "paint=P0472" ]
+
+$C [
+     "exterieur" $F [ "P0354" "P0472" "P0475" "P0482" "P0A02" "P0A15" "P0668" "P0300" "P0349" "P0A35" "P0470" "P0A04" "P0314" "P0406" "P0453" "P0445" "P0335" "P0290" "P0A07" "P0A08" ] $V [ "frontseite" [ 45 ] "heckseite" [ 225 ]  ]
+     "interieur" $F [ "FAAAT" "FAAAC" ] $V [ "StoffSensatec" ]
+     "interieur" $F [ "FFAPF" "FFAMD" "FFAMS" ] $V [ "StoffLederCorn" ]
+     "interieur" $F [ "FLASW" "FLATL" "FLAT5" "FLAAB" "FLBSW" "FLBTL" "FLBT5" "FLBAB" "FLLCM" "FLLCR" "FLPCM" "FLPCR" ] $V [ "polster" ]
+   ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+
+$S [ #010 "*"  "S0439"  [ "$S 'KEYInterieurleistenAluminiumFeinschliff'" ] ]
+$S [ #020 "*"  "S0435"  [ "$S 'KEYInterieurleistenPlatane'" ] ]
+$S [ #030 "*"  "S0437"  [ "$S 'KEYInterieurleistenPappelMaserHell'" ] ]
+
+
+$S [ #110 "*" "FLLCM" [ "$L 'options\KEYInterieurleistenMahagoniMaritim' +U" ] ]
+$S [ #111 "*" "FLLCR" [ "$L 'options\KEYInterieurleistenPlatane' +U" ] ]
+$S [ #112 "*" "FLPCM" [ "$L 'options\KEYInterieurleistenMahagoniMaritim' +U" ] ]
+$S [ #113 "*" "FLPCR" [ "$L 'options\KEYInterieurleistenPlatane' +U" ] ]
+
+
+$S [ #114 "frontseite" [ "$L 'options\felgenbasis' +I" ] ]
+$S [ #115 "heckseite" [ "$L 'options\felgenbasis' +I" ] ]
+$S [ #116 "*"  [ "$I+ 'POV=OPEN'  $S-150 'KEYVerdeckSchwarz' $S-150 'KEYVerdeckGrau' $S-150 'KEYVerdeckDunkelbeige'" ] ]
+$S [ #117 "*"  [ "$I+ 'POV=CLOSE' $S25 'KEYVerdeckSchwarz'" ] ]
+$S [ #118 "*"  [ "$S25 'KEYInterieurleistenAluminiumFeinschliff'" ] ]
+
+{?( vehicle=bt1 | vehicle=bt3 )
+
+  $S [ #119 "*" [ "$S25 'KEYFelge104'" ] ]
+
+ ?( vehicle=bt5 )
+
+  $S [ #119 "*" [ "$L 'options\chromniere' +I" ] ]
+  $S [ #120 "*" [ "$S25 'KEYNebelscheinwerfer'" ] ]
+  $S [ #121 "*" [ "$S25 'KEYFelge103'" ] ]
+
+}
+
+$S [ #201 "*" [ "$C" ] ]
+
+$S [ #210 "StoffSensatec"  "FAAAT" [ "$L 'polster' #M $C" "$L 'itafel' #M $C 'ItafelSchwarz'" ] ]
+$S [ #211 "StoffSensatec"  "FAAAC" [ "$L 'polster' #M $C" "$L 'itafel' #M $C 'ItafelGrau'" ] ]
+
+$S [ #212 "StoffLederCorn" "FFAPF" [ "$L 'polster' #M $C" "$L 'sitzseite' #M $C 'SitzseitePerlgrau'"      "$L 'itafel' #M $C 'ItafelSchwarz'" ] ]
+$S [ #213 "StoffLederCorn" "FFAMD" [ "$L 'polster' #M $C" "$L 'sitzseite' #M $C 'SitzseiteMaledivenblau'" "$L 'itafel' #M $C 'ItafelGrau'" ] ]
+$S [ #214 "StoffLederCorn" "FFAMS" [ "$L 'polster' #M $C" "$L 'sitzseite' #M $C 'SitzseiteMaledivenblau'" "$L 'itafel' #M $C 'ItafelSchwarz'" ] ]
+
+$S [ #215 "polster" "FLASW" [ "$L 'mittelkonsole' #M $C 'MittelkonsoleSchwarz'" "$L 'teppich' #M $C 'TeppichAnthrazit'"   "$L 'itafel' #M $C 'ItafelSchwarz'" "$L 'tuereinsatz' #M $C 'TuerEinsatzSchwarz'" ] ]
+$S [ #216 "polster" "FLATL" [ "$L 'mittelkonsole' #M $C 'MittelkonsoleGrau'"    "$L 'teppich' #M $C 'TeppichGrau'"        "$L 'itafel' #M $C 'ItafelGrau'"    "$L 'tuereinsatz' #M $C 'TuerEinsatzTraumrot'" ] ]
+$S [ #217 "polster" "FLAT5" [ "$L 'mittelkonsole' #M $C 'MittelkonsoleSchwarz'" "$L 'teppich' #M $C 'TeppichAnthrazit'"   "$L 'itafel' #M $C 'ItafelSchwarz'" "$L 'tuereinsatz' #M $C 'TuerEinsatzTraumrot'" ] ]
+$S [ #218 "polster" "FLAAB" [ "$L 'mittelkonsole' #M $C 'MittelkonsoleBeige'"   "$L 'teppich' #M $C 'TeppichDunkelbeige'" "$L 'itafel' #M $C 'ItafelSchwarz'" "$L 'tuereinsatz' #M $C 'TuerEinsatzBeige'" ] ]
+$S [ #219 "polster" "FLBSW" [ "$L 'mittelkonsole' #M $C 'MittelkonsoleSchwarz'" "$L 'teppich' #M $C 'TeppichAnthrazit'"   "$L 'itafel' #M $C 'ItafelSchwarz'" "$L 'tuereinsatz' #M $C 'TuerEinsatzSchwarz'" ] ]
+$S [ #220 "polster" "FLBTL" [ "$L 'mittelkonsole' #M $C 'MittelkonsoleGrau'"    "$L 'teppich' #M $C 'TeppichGrau'"        "$L 'itafel' #M $C 'ItafelGrau'"    "$L 'tuereinsatz' #M $C 'TuerEinsatzTraumrot'" ] ]
+$S [ #221 "polster" "FLBT5" [ "$L 'mittelkonsole' #M $C 'MittelkonsoleSchwarz'" "$L 'teppich' #M $C 'TeppichAnthrazit'"   "$L 'itafel' #M $C 'ItafelSchwarz'" "$L 'tuereinsatz' #M $C 'TuerEinsatzTraumrot'" ] ]
+$S [ #222 "polster" "FLBAB" [ "$L 'mittelkonsole' #M $C 'MittelkonsoleBeige'"   "$L 'teppich' #M $C 'TeppichDunkelbeige'" "$L 'itafel' #M $C 'ItafelSchwarz'" "$L 'tuereinsatz' #M $C 'TuerEinsatzBeige'" ] ]
+$S [ #223 "polster" "FLLCM" [ "$L 'mittelkonsole' #M $C 'MittelkonsoleSchwarz'" "$L 'teppich' #M $C 'TeppichAnthrazit'"   "$L 'itafel' #M $C 'ItafelSchwarz'" "$L 'tuereinsatz' #M $C 'FLLCM'" ] ]
+$S [ #224 "polster" "FLLCR" [ "$L 'mittelkonsole' #M $C 'MittelkonsoleSchwarz'" "$L 'teppich' #M $C 'TeppichAnthrazit'"   "$L 'itafel' #M $C 'ItafelSchwarz'" "$L 'tuereinsatz' #M $C 'FLLCR'" ] ]
+$S [ #225 "polster" "FLPCM" [ "$L 'mittelkonsole' #M $C 'MittelkonsoleSchwarz'" "$L 'teppich' #M $C 'TeppichAnthrazit'"   "$L 'itafel' #M $C 'ItafelSchwarz'" "$L 'tuereinsatz' #M $C 'FLLCM'" ] ]
+$S [ #226 "polster" "FLPCR" [ "$L 'mittelkonsole' #M $C 'MittelkonsoleSchwarz'" "$L 'teppich' #M $C 'TeppichAnthrazit'"   "$L 'itafel' #M $C 'ItafelSchwarz'" "$L 'tuereinsatz' #M $C 'FLLCR'" ] ]
+
+$S [ #228 "interieur"       [ "$L 'lack' #M $Z" ] ]
+
+$S [ #230 "*" "KEYInterieurleistenAluminiumFeinschliff" [ "$L 'options\KEYInterieurleistenAluminiumFeinschliff' +U"  ] ]
+$S [ #231 "*" "KEYInterieurleistenPlatane"              [ "$L 'options\KEYInterieurleistenPlatane' +U"  ] ]
+$S [ #232 "*" "KEYInterieurleistenPappelNatur"          [ "$L 'options\KEYInterieurleistenPappelNatur' +U"  ] ]
+$S [ #233 "*" "KEYInterieurleistenPappelMaserHell"      [ "$L 'options\KEYInterieurleistenPappelMaserHell' +U"  ] ]
+
+
+$S [ #240 "polster" "FLASW" [ "$L 'options\LederOregon' #M $C" ] ]
+$S [ #242 "polster" "FLATL" [ "$L 'options\LederOregon' #M $C" ] ]
+$S [ #242 "polster" "FLAT5" [ "$L 'options\LederOregon' #M $C" ] ]
+$S [ #243 "polster" "FLAAB" [ "$L 'options\FLAAB' +U" "$L 'options\LederOregon' #M $C" ] ]
+$S [ #244 "polster" "FLBSW" [ "$L 'options\LederNewEngland' #M $C" ] ]
+$S [ #245 "polster" "FLBTL" [ "$L 'options\LederNewEngland' #M $C" ] ]
+$S [ #246 "polster" "FLBT5" [ "$L 'options\LederNewEngland' #M $C" ] ]
+$S [ #247 "polster" "FLBAB" [ "$L 'options\FLBAB' +U" "$L 'options\LederNewEngland' #M $C" ] ]
+$S [ #248 "polster" "FLLCM" [ "$L 'options\LederOregon' #M $C" ] ]
+$S [ #249 "polster" "FLLCR" [ "$L 'options\LederOregon' #M $C" ] ]
+$S [ #250 "polster" "FLPCM" [ "$L 'options\LederOregon' #M $C" ] ]
+$S [ #251 "polster" "FLPCR" [ "$L 'options\LederOregon' #M $C" ] ]
+
+
+$S [ #351 "frontseite"     "KEYGruenkeilfrontscheibe" [ "$L 'options\KEYGruenkeilfrontscheibe' +U"  ] ]
+$S [ #352 "exterieur" "KEYWeisseBlinker"         [ "$L 'options\KEYWeisseBlinker' +U"  ] ]
+$S [ #354 "exterieur" "KEYVerdeckSchwarz"        [ "$L 'options\KEYVerdeckSchwarz' +U"  ] ]
+$S [ #356 "exterieur" "KEYVerdeckGrau"           [ "$L 'options\KEYVerdeckGrau' +U"  ] ]
+$S [ #358 "exterieur" "KEYVerdeckDunkelbeige"    [ "$L 'options\KEYVerdeckDunkelbeige' +U"  ] ]
+
+$S [ #368 "exterieur" [ "$L 'polster' #M $Z" ] ]
+
+; --------------------------------------------
+; Spiegelung nur noch für Driverdoor zulassen
+; --------------------------------------------
+$S [ #909 "*" [ "$D #910" ] ]
+$S [ #911 "*" [ "$I+ 'pov=driverdoor' $RS" ] ]
+
+
+$O [ "KEYWeisseBlinker"
+"KEYGruenkeilfrontscheibe" [1 ] "KEYVerdeckSchwarz" [1537 ] "KEYVerdeckGrau" [1537 ] "KEYVerdeckDunkelbeige" [1537 ] "KEYFelge102" [2] "KEYFelge104" [2] "KEYFelge103" [2] "KEYFelge106" [2] "KEYFelge107" [2] "KEYFelge108" [2]
+"KEYFelge135" [2] "KEYFelge152" [2] "S0439" "KEYInterieurleistenAluminiumFeinschliff" [1025 ] "S0435" "KEYInterieurleistenPlatane" [1025 ] "KEYInterieurleistenPappelNatur" [1025 ] "S0437" "KEYInterieurleistenPappelMaserHell" [1025 ]  ]

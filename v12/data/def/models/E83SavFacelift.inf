@@ -1,0 +1,319 @@
+
+    <class type="X3Facelift">
+
+      <name>X3Facelift</name>
+
+      <:VIEWS>
+        <:frontseite>
+          <angle>45</angle>
+          <pov>FRONTSIDE</pov>
+          <bodyframe>x=48 y=79 w=914 h=449</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>9500</w>
+            <h>9500</h>
+            <x>250</x>
+            <y>0</y>
+          </>
+        </>
+        <:seite>
+          <angle>90</angle>
+          <pov>SIDE</pov>
+          <bodyframe>x=46 y=73 w=915 h=458</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>9000</w>
+            <h>9000</h>
+            <x>500</x>
+            <y>0</y>
+          </>
+        </>
+        <:heckseite>
+          <angle>225</angle>
+          <pov>REARSIDE</pov>
+          <bodyframe>x=46 y=73 w=915 h=458</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>9500</w>
+            <h>9500</h>
+            <x>250</x>
+            <y>0</y>
+          </>
+        </>
+        <:interior>
+          <angle>0</angle>
+          <pov>DASHBOARD</pov>
+          <bodyframe>x=0 y=0 w=1000 h=600</bodyframe>
+          <path>E83Dashboard</path>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>10000</w>
+            <h>4600</h>
+            <x>0</x>
+            <y>3500</y>
+          </>
+        </>
+      </>
+
+      <:COMPONENTS>
+
+                <P0475>
+                <P0668>
+                <P0300>
+                <P0354>
+                <P0A35>
+                <P0A51>
+                <P0A53>
+
+        <P0A61>
+        <P0A08>
+        <P0A11>
+
+        <P0A70>
+        <P0A52>
+        <P0A82>
+
+$ifdef DEFINE_COSY        
+        <KEYFelge109>
+        <KEYFelge112>
+?date<20080901  <KEYFelge143>
+        <KEYFelge148>
+        <KEYFelge191>
+        <KEYFelge192>
+        <KEYFelge204>
+        <KEYFelge205>
+        <KEYFelge206>
+        <KEYFelge279>
+        <KEYFelge280>
+$endif
+
+        CATInterieurfarben
+
+	KEYE83LCIFAVAT
+	KEYE83LCIFAVATSportsitz
+	KEYE83LCIFAVAD
+	KEYE83LCIFAVADSportsitz
+	KEYE83LCIFGDSN
+	KEYE83LCIFGDSNSportsitz
+	KEYE83LCIFGDAT
+	KEYE83LCIFGDATSportsitz
+	KEYE83LCIFGDBY
+	KEYE83LCIFGDBYSportsitz
+	KEYE83LCIFKCSW
+	KEYE83LCIFKCSWSportsitz
+	KEYE83LCIFKCSN
+	KEYE83LCIFKCSNSportsitz
+	KEYE83LCIFLUAZ
+	KEYE83LCIFLUAZSportsitz
+	KEYE83LCIFLUF1
+	KEYE83LCIFLUF1Sportsitz
+	KEYE83LCIFLUF4
+	KEYE83LCIFLUF4Sportsitz
+	KEYE83LCIFLUF4Komfortsitz
+	KEYE83LCIFLUSW
+	KEYE83LCIFLUSWSportsitz
+	KEYE83LCIFLUSWKomfortsitz
+	KEYE83LCIFLUAD
+	KEYE83LCIFLUADSportsitz
+	KEYE83LCIFLUADKomfortsitz
+	KEYE83LCIFLUSN
+	KEYE83LCIFLUSNSportsitz
+	KEYE83LCIFLUSNKomfortsitz
+	KEYE83LCIFLUD3
+	KEYE83LCIFLUD3Sportsitz
+	KEYE83LCIFLUCX
+	KEYE83LCIFLUCXSportsitz
+	KEYE83LCIFLUCXKomfortsitz
+
+        KEYPanoramaglasdach
+        KEYMAerodynamikpaket
+        KEYAblagenpaket
+        KEYEdelholzEscheHell
+        KEYInterieurleistenSpacegrauMetallic
+        KEYMLederschaltknauf
+        KEYNavigationssystemBusiness
+        KEYSportlenkrad
+
+$ifdef DEFINE_ACC
+        <:KEYAerodynamikpaket>
+          <name>Aerodynamikpaket I</name>
+        </>
+        KEYAerodynamikpaketII
+$endif
+        KEYAnhaengerkupplung
+
+        KEYXenonscheinwerfer
+        KEYScheinwerferwaschanlage
+        KEYParkDistanceControl
+        KEYTrittbrett
+        KEYSportnachschalldaempfer
+        KEYAuspuffrohrblendeChrom
+        KEYDachreling
+        KEYIndividualHochglanzShadowline
+?ACC    KEYSchneeketten        
+
+        <:CATInterieurleisten>
+          <iconfile>KEYInterieurleistenAluminiumLaengsschliff</iconfile>
+        </>
+        KEYInterieurleistenTitanHell
+        KEYInterieurleistenAluminiumLaengsschliff
+        KEYInterieurleistenPappelMaserGrau
+        KEYInterieurleistenPappelMaserHell
+        KEYInterieurleistenEscheMaser
+        
+        <:CATLenkraeder>
+          <name>Lenkräder</name>
+        </>
+        KEYSerienlenkrad
+        KEYLederlenkrad
+?COSY   KEYSportLederlenkrad
+;        KEYLenkradLederSportDekorblendeSchwarz
+        KEYLenkradLederSportDekorblendeEsche
+        KEYLenkradLederSportDekorblendePappel
+	KEYMLederlenkrad 
+
+        KEYMultifunktionslenkrad
+
+        CATSchaltknauf
+?COSY   KEYSchaltgetriebe
+        KEYSchaltknaufSerie
+        KEYSchaltknaufDekorspangeEsche
+        KEYSchaltknaufDekorspangePappel
+        KEYSchaltknaufDekorspangePerlglanzChrom
+        KEYLederschaltknauf
+
+        CATWaehlhebel
+?COSY   KEYAutomatikgetriebe
+        KEYSerienwaehlhebel
+        KEYWaehlhebelLederSpangePappel
+        KEYWaehlhebelLederSpangeEsche
+        KEYWaehlhebelDekorspangePerlglanzChrom
+
+        CATHandbremsgriffe
+        KEYHandbremsgriffEsche
+        KEYHandbremsgriffPappel
+        KEYHandbremsgriffPerlglanzChrom
+;        KEYHandbremsgriffSerie
+
+        KEYKlimaautomatik
+        KEYSitzheizung
+?ACC    KEYStandheizung        
+        KEYHandlampe
+        KEYLeseleuchte
+?ACC    KEYSonnenschutz        
+        KEYEdelstahlpedale
+        KEYEdelstahlpedaleSchaltgetriebe
+        KEYEdelstahlpedaleAutomatik
+
+        <CATFussmatten>
+          <KEYFussmattenCity>
+          <KEYGummiFussmattenE83LCI>
+          <KEYFussmattenVelours>
+
+        <CATKindersitze>
+        <KEYBabyseat>
+        <KEYJuniorseat>
+        <KEYJuniorseatII>
+        <KEYJuniorseatII_III>
+;        <KEYJuniorseatIII>
+        <KEYJuniorseatRucksack>
+
+        KEYNavigationssystemProfessional
+        KEYIndividualDachhimmelAnthrazit
+        KEYInnenspiegelAutoAbblendend
+        KEYAlarmanlage
+        KEYTVFunktion
+        KEYRueckfahrkamera
+        KEYFrontkamera
+        KEYSeitenkamera
+        KEYiPodSchnittstelle
+?ACC    <:KEYFreisprecheinrichtungBluetooth>
+?ACC      <visibility>detail</visibility>
+?ACC    </>
+        <:KEYUniverselleFreisprecheinrichtung>
+           <parent></parent>
+        </>
+        KEYDVDSystem
+        KEYBMWDVDSystemAdvanced
+        <:KEYCDWechsler>
+         <visibility>detail</visibility>
+        </>
+        KEYCDAufbewahrungstasche
+
+        <CATDachsysteme>
+          <KEYGrundtraeger>
+          <KEYUniversalhalterung>
+	  <:KEYGepaeckkorb>
+	   <visibility>detail</visibility>
+          </>
+;         <KEYSkitraeger>
+	  <KEYSkiSnowboardhalterung>
+; 	  <KEYSnowboardhalterung>
+	  <KEYSurfboardhalterung>
+          <KEYTourenradhalterung>
+          <:KEYRennradhalterung>
+            <visibility>detail</visibility>
+          </>          
+          <KEYDachbox640>
+ 	  <KEYFahrradlift>
+ ?ACC     <KEYUniversallift>
+
+?ACC	<:KEYUnterfahrschutz>
+?ACC      <visibility>detail</visibility>
+?ACC    </>
+?ACC    <:KEYSchmutzfaenger>
+?ACC      <visibility>detail</visibility>
+?ACC    </>
+?ACC	<KEYCarCoverOutdoor>
+
+?ACC	<CATGepaeckraum>
+?ACC	  <KEYAntirutschmatte>
+?ACC	  <KEYGepaeckraumBodennetz>
+?ACC      <KEYGepaeckraumFormmatte>
+?ACC	  <KEYGepaeckraumFaltbox>
+?ACC	  <KEYGepaeckraumFixiergurte>
+?ACC	  <KEYGepaeckraumSpanngurte>
+?ACC	  <KEYGepaeckraumWanne>
+?ACC      <KEYGepaeckraumVerzurrschienen>
+?ACC      <KEYGepaeckraumwendematte>
+?ACC      <KEYMultifixSystem>
+?ACC	  <KEYLaderaumSchutzdecke>
+?ACC      <KEYGepaeckraumNetzSeitlich>
+?ACC      <KEYWendeboden>
+?ACC      <KEYLadekantenSchutzmatte>
+?ACC      <KEYLadekantenschutz>
+?ACC      <KEYGepaeckraumTrennetz>
+?ACC      <KEYGepaeckraumtrenngitter>
+
+?ACC	 <KEYHecktraegerFuerFahrraeder>
+?ACC     <KEYHecktraegerFuerFahrraederHoch>
+?ACC     <KEYKleiderbuegel>
+?ACC	 <KEYKuehltasche>
+?ACC     <KEYNetzSitzrueckenlehne>
+?ACC     <KEYLehnentasche>
+?ACC     <KEYFondschutzdecke>
+?ACC     <KEYStaufachModul>
+?ACC     <KEYCleanbag>
+?ACC     <KEYSkisack>
+?ACC     <KEYSchirmkoecher>
+?ACC     <KEYHundesicherheitsgeschirr>
+
+      <:KEYSportsitz>
+         <visibility>0</visibility>
+         <group>OTHER</group>
+         <btn></btn>
+        </>
+
+      <:KEYKomfortsitz>
+         <group>OTHER</group>
+         <btn></btn>
+        </>
+
+      </>
+
+    </>
+

@@ -1,0 +1,64 @@
+ $T [ "00000000", "99999999" ]
+ $P [ "3er\E36Compact\" ]
+
+{?( vehicle=cg1 | vehicle=ch1 | vehicle=cj5 | vehicle=cs1 | vehicle=cs2 )
+  $S [ #221  "frontseite" [  "$S 'S0000'"  "$L 'overlays\overlay-leiste' +m" ] ]
+  $S [ #221  "heckseite"  [  "$S 'S0000'"  "$L 'overlays\ohne-wischer' +U"  "$L 'overlays\overlay-leiste' +m" ] ]
+
+ ?( vehicle=ct3 | vehicle=ct4 )
+  $S [ #221  "frontseite" [  "$S 'S0297'"  ] ]
+  $S [ #221  "heckseite"  [  "$S 'S0297'"  ] ]
+}
+
+ $S [ #351 "stoff"         [ "$L 'mask-1' #M $C" ] ]
+ $S [ #351 "leder" "FQ4TD" [ "$L 'mask-1' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #351 "leder" "FQ4MB" [ "$L 'mask-1' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #351 "leder" "FQ5BE" [ "$L 'mask-1' #M $C 'plastikledersandgrau' " ] ]
+ $S [ #351 "leder" "FQ4SW" [ "$L 'mask-1' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #352 "stoff" "FF8TK" [ "$L 'mask-2' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #352 "stoff" "FF8ST" [ "$L 'mask-2' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #352 "stoff" "FE7BS" [ "$L 'mask-2' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #352 "stoff" "FE7BV" [ "$L 'mask-2' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #352 "stoff" "FE7OL" [ "$L 'mask-2' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #352 "stoff" "FF7AT" [ "$L 'mask-2' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #352 "stoff" "FF7FG" [ "$L 'mask-2' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #352 "stoff" "FF7BE" [ "$L 'mask-2' #M $C 'plastikstoffsandgrau' " ] ]
+ $S [ #352 "leder"         [ "$L 'mask-2' #M $C" ] ]
+ $S [ #353 "stoff" "FF8TK" [ "$L 'mask-3' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #353 "stoff" "FF8ST" [ "$L 'mask-3' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #353 "stoff" "FE7BS" [ "$L 'mask-3' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #353 "stoff" "FE7BV" [ "$L 'mask-3' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #353 "stoff" "FE7OL" [ "$L 'mask-3' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #353 "stoff" "FF7AT" [ "$L 'mask-3' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #353 "stoff" "FF7FG" [ "$L 'mask-3' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #353 "stoff" "FF7BE" [ "$L 'mask-3' #M $C 'plastikstoffsandgrau' " ] ]
+ $S [ #354 "stoff" "FF8TK" [ "$L 'mask-4' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #354 "stoff" "FF8ST" [ "$L 'mask-4' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #354 "stoff" "FE7BS" [ "$L 'mask-4' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #354 "stoff" "FE7BV" [ "$L 'mask-4' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #354 "stoff" "FE7OL" [ "$L 'mask-4' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #354 "stoff" "FF7AT" [ "$L 'mask-4' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #354 "stoff" "FF7FG" [ "$L 'mask-4' #M $C 'plastikstoffschwarz' " ] ]
+ $S [ #354 "stoff" "FF7BE" [ "$L 'mask-4' #M $C" ] ]
+ $S [ #358 "stoff"         [ "$L 'mask-5' #M $Z" ] ]
+ $S [ #358 "leder"         [ "$L 'mask-3' #M $Z" ] ]
+
+ $C [ "exterieur"  $F [ "p0668" "p0300" "p0354" "p0263" "p0303" "p0314" "p0372" "p0386" "p0393" "p0362"  ] $V [ "frontseite"[45] "heckseite"[225]  ]
+      "interieur"  $F [ "ff8tk" "fg2at" "fg2os" "ff8st" "fe7bs" "fe7bv" "fe7ol" "ff7at" "ff7fg" "ff7be"  ] $V [ "stoff"[0]  ]
+      "interieur"  $F [ "fg1mb" "fg1sr" "fg1ga" ] $V [ "stoffleder"[0]  ]
+      "interieur"  $F [ "fq4td" "fq4mb" "fq5be" "fq4sw"  ] $V [ "leder"[0]  ]
+       ]
+ $O [  "S0282" [2]  "S0285" [2]  "S0288" [2]  "S0296" [2]  "S0297" [2]  "S0277" [2]  "S0269" [2]  "S0283" [2]  "S0000" [2]  ]
+
+
+
+
+
+
+
+
+
+
+
+
+

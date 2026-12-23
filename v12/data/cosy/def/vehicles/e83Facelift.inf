@@ -1,0 +1,490 @@
+
+$T [ "00000000", "99999999" ]
+$P [ "X3\E83Facelift\" ]
+$D [ "paint=P0A52"  "fabric=FLUSN" ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+
+$C [
+     "exterieur"  $F [ "P0416" "P0A70" "P0A52" "P0A82" "P0S23" "P0S37" "P0475" "P0668" "P0300" "P0354" "P0A61" "P0A08" "P0A11" "P0A35" "P0A51" "P0A53" ] $V [ "frontseite" [ 45 ] "seite" [ 90 ] "heckseite" [ 225 ]  ]
+     "interieur"  $F [ "FGKSW" "FLUCX" "FLUD3" "FGDBY" "FAVAT" "FAVAD" "FGDSN" "FGDAT" "FKCSW" "FKCSN" "FLUAZ" "FLUF1" "FLUF4" "FLUSW" "FLUAD" "FLUSN" ] $V [ "Driverdoor" [90] "Dashboard" [180] ]
+     "walkaround" $F [ "P0416" "P0A70" "P0A52" "P0A82" "P0S23" "P0S37" "P0475" "P0668" "P0300" "P0354" "P0A61" "P0A08" "P0A11" "P0A35" "P0A51" "P0A53" ] $V [ "000" [ 0 ] "010" [ 10 ] "020" [ 20 ] "030" [ 30 ] "040" [ 40 ] "050" [ 50 ] "060" [ 60 ] "070" [ 70 ] "080" [ 80 ] "090" [ 90 ] "100" [ 100 ] "110" [ 110 ] "120" [ 120 ] "130" [ 130 ] "140" [ 140 ] "150" [ 150 ] "160" [ 160 ] "170" [ 170 ] "180" [ 180 ] "190" [ 190 ] "200" [ 200 ] "210" [ 210 ] "220" [ 220 ] "230" [ 230 ] "240" [ 240 ] "250" [ 250 ] "260" [ 260 ] "270" [ 270 ] "280" [ 280 ] "290" [ 290 ] "300" [ 300 ] "310" [ 310 ] "320" [ 320 ] "330" [ 330 ] "340" [ 340 ]  "350" [ 350 ]  ]
+   ]
+
+$S [ #021 "*"  [ "$S25 'KEYECEVersion'" ] ]
+
+{?( vehicle=0865 | vehicle=0765 | vehicle=0965 | vehicle=1065 )
+  $S [ #022 "*"  [ "$S50 'KEYUSVersion'" ] ]
+}
+
+$S [ #023 "exterieur"  "define=canadaversion" [ "$S 'KEYUSVersion'" ] ]
+$S [ #024 "*" "KEYUSVersion" [ "$V 'USVERSION=--KEYUSVersion'" ] ]
+
+$S [ #040 "walkaround" [ "$Q 'X3\E83Facelift\colors'" ] ]
+
+$S [ #050 "*" "S04BZ" [ "$S 'KEYInterieurleistenTitanHell'" ] ]
+$S [ #050 "*" "S04AD" [ "$S 'KEYInterieurleistenAluminiumLaengsschliff'" ] ]
+$S [ #050 "*" "S04AS" [ "$S 'KEYInterieurleistenPappelMaserGrau'" ] ]
+$S [ #050 "*" "S04BP" [ "$S 'KEYInterieurleistenPappelMaserHell'" ] ]
+$S [ #050 "*" "S04BN" [ "$S 'KEYInterieurleistenEscheMaser'" ] ]
+$S [ #050 "*" "KEYEdelholzEscheHell"               [ "$S 'KEYInterieurleistenEscheMaser'" ] ]
+
+$S [ #060 "*" [ "$I+ 'date>20070831' $V 'MJ200709=--MJ2008'" ] ] 
+$S [ #061 "*" [ "$I+ 'date>20080831' $V 'MJ200809=--MJ200809'" ] ]
+$S [ #062 "*" [ "$I+ 'date>20090831' $V 'MJ200909=--MJ200909'" ] ]
+
+$S [ #090 "walkaround" [ "$L 'base' +i" "$D #100" ] ]
+$S [ #102 "interieur"  [ "$L 'scheiben' +u" ] ]
+$S [ #103 "exterieur"  [ "$L 'options\felgenbasis' +u" ] ] 
+$S [ #105 "exterieur"  [ "$L 'Kopfstuetzen@MJ200709@' +u" ] ]
+
+ ;2.0i
+{?( vehicle=pc3 )
+  $S [ #110 "*" [ "$S25 'KEYFelge109'" "$V 'SCHRIFTZUG=GASchriftzug_20i'" ] ]
+  $S [ #111 "*" [ "$S25 'KEYSerienlenkrad'" ] ]
+  $S [ #112 "*" [ "$S25 'GASchaltgetriebe'" ] ]
+  $S [ #113 "*" [ "$S 'MDAuspuff1Rohr'" ] ]
+  $S [ #114 "*" [ "$L 'options\MDBenzin' +U" ] ]
+
+ ;2.5si
+ ?( vehicle=pc7 )
+  $S [ #110 "*" [ "$S25 'KEYFelge148'" "$V 'SCHRIFTZUG=GASchriftzug_25si'" ] ]
+  $S [ #111 "*" [ "$S25 'KEYSerienlenkrad'" ] ]
+  $S [ #112 "*" [ "$S25 'GASchaltgetriebe'" ] ]
+  $S [ #113 "*" [ "$S 'MDAuspuff2Rohr'" ] ]
+  $S [ #114 "*" [ "$L 'options\MDBenzin' +U" ] ]
+  $S [ #115 "*" [ "$L 'options\MDNiereGraphit' +U" ] ]
+
+ ;3.0si
+ ?( vehicle=pc9 )
+  $S [ #110 "*" [ "$S25 'KEYFelge148'" "$V 'SCHRIFTZUG=GASchriftzug_30si'" ] ]
+  $S [ #111 "*" [ "$S25 'KEYLederlenkrad'" ] ]
+  $S [ #112 "*" [ "$S25 'GASchaltgetriebe'" ] ]
+  $S [ #113 "*" [ "$S 'MDAuspuff2Rohr'" ] ]
+  $S [ #114 "*" [ "$L 'options\MDBenzin' +U" ] ]
+  $S [ #115 "*" [ "$L 'options\MDNiereGraphit' +U" ] ]
+
+ ;1.8d
+ ?( vehicle=pe7 )
+  $S [ #110 "*" [ "$S25 'KEYFelge109'" "$V 'SCHRIFTZUG=GASchriftzug_18d'" ] ]
+  $S [ #111 "*" [ "$S25 'KEYSerienlenkrad'" ] ]
+  $S [ #112 "*" [ "$S25 'GASchaltgetriebe'" ] ]
+  $S [ #113 "*" [ "$S 'MDAuspuff1Rohr'" ] ]
+  $S [ #114 "*" [ "$L 'options\MDDiesel' +U" ] ]
+
+ ;2.0d
+ ?( vehicle=pd1 | vehicle=pe1 )
+  $S [ #110 "*" [ "$S25 'KEYFelge109'" "$V 'SCHRIFTZUG=GASchriftzug_20d'" ] ]
+  $S [ #111 "*" [ "$S25 'KEYSerienlenkrad'" ] ]
+  $S [ #112 "*" [ "$S25 'GASchaltgetriebe'" ] ]
+  $S [ #113 "*" [ "$S 'MDAuspuff1Rohr'" ] ]
+  $S [ #114 "*" [ "$L 'options\MDDiesel' +U" ] ]
+
+
+ ;3.0d
+ ?( vehicle=pd9 )
+  $S [ #110 "*" [ "$S25 'KEYFelge148'" "$V 'SCHRIFTZUG=GASchriftzug_30d'" ] ]
+  $S [ #111 "*" [ "$S25 'KEYLederlenkrad'" ] ]
+  $S [ #112 "*" [ "$S25 'GASchaltgetriebe'" ] ]
+  $S [ #113 "*" [ "$S 'MDAuspuff2Rohr'" ] ]
+  $S [ #114 "*" [ "$L 'options\MDDiesel' +U" ] ]
+  $S [ #115 "*" [ "$L 'options\MDNiereGraphit' +U" ] ]
+
+ ;3.0sd
+ ?( vehicle=pd7 )
+  $S [ #110 "*" [ "$S25 'KEYFelge205'" "$V 'SCHRIFTZUG=GASchriftzug_30sd'" ] ]
+  $S [ #111 "*" [ "$S25 'KEYLederlenkrad'" ] ]
+  $S [ #112 "*" [ "$S25 'KEYAutomatikgetriebe'" ] ]
+  $S [ #113 "*" [ "$S 'MDAuspuff2RohrD'" ] ]
+  $S [ #114 "*" [ "$L 'options\MDDiesel' +U" ] ]
+  $S [ #115 "*" [ "$L 'options\MDNiereTitan' +U" ] ]
+  $S [ #116 "*" [ "$S25 'KEYAlupedale'" ] ]
+
+ ;US 3.0si
+ ?( vehicle=0865 | vehicle=0765 | vehicle=0965 | vehicle=1065 )
+  $S [ #110 "*" [ "$S25 'KEYFelge204'" "$V 'SCHRIFTZUG=GASchriftzug_30si'" ] ]
+  $S [ #111 "*" [ "$S25 'KEYLederlenkrad'" ] ]
+  $S [ #112 "*" [ "$S25 'GASchaltgetriebe'" ] ]
+  $S [ #113 "*" [ "$S 'MDAuspuff2Rohr'" ] ]
+  $S [ #114 "*" [ "$L 'options\MDBenzin' +U" ] ]
+  $S [ #115 "*" [ "$L 'options\MDNiereGraphit' +U" ] ]
+  $S [ #123 "*" [ "$S 'KEYUSVersion'" ] ]
+
+
+;Ende Modelldiff
+}
+
+; Editionsaufwertung für 4-Zylinder-Modelle
+{?( vehicle=pc3 | vehicle=pd1 | vehicle=pe1 | vehicle=pe7 )
+  $S [ #140 "*" [ "$I+ 'sa=S07MC | sa=S07MD' $L 'options\MDNiereGraphit' +U" ] ]
+  $S [ #141 "*" [ "$I+ 'sa=KEYMAerodynamikpaket' $S 'MDAuspuff1RohrRundChrom'" ] ]
+  $S [ #142 "*" [ "$I+ 'sa=S07MC | sa=S07MD | sa=S07MS' $S 'MDAuspuff1RohrOvalChrom'" ] ]
+  
+}
+
+
+$S [ #160 "*" "S07MS" [ "$I- 'sa=KEYAutomatikgetriebe' $S 'KEYMSchaltknaufSportEdition'" "$S 'KEYSportsitz'" "$S150 'KEYFelge191KamacitGrauMatt'" ] ]
+
+; RadioBusiness ist Serie
+$S [ #165 "*" [ "$S 'KEYRadioBusiness'" ] ]
+
+$S [ #190 "*" "KEYAerodynamikpaket"   [ "$V 'AEROPAKET=KEYAerodynamikpaket'"    "$L 'mask--KEYAerodynamikpaketII' #m" "$G #201" ] ]
+$S [ #190 "*" "KEYAerodynamikpaketII" [ "$V 'AEROPAKET=KEYAerodynamikpaketII'"  "$L 'mask--KEYAerodynamikpaketII' #m" "$G #201" ] ]
+$S [ #190 "*" "KEYMAerodynamikpaket"  [ "$V 'AEROPAKET=KEYMAerodynamikpaket'"  ] ]
+$S [ #190 "*" "KEYMExterieurUmfaenge"  [ "$V 'AEROPAKET=KEYMAerodynamikpaket'"  ] ]
+
+
+$S [ #201 "*" [ "$C" ] ]
+
+;Interieur
+{?( view=interieur )
+
+  $S [ #220 "interieur" [ "$L 'lack' #m $Z" ] ]
+  $S [ #221 "*" "FAVAD" [ "$V 'SITZLAYER=LayerTwill'"      "$V 'SITZFARBE='"      "$L 'lederfarbe' #m $C 'favad'"        "$V 'WELTFARBE=welt-grau'"      "$L 'weltfarbe' #m $C '@WELTFARBE@'" "$I+ 'sa=KEYUSVersion' $L 'options\KEYAblagenpaket' #m $C '@WELTFARBE@'" "$L 'i-tafel-oben' #m $C 'i-tafel-oben-schwarz'"   "$L 'ab-oben' #m $C 'ab-oben-himmelgrau'" "$L 'sitzlehne' #m $C 'sitzlehne-grau'"      ] ]
+  $S [ #221 "*" "FAVAT" [ "$V 'SITZLAYER=LayerTwill'"      "$V 'SITZFARBE='"      "$L 'lederfarbe' #m $C 'favat'"        "$V 'WELTFARBE=welt-anthrazit'" "$L 'weltfarbe' #m $C '@WELTFARBE@'" "$I+ 'sa=KEYUSVersion' $L 'options\KEYAblagenpaket' #m $C '@WELTFARBE@'" "$L 'i-tafel-oben' #m $C 'I-Tafel-Oben-anthrazit'" "$L 'ab-oben' #m $C 'ab-oben-himmelgrau'" "$L 'sitzlehne' #m $C 'Sitzlehne-anthrazit'" ] ]
+  $S [ #221 "*" "FLUAZ" [ "$V 'SITZLAYER=LayerNevada'"     "$V 'SITZFARBE='"      "$L 'lederfarbe' #m $C 'fluaz'"        "$V 'WELTFARBE=welt-schwarz'"   "$L 'weltfarbe' #m $C '@WELTFARBE@'" "$I+ 'sa=KEYUSVersion' $L 'options\KEYAblagenpaket' #m $C '@WELTFARBE@'" "$L 'i-tafel-oben' #m $C 'I-Tafel-Oben-schwarz'"   "$L 'ab-oben' #m $C 'ab-oben-himmelgrau'" "$L 'sitzlehne' #m $C 'Sitzlehne-schwarz'"   ] ]
+  $S [ #221 "*" "FLUF4" [ "$V 'SITZLAYER=LayerNevada'"     "$V 'SITZFARBE='"      "$L 'lederfarbe' #m $C 'fluf4'"        "$V 'WELTFARBE=welt-schwarz'"   "$L 'weltfarbe' #m $C '@WELTFARBE@'" "$I+ 'sa=KEYUSVersion' $L 'options\KEYAblagenpaket' #m $C '@WELTFARBE@'" "$L 'i-tafel-oben' #m $C 'I-Tafel-Oben-schwarz'"   "$L 'ab-oben' #m $C 'ab-oben-himmelgrau'" "$L 'sitzlehne' #m $C 'FLUF4'"               ] ]
+  $S [ #221 "*" "FLUSW" [ "$V 'SITZLAYER=LayerNevada'"     "$V 'SITZFARBE='"      "$L 'lederfarbe' #m $C 'welt-schwarz'" "$V 'WELTFARBE=welt-schwarz'"   "$L 'weltfarbe' #m $C '@WELTFARBE@'" "$I+ 'sa=KEYUSVersion' $L 'options\KEYAblagenpaket' #m $C '@WELTFARBE@'" "$L 'i-tafel-oben' #m $C 'I-Tafel-Oben-schwarz'"   "$L 'ab-oben' #m $C 'ab-oben-himmelgrau'" "$L 'sitzlehne' #m $C 'Sitzlehne-schwarz'"   ] ]
+  $S [ #221 "*" "FLUD3" [ "$V 'SITZLAYER=LayerNevada'"     "$V 'SITZFARBE='"      "$L 'lederfarbe' #m $C 'flud3'"        "$V 'WELTFARBE=welt-schwarz'"   "$L 'weltfarbe' #m $C '@WELTFARBE@'" "$I+ 'sa=KEYUSVersion' $L 'options\KEYAblagenpaket' #m $C '@WELTFARBE@'" "$L 'i-tafel-oben' #m $C 'I-Tafel-Oben-schwarz'"   "$L 'ab-oben' #m $C 'ab-oben-himmelgrau'" "$L 'sitzlehne' #m $C 'Sitzlehne-schwarz'"   ] ]
+  $S [ #221 "*" "FLUCX" [ "$V 'SITZLAYER=LayerNevada'"     "$V 'SITZFARBE='"      "$L 'lederfarbe' #m $C 'flucx'"        "$V 'WELTFARBE=welt-schwarz'"   "$L 'weltfarbe' #m $C '@WELTFARBE@'" "$I+ 'sa=KEYUSVersion' $L 'options\KEYAblagenpaket' #m $C '@WELTFARBE@'" "$L 'i-tafel-oben' #m $C 'I-Tafel-Oben-schwarz'"   "$L 'ab-oben' #m $C 'ab-oben-himmelgrau'" "$L 'sitzlehne' #m $C 'Sitzlehne-schwarz'"   ] ]
+  $S [ #221 "*" "FLUAD" [ "$V 'SITZLAYER=LayerNevada'"     "$V 'SITZFARBE='"      "$L 'lederfarbe' #m $C 'fluad'"        "$V 'WELTFARBE=welt-grau'"      "$L 'weltfarbe' #m $C '@WELTFARBE@'" "$I+ 'sa=KEYUSVersion' $L 'options\KEYAblagenpaket' #m $C '@WELTFARBE@'" "$L 'i-tafel-oben' #m $C 'I-Tafel-Oben-schwarz'"   "$L 'ab-oben' #m $C 'ab-oben-himmelgrau'" "$L 'sitzlehne' #m $C 'Sitzlehne-grau'"      ] ]
+  $S [ #221 "*" "FLUF1" [ "$V 'SITZLAYER=LayerNevada'"     "$V 'SITZFARBE='"      "$L 'lederfarbe' #m $C 'fluf1'"        "$V 'WELTFARBE=welt-schwarz'"   "$L 'weltfarbe' #m $C '@WELTFARBE@'" "$I+ 'sa=KEYUSVersion' $L 'options\KEYAblagenpaket' #m $C '@WELTFARBE@'" "$L 'i-tafel-oben' #m $C 'I-Tafel-Oben-schwarz'"   "$L 'ab-oben' #m $C 'ab-oben-himmelgrau'" "$L 'sitzlehne' #m $C 'FLUF1'"               ] ]
+  $S [ #221 "*" "FLUSN" [ "$V 'SITZLAYER=LayerNevada'"     "$V 'SITZFARBE='"      "$L 'lederfarbe' #m $C 'flusn'"        "$V 'WELTFARBE=welt-sandbeige'" "$L 'weltfarbe' #m $C '@WELTFARBE@'" "$I+ 'sa=KEYUSVersion' $L 'options\KEYAblagenpaket' #m $C '@WELTFARBE@'" "$L 'i-tafel-oben' #m $C 'I-Tafel-Oben-schwarz'"   "$L 'ab-oben' #m $C 'ab-oben-himmelgrau'" "$L 'sitzlehne' #m $C 'Sitzlehne-sandbeige'" ] ]
+  $S [ #221 "*" "FGDAT" [ "$V 'SITZLAYER=LayerPearlpoint'" "$V 'SITZFARBE='"      "$L 'lederfarbe' #m $C 'fgdat'"        "$V 'WELTFARBE=welt-anthrazit'" "$L 'weltfarbe' #m $C '@WELTFARBE@'" "$I+ 'sa=KEYUSVersion' $L 'options\KEYAblagenpaket' #m $C '@WELTFARBE@'" "$L 'i-tafel-oben' #m $C 'I-Tafel-Oben-anthrazit'" "$L 'ab-oben' #m $C 'ab-oben-himmelgrau'" "$L 'sitzlehne' #m $C 'Sitzlehne-anthrazit'" ] ]
+  $S [ #221 "*" "FGDBY" [ "$V 'SITZLAYER=LayerPearlpoint'" "$V 'SITZFARBE=flusw'" "$L 'lederfarbe' #m $C 'fgdby'"        "$V 'WELTFARBE=welt-anthrazit'" "$L 'weltfarbe' #m $C '@WELTFARBE@'" "$I+ 'sa=KEYUSVersion' $L 'options\KEYAblagenpaket' #m $C '@WELTFARBE@'" "$L 'i-tafel-oben' #m $C 'I-Tafel-Oben-anthrazit'" "$L 'ab-oben' #m $C 'ab-oben-himmelgrau'" "$L 'sitzlehne' #m $C 'Sitzlehne-anthrazit'" ] ]
+  $S [ #221 "*" "FGDSN" [ "$V 'SITZLAYER=LayerPearlpoint'" "$V 'SITZFARBE='"      "$L 'lederfarbe' #m $C 'fgdsn'"        "$V 'WELTFARBE=welt-sandbeige'" "$L 'weltfarbe' #m $C '@WELTFARBE@'" "$I+ 'sa=KEYUSVersion' $L 'options\KEYAblagenpaket' #m $C '@WELTFARBE@'" "$L 'i-tafel-oben' #m $C 'I-Tafel-Oben-schwarz'"   "$L 'ab-oben' #m $C 'ab-oben-sandbeige'"  "$L 'sitzlehne' #m $C 'FGDSN'"               ] ]
+  $S [ #221 "*" "FKCSW" [ "$V 'SITZLAYER=LayerSensatec'"   "$V 'SITZFARBE=flusw'" "$L 'lederfarbe' #m $C 'flusw'"        "$V 'WELTFARBE=welt-schwarz'"   "$L 'weltfarbe' #m $C '@WELTFARBE@'" "$I+ 'sa=KEYUSVersion' $L 'options\KEYAblagenpaket' #m $C '@WELTFARBE@'" "$L 'i-tafel-oben' #m $C 'I-Tafel-Oben-schwarz'"   "$L 'ab-oben' #m $C 'ab-oben-himmelgrau'" "$L 'sitzlehne' #m $C 'Sitzlehne-schwarz'  " ] ]
+  $S [ #221 "*" "FKCSN" [ "$V 'SITZLAYER=LayerSensatec'"   "$V 'SITZFARBE='"      "$L 'lederfarbe' #m $C 'fkcsn'"        "$V 'WELTFARBE=welt-sandbeige'" "$L 'weltfarbe' #m $C '@WELTFARBE@'" "$I+ 'sa=KEYUSVersion' $L 'options\KEYAblagenpaket' #m $C '@WELTFARBE@'" "$L 'i-tafel-oben' #m $C 'I-Tafel-Oben-schwarz'"   "$L 'ab-oben' #m $C 'ab-oben-sandbeige'"  "$L 'sitzlehne' #m $C 'FKCSN'"               ] ]
+  $S [ #221 "*" "FGKSW" [ "$V 'SITZLAYER=LayerAlcantara'"  "$V 'SITZFARBE='"      "$L 'lederfarbe' #m $C 'fgksw'"        "$V 'WELTFARBE=welt-schwarz'"   "$L 'weltfarbe' #m $C '@WELTFARBE@'" "$I+ 'sa=KEYUSVersion' $L 'options\KEYAblagenpaket' #m $C '@WELTFARBE@'" "$L 'i-tafel-oben' #m $C 'I-Tafel-Oben-schwarz'"   "$L 'ab-oben' #m $C 'ab-oben-himmelgrau'" "$L 'sitzlehne' #m $C 'Sitzlehne-schwarz'" "$S 'KEYSportsitz'"  ] ]
+  
+  $S [ #222 "driverdoor" [ "$I- 'fabric=FLUSN' $I- 'fabric=FKCSN' $I- 'fabric=FGDSN' $L 'options\HandbremsbalgSchwarz' +u" ] ]
+  
+  $S [ #224 "*" "KEYVeloursfussmatten" [ "$L 'options\KEYVeloursfussmatten' #m $C '@WELTFARBE@'" ] ]
+  $S [ #225 "*" "KEYIndividualDachhimmelAnthrazit" [ "$L 'options\KEYIndividualDachhimmelAnthrazit' +u" ] ]
+
+  $S [ #230 "*" "KEYInterieurleistenTitanHell"                  [ "$L 'options\KEYInterieurleistenTitanHell' +u" ] ]
+  $S [ #230 "*" "KEYInterieurleistenAluminiumLaengsschliff"     [ "$L 'options\KEYInterieurleistenAluminiumLaengsschliff' +u" ] ]
+  $S [ #230 "*" "KEYInterieurleistenPappelMaserGrau"            [ "$L 'options\KEYInterieurleistenPappelMaserGrau' +u" ] ]
+  $S [ #230 "*" "KEYEdelholzPappelMaserHell"                    [ "$L 'options\KEYEdelholzPappelMaserHell' +u" ] ]
+  $S [ #230 "*" "KEYInterieurleistenEscheMaser"                 [ "$L 'options\KEYInterieurleistenEscheMaser' +u" ] ]
+  $S [ #230 "*" "KEYInterieurleistenNussbaumHell"               [ "$L 'options\KEYInterieurleistenNussbaumHell' +u" ] ]
+  $S [ #230 "*" "KEYInterieurleistenSpacegrauMetallic"          [ "$L 'options\KEYInterieurleistenSpacegrauMetallic' +u" ] ]
+  $S [ #230 "*" "KEYIndividualInterieurleistenPianolackSchwarz" [ "$L 'options\KEYIndividualInterieurleistenPianolackSchwarz' +u" ] ]
+
+  $S [ #231 "*" "CtrlNoTrims"                               [ "$L 'options\KEYInterieurleistenTitanHell' &X'brightness=-256' +u" ] ]
+
+  $S [ #232 "*" [ "$I+ 'date>20080831' $L 'options\KEYHandbremsknopfChrom' +u" ] ]
+
+  $S [ #235 "*" "KEYRadioBusiness" 		   [ "$L 'options\KEYRadioBusiness@MJ200809@' +u" ] ]
+  $S [ #235 "*" "KEYRadioBMWCD"                    [ "$L 'options\KEYRadioBMWCD@MJ200809@' +u" ] ]
+  $S [ #235 "*" "KEYNavigationssystemBusiness"     [ "$L 'options\KEYNavigationssystemBusiness@MJ200809@' +u" ] ]
+
+
+  $S [ #240 "*" "KEYNavigationssystemProfessional" [ "$L 'options\KEYNavigationssystemProfessional@MJ200809@' +u" ] ]
+  $S [ #241 "*" "KEYSitzheizung"                   [ "$L 'options\KEYSitzheizung' +u" ] ]
+  $S [ #242 "*" "KEYRueckfahrkamera"               [ "$L 'options\KEYRueckfahrkamera' +u" ] ]
+  $S [ #242 "*" "KEYFrontkamera"                   [ "$L 'options\KEYFrontkamera' +u" ] ]
+  $S [ #242 "*" "KEYSeitenkamera"                  [ "$L 'options\KEYSeitenkamera' +u" ] ]
+  $S [ #242 "*" "KEYTVFunktion"                    [ "$L 'options\KEYTVFunktion' +u" ] ]
+
+  ; nur normal oder Sportsitz, deshalb Komfortsitz löschen
+  $S [ #244 "*" "FAVAD" [ "$S-150 'KEYKomfortsitz'" ] ]
+  $S [ #244 "*" "FAVAT" [ "$S-150 'KEYKomfortsitz'" ] ]
+  $S [ #244 "*" "FGDAT" [ "$S-150 'KEYKomfortsitz'" ] ]
+  $S [ #244 "*" "FGDSN" [ "$S-150 'KEYKomfortsitz'" ] ]
+  $S [ #244 "*" "FKCSW" [ "$S-150 'KEYKomfortsitz'" ] ]
+  $S [ #244 "*" "FKCSN" [ "$S-150 'KEYKomfortsitz'" ] ]
+
+
+  $S [ #245 "*" "KEYSportsitz"   [ "$V 'KOMFORTODERSPORTSITZ=Sport'" ] ]
+  $S [ #245 "*" "KEYKomfortsitz" [ "$V 'KOMFORTODERSPORTSITZ=Komfort'" ] ]
+
+  $S [ #246 "dashboard" "KEYLeseleuchte"                  [ "$L 'options\KEYLeseleuchte' +u" ] ]
+  
+  $S [ #247 "dashboard" "GASchaltgetriebe"                         [ "$L 'options\GASchaltgetriebe' +u"                "$I+ 'sa=KEYEdelstahlpedale' $L 'options\KEYEdelstahlpedale--GASchaltgetriebe' +u" ] ]
+  $S [ #247 "dashboard" "KEYAutomatikgetriebe"                     [ "$L 'options\KEYAutomatikgetriebe' +u"            "$I+ 'sa=KEYEdelstahlpedale' $L 'options\KEYEdelstahlpedale--KEYAutomatikgetriebe' +u" ] ]
+  $S [ #247 "dashboard" "KEYSchaltknaufSerie"                      [ "$L 'options\GASchaltgetriebe' +u"                "$I+ 'sa=KEYEdelstahlpedale' $L 'options\KEYEdelstahlpedale--GASchaltgetriebe' +u" ] ]
+  $S [ #247 "dashboard" "KEYSchaltknaufDekorspangeEsche"           [ "$L 'options\KEYSchaltknaufDekorspangeEsche' +u"  "$I+ 'sa=KEYEdelstahlpedale' $L 'options\KEYEdelstahlpedale--GASchaltgetriebe' +u" ] ]
+  $S [ #247 "dashboard" "KEYSchaltknaufDekorspangePappel"          [ "$L 'options\KEYSchaltknaufDekorspangePappel' +u" "$I+ 'sa=KEYEdelstahlpedale' $L 'options\KEYEdelstahlpedale--GASchaltgetriebe' +u" ] ]
+  $S [ #247 "dashboard" "KEYSchaltknaufDekorspangePerlglanzChrom"  [ "$L 'options\KEYSchaltknaufDekorspangePerlglanzChrom' +u" "$I+ 'sa=KEYEdelstahlpedale' $L 'options\KEYEdelstahlpedale--GASchaltgetriebe' +u" ] ]
+  $S [ #247 "dashboard" "KEYMLederschaltknauf"                     [ "$L 'options\KEYMLederschaltknauf' +u"  "$I+ 'sa=KEYAlupedale' $L 'options\KEYAlupedale--GASchaltgetriebe' +u" ] ] 
+  $S [ #247 "dashboard" "KEYMSchaltknaufSportEdition"              [ "$L 'options\KEYMSchaltknauf--KEYLimitedSportEdition' +u"  "$I+ 'sa=KEYAlupedale' $L 'options\KEYAlupedale--GASchaltgetriebe' +u" ] ] 
+  $S [ #247 "dashboard" "KEYLederschaltknauf"                      [ "$L 'options\KEYLederschaltknauf' +u"  "$I+ 'sa=KEYEdelstahlpedale' $L 'options\KEYEdelstahlpedale--GASchaltgetriebe' +u" ] ] 
+  $S [ #247 "dashboard" "KEYSerienwaehlhebel"                      [ "$L 'options\KEYAutomatikgetriebe' +u"            "$I+ 'sa=KEYEdelstahlpedale' $L 'options\KEYEdelstahlpedale--KEYAutomatikgetriebe' +u" ] ]
+  $S [ #247 "dashboard" "KEYWaehlhebelLederSpangePappel"           [ "$L 'options\KEYWaehlhebelLederSpangePappel' +u"  "$I+ 'sa=KEYEdelstahlpedale' $L 'options\KEYEdelstahlpedale--KEYAutomatikgetriebe' +u" ] ]
+  $S [ #247 "dashboard" "KEYWaehlhebelLederSpangeEsche"            [ "$L 'options\KEYWaehlhebelLederSpangeEsche' +u"   "$I+ 'sa=KEYEdelstahlpedale' $L 'options\KEYEdelstahlpedale--KEYAutomatikgetriebe' +u" ] ]
+  $S [ #247 "dashboard" "KEYWaehlhebelDekorspangePerlglanzChrom"   [ "$L 'options\KEYWaehlhebelDekorspangePerlglanzChrom' +u"   "$I+ 'sa=KEYEdelstahlpedale' $L 'options\KEYEdelstahlpedale--KEYAutomatikgetriebe' +u" ] ]
+  
+  
+  $S [ #248 "dashboard" "KEYEdelstahlpedale"         [ "" ] ]
+
+  $S [ #250 "*" [ "$L 'options\@SITZLAYER@@KOMFORTODERSPORTSITZ@' #m $C '@SITZFARBE@'" ] ]
+  $S [ #251 "*" "FGDBY" [ "$L 'options\@SITZLAYER@@KOMFORTODERSPORTSITZ@-mittelbahn' #m $C" ] ]
+  $S [ #252 "*" [ "$L 'options\@SITZLAYER@@KOMFORTODERSPORTSITZ@-Kopfstuetzen@MJ200709@' #m $C '@SITZFARBE@'" ] ]
+  $S [ #253 "*" [ "$L 'options\@SITZLAYER@@KOMFORTODERSPORTSITZ@-Kopfstuetzen-NoPaint@MJ200709@' +u" ] ]
+  
+  $S [ #254 "*" "FGKSW" [ "$L 'options\LAYERAlcantaraSport-NoPaint' +u" "$L 'options\LAYERAlcantaraSport-Naht' &X'gamma=0.8' +u" ] ]
+  
+  $S [ #255 "*" "KEYHandbremsgriffEsche"          [ "$L 'options\KEYHandbremsgriffEsche' +u" ] ]
+  $S [ #255 "*" "KEYHandbremsgriffPappel"         [ "$L 'options\KEYHandbremsgriffPappel' +u" ] ]
+  $S [ #255 "*" "KEYHandbremsgriffPerlglanzChrom" [ "$L 'options\KEYHandbremsgriffPerlglanzChrom' +u" ] ]
+  $S [ #255 "*" "KEYHandbremsgriffSerie"          [ "$L 'options\KEYHandbremsgriffSerie' +u" ] ]
+
+
+  $S [ #257 "driverdoor" "GASchaltgetriebe"            [ "$L 'options\GASchaltgetriebe' +u"     "$I+ 'sa=KEYEdelstahlpedale' $L 'options\KEYEdelstahlpedale--GASchaltgetriebe' +u" ] ]
+  $S [ #257 "driverdoor" "KEYAutomatikgetriebe"        [ "$L 'options\KEYAutomatikgetriebe' +u" "$I+ 'sa=KEYEdelstahlpedale' $L 'options\KEYEdelstahlpedale--KEYAutomatikgetriebe' +u" ] ]
+  $S [ #257 "driverdoor" "KEYMSchaltknaufSportEdition" [ "$L 'options\KEYMSchaltknauf--KEYLimitedSportEdition' +u" "$I+ 'sa=KEYEdelstahlpedale' $L 'options\KEYEdelstahlpedale--GASchaltgetriebe' +u" ] ]
+  $S [ #257 "driverdoor" "KEYEdelstahlpedale"   [ "" ] ]
+
+  $S [ #260 "interieur" "KEYUSVersion" [ "$L 'options\KEYUSVersion' +u" ] ]
+
+  $S [ #270 "*" "KEYSerienlenkrad"         [ "$V 'LENKRAD=KEYSerienlenkrad'" ] ]
+  $S [ #270 "*" "KEYLederlenkrad"          [ "$V 'LENKRAD=KEYLederlenkrad'" ] ]
+  $S [ #270 "*" "KEYSportlenkrad"     [ "$V 'LENKRAD=KEYSportLederlenkrad'" ] ]
+  $S [ #270 "*" "KEYMLederlenkrad"         [ "$V 'LENKRAD=KEYMLederlenkrad'" "$I- 'path=Driverdoor' $S-150 'KEYMultifunktionslenkrad'" ] ]
+  $S [ #270 "*" "KEYLenkradLederSportDekorblendeEsche"   [ "$V 'LENKRAD=KEYLenkradLederSportDekorblendeEsche'" ] ]
+  $S [ #270 "*" "KEYLenkradLederSportDekorblendePappel"  [ "$V 'LENKRAD=KEYLenkradLederSportDekorblendePappel'" ] ]
+  $S [ #270 "*" "KEYLenkradLederSportDekorblendeSchwarz" [ "$V 'LENKRAD=KEYLenkradLederSportDekorblendeSchwarz'" ] ]
+  $S [ #271 "*" "KEYMLederlenkrad"         [ "$I+ 'sa=S07ms' $V 'LENKRAD=KEYMLederlenkrad--KEYLimitedSportEdition'" ] ]
+  $S [ #272 "*"                            [ "$L 'options\@LENKRAD@' +u" ] ]
+  $S [ #273 "*" "KEYMultifunktionslenkrad" [ "$L 'options\KEYMultifunktionslenkrad--@LENKRAD@' +u" ] ]
+
+  $S [ #280 "dashboard" "KEYInnenspiegelAutoAbblendend" [ "$L 'options\KEYInnenspiegelAutoAbblendend' +u" ] ]
+  $S [ #281 "dashboard" "KEYAlarmanlage"                [ "$I+ 'sa=KEYInnenspiegelAutoAbblendend' $L 'options\KEYAlarmanlage--KEYInnenspiegelAutoAbblendend' +u" ] ]
+  $S [ #282 "dashboard" "KEYAlarmanlage"                [ "$I- 'sa=KEYInnenspiegelAutoAbblendend' $L 'options\KEYAlarmanlage' +u" ] ]
+  $S [ #283 "*"         "KEYKlimaautomatik"             [ "$L 'options\KEYKlimaautomatik' +u"  "$I+ 'sa=KEYUSVersion' $L 'options\KEYKlimaautomatik--KEYUSVersion' +u" ] ]
+
+;Ende Interieur
+}
+
+{?( view=exterieur )
+
+  
+  $S [ #350 "*" "KEYGrundtraeger"          [ "$S 'KEYDachreling'" ] ]
+  $S [ #350 "*" "KEYUniversalhalterung"    [ "$S 'KEYDachreling'" ] ]
+  $S [ #350 "*" "KEYSurfboardhalterung"    [ "$S 'KEYDachreling'" ] ]
+  $S [ #350 "*" "KEYSnowboardhalterung"    [ "$S 'KEYDachreling'" ] ]
+  $S [ #350 "*" "KEYSkitraeger"            [ "$S 'KEYDachreling'" ] ]
+  $S [ #350 "*" "KEYSkiSnowboardhalterung" [ "$S 'KEYDachreling'" ] ]
+  $S [ #350 "*" "KEYGepaeckkorbKlein"      [ "$S 'KEYDachreling'" ] ]
+  $S [ #350 "*" "KEYGepaeckkorb"           [ "$S 'KEYDachreling'" ] ]
+  $S [ #350 "*" "KEYRennradhalterung"      [ "$S 'KEYDachreling'" ] ]
+  $S [ #350 "*" "KEYTourenradhalterung"    [ "$S 'KEYDachreling'" ] ]
+  $S [ #350 "*" "KEYDachbox640"            [ "$S 'KEYDachreling'" ] ]
+  $S [ #350 "*" "KEYDachbox"               [ "$S 'KEYDachreling'" ] ]
+
+  $S [ #360 "*" "KEYPanoramaglasdach"  [ "$L 'options\KEYPanoramaglasdach' +u" ] ]
+  $S [ #361 "*" "KEYXenonscheinwerfer" [ "$L 'options\KEYXenonscheinwerfer' +u" ] ]
+  $S [ #362 "*" "KEYTrittbrett"        [ "$L 'options\KEYTrittbrett' +u" ] ]
+  
+  $S [ #365 "*" "KEYAerodynamikpaket"        [ "$L 'options\KEYAerodynamikpaket-NoPaint' +u" "$L 'options\KEYAerodynamikpaket' #m $C" ] ]
+  $S [ #365 "*" "KEYAerodynamikpaketII"      [ "$L 'options\KEYAerodynamikpaket-NoPaint' +u" "$L 'options\KEYAerodynamikpaketII' #m $C" ] ]
+  $S [ #365 "*" "KEYMAerodynamikpaket"       [ "$L 'options\KEYMAerodynamikpaket-NoPaint@USVERSION@' +u" "$L 'options\KEYMAerodynamikpaket@USVERSION@' #m $C" ] ]
+  $S [ #365 "*" "KEYMExterieurUmfaenge"      [ "$L 'options\KEYMExterieurUmfaenge@USVERSION@' #m $C" "$L 'options\KEYMExterieurUmfaenge-NoPaint@USVERSION@' +u" ] ]  
+  $S [ #366 "*" "KEYScheinwerferwaschanlage" [ "$L 'options\KEYScheinwerferwaschanlage--@AEROPAKET@' #m $C" ] ]
+  $S [ #367 "heckseite"  "KEYParkDistanceControl" [ "$L 'options\KEYParkDistanceControl--@AEROPAKET@' #m $C" ] ]
+  $S [ #368 "frontseite" "KEYParkDistanceControl" [ "$I- 'sa=KEYMAerodynamikpaket' $L 'options\KEYParkDistanceControl--@AEROPAKET@' +u" "$I+ 'sa=KEYMAerodynamikpaket' $L 'options\KEYParkDistanceControl--@AEROPAKET@' #m $C" ] ]
+  
+  $S [ #369 "*" [ "$L 'options\GAAussenspiegel-NoPaint@MJ200909@' +u" "$L 'options\GAAussenspiegel@MJ200909@' #M $C" ] ]
+  
+  
+  $S [ #370 "*" "KEYDachreling"        [ "$L 'options\KEYDachreling' +u" ] ]
+  $S [ #371 "*" "KEYDachrelingSilber"  [ "$L 'options\KEYDachrelingSilber' +u" ] ]
+
+  $S [ #372 "frontseite" "S07MS" [ "$L 'options\KEYLimitedSportEdition-TitanGrill' +u" "$L 'options\MDNiereTitan' +u" ] ]
+  $S [ #373 "heckseite"  "S07MS" [ "$L 'options\KEYLimitedSportEdition-DiffusorKamacit' +u" ] ]
+
+  $S [ #374 "*" "KEYGruenkeilfrontscheibe"   [ "$L 'options\KEYGruenkeilfrontscheibe' +u" ] ]
+  $S [ #375 "*" "KEYIndividualHochglanzShadowline"   [ "$L 'options\KEYIndividualHochglanzShadowline@MJ200909@' +u" ] ]
+
+  $S [ #376 "*" "KEYAnhaengerkupplung" [ "$I- 'sa=KEYMAerodynamikpaket' $L 'options\KEYAnhaengerkupplung--@AEROPAKET@' +u" ] ]
+
+  ; Nieren für Aerodynamikpaket
+  $S [ #377 "frontseite" "KEYAerodynamikpaket"    [ "$I+ 'vehicle=pd7' $L 'options\KEYAerodynamikpaket--MDNiereTitan' +u" ] ]
+  $S [ #378 "frontseite" "KEYAerodynamikpaket"    [ "$I+ 'vehicle=pc7 | vehicle=pc9 | vehicle=pd9' $L 'options\KEYAerodynamikpaket--MDNiereGraphit' +u" ] ]
+  $S [ #379 "frontseite" "KEYAerodynamikpaketII"  [ "$I+ 'vehicle=pd7' $L 'options\KEYAerodynamikpaket--MDNiereTitan' +u" ] ]
+  $S [ #380 "frontseite" "KEYAerodynamikpaketII"  [ "$I+ 'vehicle=pc7 | vehicle=pc9 | vehicle=pd9' $L 'options\KEYAerodynamikpaket--MDNiereGraphit' +u" ] ]
+
+  $S [ #385 "*" "KEYGrundtraeger"          [ "$L 'options\KEYGrundtraeger' +u" ] ]
+  $S [ #385 "*" "KEYUniversalhalterung"    [ "$L 'options\KEYUniversalhalterung' +u" ] ]
+  $S [ #385 "*" "KEYSurfboardhalterung"    [ "$L 'options\KEYSurfboardhalterung' +u" ] ]
+  $S [ #385 "*" "KEYSnowboardhalterung"    [ "$L 'options\KEYSnowboardhalterung' +u" ] ]
+  $S [ #385 "*" "KEYSkitraeger"            [ "$L 'options\KEYSkitraeger' +u" ] ]
+  $S [ #385 "*" "KEYSkiSnowboardhalterung" [ "$L 'options\KEYSkiSnowboardhalterung' +u" ] ]
+  $S [ #385 "*" "KEYGepaeckkorbKlein"      [ "$L 'options\KEYGepaeckkorbKlein' +u" ] ]
+  $S [ #385 "*" "KEYGepaeckkorb"           [ "$L 'options\KEYGepaeckkorb' +u" ] ]
+  $S [ #385 "*" "KEYRennradhalterung"      [ "$L 'options\KEYRennradhalterung' +u" ] ]
+  $S [ #385 "*" "KEYTourenradhalterung"    [ "$L 'options\KEYTourenradhalterung' +u" ] ]
+  $S [ #385 "*" "KEYDachbox640"            [ "$L 'options\KEYDachbox640' +u" ] ]
+  $S [ #385 "*" "KEYDachbox"               [ "$L 'options\KEYDachbox640' +u" ] ]
+
+  $S [ #387 "frontseite" "KEYRegensensor"  [ "$L 'options\KEYRegensensor' +u" ] ]
+  
+  $S [ #390 "heckseite"  "KEYUSVersion" [ "$L 'options\KEYUSVersionPaint' #m $C" "$L 'options\KEYUSVersion' +u" ] ]
+  $S [ #391 "frontseite" "KEYUSVersion" [ "$I- 'sa=KEYMAerodynamikpaket' $L 'options\KEYUSVersion' +u" ] ]
+  $S [ #392 "seite" "KEYUSVersion" [ "$L 'options\KEYUSVersion' +u" ] ]
+
+  $S [ #465 "*" "S07MS" [ "$V 'AEROPAKET=KEYLimitedSportEdition'" ] ]
+  $S [ #470 "*" "MDAuspuff1Rohr"          [ "$L 'options\MDAuspuff-1-Rohr--@AEROPAKET@' +u"   "$V 'AUSPUFF=MDAuspuff-1-Rohr'" ] ]
+  $S [ #470 "*" "MDAuspuff2Rohr"          [ "$L 'options\MDAuspuff-2-Rohr--@AEROPAKET@' +u"   "$V 'AUSPUFF=MDAuspuff-2-Rohr'" ] ]
+  $S [ #470 "*" "MDAuspuff2RohrD"         [ "$L 'options\MDAuspuff-2-Rohr-D--@AEROPAKET@' +u" "$V 'AUSPUFF=MDAuspuff-2-Rohr-D'" ] ]
+  $S [ #470 "*" "MDAuspuff1RohrChrom"     [ "$L 'options\MDAuspuff-1-Rohr-Chrom--@AEROPAKET@' +u"   "$V 'AUSPUFF=MDAuspuff-1-Rohr-Chrom'" ] ]
+  $S [ #470 "*" "MDAuspuff1RohrOvalChrom" [ "$L 'options\MDAuspuff-1-Rohr-Oval-Chrom' +u"   "$V 'AUSPUFF=MDAuspuff-1-Rohr'" ] ]
+  $S [ #470 "*" "MDAuspuff1RohrRundChrom" [ "$L 'options\MDAuspuff-1-Rohr-Rund-Chrom' +u"   "$V 'AUSPUFF=MDAuspuff-1-Rohr'" ] ]
+
+  $S [ #472 "*" "KEYSportnachschalldaempfer" [ "$L 'options\@AUSPUFF@--KEYSportnachschalldaempfer' +u" ] ]
+  $S [ #473 "*" "KEYAuspuffrohrblendeChrom"  [ "$I+ 'sa=MDAuspuff1Rohr' $L 'options\@AUSPUFF@--KEYAuspuffrohrblendeChrom' +u" ] ]
+
+  $S [ #478 "*" [ "$I- 'sa=KEYModellschriftzugEntfall' $L 'options\@SCHRIFTZUG@' +u $L 'options\GASchriftzug_X3' +u" ] ]  
+  
+ 
+;Ende Exterieur
+}
+
+; --------------------------------------------
+; Spiegelung nur noch für Driverdoor zulassen
+; --------------------------------------------
+
+$S [ #909 "*" [ "$D #910" ] ]
+$S [ #911 "*" [ "$I- 'pov=dashboard' $RS" ] ]
+
+$O [
+"KEYECEVersion" [16385] 
+"KEYUSVersion" [16385] 
+
+"KEYFelge109" [2] 
+"KEYFelge112" [2] 
+"KEYFelge143" [2] 
+"KEYFelge148" [2] 
+"KEYFelge191" [2] 
+"KEYFelge191KamacitGrauMatt" [2]
+"KEYFelge192" [2] 
+"KEYFelge204" [2] 
+"KEYFelge205" [2] 
+"KEYFelge206" [2] 
+"KEYFelge279" [2]
+"KEYFelge280" [2]
+"KEYFelge*" [2] 
+
+"KEYFelge110" [2]
+"KEYFelge111" [2]
+"KEYFelge114" [2]
+"KEYFelge128" [2]
+"KEYFelge145" [2]
+"KEYFelge146" [2]
+"KEYFelge147" [2]
+"KEYFelge150" [2]
+"KEYFelge192" [2]
+
+"GASchaltgetriebe" [257] 
+"KEYAutomatikgetriebe" [257] 
+
+"KEYModellschriftzugEntfall"
+"KEYPanoramaglasdach" [1] 
+"KEYAnhaengerkupplung" [1]
+"KEYXenonscheinwerfer" [1] 
+"KEYScheinwerferwaschanlage" [1] 
+"KEYParkDistanceControl" [1] 
+"KEYTrittbrett" [1] 
+"KEYDachreling" [1] 
+"KEYDachrelingSilber" [1]
+"KEYGruenkeilfrontscheibe" [1]
+"KEYSerienlenkrad" [513] 
+"KEYLederlenkrad" [513] 
+"KEYSportlenkrad" [513] 
+"KEYMLederlenkrad" [513] 
+"KEYMultifunktionslenkrad" [1]
+"S04BZ" "KEYInterieurleistenTitanHell" [769] 
+"S04AD" "KEYInterieurleistenAluminiumLaengsschliff" [769] 
+"S04AS" "KEYInterieurleistenPappelMaserGrau" [769] 
+"S04BP" "KEYInterieurleistenPappelMaserHell" [769] 
+"S04BN" "KEYInterieurleistenEscheMaser" [769]
+"KEYInterieurleistenNussbaumHell" [769]
+"KEYInterieurleistenSpacegrauMetallic" [769]
+"KEYIndividualInterieurleistenPianolackSchwarz" [769]
+"CtrlNoTrims"
+"KEYKlimaautomatik" [1] 
+"KEYSitzheizung" [1] 
+"KEYNavigationssystemProfessional" [1] 
+"KEYIndividualDachhimmelAnthrazit" [1] 
+"KEYInnenspiegelAutoAbblendend" [1] 
+"KEYAlarmanlage" [1]
+"KEYSportsitz" [1025] 
+"KEYKomfortsitz" [1025] 
+"KEYEdelstahlpedale" [1] 
+"KEYIndividualHochglanzShadowline" [1] 
+
+"KEYRadioBusiness" [2560]
+"KEYRadioBMWCD" [2560]
+"KEYNavigationssystemBusiness" [2560]
+
+"KEYVeloursfussmatten"
+
+"KEYSchaltknaufSerie" [257]
+"KEYSchaltknaufDekorspangeEsche" [257]
+"KEYSchaltknaufDekorspangePappel"  [257]
+"KEYSchaltknaufDekorspangePerlglanzChrom" [257]
+"KEYMLederschaltknauf" [257]
+"KEYLederschaltknauf" [257]
+"KEYMSchaltknaufSportEdition" [257]
+
+"KEYSerienwaehlhebel" [257]
+"KEYWaehlhebelLederSpangePappel" [257]
+"KEYWaehlhebelLederSpangeEsche" [257]
+"KEYWaehlhebelDekorspangePerlglanzChrom" [257]
+
+"KEYHandbremsgriffEsche" [1280]
+"KEYHandbremsgriffPappel" [1280]
+"KEYHandbremsgriffPerlglanzChrom" [1280]
+"KEYHandbremsgriffSerie" [1280]
+
+"KEYLenkradLederSportDekorblendeEsche" [513]
+"KEYLenkradLederSportDekorblendePappel" [513]
+"KEYLenkradLederSportDekorblendeSchwarz" [513]
+
+"KEYEdelholzEscheHell"
+
+"KEYRegensensor"
+
+"KEYRueckfahrkamera" [1536]
+"KEYFrontkamera" [1536]
+"KEYSeitenkamera" [1536]
+"KEYTVFunktion" [1536]
+
+"KEYMAerodynamikpaket" [1792] 
+"KEYAerodynamikpaket" [1792] 
+"KEYAerodynamikpaketII" [1792] 
+"KEYMExterieurUmfaenge" [1792] 
+
+"MDAuspuff1Rohr" [ 2048 ]
+"MDAuspuff1RohrD" [ 2048 ]
+"MDAuspuff2Rohr" [ 2048 ]
+"MDAuspuff2RohrD" [ 2048 ]
+"MDAuspuff1RohrChrom" [2048]
+"MDAuspuff1RohrOvalChrom" [2048]
+"MDAuspuff1RohrRundChrom" [2048]
+
+"KEYGrundtraeger" [2304]
+"KEYUniversalhalterung" [2304]
+"KEYSurfboardhalterung" [2304]
+"KEYSnowboardhalterung" [2304]
+"KEYSkitraeger" [2304]
+"KEYSkiSnowboardhalterung" [2304]
+"KEYGepaeckkorbKlein" [2304]
+"KEYGepaeckkorb" [2304]
+"KEYTourenradhalterung" [2304]
+"KEYRennradhalterung" [2304]
+"KEYDachbox640" [2304]
+"KEYDachbox" [2304]
+
+"KEYLeseleuchte"
+
+"KEYSportnachschalldaempfer"
+"KEYAuspuffrohrblendeChrom"
+
+"S07MC"
+"S07MD"
+"S07MS"
+
+   ]
+

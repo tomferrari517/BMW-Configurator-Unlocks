@@ -1,0 +1,338 @@
+      <class type="$T[Limousine]">
+
+	<path>F01Limousine</path>
+	<ecode>F01</ecode>
+	<body>LIMOUSINE</body>
+        <date>from="20110401"</date>
+        <defaultpaint>P0354</defaultpaint>
+        <scripting>false</scripting>
+        <imagewidth>2000</imagewidth>
+        <imageheight>1200</imageheight>
+        <highres>true</highres>
+        <pitch>min=-80 max=80</pitch>
+        <smallicons>1</smallicons>
+
+        <:AUTOSCRIPT>
+          var   VARSerienlenkrad = "KEYSerienlenkrad"
+          ON    VARSerienlenkrad
+          <HIDE "KEYKomfortsitz">
+          <HIDE "KEYSportsitz">
+          <HIDE "P0416", "P0896">
+          <HIDE "KEYFelge302", "KEYFelge303", "KEYFelge357">
+          <HIDE "KEYInterieurleistenAluminiumFeinschliff">
+          <HIDE "KEYMAerodynamikpaket">
+          <HIDE "KEYF01FLCSWSport", "KEYF01FLCDFSport", "KEYF01FLCCXSport", "KEYF01FLCDHSport", "KEYF01FLCD5Sport", "KEYF01FLCDESport", "KEYF01FLCDKSport">
+
+          <:AFTERCLICK>
+            SHOW "KEYLederlenkradEdelholzapplikation"
+            case selected "KEYInterieurleistenFinelineNatur" HIDE OFF "KEYLederlenkradEdelholzapplikation"
+            SHOW "KEYKomfortsitzeImFond"
+            case deselected "KEYKomfortsitz" HIDE OFF "KEYKomfortsitzeImFond"
+          </>
+
+        </>
+        
+
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion
+
+          <class type="730i">
+          <tireinfo>F01_F02-1</tireinfo>
+            <:AUTOSCRIPT>
+              <DEFAULT "KEYFelge233">
+              <ON "KEYInterieurleistenEscheMaserAnthrazit">
+              <SA100 "KEYDachzierleistenWagenfarbe">
+              <HIDE "KEYErweiterteFondklimatisierung">
+            </>
+            <*class type="DEF" ref="F01Limousine">
+            <:KEYS>
+?date>20090701              <KA21>
+?date>20090701              <KA22>
+            </>
+          </>
+
+          <class type="730Li">
+  	    <ecode>F02</ecode>
+  	    <tireinfo>F01_F02-1</tireinfo>
+  	    <defaultpaint>P0354</defaultpaint>
+            <:AUTOSCRIPT>
+              <DEFAULT "KEYFelge233">
+              <ON "KEYInterieurleistenEscheMaserAnthrazit">
+              <HIDE "KEYSonnenrolloHeckscheibe">
+            </>
+            <*class type="DEF" ref="F01Limousine">
+            <:KEYS>
+?date>20090701              <KB21>
+?date>20090/01              <KB22>
+            </>
+          </>
+
+          <class type="740i">
+	    <ecode>F01</ecode>
+            <tireinfo>F01_F02-2</tireinfo>
+            <:AUTOSCRIPT>
+              <DEFAULT "KEYFelge234">
+?COSY         <HIDE    "KEYFelge233">
+              <ON "KEYInterieurleistenEscheMaserAnthrazit">
+              <SA100 "KEYDachzierleistenWagenfarbe">
+              <HIDE "KEYErweiterteFondklimatisierung">
+
+            </>
+            <*class type="DEF" ref="F01Limousine">
+            <:KEYS>
+              <KA41>
+              <KA42>
+            </>
+          </>
+
+          <class type="740Li">
+  	    <ecode>F02</ecode>
+            <tireinfo>F01_F02-2</tireinfo>
+  	    <defaultpaint>P0354</defaultpaint>
+            <:AUTOSCRIPT>
+              <DEFAULT "KEYFelge234">
+?COSY         <HIDE    "KEYFelge233">
+              <ON "KEYInterieurleistenEscheMaserAnthrazit">
+              <HIDE "KEYSonnenrolloHeckscheibe">
+            </>
+            <*class type="DEF" ref="F02Limousine">
+            <:KEYS>
+              <KB41>
+              <KB42>
+            </>
+          </>
+
+          <class type="750i">
+	    <ecode>F01</ecode>
+            <tireinfo>F01_F02-2</tireinfo>
+            <:AUTOSCRIPT>
+              <DEFAULT "KEYFelge234">
+?COSY         <HIDE    "KEYFelge233">
+              <ON "KEYInterieurleistenEscheMaserAnthrazit">
+              <SA100 "KEYDachzierleistenWagenfarbe">
+              <HIDE "KEYErweiterteFondklimatisierung">
+              
+            </>
+            <*class type="DEF" ref="F01Limousine">
+            <:KEYS>
+              <KA81>
+              <KA82>
+            </>
+          </>
+
+          <class type="750Li">
+  	    <ecode>F02</ecode>
+            <tireinfo>F01_F02-2</tireinfo>
+  	    <defaultpaint>P0354</defaultpaint>
+            <:AUTOSCRIPT>
+              <DEFAULT "KEYFelge234">
+?COSY         <HIDE    "KEYFelge233">
+              <ON "KEYInterieurleistenEscheMaserAnthrazit">
+              <HIDE "KEYSonnenrolloHeckscheibe">
+            </>
+            <*class type="DEF" ref="F02Limousine">
+            <:KEYS>
+              <KB81>
+              <KB82>
+            </>
+          </>
+
+          <class type="750i xDrive">
+          <tireinfo>F01_F02-2</tireinfo>
+            <:AUTOSCRIPT>
+              <DEFAULT "KEYFelge234">
+              <ON "KEYInterieurleistenEscheMaserAnthrazit">
+              <SA100 "KEYDachzierleistenWagenfarbe">
+              <HIDE "KEYErweiterteFondklimatisierung">
+              
+            </>
+            <*class type="DEF" ref="F01Limousine">
+            <:KEYS>
+?date>20090901              <KC61>
+?date>20090901              <KC62>
+            </>
+          </>
+
+          <class type="750Li xDrive">
+  	    <ecode>F02</ecode>
+  	    <tireinfo>F01_F02-2</tireinfo>
+  	    <defaultpaint>P0354</defaultpaint>
+            <:AUTOSCRIPT>
+              <DEFAULT "KEYFelge234">
+              <ON "KEYInterieurleistenEscheMaserAnthrazit">
+              <HIDE "KEYSonnenrolloHeckscheibe">
+            </>
+            <*class type="DEF" ref="F01Limousine">
+            <:KEYS>
+?date>20090901              <KC81>
+?date>20090901              <KC82>
+            </>
+          </>
+
+          <class type="760i">
+          <tireinfo>F01_F02-2</tireinfo>
+            <:AUTOSCRIPT>
+              <DEFAULT "KEYFelge250">
+              <HIDE "KEYF01FARAT", "KEYF01FLCSW", "KEYF01FLCDF", "KEYF01FLCCX", "KEYF01FLCDH", "KEYF01FLCD5", "KEYF01FLCDE", "KEYF01FLCDK">
+              <ON "KEYF01FLCSWKomfort">
+              <SHOW "KEYInterieurleistenNussbaumwurzelMitIntarsien">
+              <ON "KEYInterieurleistenNussbaumwurzelMitIntarsien">
+     	      <HIDE "KEYInterieurleistenEscheMaserHochglaenzend">
+     	      <HIDE "KEYInterieurleistenFinelineHochglaenzend">
+     	      <HIDE "KEYInterieurleistenFinelineNatur">
+     	      <DELETE "KEYGlasschiebedach">
+     	      <DELETE "KEYBelederteITafel">
+     	      <DELETE "KEYParkDistanceControl">
+     	      <DELETE "KEYSonnenrolloHeckscheibe">
+     	      <DELETE "KEYAlarmanlage">
+     	      <DELETE "KEYHifisystemProfessional">
+    	      <DELETE "KEYGraukeilfrontscheibe">
+    	      <HIDE "KEYIndividualDachhimmelAlcantaraAnthrazit">
+              
+              <HIDE "KEYErweiterteFondklimatisierung">
+              
+            </>
+            <*class type="DEF" ref="F01Limousine">
+            <:KEYS>
+?date>20090901              <KA01>
+?date>20090901              <KA02>
+            </>
+          </>
+
+          <class type="760Li">
+  	    <ecode>F02</ecode>
+  	    <tireinfo>F01_F02-2</tireinfo>
+  	    <defaultpaint>P0354</defaultpaint>
+            <:AUTOSCRIPT>
+              <DEFAULT "KEYFelge250">
+              <HIDE "KEYF01FARAT", "KEYF01FLCSW", "KEYF01FLCDF", "KEYF01FLCCX", "KEYF01FLCDH", "KEYF01FLCD5", "KEYF01FLCDE", "KEYF01FLCDK">
+              <ON "KEYF01FLCSWKomfort">
+              <SHOW "KEYInterieurleistenNussbaumwurzelMitIntarsien">
+              <ON "KEYInterieurleistenNussbaumwurzelMitIntarsien">
+     	      <HIDE "KEYInterieurleistenEscheMaserHochglaenzend">
+     	      <HIDE "KEYInterieurleistenFinelineHochglaenzend">
+     	      <HIDE "KEYInterieurleistenFinelineNatur">
+              <HIDE "KEYSonnenrolloHeckscheibe">
+     	      <DELETE "KEYGlasschiebedach">
+     	      <DELETE "KEYBelederteITafel">
+     	      <DELETE "KEYParkDistanceControl">
+     	      <DELETE "KEYSonnenrolloHeckSeitenscheibe">
+     	      <DELETE "KEYAlarmanlage">
+     	      <DELETE "KEYHifisystemProfessional">
+    	      <DELETE "KEYGraukeilfrontscheibe">
+    	      <HIDE "KEYIndividualDachhimmelAlcantaraAnthrazit">
+            </>
+            <*class type="DEF" ref="F01Limousine">
+            <:KEYS>
+?date>20090901              <KB01>
+?date>20090901              <KB02>
+            </>
+          </>
+
+          <class type="730d">
+	    <ecode>F01</ecode>
+            <tireinfo>F01_F02-1</tireinfo>
+            <:AUTOSCRIPT>
+              <DEFAULT "KEYFelge233">
+              <ON "KEYInterieurleistenEscheMaserAnthrazit">
+              <SA100 "KEYDachzierleistenWagenfarbe">
+              <HIDE "KEYAktiveGeschwindigkeitsregelung">
+              <HIDE "KEYErweiterteFondklimatisierung">
+              
+            </>
+            <*class type="DEF" ref="F01Limousine">
+            <:KEYS>
+              <KM21>
+              <KM22>
+            </>
+          </>
+
+          <class type="730Ld">
+  	    <ecode>F02</ecode>
+  	    <tireinfo>F01_F02-1</tireinfo>
+  	    <defaultpaint>P0354</defaultpaint>
+            <:AUTOSCRIPT>
+              <DEFAULT "KEYFelge233">
+              <ON "KEYInterieurleistenEscheMaserAnthrazit">
+              <HIDE "KEYAktiveGeschwindigkeitsregelung">
+              <HIDE "KEYSonnenrolloHeckscheibe">              
+            </>
+            <*class type="DEF" ref="F01Limousine">
+            <:KEYS>
+?date>20090301              <KM41>
+?date>20090301              <KM42>
+            </>
+          </>
+
+
+          <class type="740d">
+          <tireinfo>F01_F02-2</tireinfo>
+            <:AUTOSCRIPT>
+              <DEFAULT "KEYFelge234">
+              <ON "KEYInterieurleistenEscheMaserAnthrazit">
+              <SA100 "KEYDachzierleistenWagenfarbe">
+              <HIDE "KEYAktiveGeschwindigkeitsregelung">
+              <HIDE "KEYErweiterteFondklimatisierung">
+              
+            </>
+            <*class type="DEF" ref="F01Limousine">
+            <:KEYS>
+?date>20090901              <KM81>
+?date>20090901              <KM82>
+            </>
+          </>
+ 
+ $ifdef ACC
+ 
+?date>20100101          <class type="ActiveHybrid 7">
+?date>20100101            <ecode>F04</ecode>
+?date>20100101            <:AUTOSCRIPT>
+?date>20100101              <SHOW "KEYFelge357">
+?date>20100101              <SHOW "P0896">
+?date>20100101              <ON   "P0896">
+?date>20100101              <DEFAULT "KEYFelge357">
+?date>20100101              <HIDE "KEYFelge233", "KEYFelge234", "KEYFelge254", "KEYFelge235", "KEYFelge250", "KEYFelge251", "KEYFelge238", "KEYFelge302", "KEYFelge303">
+?date>20100101              <HIDE "KEYAktiveGeschwindigkeitsregelung", "KEYAktiveGeschwindigkeitsregelungMitStopGo">
+?date>20100101              <ON "KEYInterieurleistenFinelineHochglaenzend">
+?date>20100101              <HIDE "KEYErweiterteFondklimatisierung", "KEYDachzierleistenWagenfarbe">
+?date>20100101              <HIDE "KEYNavigationssystemProfessional", "KEYAnhaengerkupplungSchwenkbar", "KEYModellschriftzugEntfall">
+?date>20100101            </>
+?date>20100101            <*class type="DEF" ref="F01Limousine">
+?date>20100101            <:KEYS>
+?date>20100101              <KX61>
+?date>20100101              <KX62>
+?date>20100101            </>
+?date>20100101          </>
+
+?date>20100101          <class type="ActiveHybrid 7 L">
+?date>20100101  	    <ecode>F04</ecode>
+?date>20100101  	    <defaultpaint>P0354</defaultpaint>
+?date>20100101            <:AUTOSCRIPT>
+?date>20100101              <SHOW "KEYFelge357">
+?date>20100101              <SHOW "P0896">
+?date>20100101              <ON   "P0896">
+?date>20100101              <DEFAULT "KEYFelge357">
+?date>20100101              <HIDE "KEYFelge233", "KEYFelge234", "KEYFelge254", "KEYFelge235", "KEYFelge250", "KEYFelge251", "KEYFelge238", "KEYFelge302", "KEYFelge303">
+?date>20100101              <HIDE "KEYAktiveGeschwindigkeitsregelung", "KEYAktiveGeschwindigkeitsregelungMitStopGo">
+?date>20100101              <ON "KEYInterieurleistenFinelineHochglaenzend">
+?date>20100101              <HIDE "KEYSonnenrolloHeckscheibe">
+?date>20100101              <HIDE "KEYNavigationssystemProfessional", "KEYAnhaengerkupplungSchwenkbar", "KEYModellschriftzugEntfall">
+?date>20100101            </>
+?date>20100101            <*class type="DEF" ref="F01Limousine">
+?date>20100101            <:KEYS>
+?date>20100101              <KX81>
+?date>20100101              <KX82>
+?date>20100101            </>
+?date>20100101          </>
+          
+
+
+$endif
+
+
+
+
+
+        </>
+      </>

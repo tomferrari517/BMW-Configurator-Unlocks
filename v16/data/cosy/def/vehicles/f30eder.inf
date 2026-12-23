@@ -1,0 +1,1377 @@
+
+$include "f30mv.inf"
+
+{
+
+
+$T [ "19000101", "99999999" ]
+$P [ "3er\F30\" ]
+$D [ "paint=P0A83" "fabric=FLCSW" "mapframetopath=0" ]
+$V [ "2.0" ]
+
+$C [
+     "exterieur"  $F [ "P0300" "P0668" "P0A17" "P0475" "P0A75" "P0A83" "P0A89" "P0A92" "P0A96" "P0B06" "P0B39" "P0B40" "P0B45" ] $V [ "040" [ 45 ] "090" [ 90 ] "220" [ 225 ] "closeupfelgen" [ 100 ] "nightview" [ 50 ] ]
+     "interieur"  $F [ "FBDAT" "FBDLI" "FBEL1" "FBEL2" "FCBDH" "FCBAT" "FKCDF" "FKCL3" "FKCSW" "FKCSM" "FLCDF" "FLCL3" "FLCL4" "FLCL5" "FLCL8" "FLCL9" "FLCLX" "FLCLY" "FLCLZ" "FLCSW" "FHAAT" ] $V [ "driverdoor" [90] "dashboard" [180] "interiorstart" [356] "polster" [357] "closeuppolster" [358] "closeupleisten" [359] ]
+     "centerpano" $F [ "FBDAT" "FBDLI" "FBEL1" "FBEL2" "FCBDH" "FCBAT" "FKCDF" "FKCL3" "FKCSW" "FKCSM" "FLCDF" "FLCL3" "FLCL4" "FLCL5" "FLCL8" "FLCL9" "FLCLX" "FLCLY" "FLCLZ" "FLCSW" "FHAAT" ] $V [ "*3er\f30centerpano"  ]
+     "walkaround" $F [ "P0300" "P0668" "P0A17" "P0475" "P0A75" "P0A83" "P0A89" "P0A92" "P0A96" "P0B06" "P0B39" "P0B40" "P0B45" ] $V [ "000" [ 0 ] "010" [ 10 ] "020" [ 20 ] "030" [ 30 ] "040" [ 40 ] "050" [ 50 ] "060" [ 60 ] "070" [ 70 ] "080" [ 80 ] "090" [ 90 ] "100" [ 100 ] "110" [ 110 ] "120" [ 120 ] "130" [ 130 ] "140" [ 140 ] "150" [ 150 ] "160" [ 160 ] "170" [ 170 ] "180" [ 180 ] "190" [ 190 ] "200" [ 200 ] "210" [ 210 ] "220" [ 220 ] "230" [ 230 ] "240" [ 240 ] "250" [ 250 ] "260" [ 260 ] "270" [ 270 ] "280" [ 280 ] "290" [ 290 ] "300" [ 300 ] "310" [ 310 ] "320" [ 320 ] "330" [ 330 ] "340" [ 340 ]  "350" [ 350 ]  ]
+   ]
+
+
+$S [ #001 "*" [ "$D #100" "$D #200" "$D #300" "$D #400" ] ]
+
+$S [ "walkaround" [ "$V 'COSYUSEZMAP=1'" "$V 'COSYSHADOW=fahrzeugschatten'" ] ]
+$S [ "exterieur"  [ "$V 'COSYUSEZMAP=1'"  ] ]
+
+$S [ "*" [ "$V 'MYTILT=@COSYREQUEST_TILT@'" "$I+ '(COSYREQUEST_TILT=)' $V 'MYTILT=0'" ] ]
+
+$S [ "polster"        [ "$V 'COSYLAYERLOGIK=driverdoor,interieur'" ] ]
+$S [ "closeuppolster" [ "$V 'COSYLAYERLOGIK=driverdoor,interieur'" ] ]
+$S [ "closeupleisten" [ "$V 'COSYLAYERLOGIK=centerpano,*3er\f30centerpano'" ] ]
+$S [ "interiorstart"  [ "$V 'COSYLAYERLOGIK=centerpano,*3er\f30centerpano'" ] ]
+
+$S [ "*" [ "$S25 'KEYECEVersion'" ] ]
+$S [ "exterieur"  "define=canadaversion" [ "$S 'KEYUSVersion'" ] ]
+$S [ "walkaround" "define=canadaversion" [ "$S 'KEYUSVersion'" ] ]
+
+{?( !define=NullOptionenModell )
+$S [ "*" "!sa=KEYSerienlenkrad" [ "$S25 'KEYSerienlenkrad'" ] ]
+$S [ "*" "!sa=GASchaltgetriebe" [ "$S25 'GASchaltgetriebe'" ] ]
+}
+
+{?( define=NullOptionenModell )
+  $S [ "*" [ "$V 'VARMODEL=_320i'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-1rohr-einflutig-basis'" "$V 'FRONTGITTER=-offen'" ] ]
+  $S [ "*" [ "$V 'BREMSE=16_16'" ] ]
+
+;320i
+ ?( vehicle=3b1 )
+  $S [ "*" [ "$V 'VARMODEL=_320i'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-1rohr-einflutig-basis'" "$V 'FRONTGITTER=-offen'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge394'" "$V 'BREMSE=16_16'" ] ]
+  $S [ "*" [ "$I- 'sa=KEYInterieurleistenSchwarz' $S25 'KEYInterieurleistenSchwarz'" ] ]
+
+;328i
+ ?( vehicle=3a5 | vehicle=3c1 | vehicle=3a5 )
+  $S [ "*" [ "$V 'VARMODEL=_328i'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-2rohr-einflutig'" "$V 'FRONTGITTER=-offen'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge394'" "$V 'BREMSE=17_16'" ] ]
+  $S [ "*" [ "$I- 'sa=KEYInterieurleistenSchwarz' $S25 'KEYInterieurleistenSchwarz'" ] ]
+
+;335i
+ ?( vehicle=3a9 )
+  $S [ "*" [ "$V 'VARMODEL=_335i'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-1rohr-zweiflutig'""$V 'FRONTGITTER=-offen-high'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge394'" "$V 'BREMSE=17_17'" ] ]
+  $S [ "*" [ "$I- 'sa=KEYInterieurleistenSchwarz' $S25 'KEYInterieurleistenSchwarz'" ] ]
+
+
+;316d
+ ?( vehicle=3d9 )
+  $S [ "*" [ "$V 'VARMODEL=_316d'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-1rohr-einflutig-basis-diesel'" "$V 'FRONTGITTER=-offen'" ] ]
+  $S [ "*" [ "$S25 'KEYRadvollblende_F30'" "$V 'BREMSE=16_16'" ] ]
+  $S [ "*" [ "$I- 'sa=KEYInterieurleistenSchwarz' $S25 'KEYInterieurleistenSchwarz'" ] ]
+
+;318d
+ ?( vehicle=3d1 )
+  $S [ "*" [ "$V 'VARMODEL=_318d'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-1rohr-einflutig-basis-diesel'" "$V 'FRONTGITTER=-offen'" ] ]
+  $S [ "*" [ "$S25 'KEYRadvollblende_F30'" "$V 'BREMSE=16_16'" ] ]
+  $S [ "*" [ "$I- 'sa=KEYInterieurleistenSchwarz' $S25 'KEYInterieurleistenSchwarz'" ] ]
+
+;320d
+ ?( vehicle=3d3 )
+  $S [ "*" [ "$V 'VARMODEL=_320d'" "$V 'TACHO=-diesel'" "$V 'AUSPUFF=-1rohr-einflutig'" "$V 'FRONTGITTER=-geschlossen'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge390'" "$V 'BREMSE=16_16'" ] ]
+  $S [ "*" [ "$I- 'sa=KEYInterieurleistenSchwarz' $S25 'KEYInterieurleistenSchwarz'" ] ]
+
+;320d EffDyn
+ ?( vehicle=3e1 )
+  $S [ "*" [ "$V 'VARMODEL=_320d'" "$V 'TACHO=-diesel'" "$V 'AUSPUFF=-1rohr-einflutig'" "$V 'FRONTGITTER=-geschlossen'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge306'" "$V 'BREMSE=16_16'" ] ]
+  $S [ "*" [ "$I- 'sa=KEYInterieurleistenSchwarz' $S25 'KEYInterieurleistenSchwarz'" ] ]
+
+; Active Hybrid 3
+ ?( vehicle=3f9 )
+  $S [ "*" [ "$V 'VARMODEL=_activehybrid3'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-1rohr-zweiflutig'" "$V 'FRONTGITTER=-offen-high'" "$S 'MDHybrid'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge413'" "$V 'BREMSE=16_16'" ] ]
+  $S [ "*" [ "$I- 'sa=KEYInterieurleistenSchwarz' $S25 'KEYInterieurleistenSchwarz'" ] ]
+
+;328i US
+ ?( vehicle=123N | vehicle=123O | vehicle= 123P )
+  $S [ "*" [ "$V 'VARMODEL=_328i'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-2rohr-einflutig'" "$V 'FRONTGITTER=-offen'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge394'" "$V 'BREMSE=17_16'" ] ]
+  $S [ "*" [ "$I- 'sa=KEYInterieurleistenSchwarz' $S25 'KEYInterieurleistenSchwarz'" ] ]
+  $S [ "*" [ "$S 'KEYUSVersion'" ] ]
+
+;335i US
+ ?( vehicle=123Q | vehicle=123T )
+  $S [ "*" [ "$V 'VARMODEL=_335i'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-1rohr-zweiflutig'""$V 'FRONTGITTER=-offen-high'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge394'" "$V 'BREMSE=17_17'" ] ]
+  $S [ "*" [ "$I- 'sa=KEYInterieurleistenSchwarz' $S25 'KEYInterieurleistenSchwarz'" ] ]
+  $S [ "*" [ "$S 'KEYUSVersion'" ] ] 
+ 
+}
+
+$S [ "*" "KEYUSVersion" [ "$V 'USVERSION=--KEYUSVersion'" ] ]
+
+$S [ "*" "S0337" [ "$I- 'sa=KEYMLederlenkrad' $S75 'KEYMLederlenkrad'" "$S 'KEYSportsitz'" "$S 'KEYMAerodynamikpaket'" "$S 'KEYIndividualDachhimmelAnthrazit'" "$I- 'sa=KEYIndividualHochglanzShadowline' $S75 'KEYIndividualHochglanzShadowline'" ] ]
+$S [ "*" "KEYMAerodynamikpaket" [ "$V 'MAEROPAKET=--KEYMAerodynamikpaket'" "$V 'MAEROPAKET_OR_LINE=--KEYMAerodynamikpaket'" ] ]
+$S [ "*" "sa=S07AC | sa=S07S1 | sa=S07S2" [ "$V 'MAEROPAKET_OR_LINE=--S07AC'" ] ]
+	
+
+{
+F0(Stoff)Anthrazit
+F0(Alcantara)Anthrazit
+F0(Leder)Schwarz
+F0(Leder)Oyster
+F0(Leder)Venetobeige
+F0(Leder)Everestgrau
+F0(Leder)Korallrot
+F0(Leder)Sattelbraun
+
+F0(Welt)Schwarz
+F0(Welt)Oyster
+F0(Welt)Venetobeige
+F0(Welt)Sattelbraun
+
+F0(Himmel)EverestGrau
+F0(Himmel)Oyster
+F0(Himmel)Anthrazit
+
+F0(Teppich)Schwarz
+F0(Teppich)Oyster
+F0(Teppich)Venetobeige
+
+F0(Gurte)Schwarz
+F0(Gurte)Venetobeige
+F0(Gurte)Everestgrau
+  
+F0(Naht)Grau
+F0(Naht)Rot
+F0(Naht)Schwarz
+F0(Naht)OysterDunkel
+F0(Naht)Braun
+F0(Naht)Pergament
+F0(Naht)Koenigsblau
+
+}
+
+$S [ "*" "FBDAT" [ "$V 'POLSTER=Move'"      "$V 'POLSTERFARBE=F0(Stoff)Anthrazit'"      "$V 'POLSTERWELTFARBE=Schwarz'"       "$V 'AKZENTFARBE='"              "$V 'WELTFARBE=F0(Welt)Schwarz'"     "$V 'ITUNTEN=F0(Welt)Schwarz'"       "$V 'ARMAUFLAGEN=F0(Leder)Schwarz'"     "$V 'HIMMEL=F0(Himmel)EverestGrau'"   "$V 'TEPPICH=F0(Teppich)Schwarz'"      "$V 'GURTE=F0(Gurte)Schwarz'" ] ]
+$S [ "*" "FBDLI" [ "$V 'POLSTER=Move'"      "$V 'POLSTERFARBE=F0(Stoff)Anthrazit'"      "$V 'POLSTERWELTFARBE=Schwarz'"       "$V 'AKZENTFARBE='"              "$V 'WELTFARBE=F0(Welt)Schwarz'"     "$V 'ITUNTEN=F0(Welt)Schwarz'"       "$V 'ARMAUFLAGEN=F0(Leder)Schwarz'"     "$V 'HIMMEL=F0(Himmel)EverestGrau'"   "$V 'TEPPICH=F0(Teppich)Schwarz'"      "$V 'GURTE=F0(Gurte)Schwarz'" ] ]
+  
+$S [ "*" "FBEL1" [ "$V 'POLSTER=Track'"     "$V 'POLSTERFARBE=F0(Stoff)Anthrazit'"      "$V 'POLSTERWELTFARBE=Schwarz'"       "$V 'AKZENTFARBE=Grau'"          "$V 'WELTFARBE=F0(Welt)Schwarz'"     "$V 'ITUNTEN=F0(Welt)Schwarz'"       "$V 'ARMAUFLAGEN=F0(Leder)Schwarz'"     "$V 'HIMMEL=F0(Himmel)EverestGrau'"   "$V 'TEPPICH=F0(Teppich)Schwarz'"      "$V 'GURTE=F0(Gurte)Schwarz'" "$S 'KEYSportsitz'" ] ]
+$S [ "*" "FBEL2" [ "$V 'POLSTER=Track'"     "$V 'POLSTERFARBE=F0(Stoff)Anthrazit'"      "$V 'POLSTERWELTFARBE=Schwarz'"       "$V 'AKZENTFARBE=Rot'"           "$V 'WELTFARBE=F0(Welt)Schwarz'"     "$V 'ITUNTEN=F0(Welt)Schwarz'"       "$V 'ARMAUFLAGEN=F0(Leder)Schwarz'"     "$V 'HIMMEL=F0(Himmel)EverestGrau'"   "$V 'TEPPICH=F0(Teppich)Schwarz'"      "$V 'GURTE=F0(Gurte)Schwarz'" "$S 'KEYSportsitz'" ] ]
+  
+$S [ "*" "FCBAT" [ "$V 'POLSTER=Breeze'"    "$V 'POLSTERFARBE=F0(Breeze)Anthrazit'"     "$V 'POLSTERWELTFARBE=Schwarz'"       "$V 'AKZENTFARBE='"              "$V 'WELTFARBE=F0(Welt)Schwarz'"     "$V 'ITUNTEN=F0(Welt)Schwarz'"       "$V 'ARMAUFLAGEN=F0(Leder)Schwarz'"     "$V 'HIMMEL=F0(Himmel)Oyster'"        "$V 'TEPPICH=F0(Teppich)Schwarz'"      "$V 'GURTE=F0(Gurte)Schwarz'" ] ]
+$S [ "*" "FCBDH" [ "$V 'POLSTER=Breeze'"    "$V 'POLSTERFARBE=F0(Breeze)Oyster'"         "$V 'POLSTERWELTFARBE=Oyster'"        "$V 'AKZENTFARBE='"              "$V 'WELTFARBE=F0(Welt)Oyster'"      "$V 'ITUNTEN=F0(Welt)Oyster'"        "$V 'ARMAUFLAGEN=F0(Leder)Oyster'"      "$V 'HIMMEL=F0(Himmel)Oyster'"        "$V 'TEPPICH=F0(Teppich)Oyster'"       "$V 'GURTE=F0(Gurte)Oyster'" ] ]
+
+$S [ "*" "FKCSW" [ "$V 'POLSTER=Sensatec'"  "$V 'POLSTERFARBE=F0(Leder)Schwarz'"        "$V 'POLSTERWELTFARBE=Schwarz'"       "$V 'AKZENTFARBE='"              "$V 'WELTFARBE=F0(Welt)Schwarz'"     "$V 'ITUNTEN=F0(Welt)Schwarz'"       "$V 'ARMAUFLAGEN=F0(Leder)Schwarz'"     "$V 'HIMMEL=F0(Himmel)EverestGrau'"   "$V 'TEPPICH=F0(Teppich)Schwarz'"      "$V 'GURTE=F0(Gurte)Schwarz'" ] ]
+$S [ "*" "FKCDF" [ "$V 'POLSTER=Sensatec'"  "$V 'POLSTERFARBE=F0(Leder)Venetobeige'"    "$V 'POLSTERWELTFARBE=Venetobeige'"   "$V 'AKZENTFARBE='"              "$V 'WELTFARBE=F0(Welt)Venetobeige'" "$V 'ITUNTEN=F0(Welt)Venetobeige'"   "$V 'ARMAUFLAGEN=F0(Leder)Venetobeige'" "$V 'HIMMEL=F0(Himmel)Oyster'"        "$V 'TEPPICH=F0(Teppich)Venetobeige'"  "$V 'GURTE=F0(Gurte)Venetobeige'" ] ]
+$S [ "*" "FKCL3" [ "$V 'POLSTER=Sensatec'"  "$V 'POLSTERFARBE=F0(Leder)Schwarz'"        "$V 'POLSTERWELTFARBE=Schwarz'"       "$V 'AKZENTFARBE=Rot'"           "$V 'WELTFARBE=F0(Welt)Schwarz'"     "$V 'ITUNTEN=F0(Welt)Schwarz'"       "$V 'ARMAUFLAGEN=F0(Leder)Schwarz'"     "$V 'HIMMEL=F0(Himmel)EverestGrau'"   "$V 'TEPPICH=F0(Teppich)Schwarz'"      "$V 'GURTE=F0(Gurte)Schwarz'" ] ]
+$S [ "*" "FKCSM" [ "$V 'POLSTER=Sensatec'"  "$V 'POLSTERFARBE=F0(Leder)Schwarz'"        "$V 'POLSTERWELTFARBE=Schwarz'"       "$V 'AKZENTFARBE=OysterDunkel'"  "$V 'WELTFARBE=F0(Welt)Schwarz'"     "$V 'ITUNTEN=F0(Welt)Schwarz'"       "$V 'ARMAUFLAGEN=F0(Leder)Schwarz'"     "$V 'HIMMEL=F0(Himmel)Oyster'"        "$V 'TEPPICH=F0(Teppich)Schwarz'"      "$V 'GURTE=F0(Gurte)Schwarz'" ] ]
+
+$S [ "*" "FLCSW" [ "$V 'POLSTER=Dakota'"    "$V 'POLSTERFARBE=F0(Leder)Schwarz'"        "$V 'POLSTERWELTFARBE=Schwarz'"       "$V 'AKZENTFARBE='"              "$V 'WELTFARBE=F0(Welt)Schwarz'"     "$V 'ITUNTEN=F0(Welt)Schwarz'"       "$V 'ARMAUFLAGEN=F0(Leder)Schwarz'"     "$V 'HIMMEL=F0(Himmel)EverestGrau'"   "$V 'TEPPICH=F0(Teppich)Schwarz'"      "$V 'GURTE=F0(Gurte)Schwarz'" ] ]
+$S [ "*" "FLCDF" [ "$V 'POLSTER=Dakota'"    "$V 'POLSTERFARBE=F0(Leder)Venetobeige'"    "$V 'POLSTERWELTFARBE=Venetobeige'"   "$V 'AKZENTFARBE='"              "$V 'WELTFARBE=F0(Welt)Venetobeige'" "$V 'ITUNTEN=F0(Welt)Venetobeige'"   "$V 'ARMAUFLAGEN=F0(Leder)Venetobeige'" "$V 'HIMMEL=F0(Himmel)Oyster'"        "$V 'TEPPICH=F0(Teppich)Venetobeige'"  "$V 'GURTE=F0(Gurte)Venetobeige'" ] ]
+$S [ "*" "FLCL3" [ "$V 'POLSTER=Dakota'"    "$V 'POLSTERFARBE=F0(Leder)Schwarz'"        "$V 'POLSTERWELTFARBE=Schwarz'"       "$V 'AKZENTFARBE=Rot'"           "$V 'WELTFARBE=F0(Welt)Schwarz'"     "$V 'ITUNTEN=F0(Welt)Schwarz'"       "$V 'ARMAUFLAGEN=F0(Leder)Schwarz'"     "$V 'HIMMEL=F0(Himmel)EverestGrau'"   "$V 'TEPPICH=F0(Teppich)Schwarz'"      "$V 'GURTE=F0(Gurte)Schwarz'" ] ]
+$S [ "*" "FLCL4" [ "$V 'POLSTER=Dakota'"    "$V 'POLSTERFARBE=F0(Leder)Everestgrau'"    "$V 'POLSTERWELTFARBE=Everestgrau'"   "$V 'AKZENTFARBE=Schwarz'"       "$V 'WELTFARBE=F0(Welt)Schwarz'"     "$V 'ITUNTEN=F0(Welt)Schwarz'"       "$V 'ARMAUFLAGEN=F0(Leder)Everestgrau'" "$V 'HIMMEL=F0(Himmel)EverestGrau'"   "$V 'TEPPICH=F0(Teppich)Schwarz'"      "$V 'GURTE=F0(Gurte)Schwarz'" ] ]
+$S [ "*" "FLCL5" [ "$V 'POLSTER=Dakota'"    "$V 'POLSTERFARBE=F0(Leder)Korallrot'"      "$V 'POLSTERWELTFARBE=Korallrot'"     "$V 'AKZENTFARBE=Schwarz'"       "$V 'WELTFARBE=F0(Welt)Schwarz'"     "$V 'ITUNTEN=F0(Welt)Schwarz'"       "$V 'ARMAUFLAGEN=F0(Leder)Korallrot'"   "$V 'HIMMEL=F0(Himmel)EverestGrau'"   "$V 'TEPPICH=F0(Teppich)Schwarz'"      "$V 'GURTE=F0(Gurte)Schwarz'" ] ]
+$S [ "*" "FLCL8" [ "$V 'POLSTER=Dakota'"    "$V 'POLSTERFARBE=F0(Leder)Schwarz'"        "$V 'POLSTERWELTFARBE=Schwarz'"       "$V 'AKZENTFARBE=OysterDunkel'"  "$V 'WELTFARBE=F0(Welt)Schwarz'"     "$V 'ITUNTEN=F0(Welt)Schwarz'"       "$V 'ARMAUFLAGEN=F0(Leder)Schwarz'"     "$V 'HIMMEL=F0(Himmel)Oyster'"        "$V 'TEPPICH=F0(Teppich)Schwarz'"      "$V 'GURTE=F0(Gurte)Schwarz'" ] ]
+$S [ "*" "FLCL9" [ "$V 'POLSTER=Dakota'"    "$V 'POLSTERFARBE=F0(Leder)Oyster'"         "$V 'POLSTERWELTFARBE=Oyster'"        "$V 'AKZENTFARBE=OysterDunkel'"  "$V 'WELTFARBE=F0(Welt)Oyster'"      "$V 'ITUNTEN=F0(Welt)Oyster'"        "$V 'ARMAUFLAGEN=F0(Leder)Oyster'"      "$V 'HIMMEL=F0(Himmel)Oyster'"        "$V 'TEPPICH=F0(Teppich)Oyster'"       "$V 'GURTE=F0(Gurte)Oyster'" ] ]
+$S [ "*" "FLCLX" [ "$V 'POLSTER=Dakota'"    "$V 'POLSTERFARBE=F0(Leder)Sattelbraun'"    "$V 'POLSTERWELTFARBE=Sattelbraun'"   "$V 'AKZENTFARBE='"              "$V 'WELTFARBE=F0(Welt)Schwarz'"     "$V 'ITUNTEN=F0(Welt)Sattelbraun'"   "$V 'ARMAUFLAGEN=F0(Leder)Sattelbraun'" "$V 'HIMMEL=F0(Himmel)EverestGrau'"   "$V 'TEPPICH=F0(Teppich)Schwarz'"      "$V 'GURTE=F0(Gurte)Schwarz'" ] ]
+$S [ "*" "FLCLY" [ "$V 'POLSTER=Dakota'"    "$V 'POLSTERFARBE=F0(Leder)Venetobeige'"    "$V 'POLSTERWELTFARBE=Venetobeige'"   "$V 'AKZENTFARBE='"              "$V 'WELTFARBE=F0(Welt)Venetobeige'" "$V 'ITUNTEN=F0(Welt)Venetobeige'"   "$V 'ARMAUFLAGEN=F0(Leder)Venetobeige'" "$V 'HIMMEL=F0(Himmel)Oyster'"        "$V 'TEPPICH=F0(Teppich)Venetobeige'"  "$V 'GURTE=F0(Gurte)Venetobeige'" ] ]
+$S [ "*" "FLCLZ" [ "$V 'POLSTER=Dakota'"    "$V 'POLSTERFARBE=F0(Leder)Schwarz'"        "$V 'POLSTERWELTFARBE=Schwarz'"       "$V 'AKZENTFARBE='"              "$V 'WELTFARBE=F0(Welt)Schwarz'"     "$V 'ITUNTEN=F0(Welt)Schwarz'"       "$V 'ARMAUFLAGEN=F0(Leder)Schwarz'"     "$V 'HIMMEL=F0(Himmel)EverestGrau'"   "$V 'TEPPICH=F0(Teppich)Schwarz'"      "$V 'GURTE=F0(Gurte)Schwarz'" ] ]
+
+$S [ "*" "FHAAT" [ "$V 'POLSTER=Alcantara'" "$V 'POLSTERFARBE=F0(Alcantara)Anthrazit'"  "$V 'POLSTERWELTFARBE=Schwarz'"       "$V 'AKZENTFARBE=koenigsblau'"   "$V 'WELTFARBE=F0(Welt)Schwarz'"     "$V 'ITUNTEN=F0(welt)Schwarz'"       "$V 'ARMAUFLAGEN=F0(Leder)Schwarz'"     "$V 'HIMMEL=F0(Himmel)Anthrazit'"     "$V 'TEPPICH=F0(Teppich)Schwarz'"      "$V 'GURTE=F0(Gurte)Schwarz'" "$S 'KEYSportsitz'" ] ]
+
+$S [ "*"  "(AKZENTFARBE=)" [ "$V 'AKZENTNAHT=F0(Naht)@POLSTERWELTFARBE@'" ] ]         
+$S [ "*" "!(AKZENTFARBE=)" [ "$V 'AKZENTNAHT=F0(Naht)@AKZENTFARBE@'" ] ]
+$S [ "*" "FLCLX"          [ "$V 'EXCLUSIVNAHTAUSSEN=F0(Naht)Braun'" "$V 'EXCLUSIVNAHTINNEN=F0(Naht)Greige'" ] ]
+$S [ "*" "FLCLY"          [ "$V 'EXCLUSIVNAHTAUSSEN=F0(Naht)Pergament'" "$V 'EXCLUSIVNAHTINNEN=F0(Naht)Greige'" ] ]
+$S [ "*" "FLCLZ"          [ "$V 'EXCLUSIVNAHTAUSSEN=F0(Naht)Braun'" "$V 'EXCLUSIVNAHTINNEN=F0(Naht)Greige'" ] ]
+
+$S [ "*"         [ "$V 'ITOBEN=F0(itoben)Schwarz'"      "$V 'LENKRADFARBE=F0(lenkrad)Schwarz'" ] ]
+$S [ "*" "S07S1" [ "$V 'ITOBEN=F0(itoben)Oysterdunkel'" "$V 'LENKRADFARBE=F0(lenkrad)Oysterdunkel'" ] ]
+
+$S [ "*" "KEYIndividualDachhimmelAnthrazit"  [ "$V 'HIMMEL=F0(himmel)anthrazit'" ] ]
+
+$S [ "*" "KEYSportsitz"             [ "$V 'SITZFORM=Sport'" ] ]
+$S [ "*" "KEYAktiveSitzverstellung" [ "$V 'SITZVERSTELLUNG=--KEYAktiveSitzverstellung'" ] ]
+
+$S [ "*" "KEYInterieurleistenNussbaumwurzel"                 [ "$V 'INTLEISTEN=KEYInterieurleistenNussbaumwurzel'" ] ]
+$S [ "*" "KEYInterieurleistenAluminiumLaengsschliff"         [ "$V 'INTLEISTEN=KEYInterieurleistenAluminiumLaengsschliff'" ] ]
+$S [ "*" "KEYInterieurleistenSchwarz"                        [ "$V 'INTLEISTEN=KEYInterieurleistenSchwarz'" ] ]
+$S [ "*" "KEYInterieurleistenNussbaumwurzelMitIntarsien"     [ "$V 'INTLEISTEN=KEYInterieurleistenNussbaumwurzelMitIntarsien'" ] ]
+$S [ "*" "KEYInterieurleistenFinelineAnthrazit"              [ "$V 'INTLEISTEN=KEYInterieurleistenFinelineAnthrazit'" "$V 'INT_MOD_ALL=gamma=0.8'" ] ]
+$S [ "*" "KEYInterieurleistenSatinsilberMatt"                [ "$V 'INTLEISTEN=KEYInterieurleistenSatinsilberMatt'"  "$V 'INT_MOD_ALL=contrast=0.8'" ] ]
+$S [ "*" "KEYInterieurleistenFinelinePurStrukturiert"        [ "$V 'INTLEISTEN=KEYInterieurleistenFinelinePur'" ] ]
+$S [ "*" "KEYInterieurleistenPearl"                          [ "$V 'INTLEISTEN=KEYInterieurleistenPearl'" ] ]
+$S [ "*" "KEYInterieurleistenHexagon"                        [ "$V 'INTLEISTEN=KEYInterieurleistenHexagon'" ] ]
+
+$S [ "*" "KEYAkzentleistenSchwarzHochglaenzend"	             [ "$V 'AKZENTLEISTEN=KEYAkzentleistenSchwarzHochglaenzend'" "$V 'AKZENTEXT=-akzent'" ] ]
+$S [ "*" "KEYAkzentleistenKorallrotMatt"	             [ "$V 'AKZENTLEISTEN=KEYAkzentleistenKorallrotMatt'"        "$V 'AKZENTEXT=-akzent'" ] ]
+$S [ "*" "KEYAkzentleistenPerlglanzChrom"	             [ "$V 'AKZENTLEISTEN=KEYAkzentleistenPerlglanzChrom'"       "$V 'AKZENTEXT=-akzent'" ] ]
+$S [ "*" "KEYAkzentleistenEstorilblau"	                     [ "$V 'AKZENTLEISTEN=KEYAkzentleistenEstorilblau'"          "$V 'AKZENTEXT=-akzent'" ] ]
+$S [ "*" "KEYAkzentleistenWeiss"	                     [ "$V 'AKZENTLEISTEN=KEYAkzentleistenWeiss'"                "$V 'AKZENTEXT=-akzent'" ] ]
+
+$S [ "*" "KEYSerienlenkrad"                                  [ "$V 'LENKRAD=KEYSerienlenkrad'"  ] ]
+$S [ "*" "KEYLederlenkrad"                                   [ "$V 'LENKRAD=KEYLederlenkrad'"  ] ]
+$S [ "*" "KEYSportlenkrad"                                   [ "$V 'LENKRAD=KEYSportlenkrad'" ] ]
+$S [ "*" "KEYMLederlenkrad"                                  [ "$V 'LENKRAD=KEYMLederlenkrad'" "$S 'KEYMultifunktionslenkrad'" ] ]
+$S [ "*" "KEYSportlenkradMitSchaltwippen"                    [ "$V 'LENKRAD=KEYSportlenkrad'" ] ]
+
+$S [ "*" "KEYHeadupDisplay"                  [ "$V 'HEADUPDISPLAY=--KEYHeadUpDisplay'" ] ]
+$S [ "*" "KEYGlasschiebedach"                [ "$V 'GLASDACH=--KEYGlasschiebedach'" ] ]
+$S [ "*" "KEYSpurwechselwarnung" [ "$V 'AUSSENSPIEGELEXT=--KEYSpurwechselwarnung'" ] ]
+$S [ "*" "KEYRegensensor"                                                                [ "$V 'FRONTPRIMEREXT=-regensensor'" ] ]
+$S [ "*" "sa=KEYFernlichtassistent | sa=KEYSpeedLimitInfo | sa=KEYSpurverlassenswarnung" [ "$V 'FRONTPRIMEREXT=-kafas'" ] ]
+$S [ "*" "sa=KEYSurroundView"  [ "$C 'SURROUNDVIEW=--KEYSurroundview'" ] ]
+$S [ "*" "sa=KEYParkassistent" [ "$C 'PARKASSISTENT=--KEYParkassistent'" ] ]
+$S [ "*" "KEYAktiveGeschwindigkeitsregelungMitStopGo" [ "$V 'ACC=--KEYAktiveGeschwindigkeitsregelung'" ] ]
+$S [ "*" "KEYAlarmanlage"                    [ "$V 'ALARMANLAGE=--KEYAlarmanlage'" ] ]
+$S [ "*" "sa=KEYKomfortzugang"  [ "$V 'KOMFORTZUGANG=--KEYKomfortzugang'" ] ]
+$S [ "*" "KEYInnenundAussenspiegelAutoAbblendend" [ "$S 'KEYInnenspiegelAutoAbblendend'" ] ]
+$S [ "*" "KEYDurchladesystem" [ "$V 'DURCHLADE=-durchlade'" ] ]
+$S [ "*"                        [ "$V 'KOPFSTUETZEN=-ks'" ] ]
+$S [ "*" "KEYKlappkopfstuetzen" [ "$V 'KOPFSTUETZEN=-kks'" ] ]
+
+
+$S [ "*" "KEYSurroundView" [ "$S 'KEYRueckfahrkamera'" ] ]
+
+$S [ "*" "KEYIndividualHochglanzShadowline"             [ "$V 'SHADOWLINE=--KEYIndividualHochglanzShadowline'" ] ]
+
+
+$S [ "*" "KEYRadvollblende_F30" [ "$V 'FELGE=KEYRadvollblende'" ] ]
+$S [ "*" "KEYFelge306" [ "$V 'FELGE=KEYFelge306'" ] ]
+$S [ "*" "KEYFelge390" [ "$V 'FELGE=KEYFelge390'" ] ]
+$S [ "*" "KEYFelge391" [ "$V 'FELGE=KEYFelge391'" ] ]
+$S [ "*" "KEYFelge392" [ "$V 'FELGE=KEYFelge392'" ] ]
+$S [ "*" "KEYFelge393" [ "$V 'FELGE=KEYFelge393'" ] ]
+$S [ "*" "KEYFelge394" [ "$V 'FELGE=KEYFelge394'" ] ]
+$S [ "*" "KEYFelge395" [ "$V 'FELGE=KEYFelge395'" ] ]
+$S [ "*" "KEYFelge396" [ "$V 'FELGE=KEYFelge396'" ] ]
+$S [ "*" "KEYFelge397" [ "$V 'FELGE=KEYFelge397'" ] ]
+$S [ "*" "KEYFelge398" [ "$V 'FELGE=KEYFelge398'" ] ]
+$S [ "*" "KEYFelge401" [ "$V 'FELGE=KEYFelge401'" ] ]
+$S [ "*" "KEYFelge413" [ "$V 'FELGE=KEYFelge413'" ] ]
+$S [ "*" "KEYFelge414" [ "$V 'FELGE=KEYFelge414'" ] ]
+$S [ "*" "KEYFelge415" [ "$V 'FELGE=KEYFelge415'" ] ]
+$S [ "*" "KEYFelge416" [ "$V 'FELGE=KEYFelge416'" ] ]
+$S [ "*" "KEYFelge400" [ "$V 'FELGE=KEYFelge400'" ] ]
+$S [ "*" "KEYFelge403" [ "$V 'FELGE=KEYFelge403'" ] ]
+$S [ "*" "KEYFelge419" [ "$V 'FELGE=KEYFelge419'" ] ]
+
+
+$S [ "*" "GASchaltgetriebe" 	     [ "$V 'GETRIEBE=GASchaltgetriebe'"          "$V 'PEDALE=keypedaleschaltgetriebe'"     ] ]
+$S [ "*" "KEYAutomatikgetriebe"      [ "$V 'GETRIEBE=KEYAutomatikgetriebe'"      "$V 'PEDALE=keypedaleautomatikgetriebe'" ] ]
+$S [ "*" "KEYSportAutomatikgetriebe" [ "$V 'GETRIEBE=KEYSportAutomatikgetriebe'" "$V 'PEDALE=keypedaleautomatikgetriebe'" ] ]
+$S [ "*" "sa=KEYMLederlenkrad & GETRIEBE=GASchaltgetriebe" [ "$V 'GETRIEBE=KEYMSchaltknauf'" ] ]
+
+
+; =======================================================
+$S [ "*" "pov=closeupfelgen & animation=felgen" [ "$G 'Closeupfelgen'" ] ]
+$S [ #250 "walkaround" [ "$G #601" ] ]
+$S [ #251 "exterieur" [ "$G #601" ] ]
+; =======================================================
+
+	$S [ "*" [ "$V 'WINDOWALPHA=20'" "$V 'SVGALPHA=30'" ] ]
+
+	$S [ "*" [ "$L 'cleancar-verdecker' &X'whitepoint=0.0' +u" ] ]
+	$S [ "*" [ "$L 'cleancar' &X'whitepoint=0.0' +u" ] ]
+	$S [ "*" [ "$L 'GAScheibenwischer' +u" ] ]
+
+	
+	; Scheiben und Primer
+	$S [ "*" [ "$L@WINDOWALPHA@ 'scheibe-front' +u"  ] ]
+	$S [ "*" "KEYGraukeilfrontscheibe" [ "$L 'keygraukeilfrontscheibe' &X'saturation=0.0' +u" ] ]
+
+	$S [ "*" "sa=KEYFernlichtassistent | sa=KEYSpeedLimitInfo | sa=KEYSpurverlassenswarnung | sa=KEYRegensensor" [ "$V 'FRONTPRIMEREXT=-regensensor'" ] ]
+	$S [ "*" [ "$L 'gaprimer-front@FRONTPRIMEREXT@' +u" ] ]
+
+	; Aussenspiegel
+	$S [ "*" [ "$L 'ext-lack' #M $Z" ] ]
+	$S [ "*" "!sa=KEYSpiegelkappenSchwarz" [ "$L 'gaaussenspiegel-lack' #M $Z" ] ]
+	$S [ "*"  "sa=KEYSpiegelkappenSchwarz" [ "$L 'gaaussenspiegelkappenschwarz' +u" ] ]
+
+	$S [ "*" [ "$L 'gaaussenspiegelunterseite@SURROUNDVIEW@' +u" ] ]
+	$S [ "*" [ "$L 'gaaussenspiegel-nopaint' +u" ] ]
+	$S [ "*" [ "$L 'gaaussenspiegelrahmen@AUSSENSPIEGELEXT@' +u" ] ]
+
+	
+	; Scheiben
+	$S [ "*"          "KEYSonnenschutzverglasung" [ "$L@SVGALPHA@ 'scheibe-rechts-hinten' #M $C '#000000'" ] ]
+	$S [ "centerpano" "KEYSonnenschutzverglasung" [ "$L@SVGALPHA@ 'scheibe-links-hinten' #M $C '#000000'"  "$L@SVGALPHA@ 'scheibe-heck' #M $C '#000000'" ] ]
+	$S [ "*"          [ "$L@WINDOWALPHA@ 'scheibe-rechts-hinten' +u" "$L@WINDOWALPHA@ 'scheibe-rechts' +u" ] ]
+	$S [ "centerpano" [ "$L@WINDOWALPHA@ 'scheibe-links-hinten' +u"  "$L@WINDOWALPHA@ 'scheibe-links' +u" "$L@WINDOWALPHA@ 'scheibe-heck' +u" ] ]
+	$S [ "centerpano" [ "$L 'GAPrimer-heck' +u" "$L50 'GAHeckscheibenheizung' +u" ] ]
+	$S [ "*" [ "$L 'gadichtungen' +u" ] ]
+
+
+	; Dachhimmel
+	$S [ "*" [ "$L 'inttueren-nopaint-rechts' +u" "$L 'inttueren-nopaint-links' +u" ] ]
+	$S [ "*" [ "$L 'intdachhimmel-himmel@GLASDACH@' #M $C '@HIMMEL@'" ] ]
+	$S [ "*" [ "$L 'intdachhimmel-absaeulen-rechts' #M $C '@HIMMEL@'" ] ]
+	$S [ "*" "!path=Driverdoor" [ "$L 'intdachhimmel-absaeulen-links' #M $C '@HIMMEL@'" ] ]
+	$S [ "centerpano" [ "$L 'INTDachhimmel-csaeule-links' #M $C '@HIMMEL@'" "$L 'INTDachhimmel-csaeule-rechts' #M $C '@HIMMEL@'" ] ]
+	$S [ "centerpano" "KEYGlasschiebedach"[ "$L 'INTDachhimmel-himmel--KEYGlasschiebedach-glas' #M $C '@HIMMEL@'" ] ]
+	$S [ "*" [ "$L 'intdachhimmel-sonnenblenden' #M $C '@HIMMEL@'" ] ]
+	
+	$S [ "centerpano" "KEYSonnenrolloHeckscheibe" [ "$L 'KEYSonnenrolloHeckscheibe' +u" ] ]
+	$S [ "centerpano" [ "$L 'INTDachhimmel-haltegriffe' #M $C '@HIMMEL@'" ] ]
+
+	$S [ "centerpano" [ "$L 'INTDachhimmel-blende-dritteheckleuchte' #M $C '@HIMMEL@'" ] ]
+
+	$S [ "centerpano" "!sa=KEYLichtpaket" [ "$L 'INTDachhimmel-leselicht-basis-hinten@GLASDACH@' +u" ] ]
+	$S [ "centerpano"  "sa=KEYLichtpaket" [ "$L 'INTDachhimmel-leselicht-lichtpaket-hinten@GLASDACH@' +u" ] ]
+
+	$S [ "centerpano" [ "$L 'INTDachhimmel-freisprech-links-abdeckung@GLASDACH@' #M $C '@HIMMEL@'" ] ]
+	$S [ "centerpano" [ "$L 'INTDachhimmel-freisprech-links@GLASDACH@@USVERSION@' #M $C '@HIMMEL@'" "$L 'INTDachhimmel-freisprech-rechts@GLASDACH@' #M $C '@HIMMEL@'" ] ]
+
+
+	$S [ "centerpano" "!sa=KEYSonnenrolloHeckscheibe" [ "$L 'INTDachhimmel-kofferraumabdeckung' #M $C '@WELTFARBE@'" ] ]
+	$S [ "centerpano"  "sa=KEYSonnenrolloHeckscheibe" [ "$L 'INTDachhimmel-kofferraumabdeckung--KEYSonnenrolloHeckscheibe' #M $C '@WELTFARBE@'" ] ]
+	$S [ "centerpano" [ "$L 'INTDachhimmel-kofferraumabdeckung-gurtaustritt' #M $C '@WELTFARBE@'" ] ]
+
+
+	; Boden, Teppich, Pedale
+	$S [ "*" [ "$L 'intboden-teppich-vorne' #M $C '@TEPPICH@'" "$L 'intboden-teppich-hinten' #M $C '@TEPPICH@'" ] ]
+	$S [ "x*" [ "$L 'intboden-gummieinsatz' +u" ] ]
+	$S [ "*" [ "$L 'intboden-gummieinsatz' &X'whitepoint=0.8' #M $C '@TEPPICH@'" ] ]
+
+	$S [ "*" [ "$L 'intboden-seitenverkleidungunten-rechts' #M $C '@WELTFARBE@'" "$L 'intboden-seitenverkleidungunten-links' #M $C '@WELTFARBE@'" ] ]
+	$S [ "*" [ "$L 'intboden-einstieg-rechts' #M $C '@WELTFARBE@'" "$L 'intboden-einstieg-links' #M $C '@WELTFARBE@'" ] ]
+	$S [ "*" [ "$L 'intboden-hebelmotorhaube' +u" ] ]
+	$S [ "*" "!( sa=S0337 | sa=KEYMFussstuetze )" [ "$L 'intboden-fusstuetze' #M $C '@WELTFARBE@'" ] ]
+	$S [ "*"  "( sa=S0337 | sa=KEYMFussstuetze )" [ "$L 'intboden-keymfussstuetze' +u" ] ]
+
+	$S [ "*" [ "$L 'intpedale-gas' +u" ] ]
+	$S [ "*" "KEYVeloursfussmatten" [ "$L 'intboden-veloursfussmatten' #M $C '@TEPPICH@'" ] ]
+	$S [ "centerpano" "KEYVeloursfussmatten" [ "$L 'INTBoden-Veloursfussmatten-hinten' #M $C '@TEPPICH@'" ] ]
+
+	$S [ "*" "PEDALE=keypedaleschaltgetriebe"    [ "$L 'intpedale-kupplung' +u" "$L 'intpedale-schaltgetriebe' +u" ] ]
+	$S [ "*" "PEDALE=keypedaleautomatikgetriebe" [ "$L 'intpedale-automatikgetriebe' +u" ] ]
+
+	$S [ "*" [ "$L 'intpolster-ruecksitz@KOPFSTUETZEN@-stangen' +u" ] ]
+	$S [ "*" [ "$L 'intpolster-ruecksitz@KOPFSTUETZEN@-knoepfe' #M $C '@WELTFARBE@'" ] ]
+
+
+	; Rücksitz
+	$S [ "*" "KEYDurchladesystem" [ "$L 'intpolster-ruecksitz-@POLSTER@-durchlade-bezughinten' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Breeze" [ "$L 'intpolster-ruecksitz-@POLSTER@@DURCHLADE@-bezug-leder' #M $C '@POLSTERFARBE@'" "$L 'intpolster-ruecksitz-@POLSTER@@DURCHLADE@-bezug-stoff' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Alcantara" [ "$L 'intpolster-ruecksitz-@POLSTER@@DURCHLADE@-bezug-leder' +u" "$L 'intpolster-ruecksitz-alcantara@DURCHLADE@-bezug-stoff' +u" ] ]
+	$S [ "*" "POLSTER=Breeze |  POLSTER=Alcantara" [ "$L 'intpolster-ruecksitz-@POLSTER@@DURCHLADE@-naht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Alcantara"                   [ "$L 'intpolster-ruecksitz-alcantara@DURCHLADE@-ziernaht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Dakota" [ "$L 'intpolster-ruecksitz-dakota@DURCHLADE@-bezug' #M $C '@POLSTERFARBE@'" "$L 'intpolster-ruecksitz-dakota@DURCHLADE@-naht' #M $C '@POLSTERFARBE@'" ] ]
+
+	$S [ "*" "POLSTER=Move" [ "$L 'intpolster-ruecksitz-move@DURCHLADE@-bezug' +u" "$L 'intpolster-ruecksitz-move@DURCHLADE@-naht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "FBDAT" [ "$L 'intpolster-ruecksitz-move@DURCHLADE@-bezuganthrazit' +u" ] ]
+	$S [ "*" "FBDLI" [ "$L 'intpolster-ruecksitz-move@DURCHLADE@-bezugbernstein' +u" ] ]
+
+	$S [ "*" "POLSTER=Sensatec" [ "$L 'intpolster-ruecksitz-sensatec@DURCHLADE@-bezug' #M $C '@POLSTERFARBE@'" "$L 'intpolster-ruecksitz-sensatec@DURCHLADE@-naht' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Sensatec" [ "$L 'intpolster-ruecksitz-sensatec@DURCHLADE@-ziernaht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Track"    [ "$L 'intpolster-ruecksitz-track@DURCHLADE@-bezug' +u" "$L 'intpolster-ruecksitz-track@DURCHLADE@-naht' #M $C '@AKZENTNAHT@'" ] ]
+
+	
+	; Gurte Rücksitz
+	$S [ "*" [ "$L 'intpolster-ruecksitz-isofix@DURCHLADE@' #M $C '@WELTFARBE@'" ] ]
+	$S [ "*" [ "$L 'intpolster-ruecksitz-gurte@DURCHLADE@' #M $C '@GURTE@'" ] ]
+	$S [ "x*" [ "$L 'intpolster-ruecksitz-gurte' #M $C '@GURTE@'" ] ]
+	$S [ "*" [ "$L 'intpolster-ruecksitz-gurtschnallebasis' +u" "$L 'intpolster-ruecksitz-gurtschnallemitte@DURCHLADE@' +u" "$L 'intpolster-ruecksitz-gurtschnallebasis-plastik' +u" ] ]
+	$S [ "x*" "!sa=KEYDurchladesystem" [ "$L 'intpolster-ruecksitz-gurtschloesser' +u" "$L 'intpolster-ruecksitz-gurtschloesser-band' #M $C '@GURTE@'" ] ]
+	$S [ "*" [ "$L 'intpolster-ruecksitz-gurtschloesser' +u" "$L 'intpolster-ruecksitz-gurtschloesser-band' #M $C '@GURTE@'" ] ]
+	
+	$S [ "centerpano" "sa=KEYDurchladesystem" [ "$L 'intpolster-ruecksitz-durchlade-hebel' &X'gamma=0.7,whitepoint=1.0' #M $C '@WELTFARBE@'" ] ]
+	
+	; Lautsprecher 
+	$S [ "*" [ "$L 'inttueren-lautsprecher-basis' +u" ] ]
+	$S [ "*" "!( sa=keyhifilautsprechersystem | sa=KEYHarmanKardonSurroundSoundSystem )" [ "$L 'inttueren-lautsprecher-blind' +u" ] ]
+	$S [ "*" "sa=keyhifilautsprechersystem" [ "$L 'inttueren-lautsprecher-keyhifilautsprechersystem' +u" ] ]
+	$S [ "*" "sa=KEYHarmanKardonSurroundSoundSystem"[ "$L 'inttueren-lautsprecher-keyhifilautsprechersystemharmankardon-verkleidung' +u" "$L 'inttueren-lautsprecher-keyhifilautsprechersystemharmankardon' +u" ] ]
+
+	
+	$S [ "*" [ "$L 'intpolster-ruecksitz-fuehrungshuelsen' #M $C '@WELTFARBE@'" ] ]
+
+	; Kopfstützen Rücksitz
+	$S [ "*" "POLSTER=Alcantara" [ "$L 'intpolster-ruecksitz-alcantara@KOPFSTUETZEN@-bezug' +u" "$L 'intpolster-ruecksitz-alcantara@KOPFSTUETZEN@-naht' #M $C '@AKZENTNAHT@'" ] ]
+	
+	$S [ "*" "POLSTER=Breeze" [ "$L 'intpolster-ruecksitz-breeze@KOPFSTUETZEN@-naht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Breeze" [ "$L 'intpolster-ruecksitz-breeze@KOPFSTUETZEN@-bezug-leder' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Breeze" [ "$L 'intpolster-ruecksitz-breeze@KOPFSTUETZEN@-bezug-stoff' #M $C '@POLSTERFARBE@'" ] ]
+	
+	$S [ "*" "POLSTER=Dakota" [ "$L 'intpolster-ruecksitz-dakota@KOPFSTUETZEN@-bezug' #M $C '@POLSTERFARBE@'" "$L 'intpolster-ruecksitz-dakota@KOPFSTUETZEN@-naht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Move" [ "$L 'intpolster-ruecksitz-move@KOPFSTUETZEN@-bezug' +u" "$L 'intpolster-ruecksitz-move@KOPFSTUETZEN@-naht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Sensatec" [ "$L 'intpolster-ruecksitz-sensatec@KOPFSTUETZEN@-bezug' #M $C '@POLSTERFARBE@'" "$L 'intpolster-ruecksitz-sensatec@KOPFSTUETZEN@-naht' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Track" [ "$L 'intpolster-ruecksitz-track@KOPFSTUETZEN@-bezug' +u" "$L 'intpolster-ruecksitz-track@KOPFSTUETZEN@-naht' #M $C '@AKZENTNAHT@'" ] ]
+
+
+	; Türen
+
+	$S [ "centerpano" "!sa=KEYSonnenrolloSeitenscheibe" [ "$L 'KEYSonnenrolloSeitenscheibe-Basis' #M $C '@WELTFARBE@'" "$L 'GAFensterrahmen-links-ohneSSR' +u" "$L 'GAFensterrahmen-rechts-ohneSSR' +u" ] ]
+	$S [ "centerpano"  "sa=KEYSonnenrolloSeitenscheibe" [ "$L 'KEYSonnenrolloSeitenscheibe-Gleichteile' +u" "$L 'KEYSonnenrolloSeitenscheibe-Basis' #M $C '@WELTFARBE@'" "$L 'KEYSonnenrolloSeitenscheibe-Geschlossen' +u" ] ]
+	$S [ "x*" [ "$L 'KEYSonnenrolloSeitenscheibe-Offen' +u" ] ]
+
+	$S [ "*" [ "$L 'inttueren-tuerverkleidung-rechts' &X'maskcontrast=1.1' #M $C '@WELTFARBE@'" "$L 'inttueren-tuerverkleidung-links' &X'maskcontrast=1.1' #M $C '@WELTFARBE@'" ] ]
+	$S [ "*" [ "$L 'INTTueren-tuerverkleidung-hinten' #M $C '@WELTFARBE@'" ] ]
+
+	$S [ "centerpano" [ "$L 'INTTueren-links-hinten-Schliessknopf' +u" "$L 'INTTueren-rechts-hinten-Schliessknopf' +u" ] ]
+
+	$S [ "*" "POLSTER=Alcantara" [ "$L 'inttueren-tuerspiegel-alcantara' +u" ] ]
+	$S [ "*" "POLSTER=Breeze"    [ "$L 'inttueren-tuerspiegel-breeze' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Dakota"    [ "$L 'inttueren-tuerspiegel-dakota' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Dakota"    [ "$L 'inttueren-tuerspiegel-dakota-naht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "FBDAT"             [ "$L 'inttueren-tuerspiegel-move-anthrazit' +u" ] ]
+	$S [ "*" "FBDLI"             [ "$L 'inttueren-tuerspiegel-move-bernstein' +u" ] ]
+	$S [ "*" "POLSTER=Sensatec &  sa=S07AC" [ "$L 'inttueren-tuerspiegel-sensatec-sport' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Sensatec &  sa=S07AC" [ "$L 'inttueren-tuerspiegel-sensatec-sport-naht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Sensatec & !sa=S07AC" [ "$L 'inttueren-tuerspiegel-sensatec' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Track"     [ "$L 'inttueren-tuerspiegel-track' +u" ] ]
+	$S [ "*" "POLSTER=Track"     [ "$L 'inttueren-tuerspiegel-track-naht' #M $C '@AKZENTNAHT@'" ] ]
+
+	$S [ "*" "!sa=KEYHarmanKardonSurroundSoundSystem" [ "$L 'inttueren-lautsprecher-tueren' #M $C '@WELTFARBE@'" ] ]
+	$S [ "*" [ "$L 'inttueren-kunststoffblenden-rechts' #M $C '@WELTFARBE@'"    "$L 'inttueren-kunststoffblenden-links' #M $C '@WELTFARBE@'" ] ]
+	$S [ "centerpano" [ "$L 'inttueren-kunststoffblenden-rechts-hinten' #M $C '@WELTFARBE@'"    "$L 'inttueren-kunststoffblenden-links-hinten' #M $C '@WELTFARBE@'" ] ]
+
+	$S [ "*" [ "$L 'inttueren-kartentasche-rechts' #M $C '@WELTFARBE@'"         "$L 'inttueren-kartentasche-links' #M $C '@WELTFARBE@'" ] ]
+	
+	$S [ "*" [ "$L 'intworld-bsaeulegurtaustritt-rechts' #M $C '@HIMMEL@'" "$L 'intworld-bsaeulegurtaustritt-links' #M $C '@HIMMEL@'" ] ]
+	$S [ "*" [ "$L 'intworld-bsaeuleunten-rechts' #M $C '@WELTFARBE@'" ] ]
+	$S [ "centerpano" [ "$L 'intworld-bsaeuleunten-links' #M $C '@WELTFARBE@'" ] ]
+
+
+
+	; ITafel unten
+	$S [ "*" [ "$L 'intitafel-fusshebelwerk' #M $C '@ITUNTEN@'" ] ]
+	$S [ "*" [ "$L 'intitafel-unten' #M $C '@ITUNTEN@'" ] ]
+	
+	$S [ "*" "sa=KEYSpurwechselwarnung"                      [ "$V 'FAHRERASSISTENT=-S05AG'" ] ]
+	$S [ "*" "sa=KEYAktiveGeschwindigkeitsregelungMitStopGo" [ "$V 'FAHRERASSISTENT=@FAHRERASSISTENT@-S05DF'" ] ]
+	$S [ "*" "sa=KEYSpurverlassenswarnung"                   [ "$V 'FAHRERASSISTENT=@FAHRERASSISTENT@-S05AD'" ] ]
+	
+	; ts: Hack bis Layer vorhanden
+	$S [ "*" "FAHRERASSISTENT=-S05AG-S05AD" [ "$V 'FAHRERASSISTENT=-S05AG'" ] ]
+	
+	$S [ "*" "path=driverdoor & (FAHRERASSISTENT=)" [ "$L 'intitafel-ablagefach-ablagenpaket' &X'maskwhitepoint=0.8' #M $C '@ITUNTEN@'" ] ]
+	$S [ "*" "!path=driverdoor & (FAHRERASSISTENT=)" [ "$L 'intitafel-ablagefach-ablagenpaket' #M $C '@ITUNTEN@'" ] ]
+
+	$S [ "*" "!(FAHRERASSISTENT=)" [ "$L 'keyfahrerassistent-blende' #M $C '@ITUNTEN@'" ] ]
+	$S [ "*" "!(FAHRERASSISTENT=)" [ "$L 'keyfahrerassistent@FAHRERASSISTENT@' +u" ] ]
+	
+	$S [ "*" [ "$L 'intitafel-handschuhfach' #M $C '@ITUNTEN@'" ] ]
+	$S [ "*" [ "$L 'intitafel-handschuhfach-schloss' +u" ] ]
+
+	; Tacho
+	$S [ "*" "S07S1" [ "$V 'TACHOLINE=--S07S1'" ] ] 
+	$S [ "*"  "sa=KEYIKombiMitErweitertenUmfaengen" [ "$V 'TACHOHIGH=-high'" ] ]
+	$S [ "*" "sa=S07AC | sa=S0337" [ "$V 'TACHOLINE=--S07AC'" ] ]
+	$S [ "*" [ "$L 'mdtacho-rahmen' +u" ] ]
+	$S [ "*" [ "$L 'mdtacho-hintergrund@TACHOLINE@' +u" ] ]
+	$S [ "*" [ "$L 'mdtacho-blackpanel@TACHOLINE@' +u" ] ]
+	
+	$S [ "*" "sa=KEYIKombiMitErweitertenUmfaengen & !( sa=S07S1 | sa=S07AC )" [ "$L 'MDTacho-Normal--KEYIKombiMitErweitertenUmfaengen' +u" ] ]
+	$S [ "*" "sa=KEYIKombiMitErweitertenUmfaengen &    sa=S07S1"              [ "$L 'MDTacho-Modern--KEYIKombiMitErweitertenUmfaengen' +u" ] ]
+	$S [ "*" "sa=KEYIKombiMitErweitertenUmfaengen &    sa=S07AC"              [ "$L 'MDTacho-Sport--KEYIKombiMitErweitertenUmfaengen' +u" ] ]
+	
+	$S [ "*" [ "$L 'mdtacho@TACHOHIGH@@TACHO@@TACHOLINE@@USVERSION@' +u" ] ]
+	$S [ "*" [ "$L 'mdtacho-flankenaussen@TACHOHIGH@' +u" ] ]
+	$S [ "*" [ "$L 'mdtacho-flankeninnen@TACHOHIGH@' +u" ] ]
+	$S [ "*" "!sa=KEYIKombiMitErweitertenUmfaengen" [ "$L 'mdtacho-gleichteile' +u" ] ]
+	$S [ "*"  "sa=KEYIKombiMitErweitertenUmfaengen" [ "$L 'mdtacho-gleichteile--keyikombimiterweitertenumfaengen' +u" ] ]
+
+        $S [ "*" "PEDALE=keypedaleschaltgetriebe"    [ "$L 'MDTachoAnzeigeunten@TACHOHIGH@-schaltgetriebe@USVERSION@' +u" ] ]
+        $S [ "*" "PEDALE=keypedaleautomatikgetriebe" [ "$L 'MDTachoAnzeigeunten@TACHOHIGH@-automatikgetriebe@USVERSION@' +u" ] ]
+
+	$S [ "*" [ "$L 'mdtacho-abdeckglas' +u" ] ]
+
+	$S [ "*" "!path=Driverdoor" [ "$L 'intitafel-seitendeckel' #M $C '@ITUNTEN@'" ] ]
+
+	; Itafel oben
+	$S [ "*" [ "$L 'intitafel-oben' #M $C '@ITOBEN@'" ] ]
+	$S [ "*" [ "$L 'intitafel-lueftungsblenden' #M $C '@ITOBEN@'" ] ]
+	$S [ "*" [ "$L 'intitafel-lueftung-rechts' +u" ] ]
+	
+	$S [ "*" "path=driverdoor"   [ "$L 'INTITafel-lichtschaltzentrum-blendefaerbbar' &X'maskwhitepoint=0.93,maskcontrast=0.5' #M $C '@ITUNTEN@'" ] ]
+	$S [ "*" "!path=driverdoor"  [ "$L 'INTITafel-lichtschaltzentrum-blendefaerbbar' #M $C '@ITUNTEN@'" ] ]
+
+
+	$S [ "*" [ "$L 'intitafel-lichtschaltzentrum' +u" ] ]
+	$S [ "*" "KEYNebelscheinwerfer" [ "$V 'LSZEXT=-nsw'" ] ]
+	$S [ "*" "KEYRegensensor"       [ "$V 'LSZEXT=@LSZEXT@-regensensor'" ] ]
+	$S [ "*" "KEYXenonscheinwerfer" [ "$V 'LSZEXT=@LSZEXT@-xenon'" ] ]
+	$S [ "*" [ "$L 'galichtschaltzentrum@LSZEXT@' +u" ] ]
+
+	; Klima und Centerstack
+	$S [ "*" "( sa=S07AC | sa=S07S1 | sa=S07S2 | sa=S0337 )" [ "$V 'CENTERSTACKLINES=-lines'" ] ]
+	$S [ "*" "!sa=KEYKlimaautomatik" [ "$L 'keyklimaanlage@CENTERSTACKLINES@' +u" ] ]
+	$S [ "*"  "sa=KEYKlimaautomatik" [ "$L 'keyklimaautomatik@CENTERSTACKLINES@' +u" "$L 'KEYKlimaautomatik-display' +u" ] ]
+	$S [ "*" [ "$L 'keyklimaautomatik-schalter--keysitzheizung' +u" ] ]
+	$S [ "*" [ "$L 'keyklimaautomatik-schalter' +u" ] ]
+
+	$S [ "*" "!( sa=S07AC | sa=S07S1 | sa=S07S2 | sa=S0337 )" [ "$L 'intitafel-centerstack' +u" ] ]
+	$S [ "*"  "( sa=S07AC | sa=S07S1 | sa=S0337 )"            [ "$L 'INTItafel-centerstack-S07S1-S07AC' +u" ] ]
+	$S [ "*"  "( sa=S07S2 )"                                  [ "$L 'intitafel-centerstack-S07S2' +u" ] ]
+	$S [ "*" [ "$L 'intitafel-startstopknopf' +u" ] ]
+
+	; Interieurleisten und Akzentleisten
+	$S [ "*" [ "$L 'intitafel-@INTLEISTEN@@AKZENTEXT@' &X'@INT_MOD_ALL@' +u" ] ]
+	$S [ "*" "!(AKZENTLEISTEN=)" [ "$L 'intitafel-@AKZENTLEISTEN@' +u" ] ]
+	$S [ "*" "CTRLNoTrims" [ "$L 'intitafel-@INTLEISTEN@@AKZENTEXT@' &X'whitepoint=0.0' +u" ] ]
+	$S [ "*" "sa=CTRLNoTrims & !(AKZENTLEISTEN=)" [ "$L 'intitafel-@AKZENTLEISTEN@' &X'whitepoint=0.0'  +u" ] ]
+	
+
+	$S [ "Driverdoor" [ "$L 'intitafel-seitendeckel' #M $C '@ITUNTEN@'" ] ]
+	$S [ "*" [ "$L 'intitafel-lueftung-rechts' +u" ] ]
+
+	; Diplayanzeige Bordmonitor
+	$S [ "*" [ "$V 'ITAFELDISPLAY=-radioprof'" ] ]
+	$S [ "*" "KEYNavigationssystemBusiness"     [ "$V 'ITAFELDISPLAY=-navibusiness'" ] ]
+	$S [ "*" "KEYNavigationssystemProfessional" [ "$V 'ITAFELDISPLAY=-naviprof'" ] ]
+
+	$S [ "*" "KEYNavigationssystemBusiness"     [ "$V 'ITAFELDISPLAYCONTENT=-KEYNavigationssystemBusiness'" ] ]
+	$S [ "*" "KEYNavigationssystemProfessional" [ "$V 'ITAFELDISPLAYCONTENT=-KEYNavigationssystemProfessional'" ] ]
+	$S [ "*" "KEYTVFunktion"                    [ "$V 'ITAFELDISPLAYCONTENT=-KEYTVFunktion'" ] ]
+	$S [ "*" "KEYBMWAssist"                     [ "$V 'ITAFELDISPLAYCONTENT=-KEYBMWAssist'" ] ]
+	$S [ "*" "KEYRueckfahrkamera"               [ "$V 'ITAFELDISPLAYCONTENT=-KEYRueckfahrkamera'" ] ]
+	$S [ "*" "KEYSurroundView"                  [ "$V 'ITAFELDISPLAYCONTENT=-KEYSurroundView'" ] ]
+	$S [ "*" "KEYInternet"                      [ "$V 'ITAFELDISPLAYCONTENT=-KEYInternet'" ] ]
+	$S [ "*" "KEYBMWApps"                       [ "$V 'ITAFELDISPLAYCONTENT=-KEYBMWApps'" ] ]
+	$S [ "*" "KEYParkassistent"                 [ "$V 'ITAFELDISPLAYCONTENT=-KEYParkassistent@USVERSION@'" ] ]
+	
+	$S [ "*"  "(ITAFELDISPLAYCONTENT=)" [ "$L 'intitafel-display--keyradioprofessional' +u" ] ]
+	$S [ "*" "!(ITAFELDISPLAYCONTENT=)" [ "$L 'intitafel-display@ITAFELDISPLAY@@ITAFELDISPLAYCONTENT@' +u" ] ]
+
+
+	; Türteile über ITafel	
+	$S [ "*" [ "$L 'inttueren-armauflagen' #M $C '@ARMAUFLAGEN@'" ] ]
+	$S [ "*" [ "$L 'inttueren-bedienblende-rechts' #M $C '@WELTFARBE@'"         "$L 'inttueren-bedienblende-links' #M $C '@WELTFARBE@'" ] ]
+	$S [ "*" [ "$L 'INTTueren-bedienblende-links-schalter' +u" ] ]
+	$S [ "x*" [ "$L 'INTTueren-bedienblende-links-schalter-high' +u" ] ]
+	$S [ "*" "KEYSonnenrolloHeckscheibe" [ "$L 'INTTueren-bedienblende-links-schalter-high--KEYSonnenrolloHeckscheibe' +u" ] ]
+	
+
+	$S [ "*" [ "$L 'inttueren-traegerzuziehgriff-rechts' #M $C '@ARMAUFLAGEN@'" "$L 'inttueren-traegerzuziehgriff-links' #M $C '@ARMAUFLAGEN@'" ] ]
+	$S [ "*" [ "$L 'inttueren-tueroeffner-rechts' +u" "$L 'inttueren-tueroeffner-links' +u" ] ]
+	$S [ "centerpano" [ "$L 'INTTueren-tueroeffner-links-hinten' +u" "$L 'INTTueren-tueroeffner-rechts-hinten' +u" ] ]
+	$S [ "*" [ "$L 'inttueren-rechts-@INTLEISTEN@'  &X'@INT_MOD_ALL@' +u" "$L 'inttueren-links-@INTLEISTEN@'  &X'@INT_MOD_ALL@' +u" ] ]
+	$S [ "centerpano" [ "$L 'inttueren-rechts-hinten-@INTLEISTEN@' &X'@INT_MOD_ALL@' +u" "$L 'inttueren-links-hinten-@INTLEISTEN@' &X'@INT_MOD_ALL@' +u" ] ]
+	$S [ "*" "CTRLNoTrims" [ "$L 'inttueren-rechts-@INTLEISTEN@' &X'whitepoint=0.0' +u" "$L 'inttueren-links-@INTLEISTEN@' &X'whitepoint=0.0' +u" ] ]
+	$S [ "centerpano" "CTRLNoTrims" [ "$L 'inttueren-rechts-hinten-@INTLEISTEN@' &X'whitepoint=0.0' +u" "$L 'inttueren-links-hinten-@INTLEISTEN@' &X'whitepoint=0.0' +u" ] ]
+
+
+	; Sitzanbauteile
+	$S [ "*" [ "$L 'intpolster-vordersitz-stangen' +u" ] ]
+	$S [ "*" [ "$L 'intpolster-vordersitz-gurte-nopaint-rechts' +u" ] ]
+	$S [ "*" [ "$L 'intpolster-vordersitz-gurte-rechts' #M $C '@GURTE@'" ] ]
+	$S [ "centerpano" [ "$L 'intpolster-vordersitz-gurte-nopaint-links' +u" ] ]
+	$S [ "centerpano" [ "$L 'intpolster-vordersitz-gurte-links' #M $C '@GURTE@'" ] ]
+
+	; Vordersitz Beifahrer
+	$S [ "*" "S07S2" [ "$V 'DAKOTALUXURY=-luxury'" ] ]
+	$S [ "*" "POLSTER=Dakota"             [ "$L 'intpolster-vordersitz@SITZFORM@-dakota@DAKOTALUXURY@-bezug' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Dakota & !( sa=S07AC | sa=S07S1 )" [ "$L 'intpolster-vordersitz@SITZFORM@-dakota@DAKOTALUXURY@-naht' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Dakota &  ( sa=S07AC | sa=S07S1 )" [ "$L 'intpolster-vordersitz@SITZFORM@-dakota-modern-naht' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Dakota &  ( sa=S07AC | sa=S07S1 )" [ "$L 'intpolster-vordersitz@SITZFORM@-dakota-modern-nahtkontrast' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Dakota &  ( sa=S07AC | sa=S07S1 )" [ "$L 'intpolster-vordersitz@SITZFORM@-dakota-keder' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Dakota &    sa=S07S2" [ "$L 'intpolster-vordersitz@SITZFORM@-dakota@DAKOTALUXURY@-ziernaht' #M $C '@EXCLUSIVNAHTAUSSEN@'" ] ]
+	$S [ "*" "POLSTER=Dakota &    sa=S07S2" [ "$L 'intpolster-vordersitz@SITZFORM@-dakota@DAKOTALUXURY@-ziernahtinnen' #M $C '@EXCLUSIVNAHTINNEN@'" ] ]
+
+
+	$S [ "*" "POLSTER=Track" [ "$L 'intpolster-vordersitz@SITZFORM@-track-bezug' +u" "$L 'intpolster-vordersitz@SITZFORM@-track-naht' +u" ] ]
+	$S [ "*" "POLSTER=Track" [ "$L 'intpolster-vordersitz@SITZFORM@-track-nahtkontrast' #M $C '@AKZENTNAHT@'" ] ]
+	
+	$S [ "*" "POLSTER=Sensatec" [ "$L 'intpolster-vordersitz@SITZFORM@-sensatec-bezug' #M $C '@POLSTERFARBE@'" "$L 'intpolster-vordersitz@SITZFORM@-sensatec-naht' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Sensatec" [ "$L 'intpolster-vordersitz@SITZFORM@-sensatec-ziernaht' #M $C '@AKZENTNAHT@'" ] ]
+		
+	$S [ "*" "FBDAT" [    "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug' +u" "$L 'intpolster-vordersitz@SITZFORM@-move-bezuganthrazit' +u" ] ]
+	$S [ "*" "FBDLI" [    "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug' +u" "$L 'intpolster-vordersitz@SITZFORM@-move-bezugbernstein' +u" ] ]
+	$S [ "*" "POLSTER=Move" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-naht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Breeze" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug-leder' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Breeze" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug-stoff' #M $C '@POLSTERFARBE@'" ] ]
+
+	$S [ "*" "POLSTER=Alcantara" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug-leder' &X'gamma=0.8' +u" ] ]
+	$S [ "*" "POLSTER=Alcantara" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug-stoff' &X'gamma=0.8' +u" ] ]
+	$S [ "dashboard" "POLSTER=Alcantara" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug-leder' &X'gamma=0.8' +u" ] ]
+	$S [ "dashboard" "POLSTER=Alcantara" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug-stoff' &X'gamma=0.8' +u" ] ]
+
+	$S [ "*" "POLSTER=Alcantara" [ "$L 'intpolster-vordersitz@SITZFORM@-alcantara-keder' +u" "$L 'intpolster-vordersitz@SITZFORM@-alcantara-ziernaht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Breeze | POLSTER=Alcantara" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-naht' #M $C '@POLSTERFARBE@'" ] ]
+
+
+	; Mittelkonsole, Armauflage
+	$S [ "centerpano" [ "$L 'INTMiko-mittelkonsole-hinten-ablagefach' #M $C '@WELTFARBE@'" "$L 'INTMiko-mittelkonsole-hinten-ablagefach-nopaint' +u" ] ]
+	$S [ "*" [ "$L 'intmiko-mittelkonsole' #M $C '@WELTFARBE@'" ] ]
+	$S [ "*" [ "$L 'intmiko-nopaint' +u" ] ]
+	$S [ "*" [ "$L 'intmiko-handbremshebelbalg' #M $C '@WELTFARBE@'" ] ]
+	$S [ "*" [ "$L 'intmiko-handbremshebelgriff' +u" ] ]
+
+	$S [ "Driverdoor" [ "$L 'intmiko-@INTLEISTEN@' &X'@INT_MOD_ALL@' +u" ] ]
+	$S [ "Driverdoor" "CtrlNoTrims" [ "$L 'intmiko-@INTLEISTEN@' &X'whitepoint=0.0' +u" ] ]
+	
+ 	
+	$S [ "*" "!( sa=KEYNavigationssystemBusiness | sa=KEYNavigationssystemProfessional )" [ "$L 'intmiko-idrive-radioprofessional' +u" ] ]
+	$S [ "*"  "( sa=KEYNavigationssystemBusiness | sa=KEYNavigationssystemProfessional )" [ "$L 'intmiko-idrive-naviprofessional' +u" ] ]
+
+	$S [ "*" "sa=GASchaltgetriebe & !sa=KEYMLederlenkrad" [ "$L 'intmiko-getriebe-gaschaltgetriebe' +u" ] ]
+	$S [ "*" "sa=GASchaltgetriebe &  sa=KEYMLederlenkrad" [ "$L 'intmiko-getriebe-keymschaltknauf' +u" ] ]
+	$S [ "*" "sa=KEYAutomatikgetriebe"                    [ "$L 'intmiko-getriebe-keyautomatikgetriebe-blende' +u" "$L 'intmiko-getriebe-keyautomatikgetriebe' +u" ] ]
+	$S [ "*" "sa=KEYSportAutomatikgetriebe"               [ "$L 'intmiko-getriebe-keysportautomatikgetriebe-blende' +u" "$L 'intmiko-getriebe-keysportautomatikgetriebe' +u" ] ]
+
+	$S [ "*" [ "$L 'intmiko-schalterleiste-basis' +u" ] ]
+	$S [ "*" "KEYParkDistanceControl" [ "$V 'SCHALTERBLENDE=--KEYParkassistent'" ] ]
+	$S [ "*" "KEYRueckfahrkamera"     [ "$V 'SCHALTERBLENDE=@SCHALTERBLENDE@--KEYSurroundview'" ] ]
+	$S [ "*" [ "$L 'intmiko-schalterleiste-blende@SCHALTERBLENDE@' +u" ] ]
+	$S [ "*" "KEYParkDistanceControl" [ "$L 'intmiko-schalterleiste-schalterparkassistent' +u" ] ]
+
+	$S [ "*" "!path=Driverdoor" [ "$L 'intmiko-@INTLEISTEN@' &X'@INT_MOD_ALL@' +u" ] ]
+	$S [ "*" "!path=Driverdoor & sa=CtrlNoTrims" [ "$L 'intmiko-@INTLEISTEN@' &X'whitepoint=0.0' +u" ] ]
+
+	$S [ "*" [ "$V 'AAWP=1.0'" "$I + 'path=driverdoor' $V 'AAWP=0.80'" ] ]
+	$S [ "*" "!pov=centerpano & !sa=KEYArmauflageVerschiebbar" [ "$L 'intmiko-armauflage' &X'maskwhitepoint=@AAWP@' #M $C '@ARMAUFLAGEN@'" "$L 'intmiko-armauflage-naht' &X'maskwhitepoint=@AAWP@' #M $C '@ARMAUFLAGEN@'" ] ]
+	$S [ "*" "!pov=centerpano &  sa=KEYArmauflageVerschiebbar" [ "$L 'intmiko-armauflage--keyarmauflageverschiebbar' #M $C '@ARMAUFLAGEN@'" "$L 'intmiko-armauflage-naht--keyarmauflageverschiebbar' #M $C '@ARMAUFLAGEN@'" ] ]
+
+
+	; Lenkstock
+	$S [ "*" [ "$L 'galenkstock' +u" ] ]
+	$S [ "*" "!sa=KEYLenkradheizung" [ "$L 'galenkstock-abdeckung' +u" ] ]
+	$S [ "*"  "sa=KEYLenkradheizung" [ "$L 'galenkstock-abdeckung--keylenkradheizung' +u" ] ]
+	$S [ "*" "!sa=KEYRegensensor" [ "$L 'galenkstockhebel' +u" ] ]
+	$S [ "*"  "sa=KEYRegensensor" [ "$L 'galenkstockhebel--keyregensensor' +u" ] ]
+
+
+	; Lenkrad
+	$S [ "*" "LENKRAD=KEYMLederlenkrad & !sa=KEYSportautomatikgetriebe" [ "$L 'intlenkrad-keymlederlenkrad-blendeohneschaltwippen' +u" ] ]
+	$S [ "*" "LENKRAD=KEYMLederlenkrad &  sa=KEYSportautomatikgetriebe" [ "$L 'intlenkrad-keymlederlenkrad-schaltwippen' +u" ] ]
+
+	$S [ "*" "!LENKRAD=KEYSportlenkrad" [ "$L 'intlenkrad-@LENKRAD@-kranz' +u" ] ]
+	$S [ "*" "!LENKRAD=KEYSportlenkrad" [ "$L 'intlenkrad-@LENKRAD@-pralltopf' +u" ] ]
+	$S [ "*"  "LENKRAD=KEYSportlenkrad" [ "$L 'intlenkrad-keysportlenkrad-kranz' #M $C '@LENKRADFARBE@'" ] ]
+	$S [ "*"  "LENKRAD=KEYSportlenkrad" [ "$L 'intlenkrad-keysportlenkrad-pralltopf' #M $C '@LENKRADFARBE@'" ] ]
+
+	$S [ "*" "LENKRAD=KEYSportlenkrad" [ "$L 'intlenkrad-keysportlenkrad-blendenarbe' +u" "$I+ 'sa=S07S1' $L 'intlenkrad-keysportlenkrad-blendegalvano' #M $C '@LENKRADFARBE@'" ] ]
+	$S [ "*" "LENKRAD=KEYSportlenkrad" [ "$L 'intlenkrad-keysportlenkrad-nopaint' +u" ] ]
+
+     	$S [ "*" "KEYGeschwindigkeitsregelungMitBremsfunktion" [ "$V 'LENKRADTASTEN=--dcc'" ] ]
+     	$S [ "*" "KEYAktiveGeschwindigkeitsregelungMitStopGo"  [ "$V 'LENKRADTASTEN=--acc'" ] ]
+	$S [ "*" "!LENKRAD=KEYSportlenkrad" [ "$L 'intlenkrad-@LENKRAD@-mf-basis' +u" ] ]
+	$S [ "*"  "LENKRAD=KEYSportlenkrad" [ "$L 'intlenkrad-@LENKRAD@-mf-basis' #M $C '@LENKRADFARBE@'" ] ]
+	$S [ "*" "KEYMultifunktionslenkrad" [ "$L 'intlenkrad-@LENKRAD@-mf@LENKRADTASTEN@' +u" ] ]
+
+	$S [ "*" "sa=S07AC & LENKRAD=KEYSportlenkrad" [ "$L 'intlenkrad-@LENKRAD@-naht' #M $C 'f0(naht)rot'" ] ]
+	$S [ "x*" "LENKRAD=KEYMLederlenkrad" [ "$L 'intlenkrad-@LENKRAD@-naht' #M $C 'f0(naht)koenigsblau'" ] ]
+	$S [ "*" "LENKRAD=KEYMLederlenkrad" [ "$L 'intlenkrad-@LENKRAD@-naht' &X'blackpoint=0.1' #M $C 'f0(naht)schwarz'" ] ]
+	
+	$S [ "*" "LENKRAD=KEYSportlenkrad &  sa=KEYSportautomatikgetriebe" [ "$L 'INTLenkrad-KEYSportlenkrad-schaltwippen' +u" ] ]
+
+	$S [ "x*" [ "$L 'intlenkrad-keylederlenkrad-naht' +u" ] ]
+	
+	$S [ "x*" [ "$L 'intlenkrad-keyserienlenkrad-mf-basis' +u" ] ]
+
+
+	;Innenspiegel
+	$S [ "*" "KEYRegensensor" [ "$L 'gainnenspiegelfuss--keyregensensor' +u" ] ]
+	$S [ "*" "!sa=KEYInnenspiegelAutoAbblendend" [ "$L 'gainnenspiegel@ALARMANLAGE@' +u" ] ]
+	
+	$S [ "*" "sa=KEYFernlichtassistent | sa=KEYSpeedLimitInfo | sa=KEYSpurverlassenswarnung" [ "$V 'INNENSPIEGELKAFAS=-kafas'" ] ]
+	$S [ "*" "sa=KEYInnenspiegelAutoAbblendend" [ "$L 'keyinnenspiegelautoabblendend-knopf@INNENSPIEGELKAFAS@@ALARMANLAGE@' +u" "$L 'keyinnenspiegelautoabblendend@INNENSPIEGELKAFAS@' +u" ] ]
+	
+	; Funktionszentrum Dach
+	$S [ "*" [ "$L 'intdachhimmel-fzd-leseleuchten' +u" ] ]
+	
+	$S [ "centerpano" "KEYBMWAssist" 		   [ "$V 'FZDTASTEN=-assist'" ] ]
+	$S [ "centerpano" "KEYGlasschiebedach" 	           [ "$V 'FZDTASTEN=@FZDTASTEN@-glasdach'" ] ]
+	$S [ "centerpano" "KEYBeifahrerairbagDeaktivierung" [ "$V 'FZDTASTEN=@FZDTASTEN@-airbag'" ] ]
+	$S [ "centerpano"  "(FZDTASTEN=)" [ "$L 'INTDachhimmel-fzd-blende' #M $C '@HIMMEL@'" "$L 'INTDachhimmel-fzd-blende-nopaint' +u" ] ]
+	$S [ "centerpano" "!(FZDTASTEN=)" [ "$L 'INTDachhimmel-fzd-blendehigh' #M $C '@HIMMEL@'" "$L 'INTDachhimmel-fzd@FZDTASTEN@' +u" ] ]
+
+	; Vordersitze Fahrer
+	$S [ "Driverdoor" [ "$L 'intpolster-vordersitz-gurtschloss-fahrer' +u" ] ]
+
+	$S [ "dashboard" [ "$V 'cosybrightness=-18'" ] ]
+	$S [ "*" "POLSTER=Dakota"             [ "$L 'intpolster-vordersitz@SITZFORM@-dakota@DAKOTALUXURY@-bezug-fahrer' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Dakota & !( sa=S07AC | sa=S07S1 )" [ "$L 'intpolster-vordersitz@SITZFORM@-dakota@DAKOTALUXURY@-naht-fahrer' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Dakota &  ( sa=S07AC | sa=S07S1 )" [ "$L 'intpolster-vordersitz@SITZFORM@-dakota-modern-naht-fahrer' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Dakota &  ( sa=S07AC | sa=S07S1 )" [ "$L 'intpolster-vordersitz@SITZFORM@-dakota-modern-nahtkontrast-fahrer' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Dakota &  ( sa=S07AC | sa=S07S1 )" [ "$L 'intpolster-vordersitz@SITZFORM@-dakota-keder-fahrer' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Dakota &    sa=S07S2" [ "$L 'intpolster-vordersitz@SITZFORM@-dakota@DAKOTALUXURY@-ziernaht-fahrer' #M $C '@EXCLUSIVNAHTAUSSEN@'" ] ]
+	$S [ "*" "POLSTER=Dakota &    sa=S07S2" [ "$L 'intpolster-vordersitz@SITZFORM@-dakota@DAKOTALUXURY@-ziernahtinnen-fahrer' #M $C '@EXCLUSIVNAHTINNEN@'" ] ]
+	$S [ "dashboard" [ "$V 'cosybrightness=0'" ] ]
+	
+	$S [ "*" "POLSTER=Track" [ "$L 'intpolster-vordersitz@SITZFORM@-track-bezug-fahrer' +u" "$L 'intpolster-vordersitz@SITZFORM@-track-naht-fahrer' +u" ] ]
+	$S [ "*" "POLSTER=Track" [ "$L 'intpolster-vordersitz@SITZFORM@-track-nahtkontrast-fahrer' #M $C '@AKZENTNAHT@'" ] ]
+
+	$S [ "*" "POLSTER=Sensatec" [ "$L 'intpolster-vordersitz@SITZFORM@-sensatec-bezug-fahrer' #M $C '@POLSTERFARBE@'" "$L 'intpolster-vordersitz@SITZFORM@-sensatec-naht-fahrer' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Sensatec" [ "$L 'intpolster-vordersitz@SITZFORM@-sensatec-ziernaht-fahrer' #M $C '@AKZENTNAHT@'" ] ]
+		
+	$S [ "*" "FBDAT" [    "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug-fahrer' +u" "$L 'intpolster-vordersitz@SITZFORM@-move-bezuganthrazit-fahrer' &X'contrast=0.75,brightness=-20' +u" ] ]
+	$S [ "*" "FBDLI" [    "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug-fahrer' +u" "$L 'intpolster-vordersitz@SITZFORM@-move-bezugbernstein-fahrer' &X'contrast=0.75,brightness=-20' +u" ] ]
+	$S [ "*" "POLSTER=Move" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-naht-fahrer' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Breeze" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug-leder-fahrer' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Breeze" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug-stoff-fahrer' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Alcantara" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug-leder-fahrer' +u" ] ]
+	$S [ "*" "POLSTER=Alcantara" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug-stoff-fahrer' +u" ] ]
+	$S [ "dashboard" "POLSTER=Alcantara" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug-leder-fahrer' &X'gamma=0.8' +u" ] ]
+	$S [ "dashboard" "POLSTER=Alcantara" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug-stoff-fahrer' &X'gamma=0.8' +u" ] ]
+
+	$S [ "*" "POLSTER=Alcantara" [ "$L 'intpolster-vordersitz@SITZFORM@-alcantara-keder-fahrer' +u" "$L 'intpolster-vordersitz@SITZFORM@-alcantara-ziernaht-fahrer' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Breeze | POLSTER=Alcantara" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-naht-fahrer' #M $C '@POLSTERFARBE@'" ] ]
+
+	$S [ "centerpano" "!sa=KEYArmauflageVerschiebbar" [ "$L 'intmiko-armauflage' #M $C '@ARMAUFLAGEN@'" "$L 'intmiko-armauflage-naht' #M $C '@ARMAUFLAGEN@'" ] ]
+	$S [ "centerpano"  "sa=KEYArmauflageVerschiebbar" [ "$L 'intmiko-armauflage--keyarmauflageverschiebbar' #M $C '@ARMAUFLAGEN@'" "$L 'intmiko-armauflage-naht--keyarmauflageverschiebbar' #M $C '@ARMAUFLAGEN@'" ] ]
+
+
+	$S [ "*" [ "$L 'intpolster-vordersitz-fuehrungshuelsen' #M $C '@WELTFARBE@'" ] ]
+
+	$S [ "Driverdoor" [ "$L 'intpolster-vordersitz--keyaktivesitzverstellung' #M $C '@WELTFARBE@'" ] ]
+
+	$S [ "Driverdoor" [ "$L 'intpolster-vordersitz-gurte-links' #M $C '@GURTE@'" ] ]
+	$S [ "Driverdoor" [ "$L 'intdachhimmel-absaeulen-links' #M $C '@HIMMEL@'" ] ]
+	$S [ "Driverdoor" [ "$L 'intworld-bsaeuleunten-links' #M $C '@WELTFARBE@'" ] ]
+
+	$S [ "Driverdoor" [ "$L 'gadichtungen-fahrer' +u" ] ]
+	$S [ "Driverdoor" [ "$L 'ext-fahrer-lack' #M $Z" ] ]
+	$S [ "Driverdoor" [ "$L 'ext-fahrer-tuerhaken' +u" ] ]
+	$S [ "Driverdoor" [ "$L 'ext-zierleiste' +u" ] ]
+
+
+$S [ #599 "*" [ "$G #899" ] ]
+;----------------------------
+      Walkaround
+;----------------------------
+
+
+	$S [ #616 "*" [ "$VL 'vars.ini'" "$Q '3er\F30\colors'" ] ]
+	
+	$S [ "*" [ "$V 'ENV=' $V 'WINDOWALPHA=55' $V 'WINDOWREFLECTION=60' $V 'WINDOWCOLOR=#565f56' $V 'WINDOWREFLMODE=neg' $V 'SVGALPHA=80' $V 'SVGCOLOR=00100A' $V 'SVGWINDOWREFLMODE=nor' $V 'SVGREFLECTION=0'" ] ]
+	$S [ "*" [ "$V 'ENV=' $V 'WINDOWALPHA=50' $V 'WINDOWREFLECTION=60' $V 'WINDOWCOLOR=#565f56' $V 'WINDOWREFLMODE=neg' $V 'SVGALPHA=80' $V 'SVGCOLOR=000000' $V 'SVGWINDOWREFLMODE=nor' $V 'SVGREFLECTION=0'" ] ]
+	
+  	$S [ "*" "pov=nightview" [ "$L '#CREATE' &X'width=1600,height=625' #I" ] ]
+        $S [ "*" "pov=nightview" [ "$V 'COSYMOVEABS_X=576'" ] ]
+
+        ; ========= Lackabhängige Parameter initialisieren ==============
+
+$S [ "*" "p0300" [ "$V 'PREMET=25' $V 'PREMETMODE=neg' $V 'POSTMET=0' $V 'POSTMETMODE=nor' $V 'PREREF=25' $V 'PREREFMODE=neg' $V 'POSTREF=75' $V 'POSTREFMODE=neg' " ] ]
+$S [ "*" "p0416" [ "$V 'PREMET=75' $V 'PREMETMODE=neg' $V 'POSTMET=0' $V 'POSTMETMODE=nor' $V 'PREREF=0' $V 'PREREFMODE=nor' $V 'POSTREF=100' $V 'POSTREFMODE=har' " ] ]
+$S [ "*" "p0475" [ "$V 'PREMET=75' $V 'PREMETMODE=neg' $V 'POSTMET=0' $V 'POSTMETMODE=nor' $V 'PREREF=0' $V 'PREREFMODE=nor' $V 'POSTREF=80' $V 'POSTREFMODE=har' " ] ]
+$S [ "*" "p0668" [ "$V 'PREMET=0' $V 'PREMETMODE=nor' $V 'POSTMET=0' $V 'POSTMETMODE=nor' $V 'PREREF=100' $V 'PREREFMODE=dta' $V 'POSTREF=50' $V 'POSTREFMODE=neg' " ] ]
+$S [ "*" "p0a17" [ "$V 'PREMET=100' $V 'PREMETMODE=neg' $V 'POSTMET=0' $V 'POSTMETMODE=nor' $V 'PREREF=0' $V 'PREREFMODE=nor' $V 'POSTREF=86' $V 'POSTREFMODE=har' " ] ]
+$S [ "*" "p0a75" [ "$V 'PREMET=100' $V 'PREMETMODE=nor' $V 'POSTMET=0' $V 'POSTMETMODE=nor' $V 'PREREF=75' $V 'PREREFMODE=neg' $V 'POSTREF=33' $V 'POSTREFMODE=neg' " ] ]
+$S [ "*" "p0a83" [ "$V 'PREMET=75' $V 'PREMETMODE=neg' $V 'POSTMET=0' $V 'POSTMETMODE=nor' $V 'PREREF=0' $V 'PREREFMODE=nor' $V 'POSTREF=100' $V 'POSTREFMODE=neg' " ] ]
+$S [ "*" "p0a89" [ "$V 'PREMET=75' $V 'PREMETMODE=neg' $V 'POSTMET=0' $V 'POSTMETMODE=nor' $V 'PREREF=0' $V 'PREREFMODE=nor' $V 'POSTREF=85' $V 'POSTREFMODE=har' " ] ]
+$S [ "*" "p0a92" [ "$V 'PREMET=100' $V 'PREMETMODE=neg' $V 'POSTMET=0' $V 'POSTMETMODE=nor' $V 'PREREF=0' $V 'PREREFMODE=nor' $V 'POSTREF=100' $V 'POSTREFMODE=neg' " ] ]
+$S [ "*" "p0a96" [ "$V 'PREMET=100' $V 'PREMETMODE=neg' $V 'POSTMET=0' $V 'POSTMETMODE=dta' $V 'PREREF=0' $V 'PREREFMODE=nor' $V 'POSTREF=80' $V 'POSTREFMODE=neg' " ] ]
+$S [ "*" "p0b06" [ "$V 'PREMET=75' $V 'PREMETMODE=neg' $V 'POSTMET=0' $V 'POSTMETMODE=dta' $V 'PREREF=0' $V 'PREREFMODE=nor' $V 'POSTREF=75' $V 'POSTREFMODE=dta' " ] ]
+$S [ "*" "p0b39" [ "$V 'PREMET=75' $V 'PREMETMODE=neg' $V 'POSTMET=0' $V 'POSTMETMODE=nor' $V 'PREREF=0' $V 'PREREFMODE=nor' $V 'POSTREF=75' $V 'POSTREFMODE=har' " ] ]
+$S [ "*" "p0b40" [ "$V 'PREMET=75' $V 'PREMETMODE=nor' $V 'POSTMET=0' $V 'POSTMETMODE=nor' $V 'PREREF=50' $V 'PREREFMODE=neg' $V 'POSTREF=50' $V 'POSTREFMODE=neg' " ] ]
+$S [ "*" "p0b45" [ "$V 'PREMET=75' $V 'PREMETMODE=nor' $V 'POSTMET=0' $V 'POSTMETMODE=nor' $V 'PREREF=75' $V 'PREREFMODE=neg' $V 'POSTREF=75' $V 'POSTREFMODE=neg' " ] ]
+
+
+
+	; ========= Schatten und Basisfahrzeug ==============
+
+	$S [ "*" [ "$I- 'sa=CTRLNoShadow' $L 'fahrzeugschatten' +u" ] ]
+
+        $S [ "*" "sa=KEYMSportfahrwerk | sa=KEYAdaptivesMSportfahrwerk" [ "$V 'COSYMOVEREL_Y=42'" "$I+ 'pov=closeupfelgen' $V 'COSYMOVEREL_Y=84'" ] ]
+
+	; Scheiben vor cleancar
+	$S [ "*" "sa=KEYSonnenschutzverglasung & (!WINDOW1=)" [ "$L@SVGALPHA@ 'KEYIndividualSonnenschutzverglasung-@WINDOW1@' #m $C '#@SVGCOLOR@'" "$L@SVGREFLECTION@ 'KEYIndividualSonnenschutzverglasung-@WINDOW1@' &X'mode=@SVGWINDOWREFLMODE@'  +u" ] ]     
+	$S [ "*" "(!WINDOW1=)" [ "$L@WINDOWALPHA@ 'scheibe-@WINDOW1@'        #M $C '@WINDOWCOLOR@'" "$L@WINDOWREFLECTION@ 'scheibe-@WINDOW1@@ENV@'        &X'zmap=scheibe-@WINDOW1@'        &X 'mode=@WINDOWREFLMODE@,alphacountmode=bkgnd' +u" ] ]
+	$S [ "*" "(!WINDOW1=)" [ "$L@WINDOWALPHA@ 'scheibe-@WINDOW1@-hinten' #M $C '@WINDOWCOLOR@'" "$L@WINDOWREFLECTION@ 'scheibe-@WINDOW1@-hinten@ENV@' &X'zmap=scheibe-@WINDOW1@-hinten' &X 'mode=@WINDOWREFLMODE@,alphacountmode=bkgnd' +u" ] ]
+	
+	$S [ "*" "sa=KEYSonnenschutzverglasung & (!WINDOW2=)" [ "$L@SVGALPHA@ 'KEYIndividualSonnenschutzverglasung-@WINDOW2@' #m $C '#@SVGCOLOR@'" "$L@SVGREFLECTION@ 'KEYIndividualSonnenschutzverglasung-@WINDOW2@' &X'mode=@SVGWINDOWREFLMODE@'  +u" ] ]     
+	$S [ "*" "(!WINDOW2=)" [ "$L@WINDOWALPHA@ 'scheibe-@WINDOW2@'        #M $C '@WINDOWCOLOR@'" "$L@WINDOWREFLECTION@ 'scheibe-@WINDOW2@@ENV@'        &X'zmap=scheibe-@WINDOW2@'        &X 'mode=@WINDOWREFLMODE@,alphacountmode=bkgnd' +u" ] ]
+	$S [ "*" "(!WINDOW2=)" [ "$L@WINDOWALPHA@ 'scheibe-@WINDOW2@-hinten' #M $C '@WINDOWCOLOR@'" "$L@WINDOWREFLECTION@ 'scheibe-@WINDOW2@-hinten@ENV@' &X'zmap=scheibe-@WINDOW2@-hinten' &X 'mode=@WINDOWREFLMODE@,alphacountmode=bkgnd' +u" ] ]
+
+	$S [ "*" "sa=KEYSonnenschutzverglasung & (!WINDOW3=)" [ "$L@SVGALPHA@ 'KEYIndividualSonnenschutzverglasung-@WINDOW3@' #m $C '#@SVGCOLOR@'" "$L@SVGREFLECTION@ 'KEYIndividualSonnenschutzverglasung-@WINDOW3@' &X'mode=@SVGWINDOWREFLMODE@'  +u" ] ]     
+	$S [ "*" "(!WINDOW3=)" [ "$L@WINDOWALPHA@ 'scheibe-@WINDOW3@'        #M $C '@WINDOWCOLOR@'" "$L@WINDOWREFLECTION@ 'scheibe-@WINDOW3@@ENV@'        &X'zmap=scheibe-@WINDOW3@'        &X 'mode=@WINDOWREFLMODE@,alphacountmode=bkgnd' +u" ] ]
+	$S [ "*" "(!WINDOW3=)" [ "$L@WINDOWALPHA@ 'scheibe-@WINDOW3@-hinten' #M $C '@WINDOWCOLOR@'" "$L@WINDOWREFLECTION@ 'scheibe-@WINDOW3@-hinten@ENV@' &X'zmap=scheibe-@WINDOW3@-hinten' &X 'mode=@WINDOWREFLMODE@,alphacountmode=bkgnd' +u" ] ]
+        
+
+       ;to do  Exterieur
+	
+	$S [ "*" [ "$L 'cleancar' +u" ] ]
+	$S [ "*" [ "$L 'intdachhimmel-absaeulen-links' #M $C '@HIMMEL@'" "$L 'intdachhimmel-absaeulen-rechts' #M $C '@HIMMEL@'" ] ]
+	$S [ "*" [ "$L 'intdachhimmel-fzd' +u" ] ]
+	$S [ "*" [ "$L 'intdachhimmel-fzd-leseleuchten' +u" ] ]
+	$S [ "*" [ "$L 'intdachhimmel-haltegriffe' #M $C '@HIMMEL@'" ] ]
+	$S [ "*" [ "$L 'intdachhimmel-himmel@GLASDACH@' #M $C '@HIMMEL@'" ] ]
+	$S [ "*" "!sa=KEYSonnenrolloHeckscheibe" [ "$L 'intdachhimmel-kofferraumabdeckung' #M $C '@HIMMEL@'" ] ]
+	$S [ "*"  "sa=KEYSonnenrolloHeckscheibe" [ "$L 'intdachhimmel-kofferraumabdeckung--keysonnenrolloheckscheibe' #M $C '@HIMMEL@'" ] ]
+	$S [ "*" [ "$L 'intdachhimmel-sonnenblenden' #M $C '@HIMMEL@'" ] ]
+
+	$S [ "*" "!sa=KEYNavigationssystemProfessional" [ "$L 'intitafel-display' +u" ] ]
+	$S [ "*"  "sa=KEYNavigationssystemProfessional" [ "$L 'intitafel-display--keynavigationsssystemprofessional' +u" ] ]
+	$S [ "*" [ "$L 'intitafel-@INTLEISTEN@' +u" ] ]
+	$S [ "*" [ "$L 'intitafel-oben' #M $C '@ITOBEN@'" ] ]
+	$S [ "*" "KEYSportautomatikgetriebe" [ "$L 'intlenkrad-@LENKRAD@-schaltwippen' +u" ] ]
+	$S [ "*" [ "$L 'intlenkrad-@LENKRAD@-kranz' #M $C '@ITOBEN@'" ] ]
+	$S [ "*" [ "$L 'intlenkrad-@LENKRAD@-naht' #M $C '@ITOBEN@'" ] ]
+	$S [ "*" [ "$L 'intlenkrad-@LENKRAD@-pralltopf' #M $C '@ITOBEN@'" ] ]
+
+	$S [ "*" [ "$L 'intpolster-vordersitz-gurtlinks' #M $C '@GURTE@'" ] ]
+	$S [ "*" [ "$L 'intpolster-vordersitz-gurtrechts' #M $C '@GURTE@'" ] ]
+	$S [ "*" [ "$L 'intpolster-ruecksitz-gurte@DURCHLADE@' #M $C '@GURTE@'" ] ]
+
+	$S [ "*" [ "$L 'intpolster-ruecksitz-fuehrungshuelsen' #M $C '@WELTFARBE@'" ] ]
+	$S [ "*" [ "$L 'intpolster-ruecksitz@KOPFSTUETZEN@-knoepfe' #M $C '@WELTFARBE@'" ] ]
+	$S [ "*" [ "$L 'intpolster-ruecksitz@KOPFSTUETZEN@-stangen' +u" ] ]
+
+
+	; Kopfstützen Rücksitz
+	$S [ "*" "POLSTER=Alcantara" [ "$L 'intpolster-ruecksitz-alcantara@KOPFSTUETZEN@-bezug' #M $C '@POLSTERFARBE@'" "$L 'intpolster-ruecksitz-alcantara@KOPFSTUETZEN@-naht' #M $C '@AKZENTNAHT@'" ] ]
+	
+	$S [ "*" "POLSTER=Breeze" [ "$L 'intpolster-ruecksitz-breeze@KOPFSTUETZEN@-naht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Breeze" [ "$L 'intpolster-ruecksitz-breeze@KOPFSTUETZEN@-bezug-leder' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Breeze" [ "$L 'intpolster-ruecksitz-breeze@KOPFSTUETZEN@-bezug-stoff' #M $C '@POLSTERFARBE@'" ] ]
+	
+	$S [ "*" "POLSTER=Dakota" [ "$L 'intpolster-ruecksitz-dakota@KOPFSTUETZEN@-bezug' #M $C '@POLSTERFARBE@'" "$L 'intpolster-ruecksitz-dakota@KOPFSTUETZEN@-naht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Move" [ "$L 'intpolster-ruecksitz-move@KOPFSTUETZEN@-bezug' +u" "$L 'intpolster-ruecksitz-move@KOPFSTUETZEN@-naht' +u" ] ]
+	$S [ "*" "POLSTER=Sensatec" [ "$L 'intpolster-ruecksitz-sensatec@KOPFSTUETZEN@-bezug' #M $C '@POLSTERFARBE@'" "$L 'intpolster-ruecksitz-sensatec@KOPFSTUETZEN@-naht' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Track" [ "$L 'intpolster-ruecksitz-track@KOPFSTUETZEN@-bezug' +u" "$L 'intpolster-vordersitzsport-track@KOPFSTUETZEN@-naht' #M $C '@AKZENTNAHT@'" ] ]
+
+	; Rücksitz
+	$S [ "*" "KEYDurchladesystem" [ "$L 'intpolster-ruecksitz-@POLSTER@-durchlade-bezughinten' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Breeze |  POLSTER=Alcantara" [ "$L 'intpolster-ruecksitz-@POLSTER@@DURCHLADE@-bezug-leder' #M $C '@POLSTERFARBE@'" "$L 'intpolster-ruecksitz-@POLSTER@@DURCHLADE@-bezug-stoff' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Breeze |  POLSTER=Alcantara" [ "$L 'intpolster-ruecksitz-@POLSTER@@DURCHLADE@-naht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Alcantara"                   [ "$L 'intpolster-ruecksitz-alcantara@DURCHLADE@-ziernaht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Dakota" [ "$L 'intpolster-ruecksitz-dakota@DURCHLADE@-bezug' #M $C '@POLSTERFARBE@'" "$L 'intpolster-ruecksitz-dakota@DURCHLADE@-naht' #M $C '@AKZENTNAHT@'" ] ]
+
+	$S [ "*" "POLSTER=Move" [ "$L 'intpolster-ruecksitz-move@DURCHLADE@-bezug' +u" "$L 'intpolster-ruecksitz-move@DURCHLADE@-naht' +u" ] ]
+	$S [ "*" "FBDAT" [ "$L 'intpolster-ruecksitz-move@DURCHLADE@-bezuganthrazit' +u" ] ]
+	$S [ "*" "FBDLI" [ "$L 'intpolster-ruecksitz-move@DURCHLADE@-bezugbernstein' +u" ] ]
+
+	$S [ "*" "POLSTER=Sensatec" [ "$L 'intpolster-ruecksitz-sensatec@DURCHLADE@-bezug' #M $C '@POLSTERFARBE@'" "$L 'intpolster-ruecksitz-sensatec@DURCHLADE@-naht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Track"    [ "$L 'intpolster-ruecksitz-track@DURCHLADE@-bezug' +u" "$L 'intpolster-ruecksitz-track@DURCHLADE@-naht' #M $C '@AKZENTNAHT@'" ] ]
+
+
+
+	; Vordersitz
+	$S [ "*" [ "$L 'intpolster-vordersitz@SITZFORM@-fuehrungshuelsen' #M $C '@WELTFARBE@'"  ] ]
+
+	$S [ "*" "S07S2" [ "$V 'DAKOTALUXURY=-luxury'" ] ]
+	$S [ "*" "POLSTER=Dakota"             [ "$L 'intpolster-vordersitz@SITZFORM@-dakota@DAKOTALUXURY@-bezug' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Dakota & !sa=S07AC" [ "$L 'intpolster-vordersitz@SITZFORM@-dakota@DAKOTALUXURY@-naht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Dakota &  sa=S07AC" [ "$L 'intpolster-vordersitz@SITZFORM@-dakota@DAKOTALUXURY@-nahtsport' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Dakota &  sa=S07S2" [ "$L 'intpolster-vordersitz@SITZFORM@-dakota@DAKOTALUXURY@-ziernaht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Dakota &  sa=S07AC | sa=S07S1" [ "$L 'intpolster-vordersitz@SITZFORM@-dakota-keder' #M $C '@AKZENTNAHT@'" ] ]
+	
+	$S [ "*" "POLSTER=Track" [ "$L 'intpolster-vordersitz@SITZFORM@-track-bezug' +u" "$L 'intpolster-vordersitz@SITZFORM@-track-naht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Sensatec" [ "$L 'intpolster-vordersitz@SITZFORM@-sensatec-bezug' #M $C '@POLSTERFARBE@'" "$L 'intpolster-vordersitz@SITZFORM@-sensatec-naht' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" [ "$L 'intpolster-vordersitz@SITZFORM@-sensatec-ziernaht' #M $C '@AKZENTNAHT@'" ] ]
+		
+	$S [ "*" "FBDAT" [    "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug' +u" "$L 'intpolster-vordersitz@SITZFORM@-move-bezuganthrazit' &X'contrast=0.75,brightness=-20'  +u" ] ]
+	$S [ "*" "FBDLI" [    "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug' +u" "$L 'intpolster-vordersitz@SITZFORM@-move-bezugbernstein' &X'contrast=0.75,brightness=-20' +u" ] ]
+	$S [ "*" "POLSTER=Move" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-naht' +u" ] ]
+	$S [ "*" "POLSTER=Breeze | POLSTER=Alcantara" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug-leder' #M $C '@POLSTERFARBE@'" ] ]
+	$S [ "*" "POLSTER=Breeze | POLSTER=Alcantara" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-bezug-stoff' #M $C '@POLSTERFARBE@'" ] ]
+
+	$S [ "*" "POLSTER=Alcantara" [ "$L 'intpolster-vordersitz@SITZFORM@-alcantara-keder' #M $C '@AKZENTNAHT@'" "$L 'intpolster-vordersitz@SITZFORM@-alcantara-ziernaht' #M $C '@AKZENTNAHT@'" ] ]
+	$S [ "*" "POLSTER=Breeze | POLSTER=Alcantara" [ "$L 'intpolster-vordersitz@SITZFORM@-@POLSTER@-naht' #M $C '@AKZENTNAHT@'" ] ]
+
+	; Türen
+	$S [ "*" [ "$L 'inttueren-hifibasis' +u" ] ]
+	$S [ "*" "sa=KEYHarmanKardonSurroundSoundSystem | sa=KEYHifiLautsprechersystem" [ "$L 'inttueren-hifibasis-lautsprecherspiegeldreieck' +u" ] ]
+	$S [ "*" "KEYHarmanKardonSurroundSoundSystem" [ "$L 'inttueren-keyharmankardonsurroundsoundsystem' +u" ] ]
+	$S [ "*" "KEYHifiLautsprechersystem"             [ "$L 'inttueren-keyhifilautsprechersystem' +u" ] ]
+	$S [ "*" [ "$L 'inttueren-verkleidunghinten-hifibasis' +u" ] ]
+	$S [ "xxx*" [ "$L 'inttueren-vore-nopaint' +u" "$L 'inttueren-voli-nopaint' +u" ] ]
+	$S [ "*" [ "$L 'inttueren-voli-verkleidung' #M $C '@WELTFARBE@'" "$L 'inttueren-vore-verkleidung' #M $C '@WELTFARBE@'" ] ]
+
+	$S [ "*" [ "$L 'inttueren-hilischliessknopf' +u" "$L 'inttueren-hireschliessknopf' +u" ] ]
+	
+	$S [ "*" [ "$L 'intworld-bsaeulegurtaustritt-rechts' #M $C '@HIMMEL@'" "$L 'intworld-bsaeulegurtaustritt-links' #M $C '@HIMMEL@'" ] ]
+	$S [ "*" [ "$L 'intworld-bsaeuleunten-links' #M $C '@WELTFARBE@'" ] ]
+	$S [ "*" [ "$L 'intworld-bsaeuleunten-rechts' #M $C '@WELTFARBE@'" ] ]
+	$S [ "*" [ "$L 'intworld-csaeulegurtaustritt' #M $C '@HIMMEL@'" ] ]
+	$S [ "*" [ "$L 'intworld-csaeule-links' #M $C '@HIMMEL@'" "$L 'intworld-csaeule-rechts' #M $C '@HIMMEL@'" ] ]
+	
+	$S [ "*" [ "$V 'INNENSPIEGEL=gainnenspiegel@ALARMANLAGE@'" ] ]
+	$S [ "*" "KEYInnenspiegelAutoAbblendend" [ "$V 'INNENSPIEGEL=keyinnenspiegelautoabblendend--keyalarmanlage'" ] ]
+	$S [ "*" [ "$L '@INNENSPIEGEL@' +u" ] ]
+	$S [ "*" "!sa=KEYKlimaautomatik" [ "$L 'keyklimaanlage' +u" ] ]
+	$S [ "*"  "sa=KEYKlimaautomatik" [ "$L 'keyklimaautomatik' +u" ] ]
+	$S [ "*" [ "$L 'mdtacho-hintegrund' +u" "$L 'mdtacho-gleichteile' +u" "$L 'mdtacho-rahmen' +u" "$L 'mdtacho-abdeckglas' +u" ] ]
+	
+	; Sonnenrollo
+	$S [ "*" "KEYSonnenrolloHeckscheibe" [ "$L 'KEYSonnenrolloHeckscheibe' +u" ] ]
+
+	; Auspuff
+	$S [ "*" [ "$L 'gaauspufftopf@AUSPUFF@' +u" ] ]
+	$S [ "*" [ "$V 'AUSPUFFROHRBLENDE=-chrom'" ] ]
+	$S [ "*" "sa=S07S1 | sa=MDHybrid" [ "$V 'AUSPUFFROHRBLENDE=-chrommatt'" ] ]
+	$S [ "*" "S07AC" [ "$V 'AUSPUFFROHRBLENDE=-chromschwarz'" ] ]
+	$S [ "*" [ "$L 'gaauspuff@AUSPUFF@@AUSPUFFROHRBLENDE@' +u" ] ]
+	$S [ "*" "AUSPUFF=-1rohr-einflutig-basis-diesel | AUSPUFF=-1rohr-einflutig-basis" [ "$V 'AUSPUFF=-1rohr-einflutig'" ] ]
+
+
+	; Frontgitter
+	$S [ "*" "!( sa=KEYMAerodynamikpaket | sa=S07AC | sa=S07S1 | sa=S07S2 )" [ "$L 'gafrontgitter-seitlich@FRONTGITTER@' +u" ] ]
+
+	$S [ "*" "sa=S07AC & ( FRONTGITTER=-geschlossen )" [ "$L 'gafrontgitter-seitlich-geschlossen-s07ac' +u" ] ]
+	$S [ "*" "sa=S07AC & ( FRONTGITTER=-offen | FRONTGITTER=-offen-high )" [ "$L 'gafrontgitter-seitlich-links-offen-s07ac' +u" ] ]
+	$S [ "*" "sa=S07AC & ( FRONTGITTER=-offen | FRONTGITTER=-offen-high )" [ "$L 'gafrontgitter-seitlich-rechts@FRONTGITTER@-s07ac' +u" ] ]
+
+	$S [ "*" "( sa=S07S1 | sa=S07S2 ) & (  FRONTGITTER=-geschlossen )" [ "$L 'gafrontgitter-seitlich-geschlossen-s07s1' +u" ] ]
+	$S [ "*" "( sa=S07S1 | sa=S07S2 ) & ( !FRONTGITTER=-geschlossen )" [ "$L 'gafrontgitter-seitlich-links@FRONTGITTER@-s07s1' +u" "$L 'gafrontgitter-seitlich-rechts@FRONTGITTER@-s07s1' +u" ] ]
+
+	$S [ "*" "KEYMAerodynamikpaket" [ "$L 'keymaerodynamikpaketfrontgitter-mitte@ACC@' +u" ] ]
+	$S [ "*" "KEYMAerodynamikpaket" [ "$L 'keymaerodynamikpaketfrontgitter-seitlich-basis' +u" ] ]
+	$S [ "*" "sa=KEYMAerodynamikpaket & !FRONTGITTER=-offen-high" [ "$L 'keymaerodynamikpaketfrontgitter-seitlich-rechtsgeschlossen' +u" ] ]
+
+	$S [ "*" "S07AC" [ "$L 'gafrontgitter-applikation-s07ac' +u" "$L 'GAFrontgitter-Applikation-S07AC-Alu' +u" ] ]
+	$S [ "*" "S07S1" [ "$L 'gafrontgitter-applikation-s07s1' +u" ] ]
+	$S [ "*" "S07S2" [ "$L 'gafrontgitter-applikation-s07s2' +u" ] ]
+	
+	$S [ "*" "sa=KEYAktiveGeschwindigkeitsregelungMitStopGo & !sa=KEYMAerodynamikpaket" [ "$L 'keyaktivegeschwindigkeitsregelung-nopaint' +u" ] ]
+
+        $S [ "*" [ "$V 'COSYMOVEREL_Y=0'" ] ]
+
+	; Bremsen + Felgen
+	
+	$S [ "*" "BREMSE=16_16 & !sa=KEYMSportbremse" [ "$L 'gabremsscheiben_16_16' +u" "$L 'gabremssattelhinten_16' +u" ] ]
+	$S [ "*" "BREMSE=17_16 & !sa=KEYMSportbremse" [ "$L 'gabremsscheiben_17_16' +u" "$L 'gabremssattelhinten_16' +u" ] ]
+	$S [ "*" "BREMSE=17_17 & !sa=KEYMSportbremse" [ "$L 'gabremsscheiben_17_17' +u" ] ]
+	$S [ "*" "KEYMSportbremse"                    [ "$L 'GABremssscheiben_MSportbremse' +u" ] ]
+	
+	
+	$S [ "*" [ "$L '@FELGE@' +u" ] ]
+	
+        $S [ "*" "sa=KEYMSportfahrwerk | sa=KEYAdaptivesMSportfahrwerk" [ "$V 'COSYMOVEREL_Y=42'" "$I+ 'pov=closeupfelgen' $V 'COSYMOVEREL_Y=84'" ] ]
+
+	$S [ "*" "S07AC" [ "$L 'gafrontgitter-applikation-s07ac' +u" "$L 'GAFrontgitter-Applikation-S07AC-Alu' +u" ] ]
+	$S [ "*" "S07S1" [ "$L 'gafrontgitter-applikation-s07s1' +u" ] ]
+	$S [ "*" "S07S2" [ "$L 'gafrontgitter-applikation-s07s2' +u" ] ]
+
+	$S [ "*" "!( sa=S07AC | sa=S07S1 | sa=S07S2 | sa=KEYMAerodynamikpaket )" [ "$L 'gafrontschuerze-einsatz' +u" ] ]
+	$S [ "*" [ "$L 'cleancar-nopaint' +u" ] ]
+
+	$S [ "*" [ "$L 'cleancar-lack' #M"
+		   "$L@PREMET@ 'cleancar-lack-metallic' &X'zmap=cleancar-lack' &X'mode=@PREMETMODE@' +M"
+		   "$L@PREREF@ 'cleancar-lack-reflection' &X'zmap=cleancar-lack' &X'mode=@PREREFMODE@' +M"
+		   "$C"
+		   "$L@POSTMET@ 'cleancar-lack-metallic' &X'zmap=cleancar-lack' &X'mode=@POSTMETMODE@' +i"
+		   "$L@POSTREF@ 'cleancar-lack-reflection' &X'zmap=cleancar-lack' &X'mode=@POSTREFMODE@' +i"
+	   ] ]
+	
+	$S [ "*"  "sa=KEYSpiegelkappenSchwarz" [ "$L 'gaaussenspiegelkappenschwarz' +u" ] ]
+	$S [ "*" "!sa=KEYSpiegelkappenSchwarz" [ "$L 'gaaussenspiegel-lack' #M"
+		   "$L@PREMET@ 'gaaussenspiegel-lack-metallic' &X'zmap=gaaussenspiegel-lack' &X'mode=@PREMETMODE@' +M"
+		   "$L@PREREF@ 'gaaussenspiegel-lack-reflection' &X'zmap=gaaussenspiegel-lack' &X'mode=@PREREFMODE@' +M"
+		   "$C"
+		   "$L@POSTMET@ 'gaaussenspiegel-lack-metallic' &X'zmap=gaaussenspiegel-lack' &X'mode=@POSTMETMODE@' +i"
+		   "$L@POSTREF@ 'gaaussenspiegel-lack-reflection' &X'zmap=gaaussenspiegel-lack' &X'mode=@POSTREFMODE@' +i"
+	   ] ]
+	
+	$S [ "*" "!( sa=KEYIndividualHochglanzShadowLine | sa=KEYExterieurumfaengeAluminiumSatiniert )" [ "$L 'gaaussenspiegel-nopaint' +u" ] ] 
+	$S [ "*"  "( sa=KEYIndividualHochglanzShadowLine | sa=KEYExterieurumfaengeAluminiumSatiniert )" [ "$L 'gaaussenspiegel-nopaint--KEYIndividualHochglanzShadowLine' +u" ] ] 
+	$S [ "*" [ "$L 'gaaussenspiegelrahmen@AUSSENSPIEGELEXT@' +u" ] ]
+	$S [ "*" "!( sa=KEYIndividualHochglanzShadowLine | sa=KEYExterieurumfaengeAluminiumSatiniert )" [ "$L 'gaaussenspiegelunterseite@SURROUNDVIEW@' +u" ] ]
+        $S [ "*"  "( sa=KEYIndividualHochglanzShadowLine | sa=KEYExterieurumfaengeAluminiumSatiniert )" [ "$L 'gaaussenspiegelunterseite@SURROUNDVIEW@--KEYIndividualHochglanzShadowLine' +u" ] ]
+
+	$S [ "xxx*" [ "$L 'gabsaeulenverkleidung-lack' #M"
+		   "$L@PREMET@ 'gabsaeulenverkleidung-lack-metallic' &X'zmap=gabsaeulenverkleidung-lack' &X'mode=@PREMETMODE@' +M"
+		   "$L@PREREF@ 'gabsaeulenverkleidung-lack-reflection' &X'zmap=gabsaeulenverkleidung-lack' &X'mode=@PREREFMODE@' +M"
+		   "$C"
+		   "$L@POSTMET@ 'gabsaeulenverkleidung-lack-metallic' &X'zmap=gabsaeulenverkleidung-lack' &X'mode=@POSTMETMODE@' +i"
+		   "$L@POSTREF@ 'gabsaeulenverkleidung-lack-reflection' &X'zmap=gabsaeulenverkleidung-lack' &X'mode=@POSTREFMODE@' +i"
+	   ] ]
+	
+	$S [ "*" "!( sa=KEYIndividualHochglanzShadowLine | sa=KEYExterieurumfaengeAluminiumSatiniert | sa=S07AC | sa=S07S1 | sa=S07S2 )" [ "$L 'gabsaeulenverkleidungschwarz' +u"                                   "$L 'GAZierleiste-fensterfuehrungssteg' +u" ] ]
+	$S [ "*"  "( sa=KEYIndividualHochglanzShadowLine | sa=KEYExterieurumfaengeAluminiumSatiniert | sa=S07AC | sa=S07S1 | sa=S07S2 )" [ "$L 'GABSaeulenverkleidungSchwarz--KEYIndividualHochglanzShadowLine' +u" "$L 'GAZierleiste-fensterfuehrungssteg--KEYIndividualHochglanzShadowLine' +u" ] ]
+	
+
+	$S [ "*" [ "$L 'gadach@GLASDACH@-lack' #M"
+		   "$L@PREMET@ 'gadach@GLASDACH@-lack-metallic' &X'zmap=gadach@GLASDACH@-lack' &X'mode=@PREMETMODE@' +M"
+		   "$L@PREREF@ 'gadach@GLASDACH@-lack-reflection' &X'zmap=gadach@GLASDACH@-lack' &X'mode=@PREREFMODE@' +M"
+		   "$C"
+		   "$L@POSTMET@ 'gadach@GLASDACH@-lack-metallic' &X'zmap=gadach@GLASDACH@-lack' &X'mode=@POSTMETMODE@' +i"
+		   "$L@POSTREF@ 'gadach@GLASDACH@-lack-reflection' &X'zmap=gadach@GLASDACH@-lack' &X'mode=@POSTREFMODE@' +i"
+	   ] ]
+
+
+	$S [ "*" [ "$L 'gafrontschuerze@MAEROPAKET_OR_LINE@-lack' #M"
+		   "$L@PREMET@ 'gafrontschuerze@MAEROPAKET_OR_LINE@-lack-metallic' &X'zmap=gafrontschuerze@MAEROPAKET_OR_LINE@-lack' &X'mode=@PREMETMODE@' +M"
+		   "$L@PREREF@ 'gafrontschuerze@MAEROPAKET_OR_LINE@-lack-reflection' &X'zmap=gafrontschuerze@MAEROPAKET_OR_LINE@-lack' &X'mode=@PREREFMODE@' +M"
+		   "$C"
+		   "$L@POSTMET@ 'gafrontschuerze@MAEROPAKET_OR_LINE@-lack-metallic' &X'zmap=gafrontschuerze@MAEROPAKET_OR_LINE@-lack' &X'mode=@POSTMETMODE@' +i"
+		   "$L@POSTREF@ 'gafrontschuerze@MAEROPAKET_OR_LINE@-lack-reflection' &X'zmap=gafrontschuerze@MAEROPAKET_OR_LINE@-lack' &X'mode=@POSTREFMODE@' +i"
+	   ] ]
+	   
+	; ts 20120109 kommt jetzt doch nicht: nackt lackierter Nummernschildhalter F30
+	$S [ "xxx*" "KEYUSVersion" [ "$L 'KEYNummernschildhalter-usversion-lack' #M"
+		   "$L@PREMET@ 'KEYNummernschildhalter-usversion-lack-metallic' &X'zmap=KEYNummernschildhalter-usversion-lack' &X'mode=@PREMETMODE@' +M"
+		   "$L@PREREF@ 'KEYNummernschildhalter-usversion-lack-reflection' &X'zmap=KEYNummernschildhalter-usversion-lack' &X'mode=@PREREFMODE@' +M"
+		   "$C"
+		   "$L@POSTMET@ 'KEYNummernschildhalter-usversion-lack-metallic' &X'zmap=KEYNummernschildhalter-usversion-lack' &X'mode=@POSTMETMODE@' +i"
+		   "$L@POSTREF@ 'KEYNummernschildhalter-usversion-lack-reflection' &X'zmap=KEYNummernschildhalter-usversion-lack' &X'mode=@POSTREFMODE@' +i"
+	   ] ]
+
+	$S [ "*" [ "$L 'gaheckschuerze@AUSPUFF@@MAEROPAKET_OR_LINE@-lack' #M"
+		   "$L@PREMET@ 'gaheckschuerze@AUSPUFF@@MAEROPAKET_OR_LINE@-lack-metallic' &X'zmap=gaheckschuerze@AUSPUFF@@MAEROPAKET_OR_LINE@-lack' &X'mode=@PREMETMODE@' +M"
+		   "$L@PREREF@ 'gaheckschuerze@AUSPUFF@@MAEROPAKET_OR_LINE@-lack-reflection' &X'zmap=gaheckschuerze@AUSPUFF@@MAEROPAKET_OR_LINE@-lack' &X'mode=@PREREFMODE@' +M"
+		   "$C"
+		   "$L@POSTMET@ 'gaheckschuerze@AUSPUFF@@MAEROPAKET_OR_LINE@-lack-metallic' &X'zmap=gaheckschuerze@AUSPUFF@@MAEROPAKET_OR_LINE@-lack' &X'mode=@POSTMETMODE@' +i"
+		   "$L@POSTREF@ 'gaheckschuerze@AUSPUFF@@MAEROPAKET_OR_LINE@-lack-reflection' &X'zmap=gaheckschuerze@AUSPUFF@@MAEROPAKET_OR_LINE@-lack' &X'mode=@POSTREFMODE@' +i"
+	   ] ]
+
+	$S [ "*" [ "$L 'gaheckschuerze@MAEROPAKET@-lack' #M"
+		   "$L@PREMET@ 'gaheckschuerze@MAEROPAKET@-lack-metallic' &X'zmap=gaheckschuerze@MAEROPAKET@-lack' &X'mode=@PREMETMODE@' +M"
+		   "$L@PREREF@ 'gaheckschuerze@MAEROPAKET@-lack-reflection' &X'zmap=gaheckschuerze@MAEROPAKET@-lack' &X'mode=@PREREFMODE@' +M"
+		   "$C"
+		   "$L@POSTMET@ 'gaheckschuerze@MAEROPAKET@-lack-metallic' &X'zmap=gaheckschuerze@MAEROPAKET@-lack' &X'mode=@POSTMETMODE@' +i"
+		   "$L@POSTREF@ 'gaheckschuerze@MAEROPAKET@-lack-reflection' &X'zmap=gaheckschuerze@MAEROPAKET@-lack' &X'mode=@POSTREFMODE@' +i"
+	   ] ]
+
+	$S [ "*" "S07AC" [ "$L 'gaheckschuerze-auflage-s07ac' +u" "$L 'GAFrontschuerze-leistemitte-S07AC' +u" ] ]
+	$S [ "*" "S07S1" [ "$L 'gaheckschuerze-auflage-s07s1' +u" "$L 'GAFrontschuerze-leistemitte-S07S1' +u" ] ]
+	$S [ "*" "S07S2" [ "$L 'gaheckschuerze-auflage-s07s2' +u" "$L 'GAFrontschuerze-leistemitte-S07S2' +u" ] ]
+
+	$S [ "*" [ "$L 'gaheckschuerze-reflektoren@MAEROPAKET@' +u" ] ]
+	$S [ "*" [ "$L 'gaheckschuerze-schrauben' +u" ] ]
+
+
+	$S [ "*" [ "$L 'gaseitenschweller@MAEROPAKET@-lack' #M"
+		   "$L@PREMET@ 'gaseitenschweller@MAEROPAKET@-lack-metallic' &X'zmap=gaseitenschweller@MAEROPAKET@-lack' &X'mode=@PREMETMODE@' +M"
+		   "$L@PREREF@ 'gaseitenschweller@MAEROPAKET@-lack-reflection' &X'zmap=gaseitenschweller@MAEROPAKET@-lack' &X'mode=@PREREFMODE@' +M"
+		   "$C"
+		   "$L@POSTMET@ 'gaseitenschweller@MAEROPAKET@-lack-metallic' &X'zmap=gaseitenschweller@MAEROPAKET@-lack' &X'mode=@POSTMETMODE@' +i"
+		   "$L@POSTREF@ 'gaseitenschweller@MAEROPAKET@-lack-reflection' &X'zmap=gaseitenschweller@MAEROPAKET@-lack' &X'mode=@POSTREFMODE@' +i"
+	   ] ]
+
+	$S [ "*" [ "$L 'gatuergriff@KOMFORTZUGANG@-lack' #M"
+		   "$L@PREMET@ 'gatuergriff@KOMFORTZUGANG@-lack-metallic' &X'zmap=gatuergriff@KOMFORTZUGANG@-lack' &X'mode=@PREMETMODE@' +M"
+		   "$L@PREREF@ 'gatuergriff@KOMFORTZUGANG@-lack-reflection' &X'zmap=gatuergriff@KOMFORTZUGANG@-lack' &X'mode=@PREREFMODE@' +M"
+		   "$C"
+		   "$L@POSTMET@ 'gatuergriff@KOMFORTZUGANG@-lack-metallic' &X'zmap=gatuergriff@KOMFORTZUGANG@-lack' &X'mode=@POSTMETMODE@' +i"
+		   "$L@POSTREF@ 'gatuergriff@KOMFORTZUGANG@-lack-reflection' &X'zmap=gatuergriff@KOMFORTZUGANG@-lack' &X'mode=@POSTREFMODE@' +i"
+	   ] ]
+
+
+	$S [ "*" [ "$L 'inttueren-vore-nopaint' +u" "$L 'inttueren-voli-nopaint' +u" ] ]
+	$S [ "*" "!sa=KEYSonnenrolloSeitenscheibe" [ "$L 'gafensterrahmen-links-ohnessr' +u" "$L 'gafensterrahmen-rechts-ohnessr' +u" ] ]
+	$S [ "*" "KEYSonnenrolloSeitenscheibe" [ "$L 'keysonnenrolloseitenscheibe-basis' +u" "$L 'keysonnenrolloseitenscheibe-geschlossen' +u" "$L 'keysonnenrolloseitenscheibe-gleichteile' +u" ] ]
+	
+
+	$S [ "*" [ "$L 'gatuerschloss' +u" ] ]
+	$S [ "*" [ "$L 'gazierleisteoben' +u" ] ]
+	
+	$S [ "*" "sa=MDFensterschachtChrom | sa=S07S2"          [ "$V 'ZIERLEISTESEITE=--MDFensterschachtChrom'" ] ]
+	$S [ "*" "KEYExterieurumfaengeAluminiumSatiniert"       [ "$V 'ZIERLEISTESEITE=--KEYIndividualExterieurLineAluminiumSatiniert'" ] ]
+	$S [ "*" "KEYIndividualHochglanzShadowLine"             [ "$V 'ZIERLEISTESEITE=--KEYIndividualHochglanzShadowLine'" ] ]
+	$S [ "*" [ "$L 'gazierleisteseite@ZIERLEISTESEITE@' +u" ] ]
+	
+	$S [ "*" "KEYAnhaengerkupplungSchwenkbar" [ "$L 'keyanhaengerkupplung' +u" ] ]
+	$S [ "*" "sa=KEYRueckfahrkamera | sa=KEYSurroundView" [ "$L 'keyrueckfahrkamera' +u" ] ]
+	
+	; Lichter
+	$S [ "*" "!sa=KEYNebelscheinwerfer" [ "$L 'keynebelscheinwerferblind' +u" ] ]
+	$S [ "*"  "sa=KEYNebelscheinwerfer" [ "$L 'keynebelscheinwerfer@MAEROPAKET@' +u" ] ]
+	$S [ "*" "!sa=KEYXenonscheinwerfer" [ "$L 'gafrontscheinwerfer' +u" ] ]
+	$S [ "*"  "sa=KEYXenonscheinwerfer" [ "$L 'keyxenonscheinwerfer' +u" ] ]
+	
+	; Schriftzug
+	$S [ "*" [ "$L 'gabmwlogo' +u" ] ]
+	$S [ "*" "!sa=KEYModellschriftzugEntfall" [ "$L 'gaschriftzug@VARMODEL@' +u" ] ]
+	$S [ "*" "sa=MDHybrid & !sa=KEYModellschriftzugEntfall" [ "$L 'MDBadge_Hybrid' +u" ] ]
+	$S [ "*" "sa=S07S2 & !sa=KEYEntfallLinesSchriftzugAussen" [ "$L 'gaschriftzug_lineluxury' +u" ] ]
+	$S [ "*" "sa=S07S1 & !sa=KEYEntfallLinesSchriftzugAussen" [ "$L 'gaschriftzug_linemodern' +u" ] ]
+	$S [ "*" "sa=S07AC & !sa=KEYEntfallLinesSchriftzugAussen" [ "$L 'gaschriftzug_linesport' +u" ] ]
+	
+	; Niere
+	$S [ "*" [ "$V 'NIERE=mdniereschwarz'" ] ]
+	$S [ "*" "S07AC | sa=KEYMAerodynamikpaket" [ "$V 'NIERE=mdnieresport'" ] ]
+	$S [ "*" "S07S2" [ "$V 'NIERE=mdnierechromhochglanz'" ] ]
+	$S [ "*" "S07S1" [ "$V 'NIERE=mdnierechrommatt'" ] ]
+	$S [ "*" [ "$L '@NIERE@' +u" ] ]
+	$S [ "*" [ "$L 'mdnierenrahmenchromhochglanz' +u" ] ]
+	$S [ "x*"  [ "$L 'mdnierenrahmenchrommatt' +u" ] ]
+	
+	; Nummerschild
+	$S [ "*" "KEYECEVersion" [ "$L 'keynummernschildhalter@MAEROPAKET@' +u" ] ]
+	$S [ "*" "KEYECEVersion" [ "$L 'keynummernschildhintenece' +u" "$L 'keynummernschildvorneece@MAEROPAKET@' +u" ] ]
+	$S [ "*" "sa=KEYECEVersion & !sa=KEYMAerodynamikpaket" [ "$L 'keyecenummernschildhinten_m_gc_4783' +u" "$L 'keyecenummernschildvorne_m_gc_4783_basismodern' +u" ] ]
+	$S [ "*" "sa=KEYECEVersion &  sa=KEYMAerodynamikpaket" [ "$L 'keyecenummernschildhinten_m_gc_4786' +u" "$L 'keyecenummernschildvorne_m_gc_4786_m_sport' +u" ] ]
+	$S [ "*" "KEYUSVersion" [ "$L 'KEYUSNummernschild' +u" ] ]
+	$S [ "x*" [ "$L 'keyecenummernschildhinten_m_gc_4786' +u" ] ]
+	$S [ "x*" [ "$L 'keyecenummernschildhinten_m_lk_328' +u" ] ]
+	$S [ "x*" [ "$L 'keyecenummernschildvorne_m_gc_4783_m_modern' +u" ] ]
+	$S [ "x*" [ "$L 'keyecenummernschildvorne_m_gc_4786_basissport' +u" ] ]
+	$S [ "x*" [ "$L 'keyecenummernschildvorne_m_gc_4786_m_sport' +u" ] ]
+	$S [ "x*" [ "$L 'keyecenummernschildvorne_m_lk_328_ece_basisluxury' +u" ] ]
+	$S [ "x*" [ "$L 'keyecenummernschildvorne_m_lk_328_ece_m_luxury' +u" ] ]
+	
+
+	$S [ "*" "sa=KEYRegensensor | sa=KEYFernlichtassistent | sa=KEYSpeedLimitInfo | sa=KEYSpurverlassenswarnung" [ "$V 'FRONTPRIMEREXT=-regensensor'" ] ]
+	$S [ "x*" [ "$L 'gaprimer-front@FRONTPRIMEREXT@' &X'zmap=scheibe-front' +i" ] ]
+	$S [ "*" [ "$L 'GAPrimer-front-kafas' &X'zmap=scheibe-front' +i" ] ]
+	
+	$S [ "*" [ "$L 'gaprimer-heck' &X'zmap=scheibe-heck' +i" ] ]
+
+	$S [ "*" "KEYGlasschiebedach" [ "$L 'keyglasschiebedach' +u" ] ]
+
+
+	; ========= Glätten vor Scheibenmontage ============
+
+        $S [ "*" [ "$U" ] ]
+
+	; ========= Scheiben ================================
+
+	;Heckscheibenheizung ?
+	$S [ "*" [ "$L40 'gaheckscheibenheizung' &X'zmap=scheibe-heck' +i" ] ]
+
+	; Scheiben nach Verbauung
+	$S [ "*" "sa=KEYSonnenschutzverglasung & (!WINDOW4=)" [ "$L@SVGALPHA@ 'KEYIndividualSonnenschutzverglasung-@WINDOW4@' #m $C '#@SVGCOLOR@'" "$L@SVGREFLECTION@ 'KEYIndividualSonnenschutzverglasung-@WINDOW4@' &X'zmap=KEYIndividualSonnenschutzverglasung-@WINDOW4@'       &X'mode=@SVGWINDOWREFLMODE@'  +u" ] ]     
+	$S [ "*" "(!WINDOW4=)" [ "$L@WINDOWALPHA@ 'scheibe-@WINDOW4@'        #M $C '@WINDOWCOLOR@'" "$L@WINDOWREFLECTION@ 'scheibe-@WINDOW4@@ENV@'        &X'zmap=scheibe-@WINDOW4@'        &X 'mode=@WINDOWREFLMODE@,alphacountmode=bkgnd' +u" ] ]
+	$S [ "*" "(!WINDOW4=)" [ "$L@WINDOWALPHA@ 'scheibe-@WINDOW4@-hinten' #M $C '@WINDOWCOLOR@'" "$L@WINDOWREFLECTION@ 'scheibe-@WINDOW4@-hinten@ENV@' &X'zmap=scheibe-@WINDOW4@-hinten' &X 'mode=@WINDOWREFLMODE@,alphacountmode=bkgnd' +u" ] ]
+	
+	$S [ "*" "sa=KEYSonnenschutzverglasung & (!WINDOW5=)" [ "$L@SVGALPHA@ 'KEYIndividualSonnenschutzverglasung-@WINDOW5@' #m $C '#@SVGCOLOR@'" "$L@SVGREFLECTION@ 'KEYIndividualSonnenschutzverglasung-@WINDOW5@' &X'zmap=KEYIndividualSonnenschutzverglasung-@WINDOW5@'       &X'mode=@SVGWINDOWREFLMODE@'  +u" ] ]     
+	$S [ "*" "(!WINDOW5=)" [ "$L@WINDOWALPHA@ 'scheibe-@WINDOW5@'        #M $C '@WINDOWCOLOR@'" "$L@WINDOWREFLECTION@ 'scheibe-@WINDOW5@@ENV@'        &X'zmap=scheibe-@WINDOW5@'        &X 'mode=@WINDOWREFLMODE@,alphacountmode=bkgnd' +u" ] ]
+	$S [ "*" "(!WINDOW5=)" [ "$L@WINDOWALPHA@ 'scheibe-@WINDOW5@-hinten' #M $C '@WINDOWCOLOR@'" "$L@WINDOWREFLECTION@ 'scheibe-@WINDOW5@-hinten@ENV@' &X'zmap=scheibe-@WINDOW5@-hinten' &X 'mode=@WINDOWREFLMODE@,alphacountmode=bkgnd' +u" ] ]
+
+	$S [ "*" "sa=KEYSonnenschutzverglasung & (!WINDOW6=)" [ "$L@SVGALPHA@ 'KEYIndividualSonnenschutzverglasung-@WINDOW6@' #m $C '#@SVGCOLOR@'" "$L@SVGREFLECTION@ 'KEYIndividualSonnenschutzverglasung-@WINDOW6@' &X'zmap=KEYIndividualSonnenschutzverglasung-@WINDOW6@'       &X'mode=@SVGWINDOWREFLMODE@'  +u" ] ]     
+	$S [ "*" "(!WINDOW6=)" [ "$L@WINDOWALPHA@ 'scheibe-@WINDOW6@'        #M $C '@WINDOWCOLOR@'" "$L@WINDOWREFLECTION@ 'scheibe-@WINDOW6@@ENV@'        &X'zmap=scheibe-@WINDOW6@'        &X 'mode=@WINDOWREFLMODE@,alphacountmode=bkgnd' +u" ] ]
+	$S [ "*" "(!WINDOW6=)" [ "$L@WINDOWALPHA@ 'scheibe-@WINDOW6@-hinten' #M $C '@WINDOWCOLOR@'" "$L@WINDOWREFLECTION@ 'scheibe-@WINDOW6@-hinten@ENV@' &X'zmap=scheibe-@WINDOW6@-hinten' &X 'mode=@WINDOWREFLMODE@,alphacountmode=bkgnd' +u" ] ]
+
+	$S [ "*" "sa=KEYSonnenschutzverglasung & (!WINDOW7=)" [ "$L@SVGALPHA@ 'KEYIndividualSonnenschutzverglasung-@WINDOW7@' #m $C '#@SVGCOLOR@'" "$L@SVGREFLECTION@ 'KEYIndividualSonnenschutzverglasung-@WINDOW7@' &X'zmap=KEYIndividualSonnenschutzverglasung-@WINDOW7@'       &X'mode=@SVGWINDOWREFLMODE@'  +u" ] ]     
+	$S [ "*" "(!WINDOW7=)" [ "$L@WINDOWALPHA@ 'scheibe-@WINDOW7@'        #M $C '@WINDOWCOLOR@'" "$L@WINDOWREFLECTION@ 'scheibe-@WINDOW7@@ENV@'        &X'zmap=scheibe-@WINDOW7@'        &X 'mode=@WINDOWREFLMODE@,alphacountmode=bkgnd' +u" ] ]
+	$S [ "*" "(!WINDOW7=)" [ "$L@WINDOWALPHA@ 'scheibe-@WINDOW7@-hinten' #M $C '@WINDOWCOLOR@'" "$L@WINDOWREFLECTION@ 'scheibe-@WINDOW7@-hinten@ENV@' &X'zmap=scheibe-@WINDOW7@-hinten' &X 'mode=@WINDOWREFLMODE@,alphacountmode=bkgnd' +u" ] ]
+
+	$S [ "*" "KEYGraukeilfrontscheibe" [ "$L 'keygraukeilfrontscheibe' &X'saturation=0.0' &X'zmap=scheibe-front' +i" ] ]
+
+	// to do freigestellte Layer
+
+
+	$S [ "*" "sa=KEYParkDistanceControl" [ "$L 'gafrontschuerze-pdcvorn-gummi@MAEROPAKET@' &X'zmap=' +i" "$L 'gafrontschuerze-pdcvorn@MAEROPAKET@-lack' &X'zmap=' #M"
+		   "$L@PREMET@ 'gafrontschuerze-pdcvorn@MAEROPAKET@-lack-metallic' &X'mode=@PREMETMODE@' &X'zmap=' +M"
+		   "$L@PREREF@ 'gafrontschuerze-pdcvorn@MAEROPAKET@-lack-reflection' &X'mode=@PREREFMODE@' &X'zmap=' +M"
+		   "$Ci"
+		   "$L@POSTMET@ 'gafrontschuerze-pdcvorn@MAEROPAKET@-lack-metallic' &X'mode=@POSTMETMODE@' &X'zmap=' +i"
+		   "$L@POSTREF@ 'gafrontschuerze-pdcvorn@MAEROPAKET@-lack-reflection' &X'mode=@POSTREFMODE@' &X'zmap=' +i"
+	   ] ]
+
+	$S [ "*" "sa=KEYParkDistanceControl | sa=KEYParkDistanceControlHinten" [ "$L 'gaheckschuerze-pdchinten-gummi@MAEROPAKET@' &X'zmap=' +i" "$L 'gaheckschuerze-pdchinten@MAEROPAKET@-lack' &X'zmap=' #M"
+		   "$L@PREMET@ 'gaheckschuerze-pdchinten@MAEROPAKET@-lack-metallic' &X'zmap=' &X'mode=@PREMETMODE@' +M"
+		   "$L@PREREF@ 'gaheckschuerze-pdchinten@MAEROPAKET@-lack-reflection' &X'zmap=' &X'mode=@PREREFMODE@' +M"
+		   "$Ci"
+		   "$L@POSTMET@ 'gaheckschuerze-pdchinten@MAEROPAKET@-lack-metallic' &X'zmap=' &X'mode=@POSTMETMODE@' +i"
+		   "$L@POSTREF@ 'gaheckschuerze-pdchinten@MAEROPAKET@-lack-reflection' &X'zmap=' &X'mode=@POSTREFMODE@' +i"
+	   ] ]
+	$S [ "*" "KEYSurroundView" [ "$L 'gafrontschuerze-surroundview' +u" ] ]
+	
+	$S [ "*" "KEYParkassistent" [ "$L 'keyparkassistent-lack' #M"
+		   "$L@PREMET@ 'keyparkassistent-lack-metallic' &X'mode=@PREMETMODE@' +M"
+		   "$L@PREREF@ 'keyparkassistent-lack-reflection' &X'mode=@PREREFMODE@' +M"
+		   "$C"
+		   "$L@POSTMET@ 'keyparkassistent-lack-metallic' &X'mode=@POSTMETMODE@' +i"
+		   "$L@POSTREF@ 'keyparkassistent-lack-reflection' &X'mode=@POSTREFMODE@' +i"
+	   ] ]
+	
+	$S [ "*" "KEYScheinwerferwaschanlage" [ "$L 'keyscheinwerferwaschanlage-lack' #M"
+		   "$L@PREMET@ 'keyscheinwerferwaschanlage-lack-metallic' &X'mode=@PREMETMODE@' +M"
+		   "$L@PREREF@ 'keyscheinwerferwaschanlage-lack-reflection' &X'mode=@PREREFMODE@' +M"
+		   "$C"
+		   "$L@POSTMET@ 'keyscheinwerferwaschanlage-lack-metallic' &X'mode=@POSTMETMODE@' +i"
+		   "$L@POSTREF@ 'keyscheinwerferwaschanlage-lack-reflection' &X'mode=@POSTREFMODE@' +i"
+	   ] ]
+	   
+	$S [ "*" "KEYUSVersion" [ "$L 'keyussidemarker@MAEROPAKET@' &X'zmap=' +i" ] ]
+	   
+	
+; ======================================================
+; CloseUp Felgen
+; ======================================================
+
+    $S [ "*" [ "$V 'COSYMOVEREL_Y=0'" ] ]
+    $S [ "*" "pov=closeupfelgen & ( animation= | animation=felgentest )" [ "$L '#image' +X'alpha=closeupfelgen\FA-F10_Felgenanimation_Stanze_0000,alphacutmode=negalpha'" ] ]
+
+$@Closeupfelgen:
+
+  {?(animation=felgen | animation=felgentest)
+  
+    $S [ "*" [ "$V 'COSYMOVEREL_Y=0'" ] ]
+    $S [ "*" [ "$V 'FELGENFRAME=@COSYREQUEST_FRAME@'" "$V 'COSYBKGNDLOADED=1'" ] ]
+    
+    $S [ "*" "BREMSE=_17Low_17Low" [ "$V 'BREMSETYP=Bremse_01'"] ]
+    $S [ "*" "BREMSE=_17_17Low"    [ "$V 'BREMSETYP=Bremse_02'"] ]
+    $S [ "*" "BREMSE=_17HP_17"     [ "$V 'BREMSETYP=Bremse_03'"] ]
+    $S [ "*" "BREMSE=_18_17"       [ "$V 'BREMSETYP=Bremse_04'"] ]
+        
+    // to do Felgenanimation
+    $S [ "*" "pov=closeupfelgen & sa=KEYFelge236" [ "$L 'closeupfelgen\FA-F10-Felge_236-@BREMSETYP@\FA-F10-Felge_236-@BREMSETYP@-@FELGENFRAME@' #B'FELGENBUFFER'" ] ]
+    
+    $S [ "*" "!animation=felgentest" [ "$L '#FELGENBUFFER' #I" ] ] 
+    $S [ "*"  "animation=felgentest"[ "$L '#FELGENBUFFER' &X'mode=bgd' +i" ] ] 
+    
+  }
+
+	
+; ======================================================
+; Night-Mode
+; ======================================================
+
+  $S [ "*" [ "$I- 'pov=nightview' $G 'WA_NIGHTMODE_END'" ] ]
+
+  $S [ "*" "pov=nightview" [ "$V 'COSYMOVEABS_X=0'" ] ]
+
+  $S [ "*" [ "$L '#image' +X'whitepoint=0.45,blackpoint=0.025,gamma=1.30,saturation=0.666'" ] ]
+  $S [ "*" [ "$L 'F20_nightview_backplate' &X'mode=bgd' +I" "$xB" ] ]
+
+  $S [ "*"  "sa=KEYXenonscheinwerfer" [ "$L 'F20_nightview_xenon' &X'mode=neg,alphacountmode=bkgnd' +i" ] ]
+  $S [ "*" "!sa=KEYXenonscheinwerfer" [ "$L 'F20_nightview_halogen' &X'mode=neg,alphacountmode=bkgnd' +i" ] ]
+  $S [ "*" "KEYNebelscheinwerfer" [ "$L 'F20_nightview_nebelscheinwerfer' &X'mode=neg,alphacountmode=bkgnd' +i" ] ]
+  $S [ "*" "KEYLichtpaket"        [ "$L 'F20_nightview_lichtpaket' &X'mode=neg,alphacountmode=bkgnd' +i" ] ]
+  
+
+$@WA_NIGHTMODE_END:
+
+
+; --------------------------------------------
+; Spiegelung nur noch für Driverdoor zulassen
+; --------------------------------------------
+$S [ #909 "*" [ "$D #910" ] ]
+$S [ #911 "*" [ "$I+ 'COSYSWAP=1' $RS" ] ]
+
+$O [ 
+
+     "KEYUSVersion"  [256]
+     "KEYECEVersion" [256]
+
+     "S0337"
+     "S07AC"
+     "S07S1"
+     "S07S2"
+
+     "KEYRadvollblende_F30" [3]
+     "KEYFelge306" [3]
+     "KEYFelge390" [3]
+     "KEYFelge391" [3]
+     "KEYFelge392" [3]
+     "KEYFelge393" [3]
+     "KEYFelge394" [3]
+     "KEYFelge395" [3]
+     "KEYFelge396" [3]
+     "KEYFelge397" [3]
+     "KEYFelge398" [3]
+     "KEYFelge401" [3]
+     "KEYFelge413" [3]
+     "KEYFelge414" [3]
+     "KEYFelge415" [3]
+     "KEYFelge416" [3]
+     "KEYFelge400" [3]
+     "KEYFelge403" [3]
+     "KEYFelge404" [3]
+     "KEYFelge419" [3]
+    
+     "KEYFelge*"   [3]
+     
+     "MDHybrid"
+     
+     "KEYMAerodynamikpaket"
+     "KEYSpiegelkappenSchwarz"
+     "KEYIndividualHochglanzShadowline"
+     "KEYExterieurumfaengeAluminiumSatiniert"
+     "KEYXenonscheinwerfer"
+     "KEYScheinwerferwaschanlage"
+     "KEYNebelscheinwerfer"
+     "KEYAdaptivesKurvenlicht"
+     "KEYRegensensor"
+     "KEYModellschriftzugEntfall"
+     "KEYEntfallLinesSchriftzugAussen"
+     "KEYGraukeilfrontscheibe"
+     "KEYSonnenschutzverglasung"
+     "KEYGlasschiebedach"
+     "KEYParkDistanceControlHinten"
+     "KEYParkDistanceControl"
+     "KEYAnhaengerkupplungSchwenkbar"
+     "KEYSerienfahrwerk"
+     "KEYMSportfahrwerk"
+     "KEYAdaptivesMSportfahrwerk"
+     "KEYMSportbremse"
+
+     "KEYSerienlenkrad" [1024]
+     "KEYLederlenkrad"  [1024]
+     "KEYSportlenkrad"  [1024]
+     "KEYMLederlenkrad" [1024]
+
+     "KEYMultifunktionslenkrad"
+     "KEYLenkradheizung"
+
+     "GASchaltgetriebe"          [768]
+     "KEYAutomatikgetriebe"      [768]
+     "KEYSportAutomatikgetriebe" [768]
+
+     "KEYInterieurleistenNussbaumwurzel"    	     [512]
+     "KEYInterieurleistenAluminiumLaengsschliff"     [512]
+     "KEYInterieurleistenSchwarz"    	             [512]
+     "KEYInterieurleistenNussbaumwurzelMitIntarsien" [512]
+     "KEYInterieurleistenFinelineAnthrazit"    	     [512]
+     "KEYInterieurleistenSatinsilberMatt"    	     [512]
+     "KEYInterieurleistenFinelinePurStrukturiert"    [512]
+     "KEYInterieurleistenPearl"    	             [512]
+     "KEYInterieurleistenHexagon"    	             [512]
+
+     "KEYAkzentleistenSchwarzHochglaenzend"
+     "KEYAkzentleistenKorallrotMatt"
+     "KEYAkzentleistenPerlglanzChrom"
+     "KEYAkzentleistenEstorilblau"
+
+     "KEYHeadupDisplay"
+     "KEYBordmonitor"
+     "KEYRadioProfessional"
+     "KEYNavigationssystemBusiness"
+     "KEYNavigationssystemProfessional"
+     "KEYTVFunktion"
+     "KEYInternet"
+     "KEYErweiterteBMWOnlineInformation"
+     "KEYBMWApps"
+     "KEYBMWAssist"
+     "KEYAnbindungBluetoothUSBAssist"
+     "KEYAnbindungBluetoothUSB"
+     "KEYFreisprecheinrichtungMitUSB"
+     "KEYErweiterteAnbindungdesMusicPlayers"
+     "KEYRueckfahrkamera"
+     "KEYSurroundView"
+     "KEYParkassistent"
+
+     "KEYBeifahrerairbagDeaktivierung"
+     "KEYKlappkopfstuetzen"
+     "KEYFahrerlebnisschalter"
+     "KEYGeschwindigkeitsregelungMitBremsfunktion"
+     "KEYAktiveGeschwindigkeitsregelungMitStopGo"
+     "KEYSpurverlassenswarnung"
+     "KEYSpurwechselwarnung"
+     "KEYFernlichtassistent"
+     "KEYSpeedLimitInfo"
+
+     "KEYInnenundAussenspiegelAutoAbblendend"
+     "KEYInnenspiegelAutoAbblendend"
+
+     "KEYSonnenrolloHeckscheibe"
+     "KEYSonnenrolloSeitenscheibe"
+
+     "KEYSitzheizung"
+     "KEYSitzheizungFondsitze"
+     "KEYAktiveSitzverstellung"
+     "KEYArmauflageVerschiebbar"
+     "KEYMittelarmlehneImFond"
+     "KEYDurchladesystem"
+     "KEYLordosenstuetze"
+
+     "KEYIKombiMitErweitertenUmfaengen"
+     "KEYLichtpaket"
+     "KEYAlarmanlage"
+     "KEYKomfortzugang"
+     "KEYVeloursFussmatten"
+     "KEYRaucherpaket"
+     "KEYAblagenpaket"
+
+     "KEYDABTuner"
+     "KEYHarmanKardonSurroundSoundSystem"
+     "KEYHifiLautsprechersystem"
+
+     "KEYKlimaautomatik"
+
+     "KEYIndividualDachhimmelAnthrazit"
+
+     "KEYSportsitz"
+    
+     "CTRLNoShadow"
+     "CTRLNoTrims"
+     "CTRLICSReflection"
+
+]
+
+
+}

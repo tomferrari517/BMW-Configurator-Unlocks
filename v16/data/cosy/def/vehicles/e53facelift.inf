@@ -1,0 +1,100 @@
+$T [ "20031001", "99999999" ]
+$P [ "X5\E53Facelift\" ]
+$D [ "paint=P0481" ]
+
+$C [
+     "exterieur" $F [ "P0405" "P0354" "P0430" "P0475" "P0481" "P0472" "P0349" "P0A11" "P0381" "P0482" "P0440" "P0416" "P0300" "P0668" "P0406" "P0453" ] $V [ "frontseite" [ 45 ] "heckseite" [ 225 ]  ]
+     "interieur" $F [ "FV9SW" "FV9KW" "FV9HC" "FLLCM" "FLLCR" "FLLZM" "FLLC6" "FLCSW" "FLCHC" "FLCSK" "FLCTT" "FLCTE" ] $V [ "Driverdoor" ]
+     "walkaround" $F [ "P0416" "P0A23" "P0A41" "P0A43" "P0381" "P0A07" "P0354" "P0438" "P0475" "P0A22" "P0A35" "P0A34" "P0300" "P0668" ] $V [ "000" [ 0 ] "010" [ 10 ] "020" [ 20 ] "030" [ 30 ] "040" [ 40 ] "050" [ 50 ] "060" [ 60 ] "070" [ 70 ] "080" [ 80 ] "090" [ 90 ] "100" [ 100 ] "110" [ 110 ] "120" [ 120 ] "130" [ 130 ] "140" [ 140 ] "150" [ 150 ] "160" [ 160 ] "170" [ 170 ] "180" [ 180 ] "190" [ 190 ] "200" [ 200 ] "210" [ 210 ] "220" [ 220 ] "230" [ 230 ] "240" [ 240 ] "250" [ 250 ] "260" [ 260 ] "270" [ 270 ] "280" [ 280 ] "290" [ 290 ] "300" [ 300 ] "310" [ 310 ] "320" [ 320 ] "330" [ 330 ] "340" [ 340 ]  "350" [ 350 ]  ]
+   ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+
+$S [ #021 "*"  [ "$S25 'KEYECEVersion'" ] ]
+
+$S [ #50 "*" "S0437" [ "$S 'KEYEdelholzPappelHell'" ] ]
+$S [ #50 "*" "S0438" [ "$S 'KEYEdelholzPappelDunkel'" ] ]
+$S [ #50 "*" "S0435" [ "$S 'KEYEdelholzPappelRauchgrau'" ] ]
+$S [ #50 "*" "S0471" [ "$S 'KEYInterieurleistenGraphitMetallic'" ] ]
+
+$S [ #101 "walkaround" [ "$L 'base' +i" ] ]
+$S [ #102 "interieur"   [ "$L 'scheiben' +u" ] ]
+
+$S [ #110 "*" "FLCSW" [ "$L 'options\keyleisteschwarz' +I" ] ]
+$S [ #111 "*" "FLCHC" [ "$L 'options\keyleistebeige' +I" ] ]
+$S [ #112 "*" "FLCSK" [ "$L 'options\keyleisteschwarz' +I" ] ]
+$S [ #113 "*" "FLCTT" [ "$L 'options\keyleisteschwarz' +I" ] ]
+$S [ #114 "*" "FLCTE" [ "$L 'options\keyleisteschwarz' +I" ] ]
+$S [ #115 "*" "FV9SW" [ "$L 'options\keyleisteschwarz' +I" ] ]
+$S [ #116 "*" "FV9KW" [ "$L 'options\keyleisteschwarz' +I" ] ]
+$S [ #117 "*" "FV9HC" [ "$L 'options\keyleistebeige' +I" ] ]
+$S [ #118 "*" "FLLCM" [ "$L 'options\KEYInterieurleistenMahagoniMaritim' +U" ] ]
+$S [ #118 "*" "FLLCR" [ "$L 'options\KEYInterieurleistenMahagoniMaritim' +U" ] ]
+
+$S [ #149 "*" [ "$L 'options\felgenbasis' +I" ] ]
+$S [ #150 "*" [ "$S25 'KEYWeisseBlinker'" ] ]
+
+ ;3.0i
+{?( vehicle=fa1 )
+  $S [ #152 "*" [ "$S25 'KEYFelge130'" ] ]
+
+ ;4.4i
+ ?( vehicle=fb5 )
+  $S [ #151 "*" [ "$L 'options\8-Zyl-Overlay' +u" ] ]
+  $S [ #153 "*" [ "$S25 'KEYEdelholzPappelDunkel'" ] ]
+  $S [ #154 "*" [ "$S25 'KEYFelge57'" ] ]
+  $S [ #155 "*" [ "$S25 'KEYTeileWagenfarbe'" ] ]
+
+ ;3.0d
+ ?( vehicle=fb7 )
+  $S [ #151 "*" [ "$L 'options\MDDiesel' +I" ] ]
+  $S [ #153 "*" [ "$S25 'KEYFelge130'" ] ]
+}
+
+
+
+$S [ #201 "*" [ "$C" ] ]
+
+$S [ #204 "walkaround" "KEYECEVersion" [ "$L 'options\KEYECEVersion' +i" ] ]
+
+$S [ #205 "interieur" [ "$L 'lack' #M $Z"    ] ]
+$S [ #206 "interieur" [ "$L 'polster' #M $C" ] ]
+$S [ #207 "interieur" [ "$L 'mask-1'  #M $C" ] ]
+
+
+$S [ #209 "Driverdoor" "FV9SW" [ "$L 'mittelkonsole' #M $C 'PlastikSchwarz'"   "$L 'mittelkonsolex5' #M $C 'PlastikSchwarz'"   "$L 'abc' #M $C 'ABCSchwarz'"   ] ]
+$S [ #210 "Driverdoor" "FV9KW" [ "$L 'mittelkonsole' #M $C 'PlastikSchwarz'"   "$L 'mittelkonsolex5' #M $C 'PlastikSchwarz'"   "$L 'abc' #M $C 'ABCHellgrau'"  ] ]
+$S [ #211 "Driverdoor" "FV9HC" [ "$L 'mittelkonsole' #M $C 'PlastikHellbeige'" "$L 'mittelkonsolex5' #M $C 'PlastikHellbeige'" "$L 'abc' #M $C 'ABCHellbeige'" ] ]
+$S [ #212 "Driverdoor" "FLLCM" [ "$L 'mittelkonsole' #M $C 'PlastikSchwarz'"   "$L 'mittelkonsolex5' #M $C 'PlastikSchwarz'"   "$L 'abc' #M $C 'ABCSchwarz'"   ] ]
+$S [ #213 "Driverdoor" "FLLZM" [ "$L 'mittelkonsole' #M $C 'PlastikSchwarz'"   "$L 'mittelkonsolex5' #M $C 'FLLZM'"            "$L 'abc' #M $C 'ABCSchwarz'"   ] ]
+$S [ #214 "Driverdoor" "FLLC6" [ "$L 'mittelkonsole' #M $C 'PlastikSchwarz'"   "$L 'mittelkonsolex5' #M $C 'FLLC6'"            "$L 'abc' #M $C 'ABCSchwarz'"   ] ]
+$S [ #215 "Driverdoor" "FLLCR" [ "$L 'mittelkonsole' #M $C 'PlastikSchwarz'"   "$L 'mittelkonsolex5' #M $C 'PlastikSchwarz'"   "$L 'abc' #M $C 'ABCSchwarz'"   ] ]
+
+$S [ #216 "Driverdoor" "FLCSW" [ "$L 'mittelkonsole' #M $C 'PlastikSchwarz'"   "$L 'abc' #M $C 'ABCSchwarz'"    ] ]
+$S [ #217 "Driverdoor" "FLCHC" [ "$L 'mittelkonsole' #M $C 'PlastikHellbeige'" "$L 'abc' #M $C 'ABCHellbeige'"  ] ]
+$S [ #218 "Driverdoor" "FLCSK" [ "$L 'mittelkonsole' #M $C 'PlastikPastell'"   "$L 'abc' #M $C 'ABCPastell'"    ] ]
+$S [ #219 "Driverdoor" "FLCTT" [ "$L 'mittelkonsole' #M $C 'PlastikGrau'"      "$L 'abc' #M $C 'ABCHellgrau'"   ] ]
+$S [ #220 "Driverdoor" "FLCTE" [ "$L 'mittelkonsole' #M $C 'PlastikSchwarz'"   "$L 'abc' #M $C 'ABCSchwarz'"    ] ]
+
+
+$S [ #221 "frontseite" "KEYTeileWagenfarbe" [ "$L 'options\KEYTeileWagenfarbe' #M", "$C"  ] ]
+$S [ #222 "heckseite" "KEYTeileWagenfarbe" [ "$L 'options\KEYTeileWagenfarbe' #M", "$C"  ] ]
+$S [ #223 "frontseite" "KEYIndividualSonnenschutzverglasung" [ "$L 'options\KEYIndividualSonnenschutzverglasung' +I"  ] ]
+$S [ #224 "heckseite" "KEYIndividualSonnenschutzverglasung" [ "$L 'options\KEYIndividualSonnenschutzverglasung' +I"  ] ]
+$S [ #225 "frontseite" "KEYWeisseBlinker" [ "$L 'options\KEYWeisseBlinker' +I"  ] ]
+$S [ #226 "heckseite" "KEYWeisseBlinker" [ "$L 'options\KEYWeisseBlinker' +I"  ] ]
+$S [ #227 "frontseite" "KEYTrittbrett" [ "$L 'options\KEYTrittbrett' +I"  ] ]
+$S [ #228 "heckseite" "KEYTrittbrett" [ "$L 'options\KEYTrittbrett' +I"  ] ]
+
+$S [ #233 "*"  "KEYEdelholzPappelHell"  [ "$L 'options\S0437' +u " ] ]
+$S [ #234 "*"  "KEYEdelholzPappelDunkel"  [ "$L 'options\S0438' +u " ] ]
+$S [ #235 "*"  "KEYEdelholzPappelRauchgrau"  [ "$L 'options\S0435' +u " ] ]
+$S [ #236 "*"  "S0342"  [ "$L 'options\S0342' +u " ] ]
+$S [ #237 "*"  "KEYInterieurleistenGraphitMetallic"  [ "$L 'options\S0471' +u " ] ]
+$S [ #238 "exterieur" "FLLCM" [  "$L 'options\fllcm' +I" ] ]
+
+$O [ "KEYFelge57" [2] "KEYFelge74" [2] "KEYFelge132" [2] "KEYFelge153" [2] "KEYFelge130" [2] "KEYFelge131" [2] "KEYFelge183" [2] "KEYFelge152" [2] "KEYFelge168" [2]
+     "KEYWeisseBlinker" "KEYTrittbrett" "KEYIndividualSonnenschutzverglasung" "KEYTeileWagenfarbe"
+     "S0342" "KEYInterieurleistenPappelNatur"  "KEYInterieurleistenMahagoniMaritim" "KEYUSVersion" [768] "KEYECEVersion" [768]
+     "S0437" "KEYEdelholzPappelHell" [257] "S0438" "KEYEdelholzPappelDunkel" [257] "S0435" "KEYEdelholzPappelRauchgrau" [257] "S0471" "KEYInterieurleistenGraphitMetallic" [257]
+   ]

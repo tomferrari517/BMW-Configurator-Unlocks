@@ -1,0 +1,198 @@
+
+      <class type="$T[Active Tourer]">
+
+        <path>F45</path>
+	<ecode>F45</ecode>
+	<body>LIM</body>
+        <date>from="20140701"</date>
+        <scripting>false</scripting>
+	<highres>true</highres>
+        <pitch>min=-80 max=80</pitch>
+        <smallicons>1</smallicons>
+        <optiondefinition>1</optiondefinition>
+
+        <:AUTOSCRIPT>
+
+          ON     "P0C08"        
+          var    VARSerienlenkrad = "KEYSerienlenkrad"
+          ON     VARSerienlenkrad
+          SA100  "KEYSerienlenkrad"
+          SA100  "GASchaltgetriebe"
+          SA100  "KEYF45FEGAT"
+          SA100  "KEYInterieurleistenOxidsilberDunkelASH"
+          SA100  "KEYMedia"         
+          DELETE "KEYF45FERL2*", "KEYF45FERL1", "KEYF45FPD*", "KEYF45FHMATSport", "KEYF45FLCN4Sport", "KEYF45FPDN4Sport","KEYF45FKCCYSport"   
+          DELETE "KEYEdelholzausfuehrungFinelineShoreAPC", "KEYEdelholzausfuehrungFinelineTideAPC", "KEYInterieurleistenAluminiumLaengsschliffFeinAKM", "KEYInterieurleistenSchwarzHochglaenzendAKM"
+          DELETE "KEYInterieurleistenAluminiumHexagonAPC", "KEYInterieurleistenSchwarzHochglaenzendABM"
+          DELETE "KEYEntfallLinesSchriftzugAussen"
+          DELETE "P0B45"
+          DELETE "KEYSerienfahrwerk"
+          DELETE "KEYSpiegelkappenSchwarz"
+         
+          <:AFTERCLICK>
+            show KEYSerienlenkrad
+            case selected_or "KEYF45FL*" hide off KEYSerienlenkrad case deselected KEYSportlenkrad,KEYMLederlenkrad on KEYSportlenkrad
+          </>
+        </>
+
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion
+
+          <class type="218i">
+            <id>218i</id>              
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge471"
+              DELETE "KEYSportAutomatikgetriebe"
+              DELETE "KEYEDriveDienste"              
+            </>
+            <*class type="DEF" ref="F45">
+            <:KEYS>
+              <2A31>
+              <2A32>
+            </>
+          </>
+          
+          <class type="220i">
+            <id>220i</id>              
+            <:AUTOSCRIPT>
+              SA100  "KEYSportlenkrad"
+              SA100  "KEYFelge471"              
+              DELETE "KEYSerienlenkrad" 
+              DELETE "KEYEDriveDienste"
+              DELETE "KEYRadvollblende_F45"	                    
+            </>
+            <*class type="DEF" ref="F45">
+            <:KEYS>
+              <2A51>
+              <2A52>
+              <2A53>              
+            </>
+          </>            
+
+          <class type="225i">
+            <id>225i</id>              
+            <:AUTOSCRIPT>
+              SA100  "KEYSportlenkrad"
+              SA100  "KEYAutomatikgetriebe"
+              SA100  "KEYNebelscheinwerfer"
+              SA100  "KEYFelge385"
+              DELETE "GASchaltgetriebe"
+              DELETE "KEYSerienlenkrad"
+              DELETE "KEYRadvollblende_F45"
+              DELETE "KEYEDriveDienste"
+            </>
+            <*class type="DEF" ref="F45">
+            <:KEYS>
+              <2A71>
+              <2A72>
+              <2A73>              
+            </>
+          </>
+          
+          <class type="225i xDrive">
+            <id>x225i</id>              
+            <:AUTOSCRIPT>
+              SA100  "KEYSportlenkrad"
+              SA100  "KEYAutomatikgetriebe"
+              SA100  "KEYNebelscheinwerfer"
+              SA100  "KEYFelge385"
+              DELETE "GASchaltgetriebe"
+              DELETE "KEYSerienlenkrad"
+              DELETE "KEYEDriveDienste"
+            </>
+            <*class type="DEF" ref="F45">
+            <:KEYS>
+              <2A91>
+              <2A92>
+              <2A93>  
+              <2X33>                 
+            </>
+          </>           
+
+          <class type="214d">
+            <:AUTOSCRIPT>
+              SA100  "KEYRadvollblende_F45"
+              DELETE "KEYAutomatikgetriebe" 
+              DELETE "KEYSportAutomatikgetriebe"  
+              DELETE "KEYStauassistent"
+              DELETE "KEYDrivingAssistantPlus"
+              DELETE "KEYAktiveGeschwindigkeitsregelungMitStopGo"
+              DELETE "KEYEDriveDienste"
+            </>
+            <*class type="DEF" ref="F45">
+            <:KEYS>
+              <2B11>
+              <2B12>
+            </>
+          </>          
+
+          <class type="216d">
+            <id>216d</id>              
+            <:AUTOSCRIPT>
+              SA100  "KEYRadvollblende_F45"
+              DELETE "KEYSportAutomatikgetriebe" 
+              DELETE "KEYEDriveDienste"              
+            </>
+            <*class type="DEF" ref="F45">
+            <:KEYS>
+              <2B31>
+              <2B32>
+            </>
+          </>
+
+          <class type="218d">
+            <id>218d</id>              
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge471"
+              DELETE "KEYEDriveDienste"              
+            </>
+            <*class type="DEF" ref="F45">
+            <:KEYS>
+              <2C11>
+              <2C12>           
+            </>
+          </>
+          
+          <class type="220d">
+            <id>220d</id>              
+            <:AUTOSCRIPT>
+              SA100  "KEYNebelscheinwerfer"
+              SA100  "KEYFelge471"            
+              SA100  "KEYSportlenkrad"
+              DELETE "KEYSerienlenkrad" 
+              DELETE "KEYRadvollblende_F45" 
+              DELETE "KEYEDriveDienste"              
+            </>
+            <*class type="DEF" ref="F45">
+            <:KEYS>
+              <2C31>
+              <2C32>
+            </>
+          </>
+          
+          <class type="220d xDrive">
+            <id>x220d</id>              
+            <:AUTOSCRIPT>
+              SA100  "KEYNebelscheinwerfer"
+              SA100  "KEYFelge471"            
+              SA100  "KEYSportlenkrad"
+              SA100  "KEYAutomatikgetriebe" 
+              DELETE "GASchaltgetriebe"              
+              DELETE "KEYSerienlenkrad"  
+              DELETE "KEYRadvollblende_F45" 
+              DELETE "KEYEDriveDienste"              
+            </>
+            <*class type="DEF" ref="F45">
+            <:KEYS>
+              <2C51>
+              <2C52>
+            </>
+          </>            
+
+$endif
+
+        </>
+      </>
+
+

@@ -1,0 +1,181 @@
+$T [ "00000000", "99999999" ]
+$P [ "1er\E87\" ]
+$D [ "paint=P0A18" ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+
+$C [
+     "exterieur" $F [ "P0A61" "P0354" "P0A18" "P0A23" "P0A19" "P0A17" "P0A22" "P0A35" "P0381" "P0475" "P0668" "P0438" "P0A21" "P0300" ] $V [ "frontseite" [ 45 ] "heckseite" [ 225 ]  ]
+     "interieur" $F [ "FGCSW" "FAFA6" "FAFAT" "FAUAT" "FAUA6" "FAUD9" "FAGA1" "FAGA2" "FAGA3" "FAGA4" "FLHSW" "FLHA1" "FLHA5" "FLHBK" "FLHC2" ] $V [ "Driverdoor" ]
+     "walkaround" $F [ "P0A61" "P0354" "P0A18" "P0A23" "P0A19" "P0A17" "P0A22" "P0A35" "P0381" "P0475" "P0668" "P0438" "P0A21" "P0300" ] $V [ "000" [ 0 ] "010" [ 10 ] "020" [ 20 ] "030" [ 30 ] "040" [ 40 ] "050" [ 50 ] "060" [ 60 ] "070" [ 70 ] "080" [ 80 ] "090" [ 90 ] "100" [ 100 ] "110" [ 110 ] "120" [ 120 ] "130" [ 130 ] "140" [ 140 ] "150" [ 150 ] "160" [ 160 ] "170" [ 170 ] "180" [ 180 ] "190" [ 190 ] "200" [ 200 ] "210" [ 210 ] "220" [ 220 ] "230" [ 230 ] "240" [ 240 ] "250" [ 250 ] "260" [ 260 ] "270" [ 270 ] "280" [ 280 ] "290" [ 290 ] "300" [ 300 ] "310" [ 310 ] "320" [ 320 ] "330" [ 330 ] "340" [ 340 ]  "350" [ 350 ]  ]
+   ]
+
+$S [ #021 "*"  [ "$S25 'KEYECEVersion'" ] ]
+
+$S [ #030 "*" "S0481" [ "$S 'KEYSportsitz'" ] ]
+
+$S [ #101 "walkaround" [ "$L 'base' +i" ] ]
+$S [ #102 "interieur"   [ "$L 'scheiben' +u" ] ]
+
+
+$S [ #110 "*" [ "$L 'options\felgenbasis' +I" ] ]
+$S [ #111 "*" [ "$S25 'GASchaltgetriebe'" ] ]
+
+ ;116i,118i,118d
+{?( vehicle=uf1 | vehicle=uf3 | vehicle=ug3 )
+  $S [ #114 "*" [ "$S25 'KEYRadvollblendeE87'" ] ]
+  $S [ #115 "*" [ "$S25 'KEYInterieurleistenSilber'" ] ]
+
+ ;120i,120d
+ ?( vehicle=uf5 | vehicle=ug5 )
+  $S [ #114 "*" [ "$S25 'KEYRadvollblendeE87'" ] ]
+  $S [ #115 "*" [ "$S25 'KEYTeileWagenfarbe'" ] ]
+  $S [ #116 "*" [ "$S25 'KEYInterieurleistenTitanMatt'" ] ]
+
+ ;130i
+ ?( vehicle=uf9 )
+ $S [ #112 "*" [ "$I- 'sa=s0337' $I- 'sa=KEYMAerodynamikpaket' $L 'options\MDChromAuspuffZweirohr' +u" ] ]
+ $S [ #113 "*" [ "$L 'options\MDChromniere' +u", "$L 'options\MDScheinwerferblendenTitan' +u" ] ]
+ $S [ #114 "*" [ "$S25 'KEYFelge141'" ] ]
+ $S [ #115 "*" [ "$S25 'KEYTeileWagenfarbe'" ] ]
+ $S [ #116 "*" [ "$S25 'KEYIndividualHochglanzShadowline'" ] ]
+ $S [ #117 "*" [ "$S25 'KEYNebelscheinwerfer'" ] ]
+ $S [ #118 "*" [ "$S25 'KEYSportlenkrad'" ] ]
+ $S [ #119 "*" [ "$S25 'KEYInterieurleistenTitanMatt'" ] ]
+ $S [ #120 "*" [ "$S25 'KEYSchaltgetriebeSport'" ] ]
+ $S [ #121 "*" [ "$S   'KEYSchaltwippen'" ] ]
+
+
+}
+
+$S [ #130 "*" "S0434"  [ "$S 'KEYInterieurleistenAluminiumKodiaksilber'" ] ]
+$S [ #131 "*" "S0425"  [ "$S 'KEYInterieurleistenGomeraschwarz'" ] ]
+$S [ #132 "*" "S04AD"  [ "$S 'KEYInterieurleistenAluminiumLaengsschliff'" ] ]
+$S [ #134 "*" "S0337"  [ "$S 'KEYMAerodynamikpaket'" ] ]
+
+$S [ #135 "*" "S04A3"  [ "$S 'KEYInterieurleistenNussbaumHell'" ] ]
+$S [ #136 "*" "S04AK"  [ "$S 'KEYInterieurleistenSilber'" ] ]
+$S [ #137 "*" "S04AG"  [ "$S 'KEYInterieurleistenTitanMatt'" ] ]
+
+$S [ #201 "*" [ "$C" ] ]
+
+$S [ #205 "walkaround" "KEYECEVersion" [ "$L 'options\KEYECEVersion' +i" ] ]
+
+;Moire
+$S [ #210 "interieur" "FAFA6" [ "$L 'armauflage' #M $C 'nautilus'"    "$L 'welt1' #M $C 'weltgrau'"    "$L 'welt2' #M $C 'nautilus'"    "$L 'itafeloben' #M $C 'itafelgrau'"    "$L 'itafelunten' #M $C 'itafelschwarz'" "$L 'handbremsbalg' #M $C 'shbalgschwarz'" "$L 'abc' #M $C 'ABCGrau'"  "$L 'schalthebelbalg' #M $C 'shbalgschwarz'" "$L 'lack' #M $Z"  ] ]
+$S [ #211 "interieur" "FAFAT" [ "$L 'armauflage' #M $C 'weltschwarz'" "$L 'welt1' #M $C 'weltschwarz'" "$L 'welt2' #M $C 'weltschwarz'" "$L 'itafeloben' #M $C 'itafelschwarz'" "$L 'itafelunten' #M $C 'itafelschwarz'" "$L 'handbremsbalg' #M $C 'shbalgschwarz'" "$L 'abc' #M $C 'ABCGrau'"  "$L 'schalthebelbalg' #M $C 'shbalgschwarz'" "$L 'lack' #M $Z"  ] ]
+;Network
+$S [ #212 "interieur" "FAUAT" [ "$L 'armauflage' #M $C 'weltschwarz'" "$L 'welt1' #M $C 'weltschwarz'" "$L 'welt2' #M $C 'weltschwarz'" "$L 'itafeloben' #M $C 'itafelschwarz'" "$L 'itafelunten' #M $C 'itafelschwarz'" "$L 'handbremsbalg' #M $C 'shbalgschwarz'" "$L 'abc' #M $C 'ABCGrau'"  "$L 'schalthebelbalg' #M $C 'shbalgschwarz'" "$L 'lack' #M $Z"  ] ]
+$S [ #213 "interieur" "FAUA6" [ "$L 'armauflage' #M $C 'nautilus'"    "$L 'welt1' #M $C 'weltgrau'"    "$L 'welt2' #M $C 'nautilus'"    "$L 'itafeloben' #M $C 'itafelgrau'"    "$L 'itafelunten' #M $C 'itafelschwarz'" "$L 'handbremsbalg' #M $C 'shbalgschwarz'" "$L 'abc' #M $C 'ABCGrau'"  "$L 'schalthebelbalg' #M $C 'shbalgschwarz'" "$L 'lack' #M $Z"  ] ]
+$S [ #214 "interieur" "FAUD9" [ "$L 'armauflage' #M $C 'weltschwarz'" "$L 'welt1' #M $C 'weltschwarz'" "$L 'welt2' #M $C 'weltschwarz'" "$L 'itafeloben' #M $C 'itafelschwarz'" "$L 'itafelunten' #M $C 'itafelschwarz'" "$L 'handbremsbalg' #M $C 'shbalgschwarz'" "$L 'abc' #M $C 'ABCGrau'"  "$L 'schalthebelbalg' #M $C 'shbalgschwarz'" "$L 'lack' #M $Z"  ] ]
+;Flashpoint
+$S [ #215 "interieur" "FGCSW" [ "$L 'armauflage' #M $C 'weltschwarz'" "$L 'welt1' #M $C 'weltschwarz'" "$L 'welt2' #M $C 'weltschwarz'" "$L 'itafeloben' #M $C 'itafelschwarz'" "$L 'itafelunten' #M $C 'itafelschwarz'" "$L 'handbremsbalg' #M $C 'shbalgschwarz'" "$L 'abc' #M $C 'ABCGrau'"  "$L 'schalthebelbalg' #M $C 'shbalgschwarz'" "$L 'lack' #M $Z" ] ]
+;Motion/Sensatec
+$S [ #216 "interieur" "FAGA1" [ "$L 'armauflage' #M $C 'nautilus'"    "$L 'welt1' #M $C 'weltgrau'"    "$L 'welt2' #M $C 'nautilus'"    "$L 'itafeloben' #M $C 'itafelgrau'"    "$L 'itafelunten' #M $C 'itafelschwarz'" "$L 'handbremsbalg' #M $C 'shbalgschwarz'" "$L 'abc' #M $C 'ABCGrau'"  "$L 'schalthebelbalg' #M $C 'shbalgschwarz'" "$L 'lack' #M $Z" ] ]
+$S [ #217 "interieur" "FAGA2" [ "$L 'armauflage' #M $C 'weltschwarz'" "$L 'welt1' #M $C 'weltschwarz'" "$L 'welt2' #M $C 'weltschwarz'" "$L 'itafeloben' #M $C 'itafelschwarz'" "$L 'itafelunten' #M $C 'itafelschwarz'" "$L 'handbremsbalg' #M $C 'shbalgschwarz'" "$L 'abc' #M $C 'ABCGrau'"  "$L 'schalthebelbalg' #M $C 'shbalgschwarz'" "$L 'lack' #M $Z" ] ]
+$S [ #218 "interieur" "FAGA3" [ "$L 'armauflage' #M $C 'weltschwarz'" "$L 'welt1' #M $C 'weltschwarz'" "$L 'welt2' #M $C 'weltschwarz'" "$L 'itafeloben' #M $C 'itafelschwarz'" "$L 'itafelunten' #M $C 'itafelschwarz'" "$L 'handbremsbalg' #M $C 'shbalgschwarz'" "$L 'abc' #M $C 'ABCBeige'" "$L 'schalthebelbalg' #M $C 'shbalgschwarz'" "$L 'lack' #M $Z" ] ]
+$S [ #219 "interieur" "FAGA4" [ "$L 'armauflage' #M $C 'weltschwarz'" "$L 'welt1' #M $C 'weltschwarz'" "$L 'welt2' #M $C 'weltschwarz'" "$L 'itafeloben' #M $C 'itafelschwarz'" "$L 'itafelunten' #M $C 'itafelschwarz'" "$L 'handbremsbalg' #M $C 'shbalgschwarz'" "$L 'abc' #M $C 'ABCGrau'"  "$L 'schalthebelbalg' #M $C 'shbalgschwarz'" "$L 'lack' #M $Z" ] ]
+;Boston
+$S [ #220 "interieur" "FLHSW" [ "$L 'armauflage' #M $C 'weltschwarz'" "$L 'welt1' #M $C 'weltschwarz'" "$L 'welt2' #M $C 'weltschwarz'" "$L 'itafeloben' #M $C 'itafelschwarz'" "$L 'itafelunten' #M $C 'itafelschwarz'" "$L 'handbremsbalg' #M $C 'shbalgschwarz'" "$L 'abc' #M $C 'ABCGrau'"  "$L 'schalthebelbalg' #M $C 'shbalgschwarz'" "$L 'lack' #M $Z" ] ]
+$S [ #221 "interieur" "FLHA1" [ "$L 'armauflage' #M $C 'nautilus'"    "$L 'welt1' #M $C 'weltgrau'"    "$L 'welt2' #M $C 'nautilus'"    "$L 'itafeloben' #M $C 'itafelgrau'"    "$L 'itafelunten' #M $C 'itafelschwarz'" "$L 'handbremsbalg' #M $C 'shbalgschwarz'" "$L 'abc' #M $C 'ABCGrau'"  "$L 'schalthebelbalg' #M $C 'shbalgschwarz'" "$L 'lack' #M $Z" ] ]
+$S [ #222 "interieur" "FLHA5" [ "$L 'armauflage' #M $C 'havanna'"     "$L 'welt1' #M $C 'beige'"       "$L 'welt2' #M $C 'havanna'"     "$L 'itafeloben' #M $C 'itafelhavanna'" "$L 'itafelunten' #M $C 'itafelhavanna'" "$L 'handbremsbalg' #M $C 'shbalgschwarz'" "$L 'abc' #M $C 'ABCBeige'" "$L 'schalthebelbalg' #M $C 'shbalgschwarz'" "$L 'lack' #M $Z" ] ]
+$S [ #223 "interieur" "FLHBK" [ "$L 'armauflage' #M $C 'weltschwarz'" "$L 'welt1' #M $C 'weltschwarz'" "$L 'welt2' #M $C 'weltschwarz'" "$L 'itafeloben' #M $C 'itafelschwarz'" "$L 'itafelunten' #M $C 'itafelschwarz'" "$L 'handbremsbalg' #M $C 'shbalgschwarz'" "$L 'abc' #M $C 'ABCBeige'" "$L 'schalthebelbalg' #M $C 'shbalgschwarz'" "$L 'lack' #M $Z" ] ]
+$S [ #224 "interieur" "FLHC2" [ "$L 'armauflage' #M $C 'beige'"       "$L 'welt1' #M $C 'beige'"       "$L 'welt2' #M $C 'beige'"       "$L 'itafeloben' #M $C 'itafelschwarz'" "$L 'itafelunten' #M $C 'itafelschwarz'" "$L 'handbremsbalg' #M $C 'shbalgbeige'"   "$L 'abc' #M $C 'ABCBeige'" "$L 'schalthebelbalg' #M $C 'shbalgbeige'"   "$L 'lack' #M $Z" ] ]
+
+
+;Sportsitze ab 250
+$S [ #229 "interieur" "KEYSportsitz"   [ "$G #250" ] ]
+
+  ;Moire
+  $S [ #230 "interieur" "FAFA6" [ "$L 'options\MASK-MOIRE' #M $C" ] ]
+  $S [ #231 "interieur" "FAFAT" [ "$L 'options\MASK-MOIRE' #M $C" ] ]
+  ;Network
+  $S [ #232 "interieur" "FAUAT" [ "$L 'options\MASK-NETWORK' #M $C","$L 'options\MASK-NETWORKMITTE' #M $C 'FAUAT'" "$L 'options\FAUAT' +U"  ] ]
+  $S [ #233 "interieur" "FAUA6" [ "$L 'options\MASK-NETWORK' #M $C","$L 'options\MASK-NETWORKMITTE' #M $C 'FAUA6'" "$L 'options\FAUA6' +U"  ] ]
+  $S [ #234 "interieur" "FAUD9" [ "$L 'options\MASK-NETWORK' #M $C","$L 'options\MASK-NETWORKMITTE' #M $C 'FAUAT'" "$L 'options\FAUD9' +U"  ] ]
+  ;Flashpoint
+  $S [ #235 "interieur" "FGCSW" [ "$L 'options\MASK-FLASHPOINT' #M $C" ] ]
+  ;Motion/Sensatec
+  $S [ #236 "interieur" "FAGA1" [ "$L 'options\MASK-SENSATEC' #M $C","$L 'options\MASK-MOTION' #M $C" ] ]
+  $S [ #237 "interieur" "FAGA2" [ "$L 'options\MASK-SENSATEC' #M $C","$L 'options\MASK-MOTION' #M $C" ] ]
+  $S [ #238 "interieur" "FAGA3" [ "$L 'options\MASK-SENSATEC' #M $C","$L 'options\MASK-MOTION' #M $C" ] ]
+  $S [ #239 "interieur" "FAGA4" [ "$L 'options\MASK-SENSATEC' #M $C","$L 'options\MASK-MOTION' #M $C" ] ]
+  ;Boston
+  $S [ #240 "interieur" "FLHSW" [ "$L 'options\MASK-BOSTON' #M $C" ] ]
+  $S [ #241 "interieur" "FLHA1" [ "$L 'options\MASK-BOSTON' #M $C" ] ]
+  $S [ #242 "interieur" "FLHA5" [ "$L 'options\MASK-BOSTON' #M $C" ] ]
+  $S [ #243 "interieur" "FLHBK" [ "$L 'options\MASK-BOSTON' #M $C" "$L 'options\FLHBK' +U"  ] ]
+  $S [ #244 "interieur" "FLHC2" [ "$L 'options\MASK-BOSTON' #M $C" ] ]
+
+;Seriensitze Ende
+$S [ #249 "interieur"           [ "$G #270" ] ]
+
+  ;Moire
+  $S [ #250 "interieur" "FAFA6" [ "$L 'options\MASK-MOIRESPORT' #M $C 'FAFA6Sport'" ] ]
+  $S [ #251 "interieur" "FAFAT" [ "$L 'options\MASK-MOIRESPORT' #M $C 'FAFATSport'" ] ]
+  ;Network
+  $S [ #252 "interieur" "FAUAT" [ "$L 'options\MASK-NETWORKSPORT' #M $C 'FAUATSport'" "$L 'options\MASK-NETWORKSPORTMITTE' #M $C 'FAUATSport'" "$L 'options\FAUATSport' +U"  ] ]
+  $S [ #253 "interieur" "FAUA6" [ "$L 'options\MASK-NETWORKSPORT' #M $C 'FAUA6Sport'" "$L 'options\MASK-NETWORKSPORTMITTE' #M $C 'FAUA6Sport'" "$L 'options\FAUA6Sport' +U"  ] ]
+  $S [ #254 "interieur" "FAUD9" [ "$L 'options\MASK-NETWORKSPORT' #M $C 'FAUD9Sport'" "$L 'options\MASK-NETWORKSPORTMITTE' #M $C 'FAUATSport'" "$L 'options\FAUD9Sport' +U"  ] ]
+  ;Flashpoint
+  $S [ #255 "interieur" "FGCSW" [ "$L 'options\MASK-FLASHPOINT' #M $C" ] ]
+  ;Motion/Sensatec
+  $S [ #256 "interieur" "FAGA1" [ "$L 'options\MASK-SENSATEC' #M $C" "$L 'options\MASK-MOTION' #M $C" ] ]
+  $S [ #257 "interieur" "FAGA2" [ "$L 'options\MASK-SENSATEC' #M $C" "$L 'options\MASK-MOTION' #M $C" ] ]
+  $S [ #258 "interieur" "FAGA3" [ "$L 'options\MASK-SENSATEC' #M $C" "$L 'options\MASK-MOTION' #M $C" ] ]
+  $S [ #259 "interieur" "FAGA4" [ "$L 'options\MASK-SENSATEC' #M $C" "$L 'options\MASK-MOTION' #M $C" ] ]
+  ;Boston
+  $S [ #260 "interieur" "FLHSW" [ "$L 'options\MASK-BOSTONSPORT' #M $C 'FLHSWSport'" ] ]
+  $S [ #261 "interieur" "FLHA1" [ "$L 'options\MASK-BOSTONSPORT' #M $C 'FLHA1Sport'" ] ]
+  $S [ #262 "interieur" "FLHA5" [ "$L 'options\MASK-BOSTONSPORT' #M $C 'FLHA5Sport'" ] ]
+  $S [ #263 "interieur" "FLHBK" [ "$L 'options\MASK-BOSTONSPORT' #M $C 'FLHBKSport'" ] ]
+  $S [ #264 "interieur" "FLHC2" [ "$L 'options\MASK-BOSTONSPORT' #M $C 'FLHC2Sport'" ] ]
+
+
+$S [ #310 "*" "KEYMAerodynamikpaket" [ "$S50 'KEYInterieurleistenAluminiumGlaciersilber'" "$S50 'KEYSchaltgetriebeSport'" "$S50 'KEYFelge207'" ] ]
+$S [ #311 "*" "KEYMAerodynamikpaket" [ "$S50 'KEYTeileWagenfarbe'" "$S50 'KEYIndividualHochglanzShadowline'" "$S50 'KEYIndividualDachhimmelAnthrazit'" "$S250 'KEYNebelscheinwerfer'" "$S50 'KEYMLederLenkrad'" ] ]
+
+$S [ #320 "*"     "KEYTeileWagenfarbe" 			[ "$L 'options\KEYTeileWagenfarbe' #M $C"  ] ]
+$S [ #321 "*"     "KEYMAerodynamikpaket" 		[ "$L 'options\KEYMAerodynamikpaket' #M $C"  "$L 'options\KEYMAerodynamikpaket-NoPaint' +U"  ] ]
+$S [ #322 "*"     "KEYParkDistanceControl" 		[ "$L 'options\KEYParkDistanceControl' +I"  ] ]
+$S [ #323 "frontseite" "KEYScheinwerferwaschanlage" 		[ "$L 'options\KEYScheinwerferwaschanlage' #M $Ci"  ] ]
+$S [ #324 "frontseite" "KEYNebelscheinwerfer" 		[ "$L 'options\KEYNebelscheinwerfer' +I"  ] ]
+$S [ #325 "frontseite" "KEYXenonscheinwerfer" 		[ "$L 'options\KEYXenonscheinwerfer' +I"  ] ]
+$S [ #326 "*"     "KEYIndividualHochglanzShadowline" 	[ "$L 'options\KEYIndividualHochglanzShadowline' +U"  ] ]
+$S [ #327 "frontseite" "KEYGlasschiebedach" 			[ "$L 'options\KEYGlasschiebedach' +U" ] ]
+
+$S [ #332 "interieur" "KEYIndividualDachhimmelAnthrazit"  [ "$L 'options\KEYIndividualDachhimmelAnthrazit' +U"  ] ]
+$S [ #333 "interieur" "KEYInterieurleistenAluminiumGlaciersilber" [ "$L 'options\KEYInterieurleistenAluminiumGlaciersilber' +I"  ] ]
+$S [ #334 "interieur" "KEYInterieurleistenSilber"                 [ "$L 'options\KEYInterieurleistenSilber' +I"  ] ]
+$S [ #335 "interieur" "KEYInterieurleistenTitanMatt"              [ "$L 'options\KEYInterieurleistenTitanMatt' +I"  ] ]
+$S [ #336 "interieur" "KEYInterieurleistenAluminiumKodiaksilber"  [ "$L 'options\KEYInterieurleistenAluminiumKodiaksilber' +I"  ] ]
+$S [ #337 "interieur" "KEYInterieurleistenGomeraschwarz"          [ "$L 'options\KEYInterieurleistenGomeraschwarz' +I"  ] ]
+$S [ #338 "interieur" "KEYInterieurleistenNussbaumHell"           [ "$L 'options\KEYInterieurleistenNussbaumHell' +I"  ] ]
+$S [ #339 "interieur" "KEYInterieurleistenAluminiumLaengsschliff" [ "$L 'options\KEYInterieurleistenAluminiumLaengsschliff' +I"  ] ]
+
+$S [ #343 "interieur" "GASchaltgetriebe"       [ "$L 'options\GASchaltgetriebe' +U"  ] ]
+$S [ #344 "interieur" "KEYSchaltgetriebeSport" [ "$L 'options\KEYSchaltgetriebeSport' +U"  ] ]
+$S [ #345 "interieur" "KEYAutomatikgetriebe"   [ "$L 'options\KEYAutomatikgetriebe' +U"  ] ]
+
+$S [ #357 "interieur" "KEYSportlenkrad"          [ "$L 'options\KEYSportLederlenkrad' +U"  ] ]
+$S [ #358 "interieur" "KEYMLederlenkrad"         [ "$L 'options\KEYMLederlenkrad' +U"  ] ]
+$S [ #359 "interieur" "KEYMultifunktionslenkrad" [ "$L 'options\KEYMultifunktionslenkrad' +U"  ] ]
+
+$S [ #360 "interieur" "KEYSchaltwippen"          [ "$I+ 'sa=KEYAutomatikgetriebe' $L 'options\KEYAutomatikgetriebe--KEYSchaltwippen' +u" ] ]
+
+$S [ #370 "*" "KEYParkDistanceControl" [ "$L 'options\KEYStossleistenLackiert' #M $C  $L 'options\KEYParkDistanceControl' #M $C" ] ]
+
+$S [ #380 "*" "KEYMAerodynamikpaket" [ "$L 'options\KEYMAerodynamikpaket' #m $C" "$L 'options\KEYMAerodynamikpaket-NoPaint' +u" "$L 'options\KEYNebelscheinwerfer' +u"  ] ]
+
+; --------------------------------------------
+; Spiegelung nur noch für Driverdoor zulassen
+; --------------------------------------------
+$S [ #909 "*" [ "$D #910" ] ]
+$S [ #911 "*" [ "$I+ 'pov=driverdoor' $RS" ] ]
+
+$O [ "GASchaltgetriebe" [257 ] "KEYSchaltgetriebetSport" [257 ] "KEYAutomatikgetriebe" [257 ] "KEYSchaltwippen" "KEYRadvollblendeE87" [2] "KEYFelge139" [2]
+     "KEYFelge140" [2] "KEYFelge151" [2] "KEYFelge141" [2] "KEYFelge229" [2] "KEYFelge142" [2] "KEYFelge217" [2] "KEYFelge207" [2] "KEYFelge208" [2]
+     "KEYXenonscheinwerfer" "KEYNebelscheinwerfer" "KEYScheinwerferwaschanlage" "KEYParkDistanceControl" "KEYTeileWagenfarbe" [1 ]
+     "KEYGlasschiebedach" [1 ] "KEYIndividualHochglanzShadowline" [513 ] "KEYSportlenkrad" [769 ] "KEYMLederlenkrad" [769 ] "KEYMultifunktionslenkrad" [1 ]
+     "KEYInterieurleistenAluminiumGlaciersilber" [1024 ] "S04AK" "KEYInterieurleistenSilber" [1024 ] "S04AG" "KEYInterieurleistenTitanMatt" [1024 ] "KEYInterieurleistenAluminiumKodiaksilber" [1024 ] "S0434" "KEYInterieurleistenGomeraschwarz" [1024 ] "S0425"
+     "S04A3" "KEYInterieurleistenNussbaumHell" [1024 ] "KEYInterieurleistenAluminiumLaengsschliff" [1024 ] "S04AD" "KEYIndividualDachhimmelAnthrazit" [1281 ] "KEYMAerodynamikpaket" [1 ] "S0481" "KEYSportsitz" "S0337" "KEYECEVersion" "KEYUSVersion" ]

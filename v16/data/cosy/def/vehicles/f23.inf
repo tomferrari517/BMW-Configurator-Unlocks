@@ -1,0 +1,288 @@
+$T [ "19000101", "99999999" ]
+$P [ "2er\F22\" ]
+$D [ "paint=P0A83" "fabric=FLCSW" ]
+$V [ "2.1" ]
+
+$C [		        
+     "exterieur"  $F [ "P0300" "P0668" "P0475" "P0A76" "P0A96" "P0B38" "P0B39" "P0B44" "P0B45" "P0A75" "P0A83" "P0B53" "P0B66" "P0490" ] $V [ "040" [ 45 ] "090" [ 90 ] "220" [ 225 ] "closeupfelgen" [ 100 ] "nightview" [ 50 ] ]
+     "interieur"  $F [ "FBDAT" "FBEL1" "FBEL2" "FHAAT" "FCBAT" "FCBOP" "FKCSW" "FKCSM" "FKCL3" "FKCCX" "FLCB8" "FLCDH" "FLCL3" "FLCOM" "FLCL5" "FLCL9" "FLCSW" ] $V [ "driverdoor" [90] "dashboard" [180] "closeuppolster" [358] "closeupleisten" [359] "interiorstart" [356] "polster" [357] "panocube_front" [341] "panocube_left" [342] "panocube_right" [343] "panocube_rear" [344] "panocube_top" [345] "panocube_bottom" [346] ]
+     "centerpano" $F [ "FBDAT" "FBEL1" "FBEL2" "FHAAT" "FCBAT" "FCBOP" "FKCSW" "FKCSM" "FKCL3" "FKCCX" "FLCB8" "FLCDH" "FLCL3" "FLCOM" "FLCL5" "FLCL9" "FLCSW" ] $V [ "*2er\f22centerpano"  ]
+     "walkaround" $F [ "P0300" "P0668" "P0475" "P0A76" "P0A96" "P0B38" "P0B39" "P0B44" "P0B45" "P0A75" "P0A83" "P0B53" "P0B66" "P0490" ] $V [ "000" [ 0 ] "010" [ 10 ] "020" [ 20 ] "030" [ 30 ] "040" [ 40 ] "050" [ 50 ] "060" [ 60 ] "070" [ 70 ] "080" [ 80 ] "090" [ 90 ] "100" [ 100 ] "110" [ 110 ] "120" [ 120 ] "130" [ 130 ] "140" [ 140 ] "150" [ 150 ] "160" [ 160 ] "170" [ 170 ] "180" [ 180 ] "190" [ 190 ] "200" [ 200 ] "210" [ 210 ] "220" [ 220 ] "230" [ 230 ] "240" [ 240 ] "250" [ 250 ] "260" [ 260 ] "270" [ 270 ] "280" [ 280 ] "290" [ 290 ] "300" [ 300 ] "310" [ 310 ] "320" [ 320 ] "330" [ 330 ] "340" [ 340 ]  "350" [ 350 ]  ]
+   ]
+
+
+$S [ "*" [ "$I+ 'pov=open'  $S-150 'KEYVerdeckGeschlossen'" ] ]
+$S [ "*" [ "$I+ 'pov=close' $S     'KEYVerdeckGeschlossen'" ] ]
+
+
+{?( !define=NullOptionenModell )
+$S [ "*" "!sa=KEYLederlenkrad" [ "$S25 'KEYLederlenkrad'" ] ]
+}
+
+{?( define=NullOptionenModell )
+  $S [ "*" [ "$V 'VARMODEL=20i'" ] ]
+  
+;218i
+ ?( vehicle=1m3 )
+  $S [ "*" [ "$V 'VARMODEL=218i'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-einfach-einflutig'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge378'" "$V 'BREMSEVORN=_15'" "$V 'BREMSEHINTEN=_16'" ] ]
+  $S [ "*" [ "$S25 'KEYInterieurleistenSatinsilberMatt'" ] ]
+
+;220i
+ ?( vehicle=1l7 )
+  $S [ "*" [ "$V 'VARMODEL=220i'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-einfach-einflutig'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge378'" "$V 'BREMSEVORN=_16HP'" "$V 'BREMSEHINTEN=_16'" ] ]
+  $S [ "*" [ "$S25 'KEYInterieurleistenSatinsilberMatt'" ] ]
+
+;228i
+ ?( vehicle=1k5 )
+  $S [ "*" [ "$V 'VARMODEL=228i'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-doppelt-einflutig'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge378'" "$V 'BREMSEVORN=_16HP'" "$V 'BREMSEHINTEN=_16'" ] ]
+  $S [ "*" [ "$S25 'KEYInterieurleistenSatinsilberMatt'" ] ]
+
+;228i xDrive
+ ?( vehicle=1k73 | vehicle=1L93 )
+  $S [ "*" [ "$V 'VARMODEL=228i'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-doppelt-einflutig'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge378'" "$V 'BREMSEVORN=_16HP'" "$V 'BREMSEHINTEN=_16'" ] ]
+  $S [ "*" [ "$S25 'KEYInterieurleistenSatinsilberMatt'" ] ]
+  $S [ "*" [ "$S 'KEYXDrive'" ] ]
+
+
+;218d
+ ?( vehicle=2l5 )
+  $S [ "*" [ "$V 'VARMODEL=218d'" "$V 'TACHO=-diesel'" "$V 'AUSPUFF=-einfach-einflutig'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge378'" "$V 'BREMSEVORN=_15'" "$V 'BREMSEHINTEN=_16'" ] ]
+  $S [ "*" [ "$S25 'KEYInterieurleistenSatinsilberMatt'" ] ]
+
+;220d
+ ?( vehicle=2l7 )
+  $S [ "*" [ "$V 'VARMODEL=220d'" "$V 'TACHO=-diesel'" "$V 'AUSPUFF=-doppelt-einflutig'" "$V 'AUSPUFFGEOEXT=-70mm'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge378'" "$V 'BREMSEVORN=_16HP'" "$V 'BREMSEHINTEN=_16'" ] ]
+  $S [ "*" [ "$S25 'KEYInterieurleistenSatinsilberMatt'" ] ]
+
+;225d
+ ?( vehicle=2l9 )
+  $S [ "*" [ "$V 'VARMODEL=225d'" "$V 'TACHO=-diesel'" "$V 'AUSPUFF=-doppelt-einflutig'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge378'" "$V 'BREMSEVORN=_16HP'" "$V 'BREMSEHINTEN=_16'" ] ]
+  $S [ "*" [ "$S25 'KEYInterieurleistenSatinsilberMatt'" ] ]
+
+
+;M235i
+ ?( vehicle=1m1 )
+  $S [ "*" [ "$V 'VARMODEL=M235i'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-einfach-doppelflutig'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge436'" "$V 'BREMSEVORN=_17HP'" "$V 'BREMSEHINTEN=_17HP'" ] ]
+  $S [ "*" [ "$S25 'KEYInterieurleistenSatinsilberMatt'" ] ]
+  $S [ "*" [ "$S 'MDM235i'" "$S 'KEYMHeckspoiler'" "$S 'KEYMAerodynamikpaket'" ] ]
+
+;M235i xDrive
+ ?( vehicle=1m5 )
+  $S [ "*" [ "$V 'VARMODEL=M235i'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-einfach-doppelflutig'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge436'" "$V 'BREMSEVORN=_17HP'" "$V 'BREMSEHINTEN=_17HP'" ] ]
+  $S [ "*" [ "$S25 'KEYInterieurleistenSatinsilberMatt'" ] ]
+  $S [ "*" [ "$S 'MDM235i'" "$S 'KEYMHeckspoiler'" "$S 'KEYMAerodynamikpaket'" ] ]
+  $S [ "*" [ "$S 'KEYXDrive'" ] ]
+
+;228i US
+ ?( vehicle=152D | vehicle=152E | vehicle=162E )
+  $S [ "*" [ "$V 'VARMODEL=228i'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-doppelt-einflutig'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge378'" "$V 'BREMSEVORN=_16HP'" "$V 'BREMSEHINTEN=_16'" ] ]
+  $S [ "*" [ "$S25 'KEYInterieurleistenSatinsilberMatt'" ] ]
+  $S [ "*" [ "$S 'KEYUSVersion'" ] ]
+
+;228i xDrive US
+ ?( vehicle=152L | vehicle=152M | vehicle=162M )
+  $S [ "*" [ "$V 'VARMODEL=228i'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-doppelt-einflutig'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge378'" "$V 'BREMSEVORN=_16HP'" "$V 'BREMSEHINTEN=_16'" ] ]
+  $S [ "*" [ "$S25 'KEYInterieurleistenSatinsilberMatt'" ] ]
+  $S [ "*" [ "$S 'KEYXDrive'" ] ]
+  $S [ "*" [ "$S 'KEYUSVersion'" ] ]
+
+;M235i US
+ ?( vehicle=152F | vehicle=162F  )
+  $S [ "*" [ "$V 'VARMODEL=M235i'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-einfach-doppelflutig'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge436'" "$V 'BREMSEVORN=_17HP'" "$V 'BREMSEHINTEN=_17HP'" ] ]
+  $S [ "*" [ "$S25 'KEYInterieurleistenSatinsilberMatt'" ] ]
+  $S [ "*" [ "$S 'MDM235i'" "$S 'KEYMHeckspoiler'" "$S 'KEYMAerodynamikpaket'" ] ]
+  $S [ "*" [ "$S 'KEYUSVersion'" ] ]
+
+;M235i xDrive US
+ ?( vehicle=162Q  )
+  $S [ "*" [ "$V 'VARMODEL=M235i'" "$V 'TACHO=-benzin'" "$V 'AUSPUFF=-einfach-doppelflutig'" ] ]
+  $S [ "*" [ "$S25 'KEYFelge436'" "$V 'BREMSEVORN=_17HP'" "$V 'BREMSEHINTEN=_17HP'" ] ]
+  $S [ "*" [ "$S25 'KEYInterieurleistenSatinsilberMatt'" ] ]
+  $S [ "*" [ "$S 'MDM235i'" "$S 'KEYMHeckspoiler'" "$S 'KEYMAerodynamikpaket'" ] ]
+  $S [ "*" [ "$S 'KEYXDrive'" ] ]
+  $S [ "*" [ "$S 'KEYUSVersion'" ] ]
+
+}
+
+$S [ "*" [ "$V 'ECODE=F23'" ] ]
+$include "f22_f23_base.inf"
+
+$O [ 
+
+     "KEYUSVersion"  [256]
+     "KEYECEVersion" [256]
+     
+     "S0337"
+     "S07AC"
+     "S07S1"
+     "S07S2"
+     
+     "KEYXDrive"
+     "MDM235i"
+     
+     "KEYFelge436"   [3]
+     "KEYFelge376"   [3]
+     "KEYFelge377"   [3]
+     "KEYFelge378"   [3]
+     "KEYFelge379"   [3]
+     "KEYFelge380"   [3]
+     "KEYFelge381"   [3]
+     "KEYFelge382"   [3]
+     "KEYFelge384"   [3]	 
+     "KEYFelge385"   [3]
+     "KEYFelge387"   [3]	 
+     "KEYFelge460"   [3]
+     "KEYFelge461"   [3]
+     "KEYFelge461Grey" [3]
+     "KEYFelge361Grey" [3]
+     "KEYFelge361Bicolor" [3]  
+     "KEYFelge405" [3]            
+     "KEYFelge624" [3]
+     "KEYFelge624Bicolor" [3] 
+     "KEYFelge388Grey"   [3]
+     "KEYFelge654"   [3]
+     "KEYFelge655"   [3]
+     "KEYFelge436Orbitgrey" [3]
+     
+     "KEYFelge411" [3]           
+     "KEYFelge411Black" [3]       
+     "KEYRadvollblende_F22" [3]  
+     "KEYFelge660Orbitgrey" [3]
+
+     "KEYFelge*"   [3]
+     
+        
+     "KEYVerdeckGeschlossen"
+     "KEYVerdeckAnthrazit" [2048]
+     "KEYVerdeckAnthrazitSilbereffekt" [2048]
+     "KEYVerdeckBraunSilbereffekt" [2048]
+     "KEYInterieurleistenSatinsilberMatt"  	[512]
+     "KEYInterieurleistenAluminiumHexagonABM"  	[512]
+     "KEYInterieurleistenAluminiumHexagonASH"  	[512]	
+     "KEYEdelholzausfuehrungFinelinePurAOM"  	[512]
+     "KEYInterieurleistenAluminiumLaengsschliffFeinASH"  	[512]
+     "KEYInterieurleistenSchwarzHochglaenzendAOM"  	[512]
+     "KEYInterieurleistenPearlDunkelAOM"  	[512]
+     "KEYInterieurleistenAluminiumLaengsschliffFeinAOM"  	[512]
+     "KEYEdelholzausfuehrungFinelineStreamAOM"  	[512]
+     "KEYInterieurleistenAluminiumLaengsschliffFeinAKM"  	[512]
+     "KEYInterieurleistenSchwarzHochglaenzendAKM"  	[512]
+       
+     "KEYLederlenkrad" [1024]
+     "KEYSportlenkrad" [1024]
+     "KEYMLederlenkrad" [1024]
+     "KEYSportLederlenkradSchwarz"
+
+     "KEYMultifunktionslenkrad"
+     "KEYLenkradheizung"
+
+
+     "KEYMAerodynamikpaket"
+     "KEYXenonscheinwerfer"
+     "KEYScheinwerferwaschanlage"
+     "KEYNebelscheinwerfer"
+     "KEYAdaptivesKurvenlicht"
+     "KEYSpiegelkappenSchwarz"
+     "KEYWindschutz"
+     "KEYChromeLineExterieur"
+     "KEYModellschriftzugEntfall"
+     "KEYEntfallLinesSchriftzugAussen"
+     "KEYGraukeilfrontscheibe"
+     "KEYParkDistanceControlHinten"
+     "KEYParkDistanceControl"
+     "KEYAnhaengerkupplung"
+     "KEYSerienfahrwerk" [1792]
+     "KEYMSportfahrwerk" [1792]
+     "KEYAdaptivesMSportfahrwerk" [1792]
+     "KEYMSportbremse"
+     "KEYKomfortzugang"
+     "KEYDABTuner"
+     "KEYIndividualHochglanzShadowline"
+
+
+     "GASchaltgetriebe" [1536]
+     "KEYAutomatikgetriebe" [1536]
+     "KEYSportAutomatikgetriebe" [1536]
+
+
+     "KEYBordmonitor"
+     "KEYRadioProfessional"
+     "KEYNavigationssystemBusiness"
+     "KEYNavigationssystemProfessional"
+     "KEYInternet6AR"
+     "KEYBMWApps"
+     "KEYFreisprecheinrichtungMitUSB"
+     "KEYDrivingAssistant"
+     "KEYRueckfahrkamera"
+     "KEYParkassistent"
+     "KEYIntelligenterNotruf"
+     "KEYConciergeServices"
+     "KEYConnectedDriveServices"
+
+     "KEYBeifahrerairbagDeaktivierung"
+     "KEYAktiveSitzverstellung"
+
+     "KEYGeschwindigkeitsregelungMitBremsfunktion"
+     "KEYFernlichtassistent"
+     "KEYRegensensor"
+     "KEYSpeedLimitInfo"
+
+     "KEYInnenundAussenspiegelAutoAbblendend"
+     "KEYInnenspiegelAutoAbblendend"
+     "KEYIntegrierteUniversalfernbedienung"
+
+     "KEYIKombiMitErweitertenUmfaengen"
+     "KEYLichtpaket"
+     "KEYAlarmanlage"
+     "KEYVeloursFussmatten"
+     "KEYRaucherpaket"
+     "KEYDurchladesystem"
+     "KEYAblagenpaket"
+     "KEYArmauflageVerschiebbar"
+     "KEYHifiLautsprechersystemHarmanKardon"
+     "KEYHifiLautsprechersystem"
+
+     "KEYSitzheizung"
+     "KEYKlimaautomatik"
+
+     "KEYSportsitz"
+
+     "KEYHecktraegerFuerEBike"
+     "KEYErweiterungDrittesFahrrad"
+
+     "KEYMPerformanceFrontsplitterCarbon"
+     "KEYMPerformanceHeckspoilerCarbon"
+     "KEYMPerformanceAussenspiegelkappenCarbon"
+     "KEYMPerformanceNiere"
+     "KEYMPerformanceSeitenschweller"
+     "KEYMPerformanceSeitenschwellerBadge"
+     "KEYMPerformanceDiffusorCarbon"
+     "KEYMPerformanceAkzentstreifenSchwarzSilber"
+     "KEYMPerformanceAkzentstreifenSchwarzRot"
+     "KEYMPerformanceEndrohrblendeChromPSS"
+     "KEYMPerformanceEndrohrblendeCarbonPSS"
+     "KEYMPerformanceEndrohrblendeChrom"
+  
+     "CTRLNoShadow"
+     "CTRLNoTrims"
+     "CTRLICSReflection"
+     "CTRLNoLicensePlate"
+     "CTRLLinearInterior"
+   
+     
+
+]
+
+

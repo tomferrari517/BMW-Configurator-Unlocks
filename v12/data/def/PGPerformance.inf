@@ -1,0 +1,545 @@
+
+  <:OPTION>
+    <group>EXTERIEUR</group>
+    <category>CATPerformance</category>
+    <name>Performance</name>
+    <file>CATPerformance</file>
+    <:KEYS>
+      <CATPerformance>
+    </>
+  </>
+
+      <:OPTION name="RADIOAussenspiegel">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>Performance exterior mirror caps, carbon</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYPerformanceAussenspiegelkappenCarbon</file>
+       <:KEYS>
+         <KEYPerformanceAussenspiegelkappenCarbon>
+       </>
+       <:VIEWS>
+         <frontseite>2</frontseite>
+         <seite>1</seite>
+         <heckseite>1</heckseite>
+       </>
+     </>
+
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>Performance brakes</name>
+       <file>KEYPerformanceBremse</file>
+       <:KEYS>
+         <KEYPerformanceBremse>
+       </>
+       <:SCRIPTS>
+         <:ON>
+            if wheelsize < 17 do ?HINT "#PF_BREMSE_II"  return false
+            return true
+         </>
+       </>
+       <:VIEWS>
+         <seite>2</seite>
+         <frontseite>1</frontseite>
+         <heckseite>1</heckseite>
+       </>
+     </>
+
+       <:OPTION name="RADIOHeckspoiler">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>Performance rear spoiler, carbon</name>
+       <btn>type=radio deselect=true</btn>
+       <file>KEYPerformanceHeckspoilerCarbon</file>
+       <:KEYS>
+         <KEYPerformanceHeckspoilerCarbon>
+       </>
+       <:VIEWS>
+         <heckseite>2</heckseite>
+         <frontseite>1</frontseite>
+         <seite>1</seite>
+       </>
+     </>
+
+     <class type="OPTION" name="AERODYNAMIK">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>Performance aerodynamic package</name>
+       <file>KEYPerformanceAerodynamikpaket</file>
+       <btn>type=radio deselect=true</btn>
+       <:KEYS>
+         <KEYPerformanceAerodynamikpaket>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <OFF "KEYSchmutzfaenger">
+           <OFF "KEYTrittbrett">
+          </>
+         <:DESELECT>
+           <lineif ecode = "E81" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E82" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E87" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E88" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E82LCI" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <lineif ecode = "E88LCI" do OFF "KEYPerformanceFrontsplitterCarbon">
+           <OFF "KEYPerformanceDiffusorCarbon">
+         </>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+     </>
+
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>Performance front splitter, carbon</name>
+       <file>KEYPerformanceFrontsplitterCarbon</file>
+       <:KEYS>
+         <KEYPerformanceFrontsplitterCarbon>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <lineif ecode = "E81" do NEEDS [ "KEYPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "E82" do NEEDS [ "KEYPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "E87" do NEEDS [ "KEYPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "E88" do NEEDS [ "KEYPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "E82LCI" do NEEDS [ "KEYPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "E88LCI" do NEEDS [ "KEYPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "E92" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+           <lineif ecode = "E93" do NEEDS [ "KEYMAerodynamikpaket" ] ?ON "%AUTOINSERT">
+         </>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+         <seite>1</seite>
+       </>
+     </>
+
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>Performance diffuser, carbon</name>
+       <file>KEYDiffusorCarbon</file>
+       <:KEYS>
+         <KEYPerformanceDiffusorCarbon>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <NEEDS [ "KEYPerformanceAerodynamikpaket" ] ?ON "%AUTOINSERT">
+         </>
+       </>
+       <:VIEWS>
+	 <heckseite>2</heckseite>
+         <seite>1</seite>
+       </>
+     </>
+
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>Performance decorative stripes</name>
+       <file>KEYPerformanceDekorstreifen</file>
+       <:KEYS>
+         <KEYPerformanceDekorstreifen>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </>
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW Performance sport stripes, black</name>
+       <file>KEYSportstreifenSchwarz</file>
+       <:KEYS>
+         <KEYSportstreifenSchwarz>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <OFF "KEYSportstreifenWeiss">
+         </>
+       </>       
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </> 
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>BMW Performance sport stripes, white</name>
+       <file>KEYSportstreifenWeiss</file>
+       <:KEYS>
+         <KEYSportstreifenWeiss>
+       </>
+       <:SCRIPTS>
+         <:ON>
+           <OFF "KEYSportstreifenSchwarz">
+         </>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+	 <heckseite>1</heckseite>
+         <seite>1</seite>
+       </>
+     </>         
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>Performance kidney grille</name>
+       <file>KEYPerformanceNiere</file>
+       <:KEYS>
+         <KEYPerformanceNiere>
+       </>
+       <:VIEWS>
+	 <frontseite>2</frontseite>
+       </>
+     </>
+     
+     <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+       <name>Performance rear fins</name>
+       <file>KEYPerformanceHeckfinnen</file>
+       <:KEYS>
+         <KEYPerformanceHeckfinnen>
+       </>
+       <:VIEWS>
+	 <heckseite>2</heckseite>
+       </>
+     </>
+
+    
+     <class type="OPTION" name="RADIOInterieurleisten">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+       <parent>CATInterieurleisten</parent>
+$endif
+       <btn>type=radio</btn>
+       <file>KEYPerformanceInterieurleistenCarbon</file>
+       <name>Performance interior trim strips, carbon</name>
+       <:KEYS>
+         <KEYPerformanceInterieurleistenCarbon>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+     </>
+
+
+    <class type="OPTION" name="RADIOLenkraeder">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+      <btn>type=radio</btn>
+      <file>KEYPerformanceLenkrad</file>
+      <name>Performance steering wheel</name>
+      <:SCRIPTS>
+        <:ON>
+         <OFF "KEYMultifunktionslenkrad">
+        </>
+      </>
+      <:KEYS>
+        <KEYPerformanceLenkrad>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>
+ 
+    <class type="OPTION" name="RADIOSchaltknaufWaehlhebel">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+       <parent>CATSchaltknauf</parent>
+$endif
+      <btn>type=radio</btn>
+      <file>KEYPerformanceSchaltknauf</file>
+      <name>Performance gear knob</name>
+      <:SCRIPTS>
+        <:SELECT>
+          <ON  "KEYSchaltgetriebe">
+          <OFF "KEYPedaleAutomatik">
+          <OFF "KEYAlupedaleAutomatik">
+          <ON  "KEYPedaleSchaltgetriebe">
+          <lineif FindClassByKey( "KEYAlupedale" )^.Status != "0" do ON "KEYAlupedaleSchaltgetriebe">
+        </>
+      </>
+      <:KEYS>
+        <KEYPerformanceSchaltknauf>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>
+    
+    <class type="OPTION" name="RADIOSchaltknaufWaehlhebel">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+       <parent>CATWaehlhebel</parent>
+$endif
+      <btn>type=radio</btn>
+      <file>KEYPerformanceWaehlhebel</file>
+      <name>BMW Performance selector lever grip</name>
+      <:SCRIPTS>
+        <:SELECT>
+          <OFF "KEYSchaltgetriebe">
+          <ON  "KEYPedaleAutomatik">
+          <ON  "KEYAlupedaleAutomatik">
+          <OFF "KEYPedaleSchaltgetriebe">
+          <lineif FindClassByKey( "KEYAlupedale" )^.Status != "0" do ON "KEYAlupedaleAutomatik">
+        </>
+      </>
+      <:KEYS>
+        <KEYPerformanceWaehlhebel>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>    
+    
+       <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+      <name>Performance sport front seats</name>
+      <file>KEYPerformanceSportvordersitze</file>
+      <:KEYS>
+        <KEYPerformanceSportvordersitze>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>
+    
+       <class type="OPTION" name="RADIOHandbremsgriffe">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+       <parent>CATHandbremsgriffe</parent>
+$endif
+      <btn>type=radio deselect=true</btn>
+      <name>BMW Performance handbrake grip</name>
+      <file>KEYPerformanceHandbremsgriff</file>
+      <:KEYS>
+        <KEYPerformanceHandbremsgriff>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>    
+    
+
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>Performance air intake</name>
+    <file>KEYPerformanceLufteinlass</file>
+    <:KEYS>
+      <KEYPerformanceLufteinlass>
+    </>
+  </>
+
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+;    <visibility>detail</visibility>
+    <name>Performance suspension</name>
+    <file>KEYPerformanceFahrwerk</file>
+    <:KEYS>
+      <KEYPerformanceFahrwerk>
+    </>
+    <:VIEWS>
+      <seite>2</seite>
+    </>
+  </>
+
+  <:OPTION name="RADIODomstreben">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <btn>type=radio deselect=true</btn>
+    <visibility>detail</visibility>
+    <name>Performance strut brace, carbon</name>
+    <file>KEYPerformanceDomstrebe</file>
+    <:KEYS>
+      <KEYPerformanceDomstrebe>
+    </>
+  </>
+
+  <:OPTION name="RADIODomstreben">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <btn>type=radio deselect=true</btn>
+    <visibility>detail</visibility>
+    <name>Performance strut brace, aluminium</name>
+    <file>KEYPerformanceDomstrebeAlu</file>
+    <:KEYS>
+      <KEYPerformanceDomstrebeAlu>
+    </>
+  </>
+
+<:OPTION name="RADIOAuspuffblenden">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+;    <visibility>detail</visibility>
+    <name>Performance exhaust</name>
+    <file>KEYPerformanceAuspuff</file>
+    <:KEYS>
+      <KEYPerformanceAuspuff>
+    </>
+    <:VIEWS>
+      <heckseite>2</heckseite>
+      <seite>1</seite>
+    </>    
+  </>
+  
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>Performance door sill strips, stainless steel, illuminated</name>
+    <file>KEYPerformanceTuereinstiegsleistenEdelstahl</file>
+    <:KEYS>
+      <KEYPerformanceTuereinstiegsleistenEdelstahl>
+    </>
+  </>  
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>EXTERIEUR</group>
+       <parent>CATPerformance</parent>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW Performance Power Kit</name>
+    <file>KEYPerformancePowerKit</file>
+    <:KEYS>
+      <KEYPerformancePowerKit>
+    </>
+  </>  
+  
+  <:OPTION>
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+    <visibility>detail</visibility>
+    <name>BMW Performance short-shift kit</name>
+    <file>KEYPerformanceSchaltwegverkuerzung</file>
+    <:KEYS>
+      <KEYPerformanceSchaltwegverkuerzung>
+    </>
+  </>   
+  
+
+  
+  
+    <class type="OPTION" name="RADIOLenkraeder">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+      <btn>type=radio</btn>
+      <file>KEYPerformanceLenkrad12Uhr</file>
+      <name>Performance steering wheel II</name>
+      <:KEYS>
+        <KEYPerformanceLenkrad12Uhr>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>
+
+    <class type="OPTION" name="RADIOLenkraeder">
+$ifdef PERFORMANCE
+       <group>PERFORMANCE</group>
+$else
+       <group>INTERIEUR</group>
+$endif
+      <btn>type=radio</btn>
+      <file>KEYPerformanceLenkradLED</file>
+      <name>Performance steering wheel I</name>
+      <:KEYS>
+        <KEYPerformanceLenkradLED>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    </>
+
+
+
+

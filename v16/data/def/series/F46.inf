@@ -1,0 +1,173 @@
+
+      <class type="$T[Gran Tourer]">
+
+        <path>F46</path>
+	<ecode>F46</ecode>
+	<body>LIM</body>
+        <date>from="20150301"</date>
+        <scripting>false</scripting>
+	<highres>true</highres>
+        <pitch>min=-80 max=80</pitch>
+        <smallicons>1</smallicons>
+        <optiondefinition>1</optiondefinition>
+
+        <:AUTOSCRIPT>
+
+          ON     "P0C06"        
+          var    VARSerienlenkrad = "KEYSerienlenkrad"
+          ON     VARSerienlenkrad
+          SA100  "KEYSerienlenkrad"
+          SA100  "GASchaltgetriebe"
+          SA100  "KEYF45FEGAT"
+          ON     "KEYInterieurleistenOxidsilberDunkelASH"
+          SA100  "KEYMedia"         
+          DELETE "KEYF45FERL2*", "KEYF45FERL1", "KEYF45FPD*", "KEYF45FHMATSport", "KEYF45FLCN4Sport", "KEYF45FPDN4Sport"  
+          DELETE "KEYEdelholzausfuehrungFinelineShoreAPC", "KEYEdelholzausfuehrungFinelineTideAPC", "KEYInterieurleistenAluminiumLaengsschliffFeinAKM", "KEYInterieurleistenSchwarzHochglaenzendAKM"
+          DELETE "KEYInterieurleistenAluminiumHexagonAPC", "KEYInterieurleistenSchwarzHochglaenzendABM"
+          DELETE "KEYEntfallLinesSchriftzugAussen"
+          DELETE "P0B45" 
+          DELETE "KEYSerienfahrwerk"
+          DELETE "KEYSpiegelkappenSchwarz"
+         
+          <:AFTERCLICK>
+            show KEYSerienlenkrad,KEYDritteSitzreihe
+            case selected_or "KEYF45FL*" hide off KEYSerienlenkrad case deselected KEYSportlenkrad,KEYMLederlenkrad on KEYSportlenkrad
+            case selected_or "KEYFelge472","KEYFelge473" hide off KEYDritteSitzreihe            
+          </>
+        </>
+
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion
+
+          <class type="216i">
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge471"
+              DELETE "KEYAutomatikgetriebe"              
+              DELETE "KEYSportAutomatikgetriebe"
+              DELETE "KEYStauassistent"
+              DELETE "KEYDrivingAssistantPlus"
+              DELETE "KEYAktiveGeschwindigkeitsregelungMitStopGo"
+            </>
+            <*class type="DEF" ref="F46">
+            <:KEYS>
+              <2D91>
+              <2D92>
+            </>
+          </>
+          
+          <class type="218i">
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge471"
+              DELETE "KEYSportAutomatikgetriebe"
+            </>
+            <*class type="DEF" ref="F46">
+            <:KEYS>
+              <2D31>
+              <2D32>
+            </>
+          </>
+          
+          <class type="220i">
+            <:AUTOSCRIPT>
+              SA100  "KEYSportlenkrad"
+              SA100  "KEYFelge479"              
+              DELETE "KEYSerienlenkrad"    
+              DELETE "KEYFelge471"   
+              DELETE "KEYFelge472"  
+              DELETE "KEYFelge473"
+              DELETE "KEYRadvollblende_F45"              
+            </>
+            <*class type="DEF" ref="F46">
+            <:KEYS>
+              <2D51>
+              <2D52>         
+            </>
+          </>                    
+
+          <class type="214d">
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge471"
+              DELETE "KEYAutomatikgetriebe"              
+              DELETE "KEYSportAutomatikgetriebe"
+              DELETE "KEYStauassistent"
+              DELETE "KEYDrivingAssistantPlus"
+              DELETE "KEYAktiveGeschwindigkeitsregelungMitStopGo"
+            </>
+            <*class type="DEF" ref="F46">
+            <:KEYS>
+              <2E11>
+              <2E12>
+            </>
+          </>
+          
+          <class type="216d">
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge471"
+              DELETE "KEYSportAutomatikgetriebe"              
+?date<20150701 DELETE "KEYAutomatikgetriebe"
+?date<20150701 DELETE "KEYDrivingAssistantPlus"
+?date<20150701 DELETE "KEYAktiveGeschwindigkeitsregelungMitStopGo"
+?date<20150701 DELETE "KEYStauassistent"
+            </>
+            <*class type="DEF" ref="F46">
+            <:KEYS>
+              <2E31>
+              <2E32>
+            </>
+          </>
+
+          <class type="218d">
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge471"            
+            </>
+            <*class type="DEF" ref="F46">
+            <:KEYS>
+              <2E51>
+              <2E52>
+            </>
+          </>
+          
+          <class type="220d">
+            <:AUTOSCRIPT>
+              SA100  "KEYNebelscheinwerfer"
+              SA100  "KEYFelge479"            
+              SA100  "KEYSportlenkrad"            
+              DELETE "KEYSerienlenkrad"  
+              DELETE "KEYFelge471"   
+              DELETE "KEYFelge472"  
+              DELETE "KEYFelge473"  
+              DELETE "KEYRadvollblende_F45"              
+            </>
+            <*class type="DEF" ref="F46">
+            <:KEYS>
+              <2E71>
+              <2E72>
+            </>
+          </>           
+
+          <class type="220d xDrive">
+            <:AUTOSCRIPT>
+              SA100  "KEYNebelscheinwerfer"
+              SA100  "KEYFelge479"            
+              SA100  "KEYSportlenkrad"
+              SA100  "KEYAutomatikgetriebe" 
+              DELETE "GASchaltgetriebe"              
+              DELETE "KEYSerienlenkrad"  
+              DELETE "KEYFelge471"   
+              DELETE "KEYFelge472"  
+              DELETE "KEYFelge473" 
+              DELETE "KEYRadvollblende_F45"              
+            </>
+            <*class type="DEF" ref="F46">
+            <:KEYS>
+              <2D71>
+              <2D72>
+            </>
+          </>            
+
+$endif
+
+        </>
+      </>
+

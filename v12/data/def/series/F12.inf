@@ -1,0 +1,114 @@
+
+      <class type="Cabrio">
+
+        <path>F12</path>
+	<ecode>F12</ecode>
+	<body>Cabrio</body>
+        <date>from="19000101"</date>
+        <scripting>false</scripting>
+        <defaultpaint>P0A92</defaultpaint>
+        <highres>true</highres>
+        <pitch>min=-80 max=80</pitch>
+        <smallicons>1</smallicons>
+        <optiondefinition>1</optiondefinition>
+
+        <:AUTOSCRIPT>
+          var   VARSerienlenkrad = "KEYSerienlenkrad"
+          ON    VARSerienlenkrad
+          ON    "P0A92"
+          ON    "KEYF12FLCSW"
+          SA100 "KEYSerienfahrwerk"
+          SA100 "KEYKlimaautomatik", "KEYHifiLautsprechersystem"
+          SA100 "KEYIndividualDachhimmelAnthrazit"
+          ON    "KEYInterieurleistenSchwarz"
+          ON    "KEYVerdeckSchwarz"
+	  ON    "KEYSportAutomatikgetriebe"
+          <:AFTERCLICK>
+            $include 'rules\StandardIndividual.inf'
+          </>
+        </>
+
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion
+
+
+          <class type="640i">
+            <*class type="DEF" ref="F12">
+?ACC        <tireinfo>f12-1</tireinfo>
+            <:AUTOSCRIPT>
+              <ON     "KEYInterieurleistenSchwarz">
+            </>
+            <:KEYS>
+              LW71
+              LW72
+              LW73
+            </>
+          </>
+
+          <class type="650i">
+            <*class type="DEF" ref="F12">
+?ACC        <tireinfo>f12-3</tireinfo>
+            <:AUTOSCRIPT>
+              <ON     "KEYInterieurleistenSchwarz">
+            </>
+            <:KEYS>
+              LZ31
+              LZ32
+              LZ33
+            </>
+          </>
+
+          <class type="650i xDrive">
+            <*class type="DEF" ref="F12">
+?ACC        <tireinfo>f12-3</tireinfo>
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge234">
+              <ON     "KEYInterieurleistenSchwarz">
+            </>
+            <:KEYS>
+              LZ51
+              LZ52
+              LZ53
+            </>
+          </>
+
+          <class type="640d">
+            <*class type="DEF" ref="F12">
+?ACC        <tireinfo>f12-2</tireinfo>
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge236">
+              <ON     "KEYInterieurleistenSchwarz">
+            </>
+            <:KEYS>
+              LZ71
+              LZ72
+            </>
+          </>
+
+$endif
+
+          <class type="M6">
+            <*class type="DEF" ref="F12">
+?ACC        <tireinfo>f12-3</tireinfo>
+            <defaultpaint>P0300</defaultpaint>
+              <:AUTOSCRIPT>
+                <OFF    "P0A92">
+                <OFF    "KEYF12FLCSW">
+              <ON     "P0300">
+              <ON     "KEYF12FLKSW">
+              <ON     "KEYFelge345">
+              <OFF    "KEYSportAutomatikgetriebe">
+              <OFF    "KEYInterieurleistenSchwarz">
+            </>
+            <:KEYS>
+              LZ91
+              LZ92
+              LZ93
+            </>
+          </>
+
+        </>
+
+      </>
+

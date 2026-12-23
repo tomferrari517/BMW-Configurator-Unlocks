@@ -1,0 +1,139 @@
+{?(date>20120331)
+
+$T [ "20120401", "99999999" ]
+$P [ "X6\E71LCI\" ]
+
+$D [ "paint=P0A75" "fabric=FLKSW" "mapframetopath=0" ]
+$V [ "2.0" ]
+
+$C [
+     "exterieur"  $F [ "P0300" "P0416" "P0475" "P0A29" "P0A52" "P0A75" "P0B05" "P0S34" "P0X02" "P0X01" "P0X03" ] $V [ "040" [ 45 ] "090" [ 90 ] "220" [ 225 ] "closeupfelgen" [ 100 ] "nightview" [ 50 ] ]
+     "interieur"  $F [ "FLKSW" "FLKA9" "FLKH3" "FX2SW" "FX2A9" "FX2H3" "FX3SW" "FX3A9" "FX3H3" "FX3ZM" "FX3MR" "FZACM" "FZBCM" "FZAP3" "FZBP3" "FZAP1" "FZAP5" "FZAC8" "FZBC8" ] $V [ "driverdoor" [90] "dashboard" [180] "interiorstart" [356] "polster" [357] "closeuppolster" [358] "closeupleisten" [359]  ]
+     "centerpano" $F [ "FLKSW" "FLKA9" "FLKH3" "FX2SW" "FX2A9" "FX2H3" "FX3SW" "FX3A9" "FX3H3" "FX3ZM" "FX3MR" "FZACM" "FZBCM" "FZAP3" "FZBP3" "FZAP1" "FZAP5" "FZAC8" "FZBC8" ] $V [ "*x6\E71LCICenterpano"  ]
+     "walkaround" $F [ "P0300" "P0416" "P0475" "P0A29" "P0A52" "P0A75" "P0B05" "P0S34" "P0X02" "P0X01" "P0X03" ] $V [ "000" [ 0 ] "010" [ 10 ] "020" [ 20 ] "030" [ 30 ] "040" [ 40 ] "050" [ 50 ] "060" [ 60 ] "070" [ 70 ] "080" [ 80 ] "090" [ 90 ] "100" [ 100 ] "110" [ 110 ] "120" [ 120 ] "130" [ 130 ] "140" [ 140 ] "150" [ 150 ] "160" [ 160 ] "170" [ 170 ] "180" [ 180 ] "190" [ 190 ] "200" [ 200 ] "210" [ 210 ] "220" [ 220 ] "230" [ 230 ] "240" [ 240 ] "250" [ 250 ] "260" [ 260 ] "270" [ 270 ] "280" [ 280 ] "290" [ 290 ] "300" [ 300 ] "310" [ 310 ] "320" [ 320 ] "330" [ 330 ] "340" [ 340 ]  "350" [ 350 ]  ]
+   ]
+
+
+$S [ "x*" [ "$D #100" "$D #200" "$D #300" "$D #400" "$T 'colorexist'" ] ]
+$S [ "*" [ "$D #100" "$D #200" "$D #300" "$D #400" ] ]
+
+$S [ "walkaround" [ "$V 'COSYUSEZMAP=1'" "$V 'COSYSHADOW=fahrzeugschatten_m'" ] ]
+$S [ "exterieur"  [ "$V 'COSYUSEZMAP=1'"  ] ]
+
+
+$include "e71lci_base.inf"
+
+
+$O [ 
+
+     "KEYUSVersion"  [256]
+     "KEYECEVersion" [256]
+
+     "KEYFelge215black" [2]
+     "KEYFelge215grey" [2]
+     "KEYFelge310" [2]     
+     "KEYFelge275" [2]     
+     "KEYFelge300" [2]
+     "KEYFelge299" [2]
+     "KEYFelge298" [2]
+     "KEYFelge375" [2]      
+     "KEYFelge*" [2]
+
+     "KEYInterieurleistenAluShadowGebuerstet" [512]
+     "KEYInterieurleistenLederCarbonstrukturSchwarz" [512]
+     "KEYIndividualInterieurleistenEucalyptusRotbraun" [512]
+     "KEYIndividualInterieurleistenPianolackSchwarz" [512]
+     "KEYIndividualInterieurleistenLederbezogen" [512]
+
+     
+     "KEYMLederlenkradMitSchaltwippenUndMultifunktion" [1280]
+
+     "KEYSportsitz" [1024]
+     "KEYKomfortsitz" [1024]
+    
+     "KEYDachreling"
+     "KEYDachrelingSilber"
+     "KEYGlasschiebedach"
+     "KEYScheinwerferwaschanlage"
+     "KEYXenonscheinwerfer"
+     "KEYLEDScheinwerferAdaptiv"
+     "KEYPowerdome"
+     "KEYKomfortzugang"
+     "KEYMSportfahrwerk"
+
+     "KEYAnhaengerkupplung"
+     "KEYModellschriftzugEntfall"
+     "KEYIndividualHochglanzShadowline"
+     "KEYIndividualExterieurLineAluminiumSatiniert"
+     "KEYIndividualSonnenschutzverglasung"
+
+     "KEYLenkradheizung"
+     "KEYIndividualHighEndAudioSystem"
+
+
+     "KEYRadioProfessional"
+     "KEYKlimaautomatik"
+     "KEYKlimaautomatik4Zonen"
+     "KEYGeschwindigkeitsregelungMitBremsfunktion"
+     "KEYBordmonitor"
+     "KEYNavigationssystemProfessional"
+     "KEYTVFunktion"
+     "KEYTVFunktionAnalog"
+     "KEYInternet"
+     "KEYErweiterteBMWOnlineInformation"
+     "KEYBMWApps"
+     "KEYErweiterteAnbindungdesMusicPlayers"
+     "KEYUSBAudioSchnittstelle"
+     "KEYRueckfahrkameraTopView"
+     "KEYSideView"
+     "KEYBMWAssist"
+     "KEYHandyvorbereitungBluetooth"
+     "KEYHandyvorbereitungBusinessBluetooth"
+     "KEYSpracheingabesystem"
+     "KEYBeifahrerairbagDeaktivierung"
+     "KEYSpeedLimitInfo"
+
+
+     "KEYRaucherpaket"
+     "KEYLichtpaket"
+     "KEYVeloursFussmatten"
+     "KEYSitzheizung"
+     "KEYSitzheizungFondsitze"
+
+     "KEYAktivsitzFahrer"
+     "KEYAktiveSitzbelueftung"
+     "KEYAktiveSitzverstellung"
+     "KEYFuenfSitzigkeit"
+
+     "KEYGraukeilfrontscheibe"
+     "KEYHeadUpDisplay"
+     "KEYSonnenrolloSeitenscheibe"
+     "KEYFernlichtassistent"
+     "KEYInnenspiegelAutoAbblendend"
+     "KEYInnenundAussenspiegelAutoAbblendend"
+     "KEYIntegrierteUniversalfernbedienung"
+     "KEYInnenspiegelKompass"
+     "KEYAlarmanlage"
+     "KEYSkisack"
+     "KEYDVDSystemFond"
+
+
+     "KEYAdaptiveDrive"
+     "KEYHifiLautsprechersystem"
+     "KEYHifiSystemProfessional"
+
+     "KEYIndividualBelederteITafel"
+     "KEYIndividualBelederteITafelMerino"
+     "KEYIndividualDachhimmelAnthrazit"
+     
+    
+     "CTRLNoShadow"
+     "CTRLNoTrims"
+     "CTRLNoLicensePlate"
+
+]
+
+?else
+$include "e71m.inf"
+}
+

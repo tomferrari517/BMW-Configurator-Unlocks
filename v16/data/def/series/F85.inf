@@ -1,0 +1,53 @@
+
+      <class type="X5 M">
+
+        <path>F85</path>
+	<ecode>F85</ecode>
+	<body>SUV</body>
+        <date>from="20150301"</date>
+        <scripting>false</scripting>
+	<highres>true</highres>
+        <pitch>min=-80 max=80</pitch>
+        <smallicons>1</smallicons>
+        <optiondefinition>1</optiondefinition>
+
+        <:AUTOSCRIPT>
+
+          SA100 "KEYFelge611"
+          SA100 "KEYF85FLKSWSport"          
+          SA100 "KEYInterieurleistenAluminiumTrace"
+          SA100 "P0C28"          
+          SA100 "KEYIndividualBelederteITafel"
+          SA100 "KEYKlimaautomatik"
+          SA100 "KEYHifiLautsprechersystem"
+          SA100 "KEYIndividualHochglanzShadowline"
+          ON    "KEYIndividualDachhimmelAnthrazit"          
+          
+          <:AFTERCLICK>
+            show S0XT1,S04M5,S0775,S0XD5
+            case selected_or "KEYF85FZA*" hide off S04M5 on S0XT1
+            case selected_or "KEYF85FZA*" hide off S0775 case deselected S0776,S0XD5 on S0776        
+            case selected_or "KEYF85FL*", "KEYF85FX*" hide off S0XT1 on S04M5            
+            case selected_or "KEYF85FX*" hide off S0775,S0XD5 on S0776   
+          </>
+        </>
+
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion          
+
+          <class type="X5 M">
+          <id>xmX5</id>  
+            <:AUTOSCRIPT>
+            </>
+            <*class type="DEF" ref="F85">
+            <:KEYS>           
+              <KT61>
+              <KT62>
+              <KT63>              
+            </>
+          </> 
+$endif
+        </>
+      </>
+

@@ -1,0 +1,196 @@
+
+<:SERIES>
+
+
+  <:1er>
+    <menu>x=38 y=205 w=154 h=280</menu>
+    <motorlayer>motor1</motorlayer>
+    <:MODELS>
+    
+      $include 'series\F21LCI.inf'       
+      $include 'series\F20LCI.inf'      
+      $include 'series\F21.inf'  
+      $include 'series\F20.inf'         
+      $include 'series\E82LCI.inf'
+      $include 'series\E88LCI.inf'
+      
+    </>
+  </>
+  
+  <:2er>
+
+    <menu>x=188 y=205 w=154 h=280</menu>
+    <motorlayer>motor1</motorlayer>
+
+    <:MODELS>
+
+      $include 'series\F22.inf'
+      $include 'series\F23.inf'       
+      $include 'series\F45.inf'  
+      $include 'series\F46.inf'          
+
+    </MODELS>
+
+  </2er>  
+
+  <:3er>
+
+    <menu>x=188 y=205 w=154 h=310</menu>
+    <motorlayer>motor1</motorlayer>
+
+    <:MODELS>
+    
+      $include 'series\F30Hybrid.inf'
+      $include 'series\F30LCI.inf'
+      $include 'series\F30.inf'  
+      $include 'series\F31LCI.inf'      
+      $include 'series\F31.inf'              
+      $include 'series\F34.inf' 
+      $include 'series\F35LCI.inf'      
+      $include 'series\F35.inf'
+      $include 'series\E92LCICoupe.inf'
+      $include 'series\E93LCICabrio.inf'      
+
+    </MODELS>
+
+  </3er>
+  
+  <:4er>
+
+    <menu>x=338 y=205 w=154 h=280</menu>
+    <motorlayer>motor1</motorlayer>
+
+    <:MODELS>
+	
+      $include 'series\F32.inf'  
+      $include 'series\F33.inf'  
+      $include 'series\F36.inf'        
+
+    </MODELS>
+
+  </4er>   
+
+  <:5er>
+
+    <menu>x=338 y=205 w=154 h=280</menu>
+    <motorlayer>motor1</motorlayer>
+
+    <:MODELS>
+    
+      $include 'series\F07LCI.inf'      
+      $include 'series\F07.inf'   
+      $include 'series\F10LCI.inf'     
+      $include 'series\F10.inf'    
+      $include 'series\F11LCI.inf'        
+      $include 'series\F11.inf'   
+    
+    </MODELS>
+
+  </5er>
+
+  <:6er>
+
+    <menu>x=488 y=205 w=154 h=280</menu>
+    <motorlayer>motor2</motorlayer>
+
+    <:MODELS>
+    
+      $include 'series\F13LCI.inf'
+      $include 'series\F12LCI.inf'
+      $include 'series\F06LCI.inf'    
+      $include 'series\F13.inf'
+      $include 'series\F12.inf'
+      $include 'series\F06.inf'
+
+    </MODELS>
+
+  </6er>
+
+  <:7er>
+
+    <menu>x=638 y=205 w=154 h=115</menu>
+    <motorlayer>motor3</motorlayer>
+
+    <:MODELS>
+    
+      $include 'series\G11.inf'     
+      $include 'series\F01LCI.inf'
+      $include 'series\F01LCIHybrid.inf'     
+      
+    </MODELS>
+
+  </7er>
+  
+  
+  <:X>
+
+    <menu>x=338 y=458 w=154 h=280</menu>
+    <motorlayer>motor2</motorlayer>
+    <path>X</path>
+
+    <:MODELS>
+    
+      $include 'series\F48SAV.inf'    
+      $include 'series\E84LCISAV.inf'
+      ;$include 'series\E84SAV.inf'
+      $include 'series\F25LCISAV.inf'
+      $include 'series\F25SAV.inf'
+      ;$include 'series\E83SAVFacelift.inf'
+      $include 'series\F26SAC.inf'
+      $include 'series\F15SAV.inf'     
+      $include 'series\E70LCISAV.inf'
+      ;$include 'series\E70SAV.inf'      
+      $include 'series\F16SAC.inf'
+      $include 'series\E71LCISAV.inf'    
+      ;$include 'series\E71SAV.inf'         
+
+    </>
+  </>
+
+  <:Z4>
+
+    <menu>x=788 y=205 w=154 h=100</menu>
+    <motorlayer>motor3</motorlayer>
+
+    <:MODELS>
+      $include 'series\E89LCIRoadster.inf'    
+      $include 'series\E89Roadster.inf'
+    </MODELS>
+
+  </Z4>
+
+  <:M>
+
+    <menu>x=788 y=205 w=154 h=100</menu>
+    <motorlayer>motor3</motorlayer>
+
+    <:MODELS>
+
+          $include 'series\E82MLCI.inf'
+	  $include 'series\F80LCI.inf'           
+	  $include 'series\F80.inf' 	  
+	  ;$include 'series\E90MLCILimousine.inf'  	  
+	  $include 'series\E90MLimousine.inf'  	  
+	  $include 'series\F82.inf' 	  
+	  $include 'series\E92MLCICoupe.inf'  
+	  $include 'series\F83.inf' 	  
+ 	  $include 'series\E93MLCICabrio.inf'	  
+  	  $include 'series\F10MLCI.inf' 	
+	  $include 'series\F10M.inf'
+	  $include 'series\F12MLCI.inf'
+  	  $include 'series\F13MLCI.inf'
+	  $include 'series\F06MLCI.inf'	  
+	  $include 'series\F12M.inf'
+  	  $include 'series\F13M.inf'
+	  $include 'series\F06M.inf'
+ 	  $include 'series\F85.inf'	  
+ 	  $include 'series\F86.inf' 		     	  	  
+ 	  $include 'series\E70MSAV.inf'   
+	  $include 'series\E71MLCISAV.inf' 	  
+  
+    </MODELS>
+
+  </>
+
+</SERIES>
+

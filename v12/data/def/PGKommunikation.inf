@@ -1,0 +1,376 @@
+
+$macro KOMM_STANDARD[ NAME, KEY ]
+
+  <:OPTION>
+    <group>KOMMUNIKATION</group>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+$endmacro
+
+$macro KOMM_STATIC[ NAME, KEY ]
+  <:OPTION>
+    <group>KOMMUNIKATION</group>
+    <visibility>detail</visibility>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+  </>
+
+$endmacro
+
+
+$macro BORDMONITORSYSTEM_STATIC[ NAME, KEY ]
+  <:OPTION name="RADIOBordmonitorsysteme">
+    <group>KOMMUNIKATION</group>
+    <btn>type=radio deselect=true</btn>
+    <visibility>detail</visibility>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+  </>
+
+$endmacro
+
+
+$macro KOMM_RADIO_STATIC[ NAME, KEY, FILE ]
+  <:OPTION name="RADIORadio">
+    <group>KOMMUNIKATION</group>
+    <btn>type=radio deselect=true</btn>
+    <visibility>detail</visibility>
+    <name>&NAME</name>
+    <file>&FILE</file>
+    <:KEYS>
+      <&KEY>
+    </>
+  </>
+
+$endmacro
+
+$macro RADIO[ NAME, KEY ]
+
+  <class type="OPTION" name="RADIORadio">
+    <group>KOMMUNIKATION</group>
+    <btn>type=radio deselect=true</btn>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+    <:SCRIPTS>
+      <:SELECT>
+        <OFF "KEYBordmonitor">
+        <OFF "KEYNavigationssystemProfessional">
+        <OFF "KEYNavigationssystemBusiness">
+      </>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+$endmacro
+
+$macro BORDMONITORSYSTEM[ NAME, KEY ]
+
+  <class type="OPTION" name="RADIOBordmonitorsysteme">
+    <group>KOMMUNIKATION</group>
+    <btn>type=radio deselect=true</btn>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+    <:SCRIPTS>
+      <:AFTERSELECT>
+      	<ON "KEYBordmonitor">
+      </>
+$ifndef BORDMONITOR_VISIBLE
+      <:AFTERDESELECT>
+        <case selected KEYBordmonitor OFF "KEYBordmonitor">
+      </>
+$endif
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+$endmacro
+
+$macro KAMERA[ NAME, KEY ]
+
+  <class type="OPTION" name="RADIOBordmonitorsysteme">
+    <group>KOMMUNIKATION</group>
+    <btn>type=radio deselect=true</btn>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+    <:SCRIPTS>
+      <:AFTERSELECT>
+      	<ON "KEYBordmonitor">
+      </>
+$ifndef BORDMONITOR_VISIBLE
+      <:AFTERDESELECT>
+        <case selected KEYBordmonitor OFF "KEYBordmonitor">
+      </>
+$endif
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+$endmacro
+
+$macro KAMERANONAVI[ NAME, KEY ]
+
+  <class type="OPTION" name="RADIOBordmonitorsysteme">
+    <group>KOMMUNIKATION</group>
+    <btn>type=radio deselect=true</btn>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+    <:SCRIPTS>
+      <:SELECT>
+      	<case selected KEYBordmonitor OFF "KEYBordmonitor">
+      </>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+$endmacro
+
+
+$macro AUTOTELEFONE[ NAME, KEY ]
+
+  <class type="OPTION" name="RADIOAutoTelefon">
+        <parent>CATAutotelefone</parent>
+        <btn>type=radio deselect=true</btn>
+        <visibility>detail</visibility>
+        <name>&NAME</name>
+        <file>&KEY</file>
+        <:KEYS>
+          <&KEY>
+        </>
+      </>
+
+$endmacro
+
+
+; ===============================================================================================
+; Autotelefone
+; ===============================================================================================
+
+
+  <class type="OPTION">
+    <group>KOMMUNIKATION</group>
+    <category>CATAutotelefone</category>
+    <btn>type=radio</btn>
+    <name>BMW car phones</name>
+    <file>CATAutotelefone</file>
+    <:KEYS>
+      <CATAutotelefone>
+    </>
+  </>
+
+ %AUTOTELEFONE [ "BMW Autotelefon Cordless", KEYAutotelefonCordless ]
+ %AUTOTELEFONE [ "BMW Autotelefon Professional", KEYAutotelefonProfessional ]
+ ;%AUTOTELEFONE [ "Freisprecheinrichtung Bluetooth", KEYFreisprecheinrichtungBluetooth ]
+ %AUTOTELEFONE [ "Universelle Freisprecheinrichtung", KEYUniverselleFreisprecheinrichtung ]
+ 
+ 
+   <class type="OPTION">
+     <group>KOMMUNIKATION</group>
+     <file>KEYFreisprecheinrichtungBluetooth</file>
+     <name>Bluetooth hands-free system</name>
+     <:SCRIPTS>
+        <:ON>
+         <ON "KEYMultifunktionslenkrad">
+        </>
+      </>
+      <:KEYS>
+       <KEYFreisprecheinrichtungBluetooth>
+       </>
+       <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+     </>
+
+; ===============================================================================================
+; Autoradio / Navigation / Bordmonitor
+; ===============================================================================================
+
+  %RADIO[ "BMW Radio Business CD", 		KEYRadioBusinessCD ]
+  %RADIO[ "BMW Radio Professional (factory-fit only, cannot be retrofitted)", 		KEYRadioProfessional ]
+  %RADIO[ "BMW Radio Professional (factory-fit only, cannot be retrofitted)", 		KEYRadioProfessionalCD ]
+  %RADIO[ "BMW Radio Business cassette", 	KEYRadioBusinessKassette ]
+
+
+  %BORDMONITORSYSTEM[ "Navigationssystem Professional", KEYNavigationssystem ]
+  %BORDMONITORSYSTEM[ "Navigationssystem Professional", KEYNavigationssystemProfessional ]
+  %BORDMONITORSYSTEM[ "TV-Funktion", 			KEYTVFunktion ]
+  %BORDMONITORSYSTEM[ "Navigationssystem Business", 	KEYNavigationssystemBusiness ]
+  %BORDMONITORSYSTEM[ "Internetzugang",                 KEYInternet ]
+
+
+  %KAMERA[ "Front camera", 	   KEYFrontkamera ]
+  %KAMERA[ "Rear-view camera",       KEYRueckfahrkamera ]
+  %KAMERA[ "Top View", 		   KEYSeitenkamera ]
+  %KAMERANONAVI[ "Front camera",    KEYFrontkameraNoNavi ]
+  %KAMERANONAVI[ "Rear-view camera", KEYRueckfahrkameraNoNavi ]
+
+
+  <:OPTION>
+    <visibility>0</visibility>
+    <group>KOMMUNIKATION</group>
+    <file>KEYBordmonitor</file>
+    <name>On-board monitor</name>
+    <:KEYS>
+      <KEYBordmonitor>
+    </>
+    <:SCRIPTS>
+      <:SELECT>
+        <case selected KEYFrontkameraNoNavi OFF "KEYFrontkameraNoNavi">
+	<case selected KEYRueckfahrkameraNoNavi OFF "KEYRueckfahrkameraNoNavi">
+	<OFF "KEYRadioBusinessCD">
+	<OFF "KEYRadioProfessional">
+  	<OFF "KEYRadioProfessionalCD">
+  	<OFF "KEYRadioBusinessKassette">
+  	<OFF "KEYRadionavigationIndianapolis">
+      </>
+      <:AFTERDESELECT>
+        <case selected KEYTVFunktion OFF "KEYTVFunktion">
+        <case selected KEYFrontkamera OFF "KEYFrontkamera">
+        <case selected KEYRueckfahrkamera OFF "KEYRueckfahrkamera">
+        <case selected KEYNavigationssystem OFF "KEYNavigationssystem">
+      </>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+
+
+; ===============================================================================================
+; Audio/Video/Sound etc.
+; ===============================================================================================
+
+  %KOMM_STANDARD[ "Soundsystem", KEYSoundsystem ]
+  %KOMM_STATIC  [ "CD-Wechsler", KEYCDWechsler ]
+  %KOMM_STATIC  [ "DVD-Wechsler", KEYDVDWechsler ]
+  %KOMM_STATIC  [ "Multimedia-Changer", KEYMultimediaChanger ]
+  %KOMM_STATIC  [ "BMW DVD-System Portable", KEYDVDSystem ]
+  %KOMM_STATIC  [ "BMW Subwoofer", KEYSubwoofer ]
+  %KOMM_STATIC  [ "BMW DVD System Advanced", KEYBMWDVDSystemAdvanced ]
+  %KOMM_STATIC  [ "Elektronisches Fahrtenbuch", KEYFahrtenbuch ]
+  %KOMM_STATIC  [ "BMW DVD-System Portable", KEYBMWDVDSystemPortable ]
+  %KOMM_STATIC  [ "CD-/DVD Aufbewahrungstasche",  KEYCDAufbewahrungstasche ]
+  %KOMM_STATIC  [ "iPod-Schnittstelle", KEYiPodSchnittstelle ]
+  %KOMM_STATIC  [ "Accessory Control Menu", KEYAccessoryControlMenu ]
+  %KOMM_STATIC  [ "iPod-Adapter", KEYiPodAdapter ]
+  %KOMM_STATIC  [ "Infrared headphones (2-channel)", KEYInfrarotkopfhoerer ]
+  %KOMM_STATIC  [ "USB-/ iPod-Schnittstelle", KEYUSBiPodSchnittstelle ]
+  %KOMM_STATIC  [ "DVD System Tablet", KEYDVDSystemTablet ]
+  %KOMM_STATIC  [ "DVD System im Fond", KEYDVDSystemimFond ]
+  %KOMM_STATIC  [ "Multimediatasche", KEYMultimediatasche]
+  ;%KOMM_STATIC [ "BMW USB Stick", KEYBMWUSBStick]
+  %KOMM_STATIC  [ "Aux-Anschluss Anschlusskabel", KEYAuxAnschlussAnschlusskabel]
+  %KOMM_STATIC  [ "BMW Bluetooth Headset", KEYBMWBluetoothHeadset ]
+  %KOMM_STATIC  [ "Audio adapter for iPod/iPhone", KEYAudioadapterfueriPodiPhone ]
+  %KOMM_STATIC  [ "Audio/video adapter for iPod/iPhone", KEYAudioVideoadapterfueriPodiPhone ]
+  %KOMM_STATIC  [ "Music snap-in adapter for iPhone", KEYMusicSnapInAdapter ]
+  %KOMM_STATIC  [ "Media snap-in adapter for iPhone", KEYMediaSnapInAdapter ]
+  %KOMM_STATIC  [ "Snap-in adapter", KEYSnapInAdapter ]
+  %KOMM_STATIC  [ "Snap-in adapter iPhone", KEYSnapInAdapteriPhone ]
+  %KOMM_STATIC  [ "USB extension cable", KEYUSBVerlaengerungskabel ]
+  %KOMM_STATIC  [ "USB charging adapter",  KEYUSBLadeadapter ]
+  %KOMM_STATIC  [ "HiFi System ALPINE", KEYHiFiSystemALPINE ]
+  %KOMM_STATIC  [ "BMW Car Hot Spot", KEYBMWCarHotSpot ]
+  %KOMM_STATIC  [ "BMW Link App", KEYBMWLink ]
+  %KOMM_STATIC  [ "Digital road maps", KEYDigitaleStrassenkarten ]
+
+  %BORDMONITORSYSTEM_STATIC  [ "BMW Navigation Portable", KEYNavigationPortable ]
+  %BORDMONITORSYSTEM_STATIC  [ "BMW Navigation Portable Plus", KEYNavigationPortablePlus ]
+  %BORDMONITORSYSTEM_STATIC  [ "BMW Navigation Portable Pro",  KEYNavigationPortablePro ]
+  %BORDMONITORSYSTEM_STATIC  [ "BMW dock for Apple iPhone", KEYBMWStationAppleiPhone ]
+
+
+; ===============================================================================================
+; PDC
+; ===============================================================================================
+
+     <:OPTION name="RADIOParkDistanceControl">
+       <group>KOMMUNIKATION</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Park Distance Control, rear</name>
+       <file>KEYParkDistanceControlHinten</file>
+       <:KEYS>
+         <KEYParkDistanceControlHinten>
+       </>
+       <:VIEWS>
+         <heckseite>2</heckseite>
+       </>
+     </>
+
+     <:OPTION name="RADIOParkDistanceControl">
+       <group>KOMMUNIKATION</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Park Distance Control</name>
+       <file>KEYParkDistanceControl</file>
+       <:KEYS>
+         <KEYParkDistanceControl>
+       </>
+       <:VIEWS>
+         <frontseite>2</frontseite>
+         <heckseite>1</heckseite>
+       </>
+     </>
+
+     <:OPTION name="RADIOParkDistanceControl">
+       <group>KOMMUNIKATION</group>
+       <btn>type=radio deselect=true</btn>
+       <name>Park Distance Control 2</name>
+       <file>KEYParkDistanceControlLow</file>
+       <:KEYS>
+         <KEYParkDistanceControlLow>
+       </>
+       <:VIEWS>
+         <frontseite>2</frontseite>
+         <heckseite>1</heckseite>
+       </>
+     </>
+     
+     
+     <:OPTION>
+       <group>KOMMUNIKATION</group>
+       <name>USB audio interface</name>
+       <file>KEYUSBAudioSchnittstelle</file>
+       <class type="KEYS">
+         KEYUSBAudioSchnittstelle
+       </>
+        <:VIEWS>
+         <centerpano>1</centerpano>
+        </>
+      </>
+      
+     <:OPTION>
+       <group>KOMMUNIKATION</group>
+       <name>Rod antenna, shortened</name>
+       <file>KEYStabantenneVerkuerzt</file>
+       <class type="KEYS">
+         <KEYStabantenneVerkuerzt>
+       </>
+        <:VIEWS>
+         <frontseite>1</frontseite>
+         <seite>1</seite>
+         <heckseite>1</heckseite>
+        </>
+      </>
+      
+
+

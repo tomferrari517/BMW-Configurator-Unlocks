@@ -1,0 +1,23 @@
+$T [ "00000000", "99999999" ]
+$P [ "Z8\E52Roadster\" ]
+
+$C [ "exterieur" $F [ "P0354" "P0440" "P0314" "P0668" "P0364" ] $V [ "frontseite" [ 45 ] "heckseite" [ 225 ]  ]
+     "interieur" $F [ "FP1SW" "FP1SP" "FP1CS" "FP1CT" ] $V [ "Driverdoor" ] ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+
+
+$S [ #110 "exterieur" [ "$L 'options\felgenbasis' +I" ] ]
+
+$S [ #201 "*" [ "$C" ] ]
+
+$S [ #209 "interieur"         [ "$L 'polster' #M $C" ] ]
+$S [ #210 "interieur" "FP1SW" [ "$L 'sitzseite' #M $C 'SeiteSchwarz'" ] ]
+$S [ #211 "interieur" "FP1SP" [ "$L 'sitzseite' #M $C 'SeiteSchwarz'" ] ]
+$S [ #212 "interieur" "FP1CS" [ "$L 'sitzseite' #M $C 'SeiteSchwarz'" ] ]
+$S [ #213 "interieur" "FP1CT" [ "$L 'sitzseite' #M $C 'SeiteCrema'" ] ]
+$S [ #214 "interieur"         [ "$L 'itafel' #M $Z" ] ]
+
+
+
+$O [  ]

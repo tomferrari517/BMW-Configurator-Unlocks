@@ -1,0 +1,414 @@
+
+
+ <class type="OPTION" name="RADIOGetriebe">
+   <group>INTERIEUR</group>
+   <btn>type=radio</btn>
+   <file>KEYSchaltgetriebe</file>
+   <:KEYS>
+     <KEYSchaltgetriebe>
+   </>
+   <:SCRIPTS>
+     <:SELECT>
+       ON  "SWITCHSchaltgetriebe"
+      </>
+   </>
+ </>
+ 
+ <class type="OPTION" name="RADIOGetriebe">
+   <group>INTERIEUR</group>
+   <btn>type=radio</btn>
+   <file>GASchaltgetriebe</file>
+   <name>6-speed manual</name>   
+   <:KEYS>
+     <GASchaltgetriebe>
+   </>
+   <:SCRIPTS>
+     <:SELECT>
+        ON "SWITCHSchaltgetriebe"
+     </>
+   </>
+ </>
+
+ <class type="OPTION" name="RADIOGetriebe">
+   <btn>type=radio</btn>
+   <group>INTERIEUR</group>
+   <file>KEYAutomatikgetriebe</file>
+   <name>8-speed Steptronic transmission</name>   
+   <:KEYS>
+     <KEYAutomatikgetriebe>
+   </>
+   <:SCRIPTS>
+     <:SELECT>
+       ON  "SWITCHAutomatikgetriebe"
+     </>
+   </>
+ </>
+  
+ <class type="OPTION" name="RADIOGetriebe">
+   <btn>type=radio</btn> 
+   <group>INTERIEUR</group>
+   <name>7-speed M Double Clutch transmission with Drivelogic</name>
+   <:KEYS>
+     <KEYMDoppelkupplungsgetriebe>
+   </>
+   <:SCRIPTS>
+     <:SELECT>
+       ON  "SWITCHAutomatikgetriebe"
+     </>
+   </>
+ </>
+
+ <class type="OPTION" name="RADIOSwitchGetriebe">
+   <group>INTERIEUR</group>
+   <btn>type=radio</btn>
+   <file>GASchaltgetriebe</file>
+   <name>Standard gear lever knob</name>
+   <:KEYS>
+     <SWITCHSchaltgetriebe>
+   </>
+   <:SCRIPTS>
+     <:SELECT>
+       OFF "KEYPedaleAutomatik"
+       ON  "KEYPedaleSchaltgetriebe"
+     </>
+   </>
+ </>
+
+ <class type="OPTION" name="RADIOSwitchGetriebe">
+   <group>INTERIEUR</group>
+   <btn>type=radio</btn>
+   <file>KEYAutomatikgetriebe</file>
+   <name>Standard selector lever</name>
+   <:KEYS>
+     <SWITCHAutomatikgetriebe>
+   </>
+   <:SCRIPTS>
+     <:SELECT>
+       OFF "KEYPedaleSchaltgetriebe"
+       ON  "KEYPedaleAutomatik"
+     </>
+   </>
+ </>
+
+ <class type="OPTION" name="RADIOAuspuffanlagen">
+   <btn>type=radio</btn>
+   <group>OTHER</group>
+   <file>KEYAuspuffDoppelrohr</file>
+   <:KEYS>
+     <KEYAuspuffDoppelrohr>
+   </>
+ </>
+
+ <class type="OPTION" name="RADIOAuspuffanlagen">
+   <btn>type=radio</btn>
+   <group>OTHER</group>
+   <file>KEYAuspuffDoppelrohrChrom</file>
+   <:KEYS>
+     <KEYAuspuffDoppelrohrChrom>
+   </>
+ </>
+ 
+// =======================================================================
+// Hidden options
+// =======================================================================
+
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <KEYUSVersion>
+    </>
+  </>
+  
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <KEYECEVersion>
+    </>
+  </>  
+
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S0330>
+    </>
+  </>
+
+
+  ; SA M Sportpaket
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S0337>
+    </>
+  </>
+
+  ; SA Sportpaket
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S0336>
+    </>
+  </>
+
+  ; SA Sportpaket
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07MP>
+    </>
+  </>
+
+  ; SA Edition Exclusive 
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07MC>
+    </>
+  </>
+
+  ; SA Edition Lifestyle 
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07MD>
+    </>
+  </>
+
+  ; SA Limited Sport Edition
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07MS>
+    </>
+  </>
+  
+
+  ; SA M Sport Edition 
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07MH>
+    </>
+  </>
+
+  ; SA Edition Sport 
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07MF>
+    </>
+  </>
+  
+  ; SA Edition 10 Jahre X5 
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07G7>
+    </>
+  </>  
+
+  ; SA M Performance Paket
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07RR>
+    </>
+  </>  
+  
+  ; SA M Performance Paket neu
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S0767>
+    </>
+  </>    
+
+  ; SA Design Pure White mit M Sportpaket
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07MR>
+    </>
+  </>  
+
+  ; SA Design Pure White
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07SL>
+    </>
+  </>  
+
+  ; SA Design Paddock mit M Sportpaket
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07SW>
+    </>
+  </>  
+
+  ; SA Design Paddock
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07SM>
+    </>
+  </>  
+
+  ; SA Design Pure Balance mit M Sportpaket
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07S4>
+    </>
+  </>  
+
+  ; SA Design Pure Balance
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07S3>
+    </>
+  </>
+  
+  ; SA Design Pure Traction mit M Sportpaket
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07HZ>
+    </>
+  </>  
+
+  ; SA Design Pure Traction
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07HY>
+    </>
+  </>    
+
+
+  ; BMW Sport Line
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07AC>
+    </>
+  </>  
+
+  ; BMW Urban Line
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07AD>
+    </>
+  </>
+  
+  ; BMW Modern Line
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07S1>
+    </>
+  </>
+  
+  ; BMW Luxury Line
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07S2>
+    </>
+  </>  
+  
+  ; BMW X Line
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07HW>
+    </>
+  </>
+  
+  ; SA Limited Edition Lifestyle
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07L1>
+    </>
+  </> 
+  
+  ; SA Limited Edition Lifestyle in Verbindung mit M Sportpaket
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07L2>
+    </>
+  </>
+  
+  ; SA Interieurdesign Pure Excellence
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07S5>
+    </>
+  </>
+  
+  ; SA Interieurdesign Pure Experience
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07S6>
+    </>
+  </>
+  
+  ; SA Interieurdesign Pure Excellence in Verbindung mit M Sportpaket
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07S7>
+    </>
+  </>
+  
+  ; SA Interieurdesign Pure Experience in Verbindung mit M Sportpaket
+   <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <S07S8>
+    </>
+  </>  
+    
+
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <KEYIndividualLackierung>
+    </>
+  </>
+
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <KEYInterieurleistenWagenfarbe>
+    </>
+  </>
+
+  <:OPTION>
+    <group>OTHER</group>
+    <:KEYS>
+      <KEYExterieurExclusive>
+    </>
+  </>
+
+ <:OPTION>
+   <group>OTHER</group>
+   <:KEYS>
+     <KEYEditionLifeStyleE53>
+   </>
+ </>
+
+ <:OPTION>
+   <group>OTHER</group>
+   <:KEYS>
+     <KEYEditionExclusivE53>
+   </>
+ </> 
+

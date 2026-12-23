@@ -1,0 +1,330 @@
+
+      <class type="$T[5-Türer]">
+
+        <path>F20LCI</path>
+	<ecode>F20</ecode>
+	<body>LIM</body>
+        <date>from="20150301"</date>
+        <scripting>false</scripting>
+	<highres>true</highres>
+        <pitch>min=-80 max=80</pitch>
+        <smallicons>1</smallicons>
+        <optiondefinition>1</optiondefinition>
+
+        <:AUTOSCRIPT>
+
+          ON     "P0300"
+          var    VARSerienlenkrad = "KEYLederlenkrad"
+          ON     VARSerienlenkrad
+          SA100  "KEYLederlenkrad"
+          SA100  "KEYRadvollblende_F20"
+          SA100  "KEYInterieurleistenSatinsilberMatt"
+          SA100  "KEYF20FBDAT"
+          SA100  "GASchaltgetriebe"
+          SA100  "KEYRadioProfessional"
+          DELETE "KEYSerienfahrwerk"
+          DELETE "KEYSpiegelkappenSchwarz"
+          DELETE "KEYSpiegelkappenWeiss"
+          DELETE "KEYEntfallLinesSchriftzugAussen"
+          DELETE "KEYInterieurleistenAcrylglasSchwarzAOM", "KEYInterieurleistenAcrylglasWeissAOM", "KEYEntfallEinstiegsleistenLinesSchriftzug"
+          DELETE "KEYInterieurleistenSchwarzHochglaenzendAKM", "KEYInterieurleistenAluminiumHexagonABM", "KEYInterieurleistenAluminiumHexagonASH"
+          DELETE "KEYSportLederlenkradSchwarz"
+          DELETE "KEYF20FLCL3Sport", "KEYF20FLCL5Sport", "KEYF20FCCL2Sport", "KEYF20FCPLJ"
+
+
+          <:AFTERCLICK>
+            case selected "KEYF20FL*" on S04AE
+          </>
+        </>
+
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion
+
+          <class type="116i">
+            <:AUTOSCRIPT>
+              DELETE "KEYMSportbremse"
+              DELETE "KEYAutomatikgetriebe"
+              DELETE "KEYSportAutomatikgetriebe"  
+              DELETE "KEYAktiveGeschwindigkeitsregelungMitStopGo"
+              KILL   "KEYMPerformancePowerKit120d"
+              KILL   "KEYMPerformancePowerKit125i"              
+              KILL   "KEYMPerformanceEndrohrblendeChrom"
+              KILL   "KEYMPerformanceAuspuff"
+              DELETE "KEYF20FHAATSport"                
+            </>
+            <*class type="DEF" ref="F20LCI">
+            <:KEYS>
+              <2R11>
+              <2R12>
+            </>
+          </>
+
+          <class type="118i">
+            <:AUTOSCRIPT>
+              DELETE "KEYMSportbremse"
+              DELETE "KEYSportAutomatikgetriebe"  
+              DELETE "KEYAktiveGeschwindigkeitsregelungMitStopGo"              
+              KILL   "KEYMPerformancePowerKit120d"
+              KILL   "KEYMPerformancePowerKit125i"  
+              KILL   "KEYMPerformanceEndrohrblendeChrom"
+              KILL   "KEYMPerformanceAuspuff"  
+              DELETE "KEYF20FHAATSport"                
+           </>
+            <*class type="DEF" ref="F20LCI">
+            <:KEYS>
+              <1R51>
+              <1R52>
+              <2R31>
+              <2R32>
+            </>
+          </>
+          
+          <class type="120i">
+            <:AUTOSCRIPT>
+              DELETE "KEYMSportbremse" 
+              DELETE "KEYSportAutomatikgetriebe"                 
+              KILL   "KEYMPerformancePowerKit120d"
+              KILL   "KEYMPerformancePowerKit125i" 
+              KILL   "KEYMPerformanceEndrohrblendeChrom" 
+              KILL   "KEYMPerformanceAuspuff" 
+              DELETE "KEYF20FHAATSport"  
+           </>
+            <*class type="DEF" ref="F20LCI">
+            <:KEYS>
+              <1U71>
+              <1U72>
+            </>
+          </>          
+          
+          <class type="125i">
+            <:AUTOSCRIPT>
+              SA100  "KEYSportlenkrad"
+              SA100  "KEYFelge380"
+              SA100  "KEYNebelscheinwerfer"
+              DELETE "KEYLederlenkrad"
+              DELETE "KEYRadvollblende_F20"             
+              KILL   "KEYMPerformancePowerKit120d"              
+              KILL   "KEYMPerformanceEndrohrblendeChrom"  
+              DELETE "KEYF20FHAATSport" 
+              DELETE "KEYRadvollblende_F20"               
+           </>
+            <*class type="DEF" ref="F20LCI">
+            <:KEYS>
+              <1U91>
+              <1U92>
+            </>
+          </>
+          
+          <class type="114d">
+            <:AUTOSCRIPT>
+              DELETE "KEYAnhaengerkupplung"
+              DELETE "KEYMSportbremse"
+              DELETE "KEYAutomatikgetriebe"              
+              DELETE "KEYSportAutomatikgetriebe"
+              DELETE "KEYAktiveGeschwindigkeitsregelungMitStopGo"              	      
+              KILL   "KEYMPerformancePowerKit120d"
+              KILL   "KEYMPerformancePowerKit125i"   
+              KILL   "KEYMPerformanceAuspuff"  
+              DELETE "KEYF20FHAATSport"                
+            </>
+             <*class type="DEF" ref="F20LCI">
+              <:KEYS>
+               <2R51>
+               <2R52> 
+               <1V51>
+               <1V52>                  
+              </>
+             </>           
+
+          <class type="116d">
+            <:AUTOSCRIPT>
+              DELETE "KEYMSportbremse"  
+              DELETE "KEYSportAutomatikgetriebe"           
+              KILL   "KEYMPerformancePowerKit120d"
+              KILL   "KEYMPerformancePowerKit125i"  
+              KILL   "KEYMPerformanceAuspuff"  
+              DELETE "KEYF20FHAATSport"                
+            </>
+            <*class type="DEF" ref="F20LCI">
+            <:KEYS>
+              <1V71>
+              <1V72>
+            </>
+          </>
+          
+          <class type="116d EfficientDynamics Edition">
+            <:AUTOSCRIPT>
+              DELETE "KEYAnhaengerkupplung" 
+              DELETE "KEYMSportbremse"
+              DELETE "KEYAutomatikgetriebe"              
+              DELETE "KEYSportAutomatikgetriebe" 
+              DELETE "KEYAktiveGeschwindigkeitsregelungMitStopGo"
+              DELETE "KEYMSportfahrwerk"	      
+              KILL   "KEYMPerformancePowerKit120d"
+              KILL   "KEYMPerformancePowerKit125i" 
+              KILL   "KEYMPerformanceAuspuff" 
+              DELETE "KEYF20FHAATSport"                
+            </>
+            <*class type="DEF" ref="F20LCI">
+            <:KEYS>
+              <1V91>
+              <1V92>            
+            </>
+          </>
+
+          <class type="118d">
+            <:AUTOSCRIPT>
+              DELETE "KEYMSportbremse" 
+              DELETE "KEYSportAutomatikgetriebe"              
+              KILL   "KEYMPerformancePowerKit120d"
+              KILL   "KEYMPerformancePowerKit125i"  
+              KILL   "KEYMPerformanceAuspuff" 
+              DELETE "KEYF20FHAATSport"                
+            </>
+            <*class type="DEF" ref="F20LCI">
+            <:KEYS>
+              <1S51>
+              <1S52>
+            </>
+          </>
+          
+          <class type="118d xDrive">
+            <:AUTOSCRIPT>
+              DELETE "KEYMSportbremse" 
+              DELETE "KEYAutomatikgetriebe"              
+              DELETE "KEYSportAutomatikgetriebe"
+              DELETE "KEYMSportfahrwerk" 
+              DELETE "KEYAktiveGeschwindigkeitsregelungMitStopGo"              	       
+              KILL   "KEYMPerformancePowerKit120d"
+              KILL   "KEYMPerformancePowerKit125i"  
+              KILL   "KEYMPerformanceAuspuff" 
+              DELETE "KEYF20FHAATSport"                
+            </>
+            <*class type="DEF" ref="F20LCI">
+            <:KEYS>
+              <1U51>
+              <1U52>
+            </>
+          </>          
+
+          <class type="120d">
+            <:AUTOSCRIPT>
+              DELETE "KEYMSportbremse"
+              KILL   "KEYMPerformanceAuspuff"  
+              KILL   "KEYMPerformancePowerKit125i"   
+              DELETE "KEYF20FHAATSport"
+            </>
+            <*class type="DEF" ref="F20LCI">
+            <:KEYS>
+              <1S71>
+              <1S72>
+            </>
+          </>
+          
+          <class type="120d xDrive">
+            <:AUTOSCRIPT>
+              SA100  "KEYAutomatikgetriebe"
+              DELETE "GASchaltgetriebe"
+              DELETE "KEYMSportbremse" 
+              DELETE "KEYMSportfahrwerk"              
+              KILL   "KEYMPerformanceAuspuff" 
+              KILL   "KEYMPerformancePowerKit120d"
+              KILL   "KEYMPerformancePowerKit125i"
+              DELETE "KEYF20FHAATSport"  
+            </>
+            <*class type="DEF" ref="F20LCI">
+            <:KEYS>
+              <1T11>
+              <1T12>
+            </>
+          </>            
+        
+          <class type="125d">
+            <:AUTOSCRIPT>
+              SA100  "KEYAutomatikgetriebe"            
+              SA100  "KEYSportlenkrad"
+              SA100  "KEYFelge380"
+              SA100  "KEYNebelscheinwerfer" 
+              DELETE "GASchaltgetriebe"              
+              DELETE "KEYLederlenkrad" 
+              DELETE "KEYRadvollblende_F20"
+              DELETE "KEYFelge406", "KEYFelge378"              
+              KILL   "KEYMPerformancePowerKit125i"   
+              KILL   "KEYMPerformanceEndrohrblendeChrom" 
+              KILL   "KEYMPerformanceAuspuff"
+              DELETE "KEYF20FHAATSport"
+              DELETE "KEYRadvollblende_F20"               
+            </>
+            <*class type="DEF" ref="F20LCI">
+            <:KEYS>
+              <1T31>
+              <1T32>
+            </>
+          </>
+          
+        
+          <class type="M 135i">
+            <:AUTOSCRIPT>
+              SA100  "KEYMLedersportschaltknauf"            
+              SA100  "P0B44"
+	      SA100  "KEYMLederlenkrad"
+	      SA100  "KEYFelge436"
+	      SA100  "KEYInterieurleistenAluminiumHexagonABM"
+	      SA100  "KEYF20FBDAT"
+	      SA100  "GASchaltgetriebe"
+	      SA100  "KEYMSportbremse"
+	      SA100  "KEYArmauflageVerschiebbar"
+	      SA100  "KEYRadioProfessional"
+	      SA100  "KEYMAerodynamikpaket"
+	      SA100  "KEYMSportfahrwerk"
+	      SA100  "KEYIndividualHochglanzShadowline"
+	      SA100  "KEYIndividualDachhimmelAnthrazit"
+	      SA100  "KEYF20FHAATSport"
+              SA100  "KEYMultifunktionslenkrad"           
+              DELETE "KEYMPerformanceEndrohrblendeChrom" 
+              DELETE "KEYRadvollblende_F20"               
+            </>
+            <*class type="DEF" ref="F20LCIMPA">
+            <:KEYS>
+              <1V11>
+              <1V12>
+            </>
+          </>
+          
+          
+        
+          <class type="M 135i xDrive">
+            <:AUTOSCRIPT>
+              SA100  "P0B44"
+              SA100  "KEYMLederlenkrad"
+              SA100  "KEYFelge436"
+              SA100  "KEYInterieurleistenAluminiumHexagonABM"
+              SA100  "KEYF20FBDAT"
+              SA100  "KEYSportAutomatikgetriebe"
+              SA100  "KEYMSportbremse"
+              SA100  "KEYArmauflageVerschiebbar"
+              SA100  "KEYRadioProfessional"
+              SA100  "KEYMAerodynamikpaket"
+              SA100  "KEYIndividualHochglanzShadowline"
+              SA100  "KEYIndividualDachhimmelAnthrazit"
+              SA100  "KEYF20FHAATSport"
+              SA100  "KEYMultifunktionslenkrad"
+              DELETE "GASchaltgetriebe"
+              DELETE "KEYMSportfahrwerk"          
+              DELETE "KEYMPerformanceEndrohrblendeChrom" 
+              DELETE "KEYMLedersportschaltknauf" 
+              DELETE "KEYRadvollblende_F20"               
+            </>
+            <*class type="DEF" ref="F20LCIMPA">
+            <:KEYS>
+              <1V31>
+              <1V32>
+            </>
+          </>           
+
+$endif
+
+        </>
+      </>
+

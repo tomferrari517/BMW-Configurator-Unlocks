@@ -1,0 +1,95 @@
+
+$T [ "00000000", "99999999" ]
+$P [ "5er\E60CHL\" ]
+$D [ "paint=P0A08" ]
+
+$C [
+     "exterieur"  $F [ "P0A85" "P0A76" "P0A68" "P0A53" "P0A22" "P0A52" "P0354" "P0317" "P0349" "P0430" "P0475" "P0892" "P0A36" "P0A07" "P0A08" "P0A09" "P0894" "P0416" "P0A35" "P0A39" "P0A43" "P0300" "P0668" ] $V [ "frontseite" [ 45 ] "heckseite" [ 225 ]  ]
+     "interieur"  $F [ "FLCSW" "FLCBA" ] $V [ "*5er\E60CHLDriverdoor" [ 90 ]  ]
+     "walkaround" $F [ "P0A85" "P0A76" "P0A68" "P0A53" "P0A22" "P0A52" "P0354" "P0317" "P0349" "P0430" "P0475" "P0892" "P0A36" "P0A07" "P0A08" "P0A09" "P0894" "P0416" "P0A35" "P0A39" "P0A43" "P0300" "P0668" ] $V [ "000" [ 0 ] "010" [ 10 ] "020" [ 20 ] "030" [ 30 ] "040" [ 40 ] "050" [ 50 ] "060" [ 60 ] "070" [ 70 ] "080" [ 80 ] "090" [ 90 ] "100" [ 100 ] "110" [ 110 ] "120" [ 120 ] "130" [ 130 ] "140" [ 140 ] "150" [ 150 ] "160" [ 160 ] "170" [ 170 ] "180" [ 180 ] "190" [ 190 ] "200" [ 200 ] "210" [ 210 ] "220" [ 220 ] "230" [ 230 ] "240" [ 240 ] "250" [ 250 ] "260" [ 260 ] "270" [ 270 ] "280" [ 280 ] "290" [ 290 ] "300" [ 300 ] "310" [ 310 ] "320" [ 320 ] "330" [ 330 ] "340" [ 340 ]  "350" [ 350 ]  ]
+   ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+$S [ #022 "*" [ "$S25 'KEYFelge138'" ] ]
+$S [ #050 "walkaround" [ "$I+ 'date>20070301' $G #501" ] ]
+
+
+$S [ #052 "*"  "S0438"  [ "$S 'KEYInterieurleistenPappelMaserBraun'" ] ]
+
+$S [ #101 "walkaround"  [ "$L 'base' +i" ] ]
+$S [ #102 "interieur"   [ "$L 'scheiben' +u" ] ]
+
+$S [ #201 "*" [ "$C" ] ]
+
+$S [ #205 "walkaround" "KEYECEVersion"  [ "$L 'options\KEYECEVersion' +i" ] ]
+$S [ #206 "*" "KEYTypenschild" [ "$L 'options\KEYTypenschild' +i" ] ]
+
+$S [ #248 "interieur" "FLCBA" [ "$L 'flcba' #i" ] ]
+$S [ #248 "interieur" "FLCSW" [ "$L 'flcsw' #i" ] ]
+$S [ #250 "interieur"         [ "$L 'lack' #M $Z" ] ]
+
+$S [ #381 "*"  "KEYInterieurleistenPappelMaserBraun"  [ "$L 'options\KEYInterieurleistenPappelMaserBraun' +u " ] ]
+
+{?( vehicle=nu1 )
+  $S [ #420 "*" [ "$L 'options\MDTypenschild_523Li' +u" ] ]
+  
+ ?( vehicle=nu5 )
+  $S [ #420 "*" [ "$L 'options\MDTypenschild_525Li' +u" ] ]
+
+ ?( vehicle=nu9 )
+  $S [ #420 "*" [ "$L 'options\MDTypenschild_530Li' +u" ] ]
+
+}
+  $S [ #421 "*" [ "$G 900" ] ]
+
+; ====================================================================================================
+; Neuer Walkaround
+; ====================================================================================================
+
+$S [ #504 "*" [ "$P '5er\e60chllci\'"] ]
+$S [ #505 "*" [ "$Q '5er\e60chllci\colors'", "$D #600" ] ]
+
+$S [ #512 "*" [ "$L 'fahrzeugschatten' +u" ] ]
+$S [ #514 "*" [ "$L 'cleancar' +u" ] ]
+$S [ #516 "*" [ "$L 'frontbumper' +u" ] ]
+$S [ #518 "*" [ "$L 'rearbumper' +u" ] ]
+
+$S [ #520 "*"         [ "$V 'REFMODE=add' $V 'REFVALUE=20'  $V 'PREREFMODE=add' $V 'PREREFVALUE=20'" ] ]
+$S [ #522 "*" "P0300" [ "$V 'REFMODE=add' $V 'REFVALUE=33'  $V 'PREREFMODE=add' $V 'PREREFVALUE=10'" ] ]
+$S [ #522 "*" "P0354" [ "$V 'REFMODE=ine' $V 'REFVALUE=33'  $V 'PREREFMODE=add' $V 'PREREFVALUE=50'" ] ]
+$S [ #522 "*" "P0430" [ "$V 'REFMODE=add' $V 'REFVALUE=50'  $V 'PREREFMODE=add' $V 'PREREFVALUE=0'" ] ]
+$S [ #522 "*" "P0668" [ "$V 'REFMODE=add' $V 'REFVALUE=50'  $V 'PREREFMODE=add' $V 'PREREFVALUE=50'" ] ]
+$S [ #522 "*" "P0475" [ "$V 'REFMODE=add' $V 'REFVALUE=40'  $V 'PREREFMODE=add' $V 'PREREFVALUE=40'" ] ]
+$S [ #522 "*" "P0A35" [ "$V 'REFMODE=add' $V 'REFVALUE=50'  $V 'PREREFMODE=add' $V 'PREREFVALUE=0'" ] ]
+$S [ #522 "*" "P0A39" [ "$V 'REFMODE=add' $V 'REFVALUE=50'  $V 'PREREFMODE=add' $V 'PREREFVALUE=0'" ] ]
+$S [ #522 "*" "P0A43" [ "$V 'REFMODE=add' $V 'REFVALUE=50'  $V 'PREREFMODE=add' $V 'PREREFVALUE=0'" ] ]
+$S [ #522 "*" "P0A52" [ "$V 'REFMODE=add' $V 'REFVALUE=45'  $V 'PREREFMODE=add' $V 'PREREFVALUE=10'" ] ]
+$S [ #522 "*" "P0A53" [ "$V 'REFMODE=add' $V 'REFVALUE=40'  $V 'PREREFMODE=add' $V 'PREREFVALUE=10'" ] ]
+$S [ #522 "*" "P0A68" [ "$V 'REFMODE=add' $V 'REFVALUE=40'  $V 'PREREFMODE=add' $V 'PREREFVALUE=10'" ] ]
+
+$S [ #522 "*" "P0A76" [ "$V 'REFMODE=add' $V 'REFVALUE=40'  $V 'PREREFMODE=add' $V 'PREREFVALUE=10'" ] ]
+$S [ #522 "*" "P0A85" [ "$V 'REFMODE=add' $V 'REFVALUE=40'  $V 'PREREFMODE=add' $V 'PREREFVALUE=10'" ] ]
+
+
+$S [ #530 "*" "KEYFelge138" [ "$L 'options\KEYFelge138' +u" ] ]
+$S [ #530 "*" "KEYFelge243" [ "$L 'options\KEYFelge243' +u" ] ]
+$S [ #530 "*" "KEYFelge244" [ "$L 'options\KEYFelge244' +u" ] ]
+
+$S [ #540 "*" [ "$L 'cleancar-lack'    #m $L@PREREFVALUE@ 'cleancar-lack-reflection'    &X'mode=@PREREFMODE@' +m $C" ] ]
+$S [ #542 "*" [ "$L 'frontbumper-lack' #m $L@PREREFVALUE@ 'frontbumper-lack-reflection' &X'mode=@PREREFMODE@' +m $C" ] ]
+$S [ #544 "*" [ "$L 'rearbumper-lack'  #m $L@PREREFVALUE@ 'rearbumper-lack-reflection'  &X'mode=@PREREFMODE@' +m $C" ] ]
+
+$S [ #554 "*" [ "$L@REFVALUE@ 'cleancar-lack-reflection' &X'mode=@REFMODE@' +u" ] ]
+$S [ #556 "*" [ "$L@REFVALUE@ 'frontbumper-lack-reflection' &X'mode=@REFMODE@' +u" ] ]
+$S [ #558 "*" [ "$L@REFVALUE@ 'rearbumper-lack-reflection' &X'mode=@REFMODE@' +u" ] ]
+
+$S [ #580 "*" [ "$L 'options\KEYNummernschild' +u" ] ]
+
+$O [ 
+     "KEYFelge138" [ 2 ] 
+     "KEYFelge243" [ 2 ] 
+     "KEYFelge244" [ 2 ] 
+     "KEYInterieurleistenPappelMaserBraun" [ 1 ] 
+   ]
+
+

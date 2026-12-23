@@ -1,0 +1,201 @@
+$T [ "19000101", "99999999" ]
+$P [ "4er\F32\" ]
+$D [ "paint=P0B39" "fabric=FLKA9"  "mapframetopath=0" ]
+$V [ "2.1" ]
+
+$C [
+     "exterieur"  $F [ "P0300" "P0475" "P0A29" "P0A96" "P0B39" "P0B50" "P0B67" "P0B68" "P0X13" "P0S34" "P0X10" "P0X04" "P0P53" "P0W07" "P0U91" "P0W93" "P0X16" "P0X08" "P0X12" "P0490" ] $V [ "040" [ 45 ] "090" [ 90 ] "220" [ 225 ] "closeupfelgen" [ 100 ] "nightview" [ 50 ] ]
+     "interieur"  $F [ "FLKSW" "FLKDA" "FLKJR" "FLKA9" "FX3A9" "FX3DA" "FX3JR" "FX3SW" "FZAOW" "FZAP5" "FZAG8" "FZAML" "FZAWT" "FZASW_P0B68" "FZASW_P0B67" "FZASW_P0B50" "FZASW_P0A29" ] $V [ "driverdoor" [90] "dashboard" [180] "closeuppolster" [358] "closeupleisten" [359] "interiorstart" [356] "polster" [357] "panocube_front" [341] "panocube_left" [342] "panocube_right" [343] "panocube_rear" [344] "panocube_top" [345] "panocube_bottom" [346] ]
+     "centerpano" $F [ "FLKSW" "FLKDA" "FLKJR" "FLKA9" "FX3A9" "FX3DA" "FX3JR" "FX3SW" "FZAOW" "FZAP5" "FZAG8" "FZAML" "FZAWT" "FZASW_P0B68" "FZASW_P0B67" "FZASW_P0B50" "FZASW_P0A29" ] $V [ "*4er\f32centerpano"  ]
+     "walkaround" $F [ "P0300" "P0475" "P0A29" "P0A96" "P0B39" "P0B50" "P0B67" "P0B68" "P0X13" "P0S34" "P0X10" "P0X04" "P0P53" "P0W07" "P0U91" "P0W93" "P0X16" "P0X08" "P0X12" "P0490" ] $V [ "000" [ 0 ] "010" [ 10 ] "020" [ 20 ] "030" [ 30 ] "040" [ 40 ] "050" [ 50 ] "060" [ 60 ] "070" [ 70 ] "080" [ 80 ] "090" [ 90 ] "100" [ 100 ] "110" [ 110 ] "120" [ 120 ] "130" [ 130 ] "140" [ 140 ] "150" [ 150 ] "160" [ 160 ] "170" [ 170 ] "180" [ 180 ] "190" [ 190 ] "200" [ 200 ] "210" [ 210 ] "220" [ 220 ] "230" [ 230 ] "240" [ 240 ] "250" [ 250 ] "260" [ 260 ] "270" [ 270 ] "280" [ 280 ] "290" [ 290 ] "300" [ 300 ] "310" [ 310 ] "320" [ 320 ] "330" [ 330 ] "340" [ 340 ]  "350" [ 350 ]  ]
+   ]
+
+ 
+
+
+
+$S [ "*" [ "$I+ 'pov=open'  $S-150 'KEYVerdeckGeschlossen'" ] ]
+$S [ "*" [ "$I+ 'pov=close' $S     'KEYVerdeckGeschlossen'" ] ]
+
+; Serie für alle Motoren
+$S [ "*" [ "$S 'KEYXenonscheinwerfer'" ] ]
+$S [ "*" [ "$S 'KEYMSportfahrwerk'" ] ]
+
+
+{?( !define=NullOptionenModell )
+ $S [ "*" "!sa=GASchaltgetriebe" [ "$S25 'GASchaltgetriebe'" ] ]
+ $S [ "*" "!sa=KEYInterieurleistenBlueShadow" [ "$S25 'KEYInterieurleistenBlueShadow'" ] ]
+}
+
+{?( define=NullOptionenModell )
+  
+;M4 
+ ?( vehicle=3u9 )
+  $S [ "*" [ "$S25 'KEYFelge437'" ] ]
+  $S [ "*" [ "$S 'KEYGraukeilfrontscheibe'" ] ]
+  $S [ "*" [ "$S 'KEYInnenspiegelAutoAbblendend'" ] ]
+  $S [ "*" [ "$S 'KEYKlimaautomatik'" ] ]
+  $S [ "*" [ "$S 'KEYGeschwindigkeitsregelungMitBremsfunktion'" ] ]
+  $S [ "*" [ "$S 'KEYLichtpaket'" ] ]
+  $S [ "*" [ "$S 'KEYIKombiMitErweitertenUmfaengen'" ] ]
+  $S [ "*" [ "$S 'KEYIndividualDachhimmelAnthrazit'" ] ]
+  $S [ "*" [ "$S 'KEYRegensensor'" ] ]
+
+;M4 US
+ ?( vehicle=154M | vehicle=164M )
+  $S [ "*" [ "$S25 'KEYFelge437'" ] ]
+  $S [ "*" [ "$S 'KEYGraukeilfrontscheibe'" ] ]
+  $S [ "*" [ "$S 'KEYInnenspiegelAutoAbblendend'" ] ]
+  $S [ "*" [ "$S 'KEYKlimaautomatik'" ] ]
+  $S [ "*" [ "$S 'KEYGeschwindigkeitsregelungMitBremsfunktion'" ] ]
+  $S [ "*" [ "$S 'KEYLichtpaket'" ] ]
+  $S [ "*" [ "$S 'KEYIKombiMitErweitertenUmfaengen'" ] ]
+  $S [ "*" [ "$S 'KEYIndividualDachhimmelAnthrazit'" ] ]
+  $S [ "*" [ "$S 'KEYRegensensor'" ] ]
+  $S [ "*" [ "$S 'KEYUSVersion'" ] ]
+
+}
+
+
+$S [ "*" [ "$V 'ECODE=F83'" ] ]
+$include "f82_f83_base.inf"
+
+
+
+$O [ 
+
+     "KEYUSVersion"  [256]
+     "KEYECEVersion" [256]
+     
+
+     "KEYVerdeckGeschlossen"
+     
+     "KEYFelge513" [3]     
+     "KEYFelge437" [3]     
+     "KEYFelge437Black" [3] 
+     "KEYFelge640" [3]  
+     "KEYFelge641" [3]       
+     
+     "KEYFelge*"   [3]
+     
+         
+     "KEYXenonscheinwerfer"
+     "KEYLEDScheinwerferAdaptiv"
+     "KEYScheinwerferwaschanlage"
+     "KEYRegensensor"
+     "KEYModellschriftzugEntfall"
+     "KEYGraukeilfrontscheibe"
+     "KEYParkDistanceControl"
+     "KEYKomfortzugang"
+     "KEYIndividualHochglanzShadowline"
+     "KEYMCarbonKeramikbremse"
+
+     "KEYVerdeckGeschlossen"
+     "KEYVerdeckOffen"
+
+     "KEYWindschutz"
+     "KEYNackenwaermer"
+        
+     "KEYMultifunktionslenkrad"
+     "KEYLenkradheizung"
+
+     "GASchaltgetriebe" [1536]
+     "KEYMDoppelkupplungsgetriebe" [1536]
+
+     "KEYInterieurleistenFinelineAnthrazit"    		[512]
+     "KEYInterieurleistenBlueShadow"    		[512]
+     "KEYInterieurleistenAluminiumBlade"    		[512]
+     "KEYInterieurleistenCarbonFibre"    		 	[512]
+     "KEYIndividualInterieurleistenPianolackSchwarz"    [512]
+     "KEYIndividualInterieurleistenPlataneRotbraunDunkel"[512]
+     "KEYIndividualInterieurleistenEscheMaserWeiss"     [512]
+
+     "KEYInterieurleistenBlueShadowASH"                 [512]
+     "KEYInterieurleistenAluminiumBladeASC"             [512]
+     "KEYInterieurleistenCarbonFibreASC"                [512]
+     "KEYEdelholzausfuehrungFinelineAnthrazitAPC"       [512]
+
+     "KEYAkzentleistenSchwarzHochglaenzend"    		[1280]
+     "KEYAkzentleistenPerlglanzChrom"    		[1280]
+     "KEYAkzentleistenSchwarzchrom"    		[1280]
+
+     
+
+     "KEYMLaptimer"
+     
+
+
+     "KEYFahrerassistent"
+
+     "KEYHeadupDisplay"
+     "KEYBordmonitor" 
+     "KEYRadioProfessional"
+     "KEYNavigationssystemProfessional"
+     "KEYTVFunktion"
+     "KEYBMWApps"
+     "KEYInternet6AR"
+     "KEYFreisprecheinrichtungMitUSB"
+     "KEYIntelligenterNotruf"
+     "KEYConciergeServices"
+     "KEYConnectedDriveServices"
+     "KEYRueckfahrkamera"
+     "KEYSurroundView"
+     "KEYParkassistent"
+
+     "KEYBeifahrerairbagDeaktivierung"
+     "KEYGeschwindigkeitsregelungMitBremsfunktion"
+     "KEYDrivingAssistant"
+     "KEYSpurwechselwarnung"
+     "KEYFernlichtassistent"
+     "KEYSpeedLimitInfo"
+     "KEYInnenundAussenspiegelAutoAbblendend"
+     "KEYInnenspiegelAutoAbblendend"
+     "KEYIntegrierteUniversalfernbedienung"
+
+
+     "KEYSitzheizung"
+     "KEYSitzheizungFondsitze"
+     "KEYAktiveSitzverstellung"
+     "KEYArmauflageVerschiebbar"
+
+     "KEYDurchladesystem"
+
+     "KEYIKombiMitErweitertenUmfaengen"
+     "KEYLichtpaket"
+     "KEYAlarmanlage"
+     "KEYVeloursFussmatten"
+     "KEYRaucherpaket"
+     "KEYAblagenpaket"
+     "KEYSonnenrolloHeckscheibe"
+
+     "KEYHifiLautsprechersystem"
+     "KEYHarmanKardonSurroundSoundSystem"
+
+     "KEYKlimaautomatik"
+
+     "KEYIndividualDachhimmelAnthrazit"
+     "KEYIndividualBelederteITafelMerino"
+
+     "KEYMPerformanceFrontsplitterCarbon"
+     "KEYMPerformanceFrontaufsatz"
+     "KEYMPerformanceSeitenschweller"
+     "KEYMPerformanceSeitenschwellerBadge"
+     "KEYMPerformanceDiffusorCarbon"
+     "KEYMPerformanceHeckspoilerCarbon"
+     "KEYMPerformanceAussenspiegelkappenCarbon"      
+     "KEYMPerformanceNiere"
+     "KEYMPerformanceSeitenstreifen3farbig"
+     "KEYMPerformanceEndrohrblendeCarbonPSS"
+     "KEYMPerformanceEndrohrblendeTitanPSS"
+     "KEYMPerformanceZierstab"
+     
+     "CTRLNoShadow"
+     "CTRLNoTrims"
+     "CTRLICSReflection"
+     "CTRLNoLicensePlate"
+     "CTRLLinearInterior"
+   
+     
+
+]
+

@@ -1,0 +1,114 @@
+ $T [ "00000000", "99999999" ]
+ $P [ "7er\E38\" ]
+
+$C [ "exterieur"  $F [ "p0443" "p0300" "p0303" "p0317" "p0334" "p0339" "p0354" "p0405" "p0363" "p0390" "p0397" "p0411" "p0418" "p0430" "p0263" "p0668" "p0372" "p0440" "p0449" "p0356"  ] $V [ "frontseite"[45] "heckseite"[225]  ]
+      "interieur"  $F [ "ff4at" "ff4dl" "ff4tt" "ff5at" "ff5tt" "ff5dl"  ] $V [ "stoff"[0]  ]
+      "interieur"  $F [ "fn6dl" "fn6eg" "fn6mk" "fn6oy" "fn6sn" "fn6sw" "fn6tt" "fn6wy" "fo7oy" "fo7sn" "fn8eg" "fn8mk" "fn8oy" "fn8sn" "fn8sw" "fn8tt" "fn8dl" "fo8oy" "fo8sn" "fn6mh" "fv1mo" "fv1ag" "fn8wy" "fo7lg"  ] $V [ "leder"[0]  ]
+       ]
+
+ {?( vehicle=ge3 | vehicle=ge4 | vehicle=ge6 | vehicle=ge8 | vehicle=gg4 | vehicle=gg8 | vehicle=gh4 | vehicle=gh6 | vehicle=gh8 )
+
+   $S [ #221  "frontseite"  [  "$S 'S0304'"  ] ]
+   $S [ #221  "heckseite"  [  "$S 'S0304'"  ] ]
+
+  ?( vehicle=gg0 | vehicle=gj0 )
+
+   $S [ #221  "frontseite"  [  "$S 'S0307'"  "$L 'overlays\overlay-750' +U"  ] ]
+   $S [ #221  "heckseite"  [  "$S 'S0307'"  ] ]
+}
+
+ $S [ #351 "stoff" "FF4AT" [ "$L 'mask-1' #M $C 'plastikstoffgrau' " ] ]
+ $S [ #351 "stoff" "FF4DL" [ "$L 'mask-1' #M $C 'plastikstoffmarineblau' " ] ]
+ $S [ #351 "stoff" "FF4TT" [ "$L 'mask-1' #M $C 'plastikstoffgrau' " ] ]
+
+ $S [ #351 "stoff" "FF5AT" [ "$L 'mask-1' #M $C 'plastikstoffgrau' " ] ]
+ $S [ #351 "stoff" "FF5TT" [ "$L 'mask-1' #M $C 'plastikstoffgrau' " ] ]
+ $S [ #351 "stoff" "FF5DL" [ "$L 'mask-1' #M $C 'plastikstoffmarineblau' " ] ]
+
+ $S [ #351 "leder" "FN6DL" [ "$L 'mask-1' #M $C 'plastikledermarineblau' " ] ]
+ $S [ #351 "leder" "FN6EG" [ "$L 'mask-1' #M $C 'plastiklederenglischgruen' " ] ]
+ $S [ #351 "leder" "FN6MK" [ "$L 'mask-1' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #351 "leder" "FN6OY" [ "$L 'mask-1' #M $C 'plastiklederenglischgruen' " ] ]
+ $S [ #351 "leder" "FN6SN" [ "$L 'mask-1' #M $C 'plastiklederdunkelbeige' " ] ]
+ $S [ #351 "leder" "FN6SW" [ "$L 'mask-1' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #351 "leder" "FN6TT" [ "$L 'mask-1' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #351 "leder" "FN6WY" [ "$L 'mask-1' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #351 "leder" "FN8EG" [ "$L 'mask-1' #M $C 'plastiklederenglischgruen' " ] ]
+ $S [ #351 "leder" "FN8MK" [ "$L 'mask-1' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #351 "leder" "FN8OY" [ "$L 'mask-1' #M $C 'plastiklederenglischgruen' " ] ]
+ $S [ #351 "leder" "FN8SN" [ "$L 'mask-1' #M $C 'plastiklederdunkelbeige' " ] ]
+ $S [ #351 "leder" "FN8SW" [ "$L 'mask-1' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #351 "leder" "FN8TT" [ "$L 'mask-1' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #351 "leder" "FN8DL" [ "$L 'mask-1' #M $C 'plastikledermarineblau' " ] ]
+ $S [ #351 "leder" "FN8WY" [ "$L 'mask-1' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #351 "leder" "FO7OY" [ "$L 'mask-1' #M $C 'plastikledermarineblau' " ] ]
+ $S [ #351 "leder" "FO7SN" [ "$L 'mask-1' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #351 "leder" "FO7LG" [ "$L 'mask-1' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #351 "leder" "FO8OY" [ "$L 'mask-1' #M $C 'plastikledermarineblau' " ] ]
+ $S [ #351 "leder" "FO8SN" [ "$L 'mask-1' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #351 "leder" "FV1MO" [ "$L 'mask-1' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #351 "leder" "FV1AG" [ "$L 'mask-1' #M $C 'plastiklederschwarz' " ] ]
+
+
+ $S [ #352 "leder" "FN6DL" [ "$L 'mask-2' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #352 "leder" "FN6EG" [ "$L 'mask-2' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #352 "leder" "FN6MK" [ "$L 'mask-2' #M $C 'Fn6mk' " ] ]
+ $S [ #352 "leder" "FN6OY" [ "$L 'mask-2' #M $C 'Fo7oy' " ] ]
+ $S [ #352 "leder" "FN6SN" [ "$L 'mask-2' #M $C 'Fn6sn' " ] ]
+ $S [ #352 "leder" "FN6SW" [ "$L 'mask-2' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #352 "leder" "FN6TT" [ "$L 'mask-2' #M $C 'Fn6tt' " ] ]
+ $S [ #352 "leder" "FN6WY" [ "$L 'mask-2' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #352 "leder" "FN8EG" [ "$L 'mask-2' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #352 "leder" "FN8MK" [ "$L 'mask-2' #M $C 'Fn6mk' " ] ]
+ $S [ #352 "leder" "FN8OY" [ "$L 'mask-2' #M $C 'Fo7oy' " ] ]
+ $S [ #352 "leder" "FN8SN" [ "$L 'mask-2' #M $C 'Fn6sn' " ] ]
+ $S [ #352 "leder" "FN8SW" [ "$L 'mask-2' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #352 "leder" "FN8TT" [ "$L 'mask-2' #M $C 'Fn6tt' " ] ]
+ $S [ #352 "leder" "FN8DL" [ "$L 'mask-2' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #352 "leder" "FN8WY" [ "$L 'mask-2' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #352 "leder" "FO7OY" [ "$L 'mask-2' #M $C 'Fo7oy' " ] ]
+ $S [ #352 "leder" "FO7SN" [ "$L 'mask-2' #M $C 'Fo7sn' " ] ]
+ $S [ #352 "leder" "FO7LG" [ "$L 'mask-2' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #352 "leder" "FO8OY" [ "$L 'mask-2' #M $C 'Fo7oy' " ] ]
+ $S [ #352 "leder" "FO8SN" [ "$L 'mask-2' #M $C 'Fo7sn' " ] ]
+ $S [ #352 "leder" "FV1MO" [ "$L 'mask-2' #M $C 'plastiklederschwarz' " ] ]
+ $S [ #352 "leder" "FV1AG" [ "$L 'mask-2' #M $C 'plastiklederschwarz' " ] ]
+
+ $S [ #353 "leder" "FN6DL" [ "$L 'mask-3' #M $C 'abcsaulelederhellgrau' " ] ]
+ $S [ #353 "leder" "FN6EG" [ "$L 'mask-3' #M $C 'abcsaulelederhellgrau' " ] ]
+ $S [ #353 "leder" "FN6MK" [ "$L 'mask-3' #M $C 'abcsaulelederhellgrau' " ] ]
+ $S [ #353 "leder" "FN6OY" [ "$L 'mask-3' #M $C 'abcsaulelederpearlbeige' " ] ]
+ $S [ #353 "leder" "FN6SN" [ "$L 'mask-3' #M $C 'abcsaulelederhellbeige' " ] ]
+ $S [ #353 "leder" "FN6SW" [ "$L 'mask-3' #M $C 'abcsaulelederhellgrau' " ] ]
+ $S [ #353 "leder" "FN6TT" [ "$L 'mask-3' #M $C 'abcsaulelederhellgrau' " ] ]
+ $S [ #353 "leder" "FN6WY" [ "$L 'mask-3' #M $C 'abcsaulelederhellgrau' " ] ]
+ $S [ #353 "leder" "FN8EG" [ "$L 'mask-3' #M $C 'abcsaulelederhellgrau' " ] ]
+ $S [ #353 "leder" "FN8MK" [ "$L 'mask-3' #M $C 'abcsaulelederhellgrau' " ] ]
+ $S [ #353 "leder" "FN8OY" [ "$L 'mask-3' #M $C 'abcsaulelederpearlbeige' " ] ]
+ $S [ #353 "leder" "FN8SN" [ "$L 'mask-3' #M $C 'abcsaulelederhellbeige' " ] ]
+ $S [ #353 "leder" "FN8SW" [ "$L 'mask-3' #M $C 'abcsaulelederhellgrau' " ] ]
+ $S [ #353 "leder" "FN8TT" [ "$L 'mask-3' #M $C 'abcsaulelederhellgrau' " ] ]
+ $S [ #353 "leder" "FN8DL" [ "$L 'mask-3' #M $C 'abcsaulelederhellgrau' " ] ]
+ $S [ #353 "leder" "FN8WY" [ "$L 'mask-3' #M $C 'abcsaulelederhellgrau' " ] ]
+ $S [ #353 "leder" "FO7OY" [ "$L 'mask-3' #M $C 'abcsaulelederpearlbeige' " ] ]
+ $S [ #353 "leder" "FO7SN" [ "$L 'mask-3' #M $C 'abcsaulelederhellbeige' " ] ]
+ $S [ #353 "leder" "FO7LG" [ "$L 'mask-3' #M $C 'abcsaulelederhellgrau' " ] ]
+ $S [ #353 "leder" "FO8OY" [ "$L 'mask-3' #M $C 'abcsaulelederpearlbeige' " ] ]
+ $S [ #353 "leder" "FO8SN" [ "$L 'mask-3' #M $C 'abcsaulelederhellbeige' " ] ]
+ $S [ #353 "leder" "FV1MO" [ "$L 'mask-3' #M $C 'abcsaulelederhellgrau' " ] ]
+ $S [ #353 "leder" "FV1AG" [ "$L 'mask-3' #M $C 'abcsaulelederhellgrau' " ] ]
+
+ $O [  "S0785" [1]  "S0379" [2]  "S0780" [2]  "S0366" [2]  "S0307" [2]  "S0304" [2]  "S0296" [2]  "S0288" [2]  "S0294" [2]  "S0299" [2]  ]
+
+
+
+
+
+
+
+
+
+
+
+
+

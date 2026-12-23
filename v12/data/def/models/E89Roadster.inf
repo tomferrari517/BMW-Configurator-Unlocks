@@ -1,0 +1,320 @@
+
+    <class type="E89Roadster">
+
+      <name>E89Roadster</name>
+
+      <:VIEWS>
+        <:frontseite>
+          <angle>45</angle>
+          <pov>FRONTSIDE</pov>
+          <bodyframe>bw=2560 bh=1536 x=352 y=596 w=1682 h=688</bodyframe>
+          <:properties>
+	    <OPEN>
+            <CLOSE>
+          </>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>6600</w>
+            <h>6600</h>
+            <x>1300</x>
+            <y>2500</y>
+            <sharp>0</sharp>
+          </>
+        </>
+        <:seite>
+          <angle>90</angle>
+          <pov>SIDE</pov>
+          <bodyframe>bw=2560 bh=1536 x=278 y=590 w=2032 h=646</bodyframe>
+          <:properties>
+	    <OPEN>
+            <CLOSE>
+          </>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>7000</w>
+            <h>7000</h>
+            <x>1500</x>
+            <y>2000</y>
+            <sharp>50</sharp>
+          </>
+        </>
+        <:heckseite>
+          <angle>225</angle>
+          <pov>REARSIDE</pov>
+          <bodyframe>bw=2560 bh=1536 x=348 y=596 w=1696 h=684</bodyframe>
+          <:properties>
+	    <OPEN>
+            <CLOSE>
+          </>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>6600</w>
+            <h>6600</h>
+            <x>1300</x>
+            <y>2500</y>
+            <sharp>0</sharp>
+          </>
+
+        </>
+$ifdef COSY 
+        <:driverdoor>
+          <angle>90</angle>
+          <pov>DRIVERDOOR</pov>
+          <bodyframe>x=0 y=0 w=1000 h=600</bodyframe>
+          <:properties>
+	    <OPEN>
+            <CLOSE>
+          </>
+        </>
+$endif 
+
+        <:interior>
+          <angle>0</angle>
+          <pov>DASHBOARD</pov>
+          <bodyframe>x=0 y=0 w=1000 h=600</bodyframe>
+          <:properties>
+	    <OPEN>
+            <CLOSE>
+          </>
+                    <:cosy>
+	              <width>980</width>
+	              <height>460</height>
+	              <w>10000</w>
+	              <h>5000</h>
+	              <x>0</x>
+	              <y>3000</y>
+          </>
+        </>
+$ifndef DEFINE_USVersion
+        <:centerpano>
+          <angle>0</angle>
+          <pov>CENTERPANO</pov>
+          <bodyframe>x=0 y=0 w=2808 h=780</bodyframe>
+        </>
+$endif
+        <:walkaround>
+          <angle>0</angle>
+          <pov>WALKAROUND</pov>
+          <bodyframe>x=0 y=0 w=2560 h=1536</bodyframe>
+        </>
+      </>
+
+      <:COMPONENTS>
+
+	P0300
+	P0A61
+	P0668
+	P0354
+	P0475
+	P0A17
+	P0A52
+	P0A76
+	P0A92
+	P0A75
+	
+?ACC    CATInterieurfarben 
+
+	KEYE89FASAT
+	KEYE89FLYSW
+	KEYE89FLYSWSport
+	KEYE89FLYCY
+	KEYE89FLYCYSport
+	KEYE89FLYD1
+	KEYE89FLYD1Sport
+	KEYE89FLYSY
+	KEYE89FLYSYSport
+	KEYE89FPASW
+	KEYE89FPASWSport
+	KEYE89FPACY
+	KEYE89FPACYSport
+	KEYE89FPAD1
+	KEYE89FPAD1Sport
+	KEYE89FPASY
+	KEYE89FPASYSport
+	KEYE89FLZEWSport
+
+	KEYVerdeckOffen
+	KEYVerdeckGeschlossen
+	
+$ifdef DEFINE_COSY 
+
+	KEYFelge292
+	KEYFelge294
+	KEYFelge295
+	KEYFelge296
+	KEYFelge290
+	KEYFelge293
+	KEYFelge325
+	KEYFelge326
+	
+$endif 	
+
+	<:KEYAufsatzteileFront>
+          <name>Aufsatzteile Frontschürze</name>
+        </> 
+        <:KEYPerformanceNiere>
+          <parent></parent>
+        </>
+        <:KEYSchmutzfaenger>
+          <visibility>detail</visibility>
+        </>
+        KEYCarCoverIndoor
+        KEYDiffusor
+        KEYFrontkamera
+        KEYKlimaanlage
+        KEYMAerodynamikpaket
+        KEYParkDistanceControlHinten
+        KEYRueckfahrkamera
+        KEYScheinwerferwaschanlage
+        KEYXenonscheinwerfer
+        KEYCarCoverOutdoor
+        KEYSchneeketten
+
+?COSY	GASchaltgetriebe
+        <:GASchaltknauf>  
+          <parent></parent>
+        </>
+	<:KEYSportAutomatikgetriebe>
+          <parent></parent>
+        </>
+	<:KEYSportautomatikDoppelkupplungsgetriebe>
+          <parent></parent>
+        </>
+
+$ifdef false	
+        <:CATLenkraeder>
+          <name>Lenkräder</name>
+        </>
+	KEYSportlenkrad
+	KEYSportlenkradMitSchaltwippen
+	KEYMLederlenkrad
+	KEYMLederlenkradMitSchaltwippenUndMultifunktion	
+	
+$endif
+	KEYMultifunktionslenkrad
+	
+        <:CATInterieurleisten>
+          <iconfile>KEYInterieurleistenSatinsilberMatt</iconfile>
+        </>
+
+	KEYInterieurleistenSatinsilberMatt
+	KEYInterieurleistenEscheMaser
+	KEYInterieurleistenAluminiumLaengsschliff
+	KEYInterieurleistenFinelineAnthrazit
+	KEYInterieurleistenAluminiumCarbon
+
+	KEYInnenspiegelAutoabblendend
+	KEYIntegrierteUniversalfernbedienung
+;	KEYAlarmanlage
+
+	KEYModellschriftzugEntfall
+ 	<:KEYWindschutz>
+?ACC 	  <visibility>1</visibility>
+        </>
+	KEYGraukeilfrontscheibe
+
+	
+?ACC    CATFussmatten
+	KEYVeloursfussmatten
+	<:KEYFussmattenProgressive>
+?ACC 	  <visibility>1</visibility>
+        </>
+	<:KEYFussmattenGummi>
+?ACC 	  <visibility>1</visibility>
+        </>
+	
+	KEYAlupedale
+
+        <:KEYSportsitz>
+          <visibility>false</visibility>
+        </>
+
+	KEYAblagenpaket
+	KEYSitzheizung
+	KEYDurchladesystemMitTransportsack
+	KEYParkDistanceControl
+	KEYKlimaautomatik
+	KEYGeschwindigkeitsregelungMitBremsfunktion	
+	KEYRegensensor
+	KEYFernlichtassistent
+
+	KEYRadioProfessional
+	KEYHifilautsprechersystem
+	KEYHifisystemProfessional
+	
+	KEYNavigationssystemProfessional
+	KEYTVFunktion
+	KEYInternet
+?ACC    KEYAccessoryControlMenu
+?ACC	KEYNavigationPortablePro
+?ACC	KEYNavigationPortablePlus
+?ACC    <:KEYCDWechsler>
+?ACC      <visibility>detail</visibility>
+?ACC    </>
+?ACC    KEYiPodAdapter
+?ACC    KEYiPodSchnittstelle
+?ACC    <:KEYUSBAudioSchnittstelle>
+?ACC     <visibility>detail</visibility>
+?ACC    </>
+?ACC    <:KEYFreisprecheinrichtungBluetooth>
+?ACC      <visibility>detail</visibility>
+?ACC    </>
+?ACC    KEYStabantenneVerkuerzt
+?ACC    KEYGetraenkehalter
+
+?ACC    <:KEYLeseleuchte>
+?ACC      <visibility>detail</visibility>
+?ACC    </> 
+?ACC    KEYHandlampe
+?ACC    KEYLEDLampe
+?ACC    KEYFeuerloescher
+	
+	KEYRaucherpaket
+	KEYAussenspiegelpaket
+	
+	KEYIsofix
+	KEYHandyvorbereitungBluetooth
+	
+?ACC	KEYBeleuchteteEinstiegsleiste
+
+?ACC    KEYSkisack
+?ACC    KEYAblagenetzFussraum
+?ACC	KEYKuehltasche
+?ACC	KEYSchirmkoecher
+?ACC    KEYKleiderbuegel
+?ACC    KEYCleanbag
+
+?ACC    CATKindersitze
+?ACC     KEYBabyseat
+?ACC     KEYJuniorseat
+?ACC     KEYJuniorseatII
+?ACC     KEYJuniorseatII_III
+?ACC     KEYJuniorseatRucksack  
+
+
+        CATGepaeckraum
+	<:KEYShoeCase>
+          <parent>CATGepaeckraum</parent>
+        </>
+	KEYGepaeckraumFormmatte
+        KEYGepaeckraumFaltbox	
+        KEYAntirutschmatte
+        KEYMobilitySet
+        KEYStarthilfekabel
+        KEYAbschleppstange
+        KEYWarnweste
+	KEYDriverUtilitySet
+	KEYDriverUtilitySetPro
+
+;	CTRLICSReflection
+
+$ifdef A
+$include 'aftersales\E89Roadster.inf'
+$endif
+
+      </>
+
+    </>

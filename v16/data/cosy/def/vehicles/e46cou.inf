@@ -1,0 +1,64 @@
+$T [ "00000000", "99999999" ]
+$P [ "3er\E46Coupe\" ]
+
+$C [
+     "exterieur" $F [ "P0317" "P0354" "P0372" "P0376" "P0430" "P0475" "P0442" "P0897" "P0A07" "P0A08" "P0335" "P0379" "P0300" "P0405" "P0668" "P0438" "P0263" "P0303" "P0314" "P0362" "P0364" "P0365" "P0386" "P0393" "P0400" "P0416" "P0443" "P0468" "P0478" ] $V [ "frontseite" [ 45 ] "heckseite" [ 225 ]  ]
+     "interieur" $F [ "FE9HC" ] $V [ "*3er\E46FaceliftDriverdoor\StoffLederMaglia" ]
+     "interieur" $F [ "FN6SW" "FN6TT" "FN6HC" "FN6NG" ] $V [ "LederMontana" ]
+     "interieur" $F [ "FG7AT" ] $V [ "*3er\E46FaceliftDriverdoor\StoffLaserAlcantara" ]
+     "interieur" $F [ "FE4AT" "FE4TL" ] $V [ "*3er\E46FaceliftDriverdoor\StoffLederGranTurismo" ]
+     "interieur" $F [ "FJ1AT" "FJ1BB" "FJ1TF" ] $V [ "*3er\E46FaceliftDriverdoor\StoffTex2000" ]
+     "interieur" $F [ "FV5SW" "FV5BB" "FV5LT" ] $V [ "*3er\E46FaceliftDriverdoor\ExclusivlederNappa" ]
+   ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+$S [ #010 "*" "S0299" [ "$S 'KEYFelgeRadialstyling299'" ] ]
+
+$S [ #110 "exterieur" [ "$L 'options\felgenbasis' +I" ] ]
+
+{?( vehicle=bl3 | vehicle=bl5 | vehicle=bv7 )
+  $S [ #112 "*" [ "$L 'overlays\ovl-4-cyl' +I" ] ]
+  $S [ #113 "*" [ "$S25 'KEYFelge46'" ] ]
+
+ ?( vehicle=bm1 | vehicle=bn1 )
+  $S [ #112 "*" [ "$L 'overlays\ovl-6-cyl' +I" ] ]
+  $S [ #113 "*" [ "$S25 'KEYFelge46'" ] ]
+  $S [ #114 "*" [ "$S25 'KEYNebelscheinwerfer'" ] ]
+
+ ?( vehicle=bm3 | vehicle=bn3 )
+  $S [ #112 "*" [ "$L 'overlays\ovl-6-cyl' +I" ] ]
+  $S [ #113 "*" [ "$S25 'KEYFelge54'" ] ]
+  $S [ #114 "*" [ "$S25 'KEYNebelscheinwerfer'" ] ]
+
+ ?( vehicle=bn5 )
+  $S [ #112 "*" [ "$L 'overlays\ovl-6-cyl' +I", "$L 'overlays\ovl-330-nopaint' +I", "$L 'overlays\ovl-330-submask' -M" ] ]
+  $S [ #113 "*" [ "$S25 'KEYFelge89'" ] ]
+  $S [ #114 "*" [ "$S25 'KEYNebelscheinwerfer'" ] ]
+
+}
+
+$S [ #201 "*" [ "$C" ] ]
+
+$S [ #210 "interieur" "FN6SW" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" "$L 'abc' #M $C 'ABCGrau'" "$L 'teppich' #M $C 'TeppichAnthrazit'" ] ]
+$S [ #211 "interieur" "FN6TT" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikGrau'" "$L 'abc' #M $C 'ABCGrau'" "$L 'teppich' #M $C 'TeppichGrau'" ] ]
+$S [ #212 "interieur" "FN6HC" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikBeige'" "$L 'abc' #M $C 'ABCBeige'" "$L 'teppich' #M $C 'TeppichBeige'" ] ]
+$S [ #213 "interieur" "FN6NG" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" "$L 'abc' #M $C 'ABCBeige'" "$L 'teppich' #M $C 'TeppichAnthrazit'" ] ]
+$S [ #214 "interieur" "FG7AT" [ "$L 'lack' #M $Z"  ] ]
+$S [ #215 "interieur" "FE4AT" [ "$L 'polster' #M $C" ] ]
+$S [ #216 "interieur" "FE4TL" [ "$L 'polster' #M $C" ] ]
+$S [ #217 "interieur" "FJ1AT" [ "$L 'polster' #M $C" "$L 'lackmask' #M $Z" ] ]
+$S [ #218 "interieur" "FJ1BB" [ "$L 'polster' #M $C" "$L 'lackmask' #M $Z" ] ]
+$S [ #219 "interieur" "FJ1TF" [ "$L 'polster' #M $C" "$L 'lackmask' #M $Z" ] ]
+$S [ #220 "interieur" "FV5SW" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" "$L 'abc' #M $C 'ABCGrau'" "$L 'lack' #M $Z" ] ]
+$S [ #221 "interieur" "FV5BB" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" "$L 'abc' #M $C 'ABCGrau'" "$L 'lack' #M $Z" ] ]
+$S [ #222 "interieur" "FV5LT" [ "$L 'polster' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'" "$L 'abc' #M $C 'ABCSchwarz'" "$L 'lack' #M $Z" ] ]
+
+
+$S [ #223 "frontseite" "KEYNebelscheinwerfer" [ "$L 'options\KEYNebelscheinwerfer' +I"  ] ]
+$S [ #224 "exterieur" "S0337" [ "$L 'options\KEYSportpaket' #M", "$C"  "$L 'options\KEYSportpaket-nopaint' +I" "$S-150 'KEYNebelscheinwerfer'" ] ]
+$S [ #226 "exterieur" "KEYWeisseBlinker" [ "$L 'options\KEYWeisseBlinker' +I"  ] ]
+$S [ #227 "heckseite" "KEYWeisseBlinker" [ "$L 'options\KEYWeisseBlinker' +I"  ] ]
+
+$O [ "KEYFelge43" [2] "KEYFelge89" [2] "S0299" "KEYFelgeRadialstyling299" [2]
+"KEYFelge45" [2] "KEYFelge46" [2] "KEYFelge42" [2] "KEYFelge44" [2] "KEYFelge54" [2] "KEYFelge96" [2] "KEYFelge73" [2] "KEYFelge68" [2] "KEYFelge72" [2] "KEYNebelscheinwerfer"
+"KEYWeisseBlinker" "S0337" [1 ]  ]

@@ -1,0 +1,168 @@
+
+   <class type="TEASERS">
+
+     <class type="TEASER" name="ZOOM">
+       <*filter type="FILTER" name="HIGHRESIMAGE">
+       <active>from="LACKE"</active>
+       <area>x=200 y=620 w=17 h=17</area>
+       <action>ZOOM</action>
+       <image>lupe.bmp</image>
+       <hint>Enlarged view</hint>
+     </>
+
+     <class type="TEASER" name="STDSIZE">
+       <active>from="LACKE"</active>
+       <area>x=224 y=620 w=17 h=17</area>
+       <action>STDSIZE</action>
+       <image>stdsize.bmp</image>
+       <hint>Configurator view 100%</hint>
+     </class>
+
+
+     <class type="TEASER">
+       <active>from="LACKE"</active>
+       <area>x=272 y=620 w=17 h=17</area>
+       <action>INFO</action>
+       <image>info.bmp</image>
+       <hint>Overview</hint>
+     </class>
+
+     <class type="TEASER" name="PROTOCOL_PREV">
+       <active>from="LACKE"</active>
+       <area>x=296 y=620 w=17 h=17</area>
+       <action>PROTOCOL_PREV</action>
+       <image>prev.bmp</image>
+       <hint>Undo: configuration</hint>
+     </class>
+
+     <class type="TEASER" name="PROTOCOL_NEXT">
+       <active>from="LACKE"</active>
+       <area>x=320 y=620 w=17 h=17</area>
+       <action>PROTOCOL_NEXT</action>
+       <image>next.bmp</image>
+       <hint>Redo: configuration</hint>
+     </class>
+
+
+
+     <class type="TEASER" name="SAVEIMAGE">
+       <active>from="LACKE"</active>
+       <area>x=780 y=620 w=17 h=17</area>
+       <action>SAVEIMAGE</action>
+       <image>saveimage.bmp</image>
+       <hint>Save image</hint>
+     </class>
+
+     <class type="TEASER" name="PRINTOUT">
+       <active>from="LACKE"</active>
+       <area>x=804 y=620 w=17 h=17</area>
+       <action>PRINTOUT</action>
+       <image>printer.bmp</image>
+       <hint>Print configuration</hint>
+     </class>
+
+
+     <class type="TEASER" name="SAVEIMAGE">
+       <active>from="LACKE"</active>
+       <area>x=880 y=620 w=17 h=17</area>
+       <action>SAVECONFIG</action>
+       <image>saveconfig.bmp</image>
+       <hint>Save configuration</hint>
+     </class>
+
+     <class type="TEASER" name="PRINTOUT">
+       <area>x=904 y=620 w=17 h=17</area>
+       <action>LOADCONFIG</action>
+       <image>loadconfig.bmp</image>
+       <hint>Load configuration</hint>
+     </class>
+
+
+$ifdef false
+     <class type="TEASER">
+       <active>from="MODELS"</active>
+       <area>x=840 y=636 w=60 h=17</area>
+       <action>LANGUAGE="DE"</action>
+       <text>Deutsch</text>
+       <textparam>text=$FFFFFF text.hot=$FFFFFF text.selected=$FFFFFF</textparam>
+     </class>
+
+     <class type="TEASER">
+       <active>from="MODELS"</active>
+       <area>x=920 y=636 w=60 h=17</area>
+       <action>LANGUAGE="UK"</action>
+       <text>English</text>
+       <textparam>text=$FFFFFF text.hot=$FFFFFF text.selected=$FFFFFF</textparam>
+     </class>
+$endif
+
+   </TEASERS>
+
+// -----------------------------------------------------------------------------
+// MENUE DEFINITIONEN
+// -----------------------------------------------------------------------------
+
+   <class type="MENUES">
+
+     <class type="MAIN">
+       <name>MAIN</name>
+       <visible>1</visible>
+       <:ITEMS>
+         <MODELS>y=-999 index=1 level=1 available=0 x=10 y=570 w=100 h=20 mode=clickandrelease text=$FFFFFF text.hot=$FFFFFF text.selected=$FFFFFF text.inactive=$888888</MODELS>
+         <LACKE>index=2 level=2 available=2 x=10 y=588 w=100 h=20 text=$FFFFFF text.hot=$FFFFFF text.selected=$40A0FF text.inactive=$888888</LACKE>
+         <FELGEN>index=3 level=2 available=2 x=10 y=606 w=100 h=20 text=$FFFFFF text.hot=$FFFFFF text.selected=$40A0FF text.inactive=$888888</FELGEN>
+         <EXTERIEUR>index=4 level=2 available=2 x=10 y=624 w=100 h=20 text=$FFFFFF text.hot=$FFFFFF text.selected=$40A0FF text.inactive=$888888</EXTERIEUR>
+         <INTERIEUR>index=5 level=2 available=2 x=10 y=642 w=100 h=20 text=$FFFFFF text.hot=$FFFFFF text.selected=$40A0FF text.inactive=$888888</INTERIEUR>
+         <KOMMUNIKATION>index=6 level=2 available=2 x=10 y=660 w=100 h=20 text=$FFFFFF text.hot=$FFFFFF text.selected=$40A0FF text.inactive=$888888</KOMMUNIKATION>
+         <TRANSPORT>index=7 level=2 available=2 x=10 y=678 w=100 h=20 text=$FFFFFF text.hot=$FFFFFF text.selected=$40A0FF text.inactive=$888888</TRANSPORT>
+$ifdef PERFORMANCE
+         <PERFORMANCE>index=8 level=2 available=2 x=10 y=696 w=100 h=20 text=$FFFFFF text.hot=$FFFFFF text.selected=$40A0FF text.inactive=$888888</PERFORMANCE>
+$endif
+         <EXTRAS>index=8 available=2 x=9999 y=9999</EXTRAS>
+       </>
+     </>
+
+   </>
+
+// -----------------------------------------------------------------------------
+// KOMPONENTEN UND AUSWAHLGRUPPEN
+// -----------------------------------------------------------------------------
+
+    <:GROUPS>
+      <MODELS>type="menu"</MODELS>
+      <LACKE>
+      <FELGEN>
+      <EXTERIEUR>
+      <INTERIEUR>
+      <KOMMUNIKATION>
+      <TRANSPORT>
+$ifdef PERFORMANCE
+      <PERFORMANCE>
+$endif
+      <EXTRAS>type="system"</EXTRAS>
+      <OTHER>type="system"</OTHER>
+    </>
+
+    <:GROUPDEFINITIONS>
+;      <:MODELS>
+;      </>
+      <:LACKE>
+        <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+      </>
+      <:FELGEN>
+        <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+      </>
+      <:EXTERIEUR>
+        <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+      </>
+      <:INTERIEUR>
+        <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+      </>
+     <:KOMMUNIKATION>
+       <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+     </>
+     <:TRANSPORT>
+     </>
+     <:PERFORMANCE>
+     </>
+    </>

@@ -1,0 +1,1434 @@
+//====================================================================
+// Makros
+//====================================================================
+
+$macro INTERIEUR_STATIC[ NAME, KEY ]
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <visibility>detail</visibility>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+  </>
+
+$endmacro
+
+
+$macro ILEISTE [ NAME, KEY ]
+
+  <class type="OPTION" name="RADIOInterieurleisten">
+    <parent>CATInterieurleisten</parent>
+    <btn>type=radio</btn>
+    <file>&KEY</file>
+    <name>&NAME</name>
+    <:KEYS>
+      <&KEY>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+$endmacro
+
+$macro ILEISTE_WERK [ NAME, KEY ]
+
+  <class type="OPTION" name="RADIOInterieurleisten">
+    <parent>CATInterieurleisten</parent>
+    <btn>type=radio</btn>
+    <file>&KEY</file>
+    <name>&NAME</name>
+    <name2>#ABWERK</name2>
+    <:KEYS>
+      <&KEY>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+$endmacro
+
+$macro ILEISTE_DESELECTABLE [ NAME, KEY ]
+
+  <class type="OPTION" name="RADIOInterieurleisten">
+    <parent>CATInterieurleisten</parent>
+    <btn>type=radio deselect=true</btn>
+    <file>&KEY</file>
+    <name>&NAME</name>
+    <:KEYS>
+      <&KEY>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+$endmacro
+
+$macro ALEISTE [ NAME, KEY ]
+
+  <class type="OPTION" name="RADIOAkzentleisten">
+    <parent>CATAkzentleisten</parent>
+    <btn>type=radio</btn>
+    <file>&KEY</file>
+    <name>&NAME</name>
+    <:KEYS>
+      <&KEY>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+$endmacro
+
+
+$macro LENKRAEDER [ NAME, KEY ]
+
+  <class type="OPTION" name="RADIOLenkraeder">
+    <parent>CATLenkraeder</parent>
+    <btn>type=radio</btn>
+    <file>&KEY</file>
+    <name>&NAME</name>
+    <:KEYS>
+      <&KEY>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+$endmacro
+
+$macro LENKRAEDERMF [ NAME, KEY ]
+
+  <class type="OPTION" name="RADIOLenkraeder">
+    <parent>CATLenkraederMultifunktion</parent>
+    <btn>type=radio</btn>
+    <file>&KEY</file>
+    <name>&NAME</name>
+    <:KEYS>
+      <&KEY>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+$endmacro
+
+$macro SCHALTKNAUF[ NAME, KEY, PARENT = "CATSchaltknauf" ]
+
+  <class type="OPTION" name="RADIOSchaltknaufWaehlhebel">
+    <parent>&PARENT</parent>
+    <btn>type=radio</btn>
+    <file>&KEY</file>
+    <name>&NAME</name>
+    <:SCRIPTS>
+      <:SELECT>
+        <ON  "KEYSchaltgetriebe">
+        <OFF "KEYPedaleAutomatik">
+        <OFF "KEYAlupedaleAutomatik">
+        <ON  "KEYPedaleSchaltgetriebe">
+        <lineif FindClassByKey( "KEYAlupedale" )^.Status != "0" do ON "KEYAlupedaleSchaltgetriebe">
+      </>
+    </>
+    <:KEYS>
+      <&KEY>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+$endmacro
+
+
+
+
+$macro WAEHLHEBEL[ NAME, KEY ]
+
+  <class type="OPTION" name="RADIOSchaltknaufWaehlhebel">
+    <parent>CATWaehlhebel</parent>
+    <btn>type=radio</btn>
+    <file>&KEY</file>
+    <name>&NAME</name>
+    <:SCRIPTS>
+      <:ON>
+        if ecode in [ F10, F11 ] case selected KEYSerienlenkrad ?MSG "%NICHTINVERBINDUNGMIT"
+      </>
+      <:SELECT>
+        <ON  "KEYAutomatikgetriebe">
+        <OFF "KEYPedaleSchaltgetriebe">
+        <OFF "KEYAlupedaleSchaltgetriebe">
+        <ON  "KEYPedaleAutomatik">
+        <lineif FindClassByKey( "KEYAlupedale" )^.Status != "0" do ON "KEYAlupedaleAutomatik">
+      </>
+      <:AFTERCLICK>
+        if ecode in [ F10, F11 ] case selected KEYSerienlenkrad on KEYSportlenkrad
+      </>
+    </>
+    <:KEYS>
+      <&KEY>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+$endmacro
+
+
+$macro HANDBREMSGRIFFE[ NAME, KEY ]
+
+  <class type="OPTION" name="RADIOHandbremsgriffe">
+    <parent>CATHandbremsgriffe</parent>
+    <btn>type=radio deselect=true</btn>
+    <file>&KEY</file>
+    <name>&NAME</name>
+    <:KEYS>
+      <&KEY>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+$endmacro
+
+$macro FUSSMATTEN[ NAME, KEY ]
+
+  <class type="OPTION" name="Radiomatten">
+        <parent>CATFussmatten</parent>
+        <btn>type=radio deselect=true</btn>
+        <visibility>detail</visibility>
+        <name>&NAME</name>
+        <file>&KEY</file>
+        <:KEYS>
+          <&KEY>
+        </>
+      </>
+
+$endmacro
+
+$macro FUSSSTUETZEN[ NAME, KEY ]
+
+  <class type="OPTION" name="RADIOFussstuetze">
+        <parent>CATFussstuetzen</parent>
+        <btn>type=radio deselect=true</btn>
+        <name>&NAME</name>
+        <file>&KEY</file>
+        <:KEYS>
+          <&KEY>
+        </>
+        <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+      </>
+
+
+$endmacro
+
+$macro KINDERSITZ[ NAME, KEY ]
+
+   <class type="OPTION" name="KINDERSITZ">
+     <group>INTERIEUR</group>
+     <parent>CATKindersitze</parent>
+     <btn>type=radio deselect=true</btn>
+     <visibility>detail</visibility>
+     <name>&NAME</name>
+     <file>&KEY</file>
+     <:KEYS>
+       <&KEY>
+     </>
+   </>
+
+$endmacro
+
+$macro TRAVELUNDCOMFORTSYSTEM_STATIC[ NAME, KEY ]
+
+  <class type="OPTION" name="RADIOTravelundComfortSystem">
+    <group>INTERIEUR</group>
+    <parent>CATTravelundComfortSystem</parent>
+    <btn>type=radio deselect=true</btn>
+    <visibility>detail</visibility>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+  </>
+
+$endmacro
+
+$macro BRILLENETUI_STATIC[ NAME, KEY ]
+
+  <class type="OPTION">
+    <group>INTERIEUR</group>
+    <parent>CATBrillenetui</parent>
+    <btn>type=radio deselect=true</btn>
+    <visibility>detail</visibility>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+  </>
+
+$endmacro
+
+
+
+
+; ===============================================================================================
+; Optionen
+; ===============================================================================================
+
+  %INTERIEUR_STATIC  [ "Hand lamp", KEYHandlampe ]
+  ;%INTERIEUR_STATIC [ "Solarius", KEYSolarius ]
+  ;%INTERIEUR_STATIC [ "Sonnenschutz, faltbar", KEYSonnenschutzFaltbar ]
+  %INTERIEUR_STATIC [ "Powder fire extinguisher", KEYFeuerloescher ]
+  ;%INTERIEUR_STATIC [ "Getränkehalter", KEYGetraenkehalter ]
+  %INTERIEUR_STATIC [ "Drink holder", KEYGetraenkehalterZubehoer ]
+  %INTERIEUR_STATIC [ "Sun protection", KEYSonnenschutz ]
+  %INTERIEUR_STATIC [ "Sun shade, rear window blind", KEYSonnenschutzHeckscheibe ]
+  %INTERIEUR_STATIC [ "LED lamp, rechargeable", KEYLEDLampe ]
+  %INTERIEUR_STATIC [ "LED hand lamp", KEYLEDHandLampe ]
+  %INTERIEUR_STATIC [ "LED hand lamp, rechargeable", KEYLEDHandLampeAufladbar ]
+  %INTERIEUR_STATIC [ "Sun shade, rear side windows", KEYSonnenschutzSeitenscheibenHinten ]
+  %INTERIEUR_STATIC [ "Standheizung", KEYStandheizung ]
+  %INTERIEUR_STATIC [ "Lehnenschutz", KEYLehnenschutz ]
+  %INTERIEUR_STATIC [ "Bottle holder for multifunctional backpack", KEYFlaschenhalter ]
+  %INTERIEUR_STATIC [ "Rucksack Junior Seat", KEYJuniorseatRucksack ]
+  %INTERIEUR_STATIC [ "Sheepskin seat cover", KEYSitzbezugLammfell ]
+  %INTERIEUR_STATIC [ "LED Innenlichtpaket", KEYLEDInnenlichtpaket ]
+  %INTERIEUR_STATIC [ "LED Innenlichtpaket, klein", KEYLEDInnenlichtpaketKlein ]
+  %INTERIEUR_STATIC [ "LED Innenlichtpaket, gross", KEYLEDInnenlichtpaketGross ]
+  %INTERIEUR_STATIC [ "Glasses and CD/DVD case", KEYBrillenCDDVDTasche ]
+
+
+
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <category>CATTravelundComfortSystem</category>
+    <name>Travel & Comfort System</name>
+    <file>CATTravelundComfortSystem</file>
+    <:KEYS>
+      <CATTravelundComfortSystem>
+    </>
+  </>  
+    
+  
+  %TRAVELUNDCOMFORTSYSTEM_STATIC [ "Base carrier", KEYBasistraeger ]
+  %TRAVELUNDCOMFORTSYSTEM_STATIC [ "Universalhaken", KEYUniversalhaken ]
+  %TRAVELUNDCOMFORTSYSTEM_STATIC [ "Klapptisch", KEYKlapptisch ]
+  %TRAVELUNDCOMFORTSYSTEM_STATIC [ "Coat hanger", KEYKleiderbuegelTravel ]
+  %TRAVELUNDCOMFORTSYSTEM_STATIC [ "BMW holder for Apple iPad", KEYBMWHalterFuerAppleiPad ]
+  
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <category>CATBrillenetui</category>
+    <name>Glasses cases</name>
+    <file>CATBrillenetui</file>
+    <:KEYS>
+      <CATBrillenetui>
+    </>
+  </>  
+    
+  
+  %BRILLENETUI_STATIC [ "Brillenetui Line Basis", KEYBrillenetuiBasis ]
+  %BRILLENETUI_STATIC [ "Brillenetui Line Sport", KEYBrillenetuiLineSport ]
+  %BRILLENETUI_STATIC [ "Brillenetui Line Urban", KEYBrillenetuiLineUrban ]  
+  
+  
+
+  
+
+
+; ===============================================================================================
+; Category Interieurleisten
+; ===============================================================================================
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <category>CATInterieurleisten</category>
+    <btn>type=radio</btn>
+    <name>Interior trim strips</name>
+    <file>CATInterieurleisten</file>
+    <:KEYS>
+      <CATInterieurleisten>
+    </>
+  </>
+
+  %ILEISTE [ "Interior trim chrome, matt", KEYInterieurleistenMattchrom ]
+  %ILEISTE [ "M Interieurleisten Alu Black Cube", KEYInterieurleistenAluBlackCubes ]
+  %ILEISTE [ "Interior trim light maple", KEYInterieurleistenAhorn ]
+  %ILEISTE [ "Interior trim aluminium Cube silver", KEYInterieurleistenAluCubesSilver ]
+  %ILEISTE [ "Interior trim aluminium Shadow brushed", KEYInterieurleistenAluShadowGebuerstet ]
+  %ILEISTE [ "Interior trim aluminium pillars", KEYInterieurleistenAluSaeulen ]
+  %ILEISTE [ "Interior trim birch", KEYInterieurleistenBirke ]
+  %ILEISTE [ "Interior trim myrtle", KEYInterieurleistenMyrte ]
+  %ILEISTE [ "Interior trim titanium", KEYInterieurleistenTitan ]
+  %ILEISTE [ "Interior trim eucalyptus", KEYInterieurleistenEukalyptus ]
+  %ILEISTE [ "Interior trim black high-gloss", KEYInterieurleistenSchwarz ]
+  %ILEISTE [ "Interior trim beige", KEYInterieurleistenBeige ]
+  %ILEISTE [ "Interior trim Carbon", KEYInterieurleistenCarbon ]
+  %ILEISTE [ "Interior trim Sieblack, dark grey", KEYInterieurleistenSieblackDunkelgrau ]
+  %ILEISTE [ "Interior trim graphitean, matt (factory-fit only, cannot be retrofitted)", KEYInterieurleistenGraphitanMatt ]
+  %ILEISTE [ "Interior trim aluminium Flywheel, black", KEYInterieurleistenAluminiumFlywheelSchwarz ]
+  %ILEISTE [ "Interior trim ash burr", KEYInterieurleistenEscheMaser ]
+  %ILEISTE [ "Interior trim strips, ash burl, high-gloss",  KEYInterieurleistenEscheMaserHochglaenzend ] 
+  %ILEISTE [ "Interior trim Fineline high-gloss",  KEYInterieurleistenFinelineHochglaenzend ]
+  %ILEISTE [ "Interior trim ash burr anthracite",  KEYInterieurleistenEscheMaserAnthrazit ]
+  %ILEISTE [ "Interior trim Fineline natural",  KEYInterieurleistenFinelineNatur ]
+  %ILEISTE [ "Interior trim walnut burr with inlays",  KEYInterieurleistenNussbaumwurzelMitIntarsien ]
+  %ILEISTE [ "Interior trim satin silver matt", KEYInterieurleistenSatinsilberMatt ]
+  %ILEISTE [ "Interior trim aluminium glacier silver", KEYInterieurleistenAluminiumGlaciersilber ]
+  %ILEISTE [ "Interior trim Fineline anthracite", KEYInterieurleistenFinelineAnthrazit ]
+  %ILEISTE [ "Interior trim Fineline Wave", KEYInterieurleistenFinelineWave ]
+  %ILEISTE [ "Interior trim Fineline light", KEYInterieurleistenFinelineHell ]
+  %ILEISTE [ "Interior trim strips, ash burl, high-gloss", KEYInterieurleistenEscheMaserHochglaenzend ]     
+  %ILEISTE [ "Interior trim space grey metallic", KEYInterieurleistenSpacegrauMetallic ]     
+  %ILEISTE [ "Interior trim walnut burr with inlays", KEYInterieurleistenNussbaumwurzelMitIntarsien ]          
+  %ILEISTE [ "Interior trim ash burr anthracite", KEYInterieurleistenEscheMaserAnthrazit ]          
+  %ILEISTE [ "Interior trim Fineline high-gloss", KEYInterieurleistenFinelineHochglaenzend ]          
+  %ILEISTE [ "Interior trim Fineline natural", KEYInterieurleistenFinelineNatur ]          
+  %ILEISTE [ "Interior trim Marrakesh brown metallic", KEYInterieurleistenMarrakeschbraunMetallic ]
+  %ILEISTE [ "Interior trim aluminium glacier silver dark", KEYInterieurleistenAluminiumGlaciersilberDunkel]
+  %ILEISTE [ "Interior trim aluminium Hexagon", KEYInterieurleistenHexagon ]
+  %ILEISTE [ "Interior trim Fineline Siena", KEYInterieurleistenFinelineSiena ]
+  %ILEISTE [ "Interior trim American oak", KEYInterieurleistenAmerikanischeEiche ]
+  %ILEISTE [ "Interior trim Alpine white", KEYInterieurleistenAlpinweiss ]
+  %ILEISTE [ "Interior trim aluminium Dunkel cross grain", KEYInterieurleistenAluminiumDunkelKreuzschliff ]
+  %ILEISTE [ "Fine-wood trim Fineline Stream", KEYInterieurleistenFinelineStream ]
+  %ILEISTE [ "Interior trim acrylic glass white", KEYInterieurleistenAcrylglasWeiss]
+  %ILEISTE [ "Interior trim acrylic glass black", KEYInterieurleistenAcrylglasSchwarz ]
+  
+; ===============================================================================================
+; Category Akzentleisten
+; ===============================================================================================
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <category>CATAkzentleisten</category>
+    <btn>type=radio</btn>
+    <name>Accent trim strips</name>
+    <file>CATAkzentleisten</file>
+    <:KEYS>
+      <CATAkzentleisten>
+    </>
+  </>  
+  
+  %ALEISTE [ "Accent trim oxide silver matt", KEYAkzentleistenOxidsilberMatt ]
+  %ALEISTE [ "Accent trim black high-gloss", KEYAkzentleistenSchwarzHochglaenzend ]
+  %ALEISTE [ "Accent trim coral red matt", KEYAkzentleistenKorallrotMatt ]
+  %ALEISTE [ "Accent trim Estoril blue", KEYAkzentleistenEstorilblau ]
+  
+  
+
+
+; ===============================================================================================
+; Category Lenkräder (ohne Multifunktion)
+; ===============================================================================================
+
+  <class type="OPTION">
+    <group>INTERIEUR</group>
+    <category>CATLenkraeder</category>
+    <btn>type=radio</btn>
+    <name>Steering wheels (without multifunction)</name>
+    <file>CATLenkraeder</file>
+    <:KEYS>
+      <CATLenkraeder>
+    </>
+  </>
+
+
+  %LENKRAEDER  [ "Leather sport steering wheel, black", KEYLenkradLederSport ]
+  %LENKRAEDER  [ "M Leather sport steering wheel, black", KEYLenkradLederSportDekorblendeM ]
+  %LENKRAEDER  [ "Leather sport steering wheel with decor trim birch", KEYLenkradLederSportDekorblendeBirke ]
+  %LENKRAEDER  [ "Leather sport steering wheel with black trim and chrome clasps", KEYLenkradLederSportDekorblendeChrom ]
+  %LENKRAEDER  [ "Leather sport steering wheel with decor trim, black", KEYLenkradLederSportDekorblendeSchwarz ]
+  %LENKRAEDER  [ "Leather sport steering wheel with decor trim myrtle", KEYLenkradLederSportDekorblendeMyrte ]
+  %LENKRAEDER  [ "Leather sport steering wheel with decor trim light poplar burr", KEYLenkradLederSportDekorblendePappel ]
+  %LENKRAEDER  [ "Leather sport steering wheel with decor trim ash burr", KEYLenkradLederSportDekorblendeEsche ]
+  %LENKRAEDER  [ "Wood/leather sport steering wheel with decor trim myrtle", KEYLenkradHolzSportDekorblendeMyrte ]
+  %LENKRAEDER  [ "Wood/leather sport steering wheel with decor trim light maple", KEYLenkradHolzSportDekorblendeAhornHell ]
+  %LENKRAEDER  [ "Standard steering wheel", KEYSerienlenkradE46CouCa ]
+  %LENKRAEDER  [ "Leather sport steering wheel rim with decor trim M Sport", KEYLenkradLederSportDekorblendeM ]
+  %LENKRAEDER  [ "Leather sport steering wheel with decor trim titanium", KEYLenkradLederSportDekorblendeTitan ]
+  %LENKRAEDER  [ "Standard steering wheel", KEYSerienlenkradE53 ]
+  %LENKRAEDER  [ "Leather sport steering wheel", KEYSportLederlenkrad ]
+  %LENKRAEDER  [ "M Leather sport steering wheel with decor trim black", KEYMLederlenkrad ]
+  %LENKRAEDER  [ "Leather sport steering wheel with decor trim walnut burr", KEYSportlenkradDekorblendeNussbaumwurzel ]
+  %LENKRAEDER  [ "Leather sport steering wheel with decor trim poplar burr natural", KEYSportlenkradDekorblendePappelMaser ]
+  
+; ===============================================================================================
+; Category Lenkräder (mit Multifunktion)
+; ===============================================================================================
+
+  <class type="OPTION">
+    <group>INTERIEUR</group>
+    <category>CATLenkraederMultifunktion</category>
+    <btn>type=radio</btn>
+    <name>Steering wheels (with multifunction)</name>
+    <file>CATLenkraederMultifunktion</file>
+    <:KEYS>
+      <CATLenkraederMultifunktion>
+    </>
+  </>
+
+  %LENKRAEDERMF  [ "Leather sport steering wheel with decor trim myrtle", KEYLenkradLederSportDekorblendeMyrteMF ]
+  %LENKRAEDERMF  [ "Leather sport steering wheel, black", KEYLenkradLederSportMF]
+  %LENKRAEDERMF  [ "Leather steering wheel black/grey", KEYLenkradLederBicolorSchwarzGrauMF ]
+  %LENKRAEDERMF  [ "Leather steering wheel black/Tannin red", KEYLenkradLederBicolorSchwarzTaninrotMF ]
+  %LENKRAEDERMF  [ "Wood/leather steering wheel light maple", KEYLenkradHolzLederAhornHellMF ]
+  %LENKRAEDERMF  [ "Wood/leather steering wheel myrtle", KEYLenkradHolzLederMyrteMF ]
+  %LENKRAEDERMF  [ "Leather sport steering wheel with decor trim birch", KEYLenkradLederSportDekorblendeBirkeMF ]
+  %LENKRAEDERMF  [ "Leather sport steering wheel with black trim and chrome clasps", KEYLenkradLederSportDekorblendeChromMF ]
+  %LENKRAEDERMF  [ "Leather sport steering wheel with decor trim, black", KEYLenkradLederSportDekorblendeSchwarzMF ]
+  %LENKRAEDERMF  [ "M Leather sport steering wheel, black", KEYLenkradLederSportDekorblendeMMF]
+  %LENKRAEDERMF  [ "Leather sport steering wheel with decor trim dark poplar", KEYLenkradLederSportDekorblendePappelDunkelMF ]
+  %LENKRAEDERMF  [ "Leather sport steering wheel with decor trim wood light poplar", KEYLenkradLederSportDekorblendePappelHellMF ]
+  %LENKRAEDERMF  [ "Leather steering wheel rim with multifunction buttons", KEYLenkradLederMF ]
+  %LENKRAEDERMF  [ "Leather sport steering wheel with decor trim titanium", KEYLenkradLederSportDekorblendeTitanMF ]
+  %LENKRAEDERMF  [ "Standard steering wheel", KEYSerienlenkradE53MF ]
+  %LENKRAEDERMF  [ "Leather sport steering wheel with decor trim walnut burr", KEYSportlenkradDekorblendeNussbaumwurzel ]
+  %LENKRAEDERMF  [ "Leather sport steering wheel with decor trim poplar burr natural", KEYSportlenkradDekorblendePappelMaser ]
+  %LENKRAEDERMF  [ "Leather sport steering wheel with decor trim dark bamboo burr", KEYSportlenkradBambusMaserDunkel ]
+  %LENKRAEDERMF  [ "Leather sport steering wheel with decor trim ash burr", KEYSportlenkradEscheMaser ]
+
+  <class type="OPTION" name="RADIOLenkraeder">
+    <parent>CATLenkraederMultifunktion</parent>
+    <btn>type=radio</btn>
+    <file>KEYSerienlenkrad</file>
+    <name>Standard steering wheel</name>
+    <:KEYS>
+      <KEYSerienlenkrad>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+    <:SCRIPTS>
+      <:ON>
+        if ecode in [ F10, F11 ] case selected KEYSportAutomatikgetriebe ?MSG "%NICHTINVERBINDUNGMIT"
+      </>
+      <:SELECT>
+        <lineif ecode="E81" OFF "KEYMultifunktionsLenkrad">
+        <lineif ecode="E87" OFF "KEYMultifunktionsLenkrad">
+        <lineif ecode="E84" OFF "KEYMultifunktionsLenkrad">
+      </>
+    </>
+  </>
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <name>Multifunction for steering wheels</name>
+    <file>KEYMultifunktionsLenkrad</file>
+    <:SCRIPTS>
+      <:ON>
+        <lineif ecode="E81" NOT[ "KEYSerienlenkrad" ] ?MSG "%NICHTINVERBINDUNGMIT">
+        <lineif ecode="E87" NOT[ "KEYSerienlenkrad" ] ?MSG "%NICHTINVERBINDUNGMIT">
+        <lineif ecode="E84" NOT[ "KEYSerienlenkrad" ] ?MSG "%NICHTINVERBINDUNGMIT">
+      </>
+    </>
+    <:KEYS>
+      <KEYMultifunktionsLenkrad>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+; ===============================================================================================
+; Category Schaltknäufe
+; ===============================================================================================
+
+  <class type="OPTION">
+    <group>INTERIEUR</group>
+    <category>CATSchaltknauf</category>
+    <btn>type=radio</btn>
+    <name>Gear knobs</name>
+    <file>CATSchaltknauf</file>
+    <:KEYS>
+      <CATSchaltknauf>
+    </>
+  </>
+
+  %SCHALTKNAUF  [ "Standard gear knob", GASchaltknauf ]
+  %SCHALTKNAUF  [ "M Leather gear knob, black", KEYLederschaltknauf]
+  %SCHALTKNAUF  [ "Leather sport gear knob", KEYLederSportschaltknauf ]
+  %SCHALTKNAUF  [ "Leather sport gear knob, black", KEYLederSportschaltknaufSchwarz ]
+  %SCHALTKNAUF  [ "Leather sport gear knob with chrome trim clasp", KEYLederSportschaltknaufDekorspangeChrom ]
+  %SCHALTKNAUF  [ "Leather gear knob, black", KEYSchaltknaufLederSchwarz ]
+  %SCHALTKNAUF  [ "Standard gear knob", KEYSchaltknaufSerie ]
+  %SCHALTKNAUF  [ "Wood gear knob maple with chrome ring", KEYSchaltknaufHolzAhornChromring ]
+  %SCHALTKNAUF  [ "Wood gear knob maple", KEYSchaltknaufHolzAhornEmblem ]
+  %SCHALTKNAUF  [ "Wood gear knob light maple with chrome ring", KEYSchaltknaufHolzAhornHellChromring ]
+  %SCHALTKNAUF  [ "Wood gear knob myrtle", KEYSchaltknaufHolzMyrteEmblem ]
+  %SCHALTKNAUF  [ "Wood gear knob dark walnut burr", KEYSchaltknaufHolzNussbaumDunkelEmblem ]
+  %SCHALTKNAUF  [ "Wood gear knob light walnut burr", KEYSchaltknaufHolzNussbaumHell ]
+  %SCHALTKNAUF  [ "Wood gear knob light walnut burr", KEYSchaltknaufHolzNussbaumHellEmblem ]
+  %SCHALTKNAUF  [ "Wood gear knob birch", KEYSchaltknaufHolzBirke ]
+  %SCHALTKNAUF  [ "Leather gear knob, black, with chrome ring", KEYSchaltknaufLederSchwarzChromring ]
+  %SCHALTKNAUF  [ "Leather gear knob, black", KEYSchaltknaufLederSchwarzM ]
+  %SCHALTKNAUF  [ "Leather gear knob with chrome clasp, glossy", KEYSchaltknaufLederSpangeChromGlaenzend ]
+  %SCHALTKNAUF  [ "Leather gear knob with chrome clasp, matt", KEYSchaltknaufLederSpangeChromMatt ]
+  %SCHALTKNAUF  [ "Leather gear knob with decor clasp Ruthenium", KEYSchaltknaufLederSpangeRuthenium ]
+  %SCHALTKNAUF  [ "Leather gear knob with decor clasp maple, glossy", KEYSchaltknaufLederSpangeHolzAhorn ]
+  %SCHALTKNAUF  [ "Leather gear knob with decor clasp poplar burr", KEYSchaltknaufLederSpangePappelMaser ]
+  %SCHALTKNAUF  [ "Leather gear knob with decor clasp dark walnut burr", KEYSchaltknaufLederSpangeNussbaum ]
+  %SCHALTKNAUF  [ "Aluminium gear knob with black ring, matt chrome", KEYSchaltknaufAluMattchromRingSchwarz ]
+  %SCHALTKNAUF  [ "Aluminium gear knob with black ring, polished aluminium", KEYSchaltknaufAluPoliertRingSchwarz ]
+  %SCHALTKNAUF  [ "Leather gear knob with decor clasp poplar burr", KEYSchaltknaufDekorspangePappel ]
+  %SCHALTKNAUF  [ "Leather gear knob with decor clasp ash burr", KEYSchaltknaufDekorspangeEsche ]
+  %SCHALTKNAUF  [ "Leather gear knob with decor clasp poplar burr brown", KEYLederschaltknaufDekorspangePappelMaserDunkel]
+  %SCHALTKNAUF  [ "Leather gear knob with decor clasp light poplar burr", KEYLederschaltknaufDekorspangePappelMaserhell]
+  %SCHALTKNAUF  [ "M Leather sport gear knob", KEYMLedersportschaltknauf]
+  %SCHALTKNAUF  [ "M Leather sport gear knob", KEYMLederschaltknauf]
+  %SCHALTKNAUF  [ "Sportschaltknauf", KEYSportschaltknauf]
+
+; ===============================================================================================
+; Category Wählhebel
+; ===============================================================================================
+
+  <class type="OPTION">
+    <group>INTERIEUR</group>
+    <category>CATWaehlhebel</category>
+    <btn>type=radio</btn>
+    <name>Selector lever</name>
+    <file>CATWaehlhebel</file>
+    <:KEYS>
+      <CATWaehlhebel>
+    </>
+  </>
+
+  %WAEHLHEBEL  [ "Standard Selector lever grip", GAWaehlhebel ]
+  %WAEHLHEBEL  [ "Standard Selector lever grip", KEYSerienwaehlhebel ]
+
+
+  %WAEHLHEBEL  [ "Wood selector lever grip maple", KEYWaehlhebelHolzAhorn ]
+  %WAEHLHEBEL  [ "Wood selector lever grip myrtle", KEYWaehlhebelHolzMyrte ]
+  %WAEHLHEBEL  [ "Wood selector lever grip birch", KEYWaehlhebelHolzBirke ]
+  %WAEHLHEBEL  [ "Leather selector lever grip, black", KEYWaehlhebelLeder ]
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp chrome, glossy", KEYWaehlhebelLederSpangeChromGlaenzend ]
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp chrome, matt", KEYWaehlhebelLederSpangeChromMatt ]
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp Ruthenium", KEYWaehlhebelLederSpangeRuthenium ]
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp maple", KEYWaehlhebelLederSpangeHolzAhorn ]
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp poplar burr", KEYWaehlhebelLederSpangePappelMaser ]
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp ash burr", KEYWaehlhebelLederSpangeEsche ]
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp poplar burr", KEYWaehlhebelLederSpangePappel ]
+  %WAEHLHEBEL  [ "Selector lever grip in chrome, matt", KEYWaehlhebelMattchrom ]
+
+; ===============================================================================================
+; Category Handbremsgriffe
+; ===============================================================================================
+
+  <class type="OPTION">
+    <group>INTERIEUR</group>
+    <category>CATHandbremsgriffe</category>
+    <btn>type=radio</btn>
+    <name>Handbrake grips</name>
+    <file>CATHandbremsgriffe</file>
+    <:KEYS>
+      <CATHandbremsgriffe>
+    </>
+  </>
+
+
+  %HANDBREMSGRIFFE [ "Handbrake grip light maple", KEYHandbremsgriffAhornHell ]
+  %HANDBREMSGRIFFE [ "Handbrake grip chrome, matt", KEYHandbremsgriffChromMatt]
+  %HANDBREMSGRIFFE [ "Handbrake grip myrtle", KEYHandbremsgriffMyrte ]
+  %HANDBREMSGRIFFE [ "Handbrake grip ash burr", KEYHandbremsgriffEsche ]
+  %HANDBREMSGRIFFE [ "Handbrake grip poplar burr natural", KEYHandbremsgriffPappel ] 
+  %HANDBREMSGRIFFE [ "Handbrake grip light poplar burr",   KEYHandbremsgriffPappelMaserHell]
+  %HANDBREMSGRIFFE [ "Handbrake grip poplar burr brown", KEYHandbremsgriffPappelMaserDunkel]
+  %HANDBREMSGRIFFE [ "Handbrake grip walnut burr", KEYHandbremsgriffNussbaumwurzel ]
+
+        
+
+
+
+
+; ===============================================================================================
+; Category Fussmatten
+; ===============================================================================================
+
+  <class type="OPTION">
+    <group>INTERIEUR</group>
+    <category>CATFussmatten</category>
+    <btn>type=radio</btn>
+    <name>Floor mats</name>
+    <file>CATFussmatten</file>
+    <:KEYS>
+      <CATFussmatten>
+    </>
+  </>
+
+  %FUSSMATTEN [ "Rubber floor mats with textile insert", KEYFussmattenGummi ]
+  %FUSSMATTEN [ "Velour floor mats", KEYFussmattenVelours ]
+  %FUSSMATTEN [ "Floor mats City", KEYFussmattenCity ]
+  %FUSSMATTEN [ "Floor mats Country", KEYFussmattenCountry ]
+  %FUSSMATTEN [ "Floor mats Cross-Country", KEYFussmattenCrossCountry ]
+  %FUSSMATTEN [ "Floor mats Alu Line", KEYFussmattenAluLine ]
+  %FUSSMATTEN [ "Rubber floor mats", KEYGummiFussmattenE46 ]
+  %FUSSMATTEN [ "Velour floor mats", KEYFussmattenVeloursE65 ]
+  %FUSSMATTEN [ "Floor mats City", KEYFussmattenCityE65 ]
+  %FUSSMATTEN [ "Rubber floor mats", KEYGummiFussmattenE65 ]
+  %FUSSMATTEN [ "Rubber floor mats", KEYGummiFussmattenE53 ]
+  %FUSSMATTEN [ "Rubber floor mats", KEYGummiFussmattenE70 ]
+  %FUSSMATTEN [ "Rubber floor mats", KEYGummiFussmattenE83LCI ]
+  %FUSSMATTEN [ "Rubber floor mats", KEYFussmattenGummiE81E87LCI ]
+  %FUSSMATTEN [ "Rubber floor mats", KEYGummiFussmattenE71 ]
+  %FUSSMATTEN [ "Floor mats Progressive", KEYFussmattenProgressive ]
+  %FUSSMATTEN [ "Rubber floor mats", KEYFussmattenGummiE84 ]
+  %FUSSMATTEN [ "Rubber floor mats", KEYFussmattenGummiF07 ]
+  %FUSSMATTEN [ "Floor mats Avenue", KEYFussmattenAvenue ]  
+  %FUSSMATTEN [ "Rubber floor mats Classic with textile insert", KEYGummiFussmattenKlassik ]
+  %FUSSMATTEN [ "Rubber floor mats", KEYFussmattenGummiF10 ]
+  %FUSSMATTEN [ "Floor mats Avenue high-pile", KEYFussmattenAvenueHochfloor ]
+  %FUSSMATTEN [ "All-weather floor mats", KEYAllwetterFussmatten ]
+  %FUSSMATTEN [ "Velour floor mats with tread protection", KEYFussmattenVeloursmitTrittschutz ]
+  
+  %FUSSMATTEN [ "Floor mats Basis Line, velour with tread protection", KEYFussmattenBasisLineVeloursmitTrittschutz ]
+  %FUSSMATTEN [ "Floor mats Urban Line, velour with tread protection", KEYFussmattenUrbanLineVeloursmitTrittschutz ]
+  %FUSSMATTEN [ "Floor mats Sport Line, velour with tread protection", KEYFussmattenSportLineVeloursmitTrittschutz ]
+  %FUSSMATTEN [ "All-weather floor mats Basis Line", KEYAllwetterFussmattenBasisLine ]
+  %FUSSMATTEN [ "All-weather floor mats Urban Line", KEYAllwetterFussmattenUrbanLine ]
+  %FUSSMATTEN [ "All-weather floor mats Sport Line", KEYAllwetterFussmattenSportLine ]
+  
+
+ <:OPTION name="Radiomatten">
+   <group>INTERIEUR</group>
+   <btn>type=radio deselect=true</btn>
+   <parent>CATFussmatten</parent>
+   <name>Velour floor mats</name>
+   <file>KEYVeloursFussmatten</file>
+   <:KEYS>
+     <KEYVeloursFussmatten>
+   </>
+   <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+ </>
+
+ <:OPTION name="Radiomatten">
+   <group>INTERIEUR</group>
+   <btn>type=radio deselect=true</btn>
+   <parent>CATFussmatten</parent>
+   <name>Rubber floor mats with textile insert, anthracite</name>
+   <file>KEYGummiFussmattenAnthrazitF01</file>
+   <:KEYS>
+     <KEYGummiFussmattenAnthrazitF01>
+   </>
+   <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+ </>
+ 
+  <:OPTION name="OPTION">
+    <group>INTERIEUR</group>
+    <btn>type=radio deselect=true</btn>
+    <name>Sun blinds</name>
+    <file>KEYSonnenrolloHeckSeitenscheibe</file>
+    <:KEYS>
+      <KEYSonnenrolloHeckSeitenscheibe>
+    </>
+      <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+ </>
+
+ 
+         
+
+ <:OPTION name="Radiomatten">
+   <group>INTERIEUR</group>
+   <btn>type=radio deselect=true</btn>
+   <parent>CATFussmatten</parent>
+   <name>Rubber floor mats with textile insert, beige</name>
+   <file>KEYGummiFussmattenBeigeF01</file>
+   <:KEYS>
+     <KEYGummiFussmattenBeigeF01>
+   </>
+   <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+ </>
+
+ <:OPTION name="Radiomatten">
+   <group>INTERIEUR</group>
+   <btn>type=radio deselect=true</btn>
+   <parent>CATFussmatten</parent>
+   <name>Floor mats Avenue</name>
+   <file>KEYFussmattenAvenue</file>
+   <:KEYS>
+     <KEYFussmattenAvenue>
+   </>
+   <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+ </>
+
+
+; ===============================================================================================
+; Category FussStuetzen
+; ===============================================================================================
+
+  <class type="OPTION">
+    <group>INTERIEUR</group>
+    <category>CATFussstuetzen</category>
+    <btn>type=radio</btn>
+    <name>Footrests</name>
+    <file>CATFussstuetzen</file>
+    <:KEYS>
+      <CATFussstuetzen>
+    </>
+  </>
+
+  %FUSSSTUETZEN [ "Aluminium footrest", KEYAluFussstuetze ]
+  %FUSSSTUETZEN [ "M footrest, black", KEYMFussstuetzeSchwarz ]
+  %FUSSSTUETZEN [ "M footrest, grey", KEYMFussstuetzeGrau ]
+  %FUSSSTUETZEN [ "M footrest, beige", KEYMFussstuetzeBeige ]
+  %FUSSSTUETZEN [ "M aluminium footrest", KEYMAluFussstuetze]
+
+
+
+; ===============================================================================================
+; Pedale
+; ===============================================================================================
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <file>KEYPedaleAutomatik</file>
+    <visibility>0</visibility>
+    <iconfile></iconfile>
+    <:KEYS>
+      <KEYPedaleAutomatik>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <file>KEYPedaleSchaltgetriebe</file>
+    <visibility>0</visibility>
+    <iconfile></iconfile>
+    <:KEYS>
+      <KEYPedaleSchaltgetriebe>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <file>KEYAlupedaleAutomatik</file>
+    <visibility>0</visibility>
+    <iconfile></iconfile>
+    <:KEYS>
+      <KEYAlupedaleAutomatik>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <file>KEYAlupedaleSchaltgetriebe</file>
+    <visibility>0</visibility>
+    <iconfile></iconfile>
+    <:KEYS>
+      <KEYAlupedaleSchaltgetriebe>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+  <:OPTION name="RADIOPedale">
+      <group>INTERIEUR</group>
+      <name>Aluminium pedal covers</name>
+      <btn>type=radio deselect=true</btn>
+      <file>KEYAlupedale</file>
+      <:SCRIPTS>
+        <:SELECT>
+          case selected KEYPedaleSchaltgetriebe ON "KEYAlupedaleSchaltgetriebe"
+          case selected KEYSchaltgetriebe       ON "KEYAlupedaleSchaltgetriebe"
+          case selected KEYPedaleAutomatik      ON "KEYAlupedaleAutomatik"
+          case selected KEYAutomatikgetriebe    ON "KEYAlupedaleAutomatik"
+          case selected SWITCHSchaltgetriebe    ON "KEYAlupedaleSchaltgetriebe"
+          case selected SWITCHAutomatikgetriebe ON "KEYAlupedaleAutomatik"
+        </>
+        <:OFF>
+          <OFF "KEYAlupedaleSchaltgetriebe">
+	  <OFF "KEYAlupedaleAutomatik">
+        </>
+      </>
+      <:KEYS>
+        <KEYAlupedale>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+  <:OPTION name="RADIOPedale">
+      <group>INTERIEUR</group>
+      <btn>type=radio deselect=true</btn>
+      <name>Stainless steel pedals</name>
+      <file>KEYEdelstahlpedale</file>
+      <:KEYS>
+        <KEYEdelstahlpedale>
+      </>
+      <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+
+
+
+
+; ===============================================================================================
+; Sonstige
+; ===============================================================================================
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <name>Front armrest, folding</name>
+    <file>KEYArmauflageVorn</file>
+    <:KEYS>
+      <KEYArmauflageVorn>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <name>Automatic climate control</name>
+    <file>KEYKlimaautomatik</file>
+    <:KEYS>
+      <KEYKlimaautomatik>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <name>Air conditioning (factory-fit only, cannot be retrofitted)</name>
+    <file>KEYKlimaanlage</file>
+    <:KEYS>
+      <KEYKlimaanlage>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+  
+
+
+; ===============================================================================================
+; Komponenten E 39
+; ===============================================================================================
+
+  %ILEISTE [ "Interior trim dark walnut burr", KEYInterieurleistenNussbaumwurzel ]
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <name>Halogen reading light</name>
+    <file>KEYLeseleuchte</file>
+    <:KEYS>
+      <KEYLeseleuchte>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <name>Halogen reading light</name>
+    <file>KEYLeseleuchteDetailonly</file>
+    <visibility>detail</visibility>
+    <:KEYS>
+      <KEYLeseleuchteDetailonly>
+    </>
+  </>
+
+; ===============================================================================================
+; Komponenten E 53
+; ===============================================================================================
+
+
+  %ILEISTE [ "Interior trim dark poplar",    KEYInterieurleistenPappelDunkel ]
+  %ILEISTE [ "Interior trim light poplar",      KEYInterieurleistenPappelHell ]
+  %ILEISTE [ "Interior trim poplar smoke grey", KEYInterieurleistenPappelRauchgrau ]
+  %ILEISTE [ "Interior trim, graphit",         KEYInterieurleistenGraphit ]
+
+  %SCHALTKNAUF  [ "Leather gear knob with decor clasp dark poplar",       KEYSchaltknaufLederSpangeHolzPappelDunkel ]
+  %SCHALTKNAUF  [ "Leather gear knob with decor clasp light poplar",         KEYSchaltknaufLederSpangeHolzPappelHell ]
+  %SCHALTKNAUF  [ "Leather gear knob with decor clasp poplar smoke grey",    KEYSchaltknaufLederSpangeHolzPappelRauchgrau ]
+  %SCHALTKNAUF  [ "Leather gear knob with decor clasp titanium",               KEYSchaltknaufLederSpangeTitan ]
+  %WAEHLHEBEL   [ "Leather selector lever grip with decor clasp dark poplar",    KEYWaehlhebelLederSpangeHolzPappelDunkel]
+  %WAEHLHEBEL   [ "Leather selector lever grip with decor clasp light poplar",      KEYWaehlhebelLederSpangeHolzPappelHell ]
+  %WAEHLHEBEL   [ "Leather selector lever grip with decor clasp poplar smoke grey", KEYWaehlhebelLederSpangeHolzPappelRauchgrau ]
+  %WAEHLHEBEL   [ "Leather selector lever grip with decor clasp titanium",            KEYWaehlhebelTitan ]
+
+
+
+; ===============================================================================================
+; Komponenten E 65
+; ===============================================================================================
+
+  %LENKRAEDER    [ "Standard steering wheel", KEYSerienlenkrad ]
+  %LENKRAEDERMF  [ "Wood/leather steering wheel light ash burr",   KEYHolzLederLenkradEscheHell ]
+  %LENKRAEDERMF  [ "Wood/leather steering wheel dark ash burr", KEYHolzLederLenkradEscheDunkel ]
+  %ILEISTE [ "Fine-wood trim light ash burr", KEYInterieurleistenEscheHell ]
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <name>Multifunction storage system</name>
+    <file>KEYAblagesystem</file>
+    <visibility>detail</visibility>
+    <:KEYS>
+      <KEYAblagesystem>
+    </>
+  </>
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <name>Drinks holder</name>
+    <file>KEYGetraenkehalter</file>
+    <:KEYS>
+      <KEYGetraenkehalter>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+
+; ===============================================================================================
+; Komponenten E 85
+; ===============================================================================================
+
+
+%ILEISTE [ "Interior trim plane",             KEYInterieurleistenPlatane ]
+%ILEISTE [ "Interior trim poplar burr brown",  KEYInterieurleistenPappelMaserBraun ]
+%ILEISTE [ "Interior trim poplar burr",        KEYInterieurleistenPappelMaserNatur ]
+%ILEISTE [ "Interior trim poplar burr grey",   KEYInterieurleistenPappelMaserGrau ]
+%ILEISTE [ "Interior trim light poplar burr",   KEYInterieurleistenPappelMaserHell ]
+%ILEISTE [ "Interior trim graphite, satin matt", KEYInterieurleistenSeidenmattGraphit ]
+%ILEISTE [ "Interior trim aluminium Cirrus",    KEYInterieurleistenCirrus ]
+%ILEISTE [ "Interior trim leather, black",      KEYInterieurleistenLederSchwarz ]
+%ILEISTE [ "Interior trim Carbon",              KEYInterieurleistenCarbon ]
+%ILEISTE [ "Interior trim piano lacquer black",   KEYInterieurleistenPianolackSchwarz ]
+
+
+  <class type="OPTION" name="RADIOLenkraeder">
+    <group>INTERIEUR</group>
+    <btn>type=radio</btn>
+    <name>Wood/leather steering wheel with sycamore trim</name>
+    <file>KEYLenkradHolzPlatane</file>
+    <:KEYS>
+      <KEYLenkradHolzPlatane>
+    </>
+    <:SCRIPTS>
+      <:ON>
+        <OFF "KEYSportlenkradDekorblendeChromlineAnthrazit">
+      </>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+%LENKRAEDER [ "Leather sport steering wheel", KEYSportLederlenkrad ]
+%LENKRAEDER [ "M Leather sport steering wheel with decor trim black", KEYMLederlenkrad ]
+
+%SCHALTKNAUF  [ "Leather gear knob with decor clasp Chrome Line anthracite, black", KEYSchaltknaufChrom ]
+%SCHALTKNAUF  [ "Leather gear knob with decor clasp plane, black",              KEYSchaltknaufPlatane ]
+%SCHALTKNAUF  [ "Leather gear knob with decor clasp Chrome Line anthracite, grey",    KEYSchaltknaufChromGrau ]
+%SCHALTKNAUF  [ "Leather gear knob with decor clasp plane, grey",                 KEYSchaltknaufPlataneGrau ]
+%SCHALTKNAUF  [ "Leather gear knob with decor clasp Chrome Line anthracite, beige",   KEYSchaltknaufChromBeige ]
+%SCHALTKNAUF  [ "Leather gear knob with decor clasp plane, beige",                KEYSchaltknaufPlataneBeige ]
+
+%WAEHLHEBEL  [ "Leather selector lever grip with decor clasp Chrome Line anthracite, black", KEYWaehlhebelLederChromMatt ]
+%WAEHLHEBEL  [ "Leather selector lever grip with decor clasp plane, black",              KEYWaehlhebelPlatane ]
+%WAEHLHEBEL  [ "Leather selector lever grip with decor clasp Chrome Line anthracite, grey",    KEYWaehlhebelLederChromMattGrau ]
+%WAEHLHEBEL  [ "Leather selector lever grip with decor clasp plane, grey",                 KEYWaehlhebelPlataneGrau ]
+%WAEHLHEBEL  [ "Leather selector lever grip with decor clasp Chrome Line anthracite, beige",   KEYWaehlhebelLederChromMattBeige ]
+%WAEHLHEBEL  [ "Leather selector lever grip with decor clasp plane, beige",                KEYWaehlhebelPlataneBeige ]
+
+  <class type="OPTION" name="RADIOEinstiegsleisten">
+    <btn>type=radio deselect=true</btn>
+      <group>INTERIEUR</group>
+      <name>M door sill strips</name>
+      <file>KEYMTuerEinstiegsleisten</file>
+      <visibility>detail</visibility>
+      <:KEYS>
+        <KEYMTuerEinstiegsleisten>
+      </>
+  </>
+
+  <class type="OPTION" name="RADIOEinstiegsleisten">
+    <btn>type=radio deselect=true</btn>
+    <group>INTERIEUR</group>
+    <name>Door sill strips, illuminated</name>
+    <file>KEYBeleuchteteEinstiegsleiste</file>
+    <visibility>detail</visibility>
+    <:KEYS>
+      <KEYBeleuchteteEinstiegsleiste>
+    </>
+  </>
+
+  <class type="OPTION" name="RADIOEinstiegsleisten">
+    <btn>type=radio deselect=true</btn>
+    <group>INTERIEUR</group>
+    <name>Door sill strips, stainless steel</name>
+    <file>KEYEdelstahlEinstiegsleiste</file>
+    <visibility>detail</visibility>
+    <:KEYS>
+      <KEYEdelstahlEinstiegsleiste>
+    </>
+  </>
+  
+   <class type="OPTION" name="RADIOEinstiegsleisten">
+     <btn>type=radio deselect=true</btn>
+     <group>INTERIEUR</group>
+     <name>Door sill strips with chrome insert</name>
+     <file>KEYTuerEinstiegsleistenChrom</file>
+     <visibility>detail</visibility>
+     <:KEYS>
+       <KEYTuerEinstiegsleistenChrom>
+    </>
+  </>
+
+; ===============================================================================================
+; Komponenten E60
+; ===============================================================================================
+
+  %ILEISTE_DESELECTABLE [ "Interior trim poplar burr", KEYInterieurleistenPappelMaser ]
+  %ILEISTE_DESELECTABLE [ "Interior trim birdseye maple anthracite", KEYInterieurleistenRiegelAhornAnthrazit ]
+  %ILEISTE_DESELECTABLE [ "Interior trim aluminium wave finish", KEYInterieurleistenAluminiumWellenschliff ]
+  
+
+  <class type="OPTION">
+    <group>INTERIEUR</group>
+    <file>KEYLenkradLederSportDekorblendeRutheniumE63MF</file>
+    <name>Leather sport steering wheel</name>
+    <:KEYS>
+      <KEYLenkradLederSportDekorblendeRutheniumE63MF>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+  <class type="OPTION">
+    <group>INTERIEUR</group>
+    <file>KEYGeteilteArmauflage</file>
+    <name>Front armrest, split</name>
+    <:KEYS>
+      <KEYGeteilteArmauflage>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <file>KEYArmauflageVerschiebbar</file>
+    <name>Front armrest, sliding</name>
+    <:KEYS>
+      <KEYArmauflageVerschiebbar>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+
+; ===============================================================================================
+; Komponenten E83
+; ===============================================================================================
+
+  %ILEISTE [ "Interior trim aluminium cloud finish", KEYInterieurleistenAluminiumWolkenschliff ]
+  %ILEISTE [ "Interior trim dark birdseye maple", KEYInterieurleistenRiegelahornDunkel ]
+  %ILEISTE [ "Interior trim light birch burr", KEYInterieurleistenBirkeMaserHell ]
+  %ILEISTE [ "Interior trim light maple burr", KEYInterieurleistenAhornMaserHell ]
+  %ILEISTE [ "Interior trim ruthenium grey metallic", KEYInterieurleistenRutheniumGrauMetallic ]
+
+  %SCHALTKNAUF [ "Leather gear knob with decor clasp light birch burr", KEYSchaltknaufLederSpangeBirkeMaserHell ]
+  %SCHALTKNAUF [ "Leather gear knob with decor clasp slate grey dark", KEYSchaltknaufLederSpangeSchiefergrauDunkel ]
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp light birch burr", KEYWaehlhebelLederSpangeBirkeMaserHell ]
+
+  <class type="OPTION">
+    <group>INTERIEUR</group>
+    <file>KEYHandbremsgriffBirkeMaserHell</file>
+    <name>Handbrake grip, birch burl, light</name>
+    <:KEYS>
+      <KEYHandbremsgriffBirkeMaserHell>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+; ===============================================================================================
+; Komponenten E63
+; ===============================================================================================
+
+  %ILEISTE [ "Interior trim dark birch burr", KEYInterieurleistenBirkeMaserDunkel ]
+  %ILEISTE [ "Interior trim Ruthenium pearl gloss", KEYInterieurleistenRutheniumPerlglanz ]
+
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp dark birch burr", KEYWaehlhebelLederSpangeBirkeMaserDunkel ]
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp titanium II dark",    KEYWaehlhebelLederSpangeTitanIIDunkel ]
+  %SCHALTKNAUF [ "Leather gear knob with decor clasp dark birch burr",    KEYSchaltknaufLederSpangeBirkeMaserDunkel ]
+
+
+  <class type="OPTION">
+    <group>INTERIEUR</group>
+    <file>KEYHandbremsgriffBirkeMaserDunkel</file>
+    <name>Handbrake grip, birch burl, dark</name>
+    <:KEYS>
+      <KEYHandbremsgriffBirkeMaserDunkel>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+
+; ===============================================================================================
+; Komponenten E90
+; ===============================================================================================
+
+  %LENKRAEDER [ "Leather steering wheel", KEYLederlenkrad ]
+  %LENKRAEDER [ "Leather sport steering wheel with decor trim light titanium",            KEYSportlenkradDekorblendeTitanMatt ]
+  %LENKRAEDER [ "Leather sport steering wheel with decor trim, black",              KEYSportlenkradDekorblendeSchwarz ]
+  %LENKRAEDER [ "Leather sport steering wheel with decor trim, black",              KEYSportlenkradDekorblendeSchwarzE81 ]
+  %LENKRAEDER [ "Leather sport steering wheel with decor trim, silver",               KEYSportlenkradDekorblendeSilber ]
+  %LENKRAEDER [ "Leather sport steering wheel with decor trim leather, black",        KEYSportlenkradDekorblendeLederSchwarz ]
+  %LENKRAEDER [ "Leather sport steering wheel with decor trim leather, grey",           KEYSportlenkradDekorblendeLederGrau ]
+  %LENKRAEDER [ "Leather sport steering wheel with decor trim leather, beige",          KEYSportlenkradDekorblendeLederBeige]
+  %LENKRAEDER [ "Leather sport steering wheel with high-gloss black trim and chrome clasps", KEYSportlenkradDekorblendeSchwarzHochglaenzend ]
+
+
+  %ILEISTE [ "Interior trim light titanium",                  KEYInterieurleistenTitanMatt ]
+  %ILEISTE [ "Interior trim light titanium",                  KEYInterieurleistenTitanHell ]
+  %ILEISTE [ "Interior trim aluminium fine longitudinal grain", KEYInterieurleistenAluminiumLaengsschliff ]
+  %ILEISTE [ "Interior trim dark walnut burr",       KEYInterieurleistenNussbaumwurzel ]
+  %ILEISTE [ "Interior trim poplar burr natural",          KEYInterieurleistenPappelMaser ]
+
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp chrome",                  KEYWaehlhebelDekorspangePerlglanzChrom ]
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp chrome",                  KEYWaehlhebelDekorspangeChromPearlgrey ]
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp walnut burr",         KEYWaehlhebelDekorspangeNussbaumwurzel ]
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp poplar burr natural",     KEYWaehlhebelDekorspangePappelMaser ]
+  %WAEHLHEBEL  [ "Standard Selector lever grip",                                       KEYWaehlhebelDekorspangeTitanMatt ]
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp black, high-gloss",  KEYWaehlhebelDekorspangeDiamantSchwarz ]
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp black, high-gloss",  KEYWaehlhebelDekorspangeSchwarzHochglaenzend ]
+
+  %SCHALTKNAUF [ "Leather gear knob with decor clasp walnut burr",             KEYSchaltknaufDekorspangeNussbaumwurzel ]
+  %SCHALTKNAUF [ "Leather gear knob with decor clasp poplar burr natural",         KEYSchaltknaufDekorspangePappelMaser ]
+  %SCHALTKNAUF [ "Leather gear knob with decor clasp chrome",                      KEYSchaltknaufDekorspangePerlglanzChrom ]
+  %SCHALTKNAUF [ "Leather gear knob with decor clasp chrome",                      KEYSchaltknaufDekorspangeChromPearlgrey ]
+  %SCHALTKNAUF [ "Leather gear knob with decor clasp chrome",                      KEYSchaltknaufDekorspangeChrom ]
+  %SCHALTKNAUF [ "Leather sport gear knob with decor clasp black, high-gloss", KEYSchaltknaufDekorspangeDiamantSchwarz ]
+  %SCHALTKNAUF [ "Leather sport gear knob with decor clasp black, high-gloss", KEYSchaltknaufDekorspangeSchwarzHochglaenzend ]
+
+  %HANDBREMSGRIFFE [ "Leather handbrake grip",                                       KEYHandbremsgriffLeder ]
+  %HANDBREMSGRIFFE [ "Handbrake grip poplar burr natural",                          KEYHandbremsgriffPappelMaser ]
+  %HANDBREMSGRIFFE [ "Leather handbrake grip with decor clasp black, high-gloss", KEYHandbremsgriffSchwarz ]
+  %HANDBREMSGRIFFE [ "Leather handbrake grip with decor clasp black, high-gloss", KEYHandbremsgriffDiamantSchwarz ]
+  %HANDBREMSGRIFFE [ "Leather handbrake grip with decor clasp black, high-gloss", KEYHandbremsgriffSchwarzHochglaenzend ]
+  %HANDBREMSGRIFFE [ "Leather handbrake grip with decor clasp chrome",                 KEYHandbremsgriffChromPearlgrey ]
+  %HANDBREMSGRIFFE [ "Leather handbrake grip with decor clasp chrome",                 KEYHandbremsgriffPerlglanzChrom ]
+  %HANDBREMSGRIFFE [ "M Leather handbrake grip",                                     KEYMHandbremsgriff ]
+  %HANDBREMSGRIFFE [ "Standard handbrake grip",                                      KEYSerienHandbremsgriff ]
+
+
+; ===============================================================================================
+; Komponenten E65 LCI
+; ===============================================================================================
+
+  %ILEISTE [ "Interior trim American walnut (factory-fit only, cannot be retrofitted)", KEYEdelholzAmerikanischNussbaum ]
+  %ILEISTE [ "Interior trim Vavona grey, matt", KEYEdelholzVavonaGrauMatt ]
+  %ILEISTE [ "Interior trim light ash burr", KEYEdelholzEscheHell ]
+  %ILEISTE [ "Interior trim dark ash burr", KEYEdelholzEscheDunkel ]
+  %ILEISTE [ "Interior trim walnut burr, with inlays", KEYEdelholzNussbaumwurzelIntarsien ]
+
+  %LENKRAEDER [ "Sport-Lederlenkrad", KEYSportlenkrad ]
+
+
+; ===============================================================================================
+; Komponenten E70
+; ===============================================================================================
+
+
+  %ILEISTE [ "Interior trim aluminium fine longitudinal grain", "KEYInterieurleistenAluminiumLaengsschliff" ]
+  %ILEISTE [ "Interior trim strips, walnut root", "KEYInterieurleistenNussbaumwurzel" ]
+  %ILEISTE [ "Interior trim dark bamboo burr", "KEYInterieurleistenBambusMaserDunkel" ]
+  %ILEISTE [ "Interior trim light poplar burr", "KEYInterieurleistenPappelMaserHell" ]
+
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp walnut burr",      KEYGangWaehlhebelNussbaumwurzel ]
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp light poplar burr",   KEYGangWaehlhebelPappelMaserHell ]
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp dark bamboo burr", KEYGangwaehlhebelBambusMaserDunkel ]
+  %WAEHLHEBEL  [ "Leather selector lever grip with decor clasp ash burr",         KEYGangwaehlhebelEscheMaser ]
+  %WAEHLHEBEL  [ "Standard Selector lever grip",                                    KEYGangWaehlhebelSerie ]
+
+; ===============================================================================================
+; Komponenten F07
+; ===============================================================================================  
+  
+  
+  %WAEHLHEBEL  [ "Selector lever grip with decor clasp Fineline high-gloss", KEYGangwaehlhebelFinelineHochglaenzend ]
+  %WAEHLHEBEL  [ "Selector lever grip with decor clasp Fineline natural", KEYGangwaehlhebelFinelineNatur ]
+  %WAEHLHEBEL  [ "Selector lever grip with decor clasp ash burr anthracite", KEYGangwaehlhebelEscheMaserAnthrazit ]
+  %WAEHLHEBEL  [ "Selector lever grip with brown ash burl trim clasp", KEYGangwaehlhebelEscheMaserHochglaenzend ]
+
+
+; ===============================================================================================
+; Komponenten F01_F02
+; ===============================================================================================
+
+  %WAEHLHEBEL  [ "Selector lever grip with decor clasp Fineline high-gloss", KEYGangwaehlhebelFineline ]
+  %WAEHLHEBEL  [ "Selector lever grip with decor clasp ash burr anthracite", KEYGangwaehlhebelEscheAnthrazit ]
+  
+
+; ===============================================================================================
+; Komponenten E89
+; ===============================================================================================
+
+  
+  %WAEHLHEBEL  [ "Sport-Automatic Getriebe", KEYSportAutomatikgetriebe ]
+  %WAEHLHEBEL  [ "Sport automatic transmission with double clutch", KEYSportautomatikDoppelkupplungsgetriebe ]
+  
+
+; ===============================================================================================
+; Komponenten E81 / E87 LCI / E60 LCI / E61 LCI
+; ===============================================================================================
+
+%ILEISTE [ "Interior trim grey",                    "KEYInterieurleistenGrau" ]
+%ILEISTE [ "Interior trim aluminium fine finish",   "KEYInterieurleistenAluminiumFeinschliff" ]
+%ILEISTE [ "Interior trim bamboo burr",            "KEYInterieurleistenBambus" ]
+%ILEISTE [ "Interior trim cashmere silver",          "KEYInterieurleistenKaschmirsilber" ]
+%ILEISTE [ "Interior trim aluminium accent finish", "KEYInterieurleistenAluminiumAkzentschliff" ]
+%ILEISTE [ "Interior trim aluminium glacier silver", "KEYInterieurleistenAluminiumGlaciersilber" ]
+%ILEISTE [ "Interior trim light walnut",           "KEYInterieurleistenNussbaumHell" ]
+
+
+
+; ===============================================================================================
+
+ <:OPTION>
+   <group>INTERIEUR</group>
+   <category>CATSportsitze</category>
+   <name>Sport seats</name>
+   <iconfile>KEYSportsitz</iconfile>
+   <:KEYS>
+     <CATSportsitze>
+   </>
+   <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+ </>
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <name>Sport seats</name>
+    <file>KEYSportsitz</file>
+    <:KEYS>
+      <KEYSportsitz>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+  
+ <:OPTION>
+   <group>INTERIEUR</group>
+   <category>CATKomfortsitz</category>
+   <name>Comfort seats</name>
+   <iconfile>KEYKomfortsitz</iconfile>
+   <:KEYS>
+     <CATKomfortsitz>
+   </>
+   <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+ </>
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <name>Comfort seats</name>
+    <file>KEYKomfortsitz</file>
+    <:KEYS>
+      <KEYKomfortsitz>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>  
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <name>Seat heating, front</name>
+    <file>KEYSitzheizung</file>
+    <:KEYS>
+      <KEYSitzheizung>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <name>Storage compartment package (factory-fit only, cannot be retrofitted)</name>
+    <file>KEYAblagenpaket</file>
+    <:KEYS>
+      <KEYAblagenpaket>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+  </>
+
+ <:OPTION>
+   <group>INTERIEUR</group>
+   <name>Leather sport steering wheel with Chrome Line anthracite trim</name>
+   <file>KEYSportlenkradDekorblendeChromlineAnthrazit</file>
+   <:KEYS>
+     <KEYSportlenkradDekorblendeChromlineAnthrazit>
+   </>
+   <:SCRIPTS>
+     <:ON>
+       <NOT [ "KEYLenkradHolzPlatane" ] ?MSG "%NICHTINVERBINDUNGMIT">
+     </>
+   </>
+   <:EXCLUDES>
+     <KEYLenkradHolzPlatane>
+   </>
+   <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+ </>
+
+ <:OPTION>
+   <group>INTERIEUR</group>
+   <name>Cruise control</name>
+   <file>KEYGeschwindigkeitsregelung</file>
+   <:KEYS>
+     <KEYGeschwindigkeitsregelung>
+   </>
+   <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+ </>
+ 
+  <:OPTION>
+    <group>INTERIEUR</group>
+    <name>Belt holder</name>
+    <file>KEYGurthalter</file>
+    <:KEYS>
+      <KEYGurthalter>
+    </>
+    <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+ </>
+ 
+   <:OPTION>
+     <group>INTERIEUR</group>
+     <name>Smoker's package</name>
+     <file>KEYRaucherpaket</file>
+     <:KEYS>
+       <KEYRaucherpaket>
+     </>
+     <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+ </>
+ 
+   <:OPTION>
+     <group>INTERIEUR</group>
+     <name>Smoker's package</name>
+     <:KEYS>
+       <KEYRaucherpaket4U3>
+     </>
+     <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+   </>
+
+   <:OPTION>
+     <group>INTERIEUR</group>
+     <name>Interior chrome package</name>
+     <file>KEYChrompaketInterieur</file>
+     <:KEYS>
+       <KEYChrompaketInterieur>
+     </>
+     <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+ </> 
+ 
+ 
+ 
+ 
+
+
+// ---- Kindersitze -----------------------------------------------------------
+
+    <class type="OPTION">
+      <group>INTERIEUR</group>
+      <category>CATKindersitze</category>
+      <name>Child seats</name>
+      <file>CATKindersitze</file>
+      <:KEYS>
+        <CATKindersitze>
+      </>
+    </>
+
+    %KINDERSITZ [ "BMW Baby-Seat 0+", KEYBabyseat ]
+    %KINDERSITZ [ "BMW Baby-Seat 0+, schwarz/blau", KEYBabyseatBlau ]
+    %KINDERSITZ [ "BMW Baby Seat 0+, black/anthracite, with Isofix", KEYBabyseatIsofix ]
+    %KINDERSITZ [ "BMW Baby Seat 0+, black/blue, with Isofix", KEYBabyseatBlauIsofix ]
+    %KINDERSITZ [ "BMW Junior Seat I-II", KEYJuniorseat ]
+    %KINDERSITZ [ "BMW Junior Seat I-II, schwarz/blau", KEYJuniorseatBlau ]
+    %KINDERSITZ [ "BMW Junior Seat I-II, black/anthracite, with Isofix", KEYJuniorseatIsofix ]
+    %KINDERSITZ [ "BMW Junior Seat I-II, black/blue, with Isofix", KEYJuniorseatBlauIsofix ]
+    %KINDERSITZ [ "BMW Junior Seat II",   KEYJuniorseatII ]
+    %KINDERSITZ [ "BMW Junior Seat II-III", KEYJuniorseatII_III ]
+    %KINDERSITZ [ "BMW Junior Seat II-III, schwarz/blau", KEYJuniorseatII_IIIBlau ]
+    %KINDERSITZ [ "BMW Junior Seat II-III, Exklusiv Leder", KEYJuniorseatII_IIIExklusiv ]
+    %KINDERSITZ [ "BMW Junior Seat III", KEYJuniorseatIII ]
+
+
+
+   
+  
+

@@ -1,0 +1,33 @@
+
+<:COMPONENTS>
+
+$macro SPACER [ GROUP ]
+
+      <:OPTION name="GUISpacer">
+        <group>&GROUP</group>
+        <iconfile>SPACER</iconfile>
+        <:KEYS>
+          SPACER
+        </>
+      </>
+
+$endmacro
+
+$include "PGControls.inf"
+$include "PGExterior.inf"
+$include "PGInterior.inf"
+$include "PGKommunikation.inf"
+$include "PGTransport.inf"
+$include "PGPerformance.inf"
+$include "PGFactory.inf"
+
+
+
+
+
+
+
+
+
+
+</COMPONENTS>

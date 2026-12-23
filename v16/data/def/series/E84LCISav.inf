@@ -1,0 +1,256 @@
+
+      <class type="X1 (2012-2015)">
+
+        <date>from="20120701"</date>
+        <driverdoorpath>E84Driverdoor</driverdoorpath>
+        <dashboardpath>E84Dashboard</dashboardpath>
+        <path>E84LCI</path>        
+	<ecode>E84LCI</ecode>
+        <lcode>E84LCI</lcode>
+	<body>SAV</body>
+        <scripting>false</scripting>
+        <imagewidth>2000</imagewidth>
+        <imageheight>1200</imageheight>
+        <highres>true</highres>
+        <smallicons>1</smallicons>
+        <pitch>min=-75 max=65</pitch>
+        <optiondefinition>1</optiondefinition>
+        <ident>E84SAV</ident>
+	<wcwname>X1 ab 07/12</wcwname>
+		
+        <:AUTOSCRIPT>
+
+          ON      "P0B44"        
+          var     VARSerienlenkrad = "KEYLederlenkrad"
+          DEFAULT VARSerienlenkrad
+          ON      "KEYLederlenkrad"
+?COSY     DEFAULT "GASchaltgetriebe"
+?ACC      ON      "KEYSchaltknaufSerie"
+          SA100   "KEYE84FEAAT"
+          ON      "P0B44"
+          SA100   "KEYInterieurleistenSatinsilberMatt"
+          SA100   "KEYNebelscheinwerfer"
+          SA100   "KEYRadioProfessional"          
+	  DELETE  "KEYE84FAZATSport", "KEYE84FAXIK*", "KEYE84FCVLN", "KEYE84LEDERFLUDP*", "KEYE84LEDERFLUG1*", "KEYE84LEDERFLUG9*", "KEYE84LEDERFLUTW*", "KEYE84LEDERFLUTZSport"
+	  DELETE  "KEYInterieurleistenSchwarz", "KEYInterieurleistenAluminiumAkzentschliff", "KEYInterieurleistenAluminiumDunkelKreuzschliff", "KEYEdelholzausfuehrungFinelineBayMatt"
+	  DELETE  "KEYInterieurleistenDarkCopperHochglaenzend", "KEYInterieurleistenSchwarz4EH"
+	  DELETE  "KEYSpiegelkappenSchwarz"
+	  DELETE  "KEYEntfallLinesSchriftzugAussen"
+          <:AFTERCLICK>
+	    show KEYAkzentleistenSchwarzHochglaenzend,KEYAkzentleistenPerlglanzChrom
+	    case selected KEYInterieurleistenSatinsilberMatt      hide off KEYAkzentleistenSchwarzHochglaenzend,KEYAkzentleistenPerlglanzChrom
+            case selected KEYInterieurleistenAluminiumFeinschliff hide off KEYAkzentleistenPerlglanzChrom       on KEYAkzentleistenSchwarzHochglaenzend
+            case selected KEYInterieurleistenFinelineHell         hide off KEYAkzentleistenSchwarzHochglaenzend on KEYAkzentleistenPerlglanzChrom
+            case !selected KEYMultifunktionslenkrad on KEYLederlenkrad
+          </>
+        </>
+
+// ======================================================================================================
+// ECE Section
+// ======================================================================================================
+
+
+        
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion
+
+          <class type="sDrive18i">
+          <id>18i</id> 
+            <date>from="20120701" to="99991231"</date>
+            <proddate>from="20120701" to="99991231"</proddate>
+            <:AUTOSCRIPT>
+              SA100  "KEYRadvollblende_E84"
+              DELETE "KEYSportlenkradMitSchaltwippen"
+              DELETE "KEYMLederlenkradMitSchaltwippenUndMultifunktion"
+              DELETE "KEYFahrerlebnisschalter"
+              DELETE "KEYAutoStartStop"
+            </>
+            <*class type="DEF" ref="E84LCISAV">
+            <:KEYS>
+              <VL31>
+              <VL32>
+              <VZ11>
+              <UG71>
+            </>
+          </>
+          
+          <class type="sDrive20i">
+          <id>20i</id> 
+            <date>from="20120701" to="99991231"</date>
+            <proddate>from="20120701" to="99991231"</proddate>
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge317"
+              SA100  "KEYAutoStartStop"
+            </>
+            <*class type="DEF" ref="E84LCISAV">
+            <:KEYS>
+              <VL91>
+              <VL92>
+              <VZ31>
+            </>
+          </>
+          
+          <class type="xDrive20i">
+          <id>x20i</id>
+            <date>from="20120701" to="99991231"</date>
+            <proddate>from="20120701" to="99991231"</proddate>
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge317"
+              SA100  "KEYAutoStartStop"
+            </>
+            <*class type="DEF" ref="E84LCISAV">
+            <:KEYS>
+              <VM91>
+              <VM92>
+              <VZ51>
+            </>
+          </>          
+
+
+          <class type="xDrive28i">
+          <id>x28i</id>
+            <date>from="20120701" to="99991231"</date>
+            <proddate>from="20120701" to="99991231"</proddate>
+            <:AUTOSCRIPT>
+              SA100  "KEYLederlenkrad"
+              SA100  "KEYFelge621"
+              SA100  "KEYAutoStartStop"
+              SA100  "KEYAutomatikgetriebe"
+            </>
+            <*class type="DEF" ref="E84LCISAV">
+            <:KEYS>
+              <VM11>
+              <VM12>
+              <VM13>
+              <VM53>
+              <VZ71>
+            </>
+          </>
+          
+          <class type="sDrive16d">
+          <id>16d</id>
+            <:AUTOSCRIPT>
+              SA100  "KEYRadvollblende_E84"
+              SA100  "KEYAutoStartStop"
+              DELETE "KEYSportlenkradMitSchaltwippen"
+              DELETE "KEYMLederlenkradMitSchaltwippenUndMultifunktion"
+              DELETE "KEYAutomatikgetriebe"
+?ACC          DELETE "GAWaehlhebel"
+?ACC          DELETE "CATWaehlhebel"
+            </>
+            <*class type="DEF" ref="E84LCISAV">
+            <:KEYS>
+              <VY11>
+              <VY12>
+            </>
+          </>           
+          
+
+          <class type="sDrive18d">
+          <id>18d</id>
+            <:AUTOSCRIPT>
+              SA100  "KEYRadvollblende_E84"
+              SA100  "KEYAutoStartStop"
+              DELETE "KEYSportlenkradMitSchaltwippen"
+              DELETE "KEYMLederlenkradMitSchaltwippenUndMultifunktion"
+            </>
+            <*class type="DEF" ref="E84LCISAV">
+            <:KEYS>
+              <VN11>
+              <VN12>
+              <VN71>
+              <VN72>
+            </>
+          </> 
+
+          <class type="xDrive18d">
+          <id>x18d</id>
+            <:AUTOSCRIPT>
+              SA100  "KEYRadvollblende_E84"
+              SA100  "KEYAutoStartStop"
+              DELETE "KEYSportlenkradMitSchaltwippen"
+              DELETE "KEYMLederlenkradMitSchaltwippenUndMultifunktion"
+            </>
+            <*class type="DEF" ref="E84LCISAV">
+            <:KEYS>
+              <VP11>
+              <VP12>
+              <VP71>
+              <VP72>
+            </>
+          </> 
+
+          <class type="sDrive20d">
+          <id>20d</id>
+            <:AUTOSCRIPT>
+              SA100  "KEYRadvollblende_E84"
+              SA100  "KEYAutoStartStop"
+            </>
+            <*class type="DEF" ref="E84LCISAV">
+            <:KEYS>
+              <VN31>
+              <VN32>
+              <VN91>
+              <VN92>
+            </>
+          </> 
+
+          <class type="sDrive20d Efficient Dynamics Edition">
+          <id>ed20d</id>            
+            <date>from="20120701" to="99991231"</date>
+            <proddate>from="20120701" to="99991231"</proddate>
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge306"
+              SA100  "KEYAutoStartStop"
+              DELETE "KEYSportlenkradMitSchaltwippen"
+              DELETE "KEYMLederlenkradMitSchaltwippenUndMultifunktion"
+              DELETE "KEYAutomatikgetriebe"
+?ACC          DELETE "GAWaehlhebel"  
+?ACC          DELETE "CATWaehlhebel"
+            </>
+            <*class type="DEF" ref="E84LCISAV">
+            <:KEYS>
+              <VZ91>
+              <VZ92>
+            </>
+          </> 
+          
+          <class type="xDrive20d">
+          <id>x20d</id>
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge317"
+              SA100  "KEYAutoStartStop"
+            </>
+            <*class type="DEF" ref="E84LCISAV">
+            <:KEYS>
+              <VP91>
+              <VP92>
+            </>
+          </>
+            
+
+          <class type="xDrive25d">
+          <id>x25d</id> 
+            <date>from="20120701" to="99991231"</date>
+            <proddate>from="20120701" to="99991231"</proddate>
+            <:AUTOSCRIPT>
+              SA100  "KEYLederlenkrad"
+              SA100  "KEYFelge621"
+              SA100  "KEYAutoStartStop"
+            </>
+            <*class type="DEF" ref="E84LCISAV">
+            <:KEYS>
+              <VM71>
+              <VM72>
+            </>
+          </>          
+
+$endif
+
+
+        </>
+
+      </>
+
+

@@ -1,0 +1,539 @@
+
+    <class type="E70LCISav">
+
+      <name>SAV</name>
+
+      <:VIEWS>
+        <:frontseite>
+          <angle>45</angle>
+          <pov>FRONTSIDE</pov>
+          <bodyframe>bw=2560 bh=1536 x=240 y=409 w=1905 h=892</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>         
+            <w>7700</w>
+            <h>7700</h>
+            <x>800</x>
+            <y>1100</y>
+            <sharp>50</sharp>
+          </>
+        </>
+
+        <:seite>
+          <angle>90</angle>
+          <pov>SIDE</pov>
+          <bodyframe>bw=2560 bh=1536 x=149 y=385 w=2290 h=864</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>          
+            <w>8000</w>
+            <h>8000</h>
+            <x>1000</x>
+            <y>650</y>
+            <sharp>50</sharp>
+          </>
+        </>
+
+        <:heckseite>
+          <angle>225</angle>
+          <pov>REARSIDE</pov>
+          <bodyframe>bw=2560 bh=1536 x=246 y=349 w=1919 h=941</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>7700</w>
+            <h>7700</h>
+            <x>800</x>
+            <y>1100</y>
+            <sharp>50</sharp>
+          </>
+        </>
+$ifdef COSY         
+        <:driverdoor>
+          <angle>90</angle>
+          <pov>DRIVERDOOR</pov>
+         <bodyframe>bw=2000 bh=1200 x=0 y=0 w=2000 h=1200</bodyframe>
+        </>
+$endif        
+        <:interior>
+          <angle>180</angle>
+          <pov>DASHBOARD</pov>
+          <bodyframe>bw=2000 bh=1200 x=0 y=0 w=1000 h=600</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>10000</w>
+            <h>5000</h>
+            <x>0</x>
+            <y>2600</y>
+          </>          
+        </>
+        <:centerpano>
+          <angle>0</angle>
+          <pov>CENTERPANO</pov>
+          <bodyframe>bw=4320 bh=2160 x=0 y=0 w=4320 h=2160</bodyframe>
+        </>
+        <:walkaround>
+          <pov>WALKAROUND</pov>
+          <bodyframe>x=0 y=0 w=2560 h=1536</bodyframe>
+        </>
+      </>
+
+      <:COMPONENTS>
+
+	 P0354
+	 P0475
+	 P0A52
+	 P0A53
+	 P0A76
+	 P0416
+	 P0300
+	 P0668
+         P0A82
+         P0B06
+         P0A68
+
+?ACC    CATInterieurfarben
+
+	KEYE70FAVAT
+	
+	KEYE70FKCSW
+	KEYE70FKCB4
+
+	KEYE70FLUB4
+	KEYE70FLUB4Sport
+	KEYE70FLUB4Komfort
+	KEYE70FLUCX
+	KEYE70FLUCXSport
+	KEYE70FLUCXKomfort	
+	KEYE70FLUF1
+	KEYE70FLUF1Sport
+	KEYE70FLUF1Komfort
+	KEYE70FLUSW
+	KEYE70FLUSWSport
+	KEYE70FLUSWKomfort
+	KEYE70FLUEZ
+	KEYE70FLUEZSport
+	KEYE70FLUEZKomfort
+
+	KEYE70FLVSWKomfort
+	KEYE70FLVB4Komfort
+	
+	KEYE70FNASWSport
+	KEYE70FNASWKomfort
+	KEYE70FNAB4Sport
+	KEYE70FNAB4Komfort
+	
+
+$ifdef DEFINE_COSY
+
+	KEYFelge209
+	KEYFelge210
+        KEYFelge214
+        KEYFelge223
+        KEYFelge333
+        KEYFelge334
+        KEYFelge335
+        KEYFelge336
+        KEYFelge297
+        KEYFelge128ChromPlated
+        KEYFelge215
+        KEYFelge215Grey
+        KEYFelge215Black
+        
+$endif        
+
+
+	KEYDachreling
+        KEYIndividualDachrelingAluminiumSatiniert
+        KEYIndividualDachrelingHochglanzShadowLine
+	KEYPanoramaglasdach
+	KEYParkDistanceControl
+	KEYAerodynamikpaket
+	KEYAuspuffrohrblendeChrom
+	KEYFrontkamera
+	KEYInterieurleistenGraphitanMatt
+	KEYNebelscheinwerfer
+	KEYParkDistanceControlLow
+	KEYPerformanceAerodynamikpaket
+	KEYPerformanceAuspuff
+	KEYPerformanceNiere
+	KEYSchmutzfaengerHinten
+	KEYSchmutzfaengerVorne
+	KEYSportLederlenkrad
+	KEYScheinwerferwaschanlage
+	KEYXenonscheinwerfer
+        KEYAnhaengerkupplung
+	KEYAnhaengerkupplungSchwenkbar
+	KEYTrittbrett
+	KEYChromelineExterieur
+        KEYModellschriftzugEntfall
+        KEYIndividualExterieurLineAluminiumSatiniert
+        KEYIndividualHochglanzShadowline
+?ACC    <:KEYUnterfahrschutz> 
+?ACC     <visibility>Detail</visibility>
+?ACC    </>
+?ACC    KEYNiereZiergitterSchwarz        
+?ACC    KEYAussenspiegelkappenChrom
+?ACC    KEYSchmutzfaenger
+?ACC    KEYCarCoverOutdoor
+?ACC    KEYCarCoverOutdoorFrontscheibe
+?ACC    KEYSchneeketten
+?ACC    KEYRadschraubensicherung
+?ACC    KEYAnhaengeraussenspiegel
+          
+        <:KEYMExterieurUmfaenge>
+          <visibility>false</visibility>
+        </>
+        
+?ACC	<:CATLenkraederMultifunktion>
+?ACC      <iconfile>KEYSerienlenkrad</iconfile>
+?ACC	</>        
+
+	KEYSerienlenkrad
+	
+        <:KEYSportlenkrad>
+          <parent>CATLenkraederMultifunktion</parent>
+        </>
+?ACC     <:KEYMLederlenkrad>
+?ACC      <parent>CATLenkraederMultifunktion</parent>
+?ACC     </>         
+?ACC    <:KEYSportlenkradDekorblendeNussbaumwurzel>
+?ACC      <parent>CATLenkraederMultifunktion</parent>
+?ACC    </>
+?ACC    <:KEYSportlenkradDekorblendePappelMaser>
+?ACC      <parent>CATLenkraederMultifunktion</parent>
+?ACC    </>
+?ACC    <KEYSportlenkradBambusMaserDunkel>
+?ACC    <:KEYPerformanceLenkrad>
+?ACC     <parent>CATLenkraederMultifunktion</parent>
+?ACC    </>
+
+
+	KEYLenkradheizung
+	KEYGeschwindigkeitsregelungMitBremsfunktion
+	KEYAktiveGeschwindigkeitsregelungMitStopGo
+	KEYAdaptiveDrive
+	
+?ACC    <:CATWaehlhebel>
+?ACC      <iconfile>KEYGangWaehlhebelSerie</iconfile>
+?ACC    </>
+?ACC      KEYGangWaehlhebelSerie
+?ACC	  KEYGangWaehlhebelNussbaumwurzel
+?ACC	  KEYGangWaehlhebelPappelMaserHell
+?ACC	  KEYGangwaehlhebelBambusMaserDunkel
+
+
+?ACC    CATFussmatten
+          KEYVeloursFussmatten
+?ACC      KEYGummiFussmattenKlassik
+?ACC      KEYFussmattenCrossCountry
+?ACC     <:KEYGummiFussmattenE70>
+?ACC      <name>Gummi-Fuﬂmatten mit Textileinsatz</name>
+?ACC     </>  
+	
+?ACC	CATKindersitze
+
+?ACC	  KEYBabyseat
+?ACC	  KEYJuniorseat
+?ACC	  KEYJuniorseatII
+?ACC	  KEYJuniorseatII_III
+?ACC      KEYLehnenschutz
+?ACC      KEYJuniorseatRucksack
+
+?ACC    CATInterieurleisten
+
+	<:KEYInterieurleistenAluminiumLaengsschliff>
+	  <btn>type=radio deselect=false</btn>
+	</>
+	<:KEYInterieurleistenBambusMaserDunkel>
+	  <btn>type=radio deselect=false</btn>
+	</>
+	<:KEYInterieurleistenSatinsilberMatt>
+	  <btn>type=radio deselect=false</btn>
+	</>
+	<:KEYInterieurleistenNussbaumwurzel>
+	  <btn>type=radio deselect=false</btn>
+	</>
+	<:KEYInterieurleistenPappelMaserHell>
+	  <btn>type=radio deselect=false</btn>
+	</>
+
+	<:KEYKlimaautomatik>
+          <name>Klimaautomatik, 2-Zonen</name>
+        </>
+        <:KEYKlimaautomatik4Zonen>
+          <visibility>false</visibility>
+        </>
+       
+	KEYNavigationssystemProfessional
+	KEYTVFunktion
+	KEYInternet
+	KEYRueckfahrkameraTopView
+;?ACC    KEYRueckfahrkamera	
+	KEYSideView
+	KEYBordmonitormitTVFunktion
+	KEYHifiLautsprechersystem
+	KEYHifiSystemProfessional
+	KEYIndividualHighEndAudioSystem
+?ACC    <:KEYFreisprecheinrichtungBluetooth>
+?ACC      <visibility>detail</visibility>
+?ACC    </>
+?ACC    KEYBMWDVDSystemAdvanced
+?ACC    KEYBMWDVDSystemPortable
+?ACC    KEYDVDSystemTablet
+?ACC    KEYInfrarotkopfhoerer
+?ACC	KEYCDAufbewahrungstasche
+?ACC    KEYAUXAnschlusskabel
+?ACC    KEYUSBSchnittstelle
+?ACC    KEYiPodSchnittstelle
+?ACC    KEYiPodAdapter
+
+	KEYIndividualSonnenschutzverglasung
+	KEYSonnenrolloSeitenscheibe
+	KEYGepaeckraumtrennnetz
+        <:KEYSkisack>
+          <namecode>464</namecode>
+        </>
+	KEYRaucherpaket
+
+	KEYSitzheizung
+	KEYAktivsitzFahrer
+	KEYAktiveSitzverstellung
+	KEYDritteSitzreihe
+	KEYSpurverlassenswarnung
+
+        KEYGraukeilfrontscheibe
+	KEYInnenspiegelAutoAbblendend
+	KEYInnenspiegelKompass
+	KEYIntegrierteUniversalfernbedienung
+	KEYAlarmanlage
+	
+?ACC    KEYCleanbag
+?ACC    KEYKleiderbuegel
+?ACC    KEYKuehltasche
+?ACC    KEYLehnentasche
+?ACC	KEYStaufachModul
+?ACC    KEYSchirmkoecher
+?ACC    KEYBrillenetui
+?ACC    KEYShoeCase
+?ACC    KEYSchluesseletui
+	
+?ACC    KEYLeseleuchte	
+	
+?ACC    KEYEdelstahlpedale
+?ACC    KEYEdelstahlEinstiegsleiste
+
+
+?ACC      KEYStandheizung
+?ACC      KEYSonnenschutz
+?ACC      KEYFahrtenbuch
+?ACC      KEYDriverUtilitySet
+?ACC      KEYAbschleppstange
+?ACC      KEYWarnweste
+?ACC      KEYMobilitySet
+?ACC      KEYStarthilfekabel
+?ACC      KEYErsteHilfeSet
+?ACC      KEYFeuerloescher
+?ACC      KEYBatterieladegeraet
+?ACC      KEYFondschutzdecke
+?ACC      KEYHundesicherheitsgeschirr
+
+?ACC	  <:KEYHecktraegerFuerFahrraeder>
+?ACC       <visibility>Detail</visibility>
+?ACC      </>
+?ACC      <:KEYHecktraegerFuerFahrraederHoch>
+?ACC       <name>Hecktransportsystem</name>
+?ACC       <visibility>Detail</visibility>
+?ACC      </>
+?ACC      <:KEYErweiterungDrittesFahrrad>
+?ACC       <visibility>Detail</visibility>
+?ACC      </>
+
+?ACC     CATDachsysteme
+?ACC      KEYGrundtraeger
+?ACC      KEYTragrohrerhoehung
+?ACC      <:KEYUniversalhalterung>
+?ACC       <visibility>Detail</visibility>
+?ACC      </>
+?ACC	  <:KEYGepaeckkorb>
+?ACC       <visibility>Detail</visibility>
+?ACC      </>
+?ACC	  <:KEYSkiSnowboardhalterung>
+?ACC       <visibility>Detail</visibility>
+?ACC      </>
+?ACC	  <:KEYSurfboardhalterung>
+?ACC       <visibility>Detail</visibility>
+?ACC      </>
+?ACC      <:KEYRennradhalterung>
+?ACC       <visibility>Detail</visibility>
+?ACC      </>
+?ACC      <:KEYTourenradhalterung>
+?ACC       <visibility>Detail</visibility>
+?ACC      </>
+?ACC      KEYDachbox320
+?ACC      <:KEYDachbox>
+?ACC        <name>BMW Dachbox 350, abschlieﬂbar</name>
+?ACC      </> 
+?ACC      KEYDachbox640
+?ACC	  KEYFahrradlift
+?ACC 	  KEYUniversallift
+
+?ACC	  CATGepaeckraum
+
+?ACC      KEYAntirutschmatte
+?ACC      KEYGepaeckraumFaltbox
+?ACC      KEYGepaeckraumFormmatte
+?ACC      KEYGepaeckraumVerzurrschienen
+?ACC      KEYLadekantenSchutzmatte
+?ACC      KEYGepaeckraumBodennetz
+?ACC      KEYGepaeckraumTrenngitter
+?ACC      KEYGepaeckraumTrennetz
+?ACC      KEYGepaeckraumTrennetzRollo
+?ACC      KEYGepaeckraumNetzKante
+?ACC      KEYGepaeckraumFixiergurte
+?ACC      KEYGepaeckraumSpanngurte
+?ACC      KEYUniversalGepaeckraumWanne
+?ACC      KEYLaderaumSchutzdecke
+?ACC      KEYGepaeckraumwendematte
+?ACC      KEYGepaeckraumAblagenpaket
+
+
+	<:KEYKomfortsitz>
+	  <visibility>false</visibility>
+	</>
+	<:KEYSportsitz>
+	  <visibility>false</visibility>
+	</>
+
+        S0330
+        S0337
+        
+        CTRLICSReflection
+
+// --------------------------------------------------------------
+// SABI Umf‰nge
+// --------------------------------------------------------------
+
+$ifdef SABI
+
+	P0X03
+        P0S58
+        P0X01
+        P0S34
+;        P0X04
+;        P0S11
+;        P0S44
+
+?C      %SPACER [ INDIVIDUAL ]
+
+        KEYFelge265
+
+?C      %SPACER [ INDIVIDUAL ]
+
+        category
+        KEYE70FZACM
+        KEYE70FZACMSport
+        KEYE70FZACMKomfort
+	endcategory
+	
+        category
+        KEYE70FZBCM
+        KEYE70FZBCMSport
+        KEYE70FZBCMKomfort
+	endcategory
+        
+        category
+        KEYE70FZAP3
+        KEYE70FZAP3Sport 		
+        KEYE70FZAP3Komfort
+	endcategory
+
+        category
+	KEYE70FZBP3
+	KEYE70FZBP3Sport
+	KEYE70FZBP3Komfort
+	endcategory
+       
+        category
+        KEYE70FZAP1
+        KEYE70FZAP1Sport
+        KEYE70FZAP1Komfort
+	endcategory
+        
+        category
+        KEYE70FZAF3
+        KEYE70FZAF3Sport
+        KEYE70FZAF3Komfort
+	endcategory
+        
+        category
+        KEYE70FZBC8
+        KEYE70FZBC8Sport
+        KEYE70FZBC8Komfort
+	endcategory
+
+?C      %SPACER [ INDIVIDUAL ]
+
+	<:KEYIndividualInterieurleistenEucalyptusRotbraun>
+	  <btn>type=radio deselect=false</btn>
+	</>
+	<:KEYIndividualInterieurleistenNussbaumAmarone>
+	  <btn>type=radio deselect=false</btn>
+	</>	
+	<:KEYIndividualInterieurleistenPianolackSchwarz>
+	  <namecode>XE7</namecode>
+	</>
+
+?C      %SPACER [ INDIVIDUAL ]
+
+        <class type="OPTION" name="RADIOLenkraeder">
+          <group>INTERIEUR</group>
+          <viewgroup>INDIVIDUAL</viewgroup>
+          <btn>type=radio deselect=false</btn>
+          <name>BMW Individual Lederlenkradkranz mit Holzintarsie</name>
+          <file>KEYIndividualLederlenkrad</file>
+          <:KEYS>
+            <KEYIndividualLederlenkrad>
+          </>
+          <:SCRIPTS>
+            <:ON>
+              NEEDS_OR [ "KEYIndividualInterieurleistenPianolackSchwarz", "KEYIndividualInterieurleistenEucalyptusRotbraun", "KEYIndividualInterieurleistenNussbaumAmarone" ] ?ON "%AUTOINSERT"
+            </>
+          </>
+          <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+        </>
+       
+        <class type="OPTION" name="RADIOLenkraeder">
+          <group>INTERIEUR</group>
+          <viewgroup>INDIVIDUAL</viewgroup>
+          <btn>type=radio deselect=false</btn>
+          <name>BMW Individual Lederlenkradkranz mit Lederintarsie</name>
+          <file>KEYIndividualLederlenkradLederIntarsie</file>
+          <:KEYS>
+            <KEYIndividualLederlenkradLederIntarsie>
+          </>
+          <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+        </>
+
+?C      %SPACER [ INDIVIDUAL ]
+
+	KEYIndividualBelederteITafel
+        KEYIndividualBelederteITafelMerino
+        KEYIndividualDachhimmelAnthrazit
+        
+
+$endif      
+
+
+// --------------------------------------------------------------
+// ACCESSORIES Umf‰nge
+// --------------------------------------------------------------
+
+$ifdef A
+$include 'aftersales\e70sav.inf'
+$endif
+
+      </>
+
+    </>

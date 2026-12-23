@@ -1,0 +1,63 @@
+$T [ "20031001", "99999999" ]
+$P [ "X5\E53Facelift48is\" ]
+$D [ "paint=P0381" ]
+
+$C [
+     "exterieur" $F [ "P0354" "P0475" "P0472" "P0381" "P0440" "P0416" "P0405" "P0406" "P0453" ] $V [ "frontseite" [ 45 ] "heckseite" [ 225 ]  ]
+     "interieur" $F [ "FV9SW" "FV9GE" "FLLCM" "FLLCR" "FLLZM" "FLLC6" "FF2SV" "FF2B2" ] $V [ "Driverdoor" ]
+   ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+
+$S [ #50 "*" "S0437" [ "$S 'KEYEdelholzPappelHell'" ] ]
+$S [ #50 "*" "S0438" [ "$S 'KEYEdelholzPappelDunkel'" ] ]
+$S [ #50 "*" "S0435" [ "$S 'KEYEdelholzPappelRauchgrau'" ] ]
+$S [ #50 "*" "S0471" [ "$S 'KEYInterieurleistenGraphitMetallic'" ] ]
+$S [ #50 "*" "S0434" [ "$S 'KEYInterieurleistenLeMansBlau'" ] ]
+
+
+$S [ #110 "*" "FLLCM" [ "$L 'options\KEYInterieurleistenMahagoniMaritim' +U" ] ]
+$S [ #111 "*" "FLLZM" [ "$L 'options\S0435' +U" ] ]
+$S [ #112 "*" "FLLC6" [ "$L 'options\S0435' +U" ] ]
+
+
+$S [ #113 "exterieur" [ "$L 'options\felgenbasis' +I" ] ]
+
+$S [ #115 "*" [ "$L 'options\S0471' +U" ] ]
+$S [ #116 "*" [ "$S25 'KEYWeisseBlinker'" ] ]
+$S [ #117 "*" [ "$S25 'KEYFelge168'" ] ]
+
+$S [ #201 "*" [ "$C" ] ]
+
+$S [ #209 "interieur" "FLLCR" [ "$L 'polster' #M $C" ] ]
+$S [ #210 "interieur" "FV9SW" [ "$L 'polster' #M $C" ] ]
+$S [ #211 "interieur" "FV9GE" [ "$L 'polster' #M $C" ] ]
+$S [ #212 "interieur" "FLLCM" [ "$L 'polster' #M $C" ] ]
+$S [ #213 "interieur" "FLLZM" [ "$L 'polster' #M $C" ] ]
+$S [ #214 "interieur" "FLLC6" [ "$L 'polster' #M $C" ] ]
+
+
+$S [ #215 "*"  "FLLC6"  [ "$L 'options\FLLC6' +u " ] ]
+$S [ #216 "*"  "FV9SW"  [ "$L 'options\FV9SW' +u " ] ]
+$S [ #218 "interieur" "FF2B2" [ "$L 'options\FF2B2' +U" ] ]
+$S [ #219 "*"  "FV9GE"  [ "$L 'options\FV9GE' +u " ] ]
+$S [ #220 "*"  "FLLZM"  [ "$L 'options\FLLZM' +u " ] ]
+$S [ #222 "interieur" "FF2SV" [ "$L 'options\FF2SV' +U" ] ]
+$S [ #223 "*"  "FLLCM"  [ "$L 'options\FLLCM' +u " ] ]
+$S [ #224 "exterieur" "KEYDachreling" [ "$L 'options\KEYDachreling' +U"  ] ]
+$S [ #226 "exterieur" "KEYTrittbrett" [ "$L 'options\KEYTrittbrett' #M $C"  "$L 'options\KEYTrittbrett-NoPaint' +U"  ] ]
+
+$S [ #228 "*"  "KEYInterieurleistenGraphitMetallic"  [ "$L 'options\S0471' +u " ] ]
+$S [ #229 "*"  "KEYEdelholzPappelHell"  [ "$L 'options\S0437' +u " ] ]
+$S [ #230 "*"  "KEYEdelholzPappelDunkel"  [ "$L 'options\S0438' +u " ] ]
+$S [ #231 "*"  "KEYEdelholzPappelRauchgrau"  [ "$L 'options\S0435' +u " ] ]
+$S [ #232 "*"  "KEYInterieurleistenLeMansBlau"  [ "$L 'options\S0434' +u " ] ]
+
+$S [ #233 "frontseite" [ "$I+ 'fabric=fllcm' $L 'options\fllcm' +I" ] ]
+$S [ #234 "heckseite"  [ "$I+ 'fabric=fllcm' $L 'options\fllcm' +I" ] ]
+$S [ #235 "*"     [ "$I+ 'fabric=fllcm' $L 'options\KEYInterieurleistenMahagoniMaritim' +U" ] ]
+
+$O [ "KEYDachreling" [1 ] "KEYTrittbrett" [1 ]  "KEYInterieurleistenPappelNatur" [257]  "KEYInterieurleistenMahagoniMaritim" [257]
+     "S0471" "KEYInterieurleistenGraphitMetallic" [257] "S0437" "KEYEdelholzPappelHell" [257] "S0438" "KEYEdelholzPappelDunkel" [257]
+     "S0435" "KEYEdelholzPappelRauchgrau" [257] "S0434" "KEYInterieurleistenLeMansBlau" [257]
+]

@@ -1,0 +1,8 @@
+$T [ "19000101", "99999999" ]
+$P [ "7er\G12\" ]
+$D [ "paint=P0A90" "fabric=FLCSW" ]
+  
+$S [ "*" [ "$V 'ECODE=G12'" ] ]
+
+$include "g11_g12_base.inf"
+

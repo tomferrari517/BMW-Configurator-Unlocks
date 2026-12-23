@@ -1,0 +1,94 @@
+
+
+ <class type="OPTION" name="RADIOGetriebe">
+   <group>OTHER</group>
+   <btn>type=radio</btn>
+   <file>KEYSchaltgetriebe</file>
+   <:KEYS>
+     <KEYSchaltgetriebe>
+   </>
+   <:SCRIPTS>
+     <:SELECT>
+       ON  "SWITCHSchaltgetriebe"
+      </>
+   </>
+ </>
+
+ <class type="OPTION" name="RADIOGetriebe">
+   <group>OTHER</group>
+   <btn>type=radio</btn>
+   <file>GASchaltgetriebe</file>
+   <:KEYS>
+     <GASchaltgetriebe>
+   </>
+   <:SCRIPTS>
+     <:SELECT>
+        ON "SWITCHSchaltgetriebe"
+     </>
+   </>
+ </>
+
+ <class type="OPTION" name="RADIOGetriebe">
+   <btn>type=radio</btn>
+   <group>OTHER</group>
+   <file>KEYAutomatikgetriebe</file>
+   <:KEYS>
+     <KEYAutomatikgetriebe>
+   </>
+   <:SCRIPTS>
+     <:SELECT>
+       ON  "SWITCHAutomatikgetriebe"
+     </>
+   </>
+ </>
+
+ <class type="OPTION" name="RADIOSwitchGetriebe">
+   <group>INTERIEUR</group>
+   <btn>type=radio</btn>
+   <file>GASchaltgetriebe</file>
+   <name>Standard gear knob</name>
+   <:KEYS>
+     <SWITCHSchaltgetriebe>
+   </>
+   <:SCRIPTS>
+     <:SELECT>
+       OFF "KEYPedaleAutomatik"
+       ON  "KEYPedaleSchaltgetriebe"
+     </>
+   </>
+ </>
+
+ <class type="OPTION" name="RADIOSwitchGetriebe">
+   <group>INTERIEUR</group>
+   <btn>type=radio</btn>
+   <file>KEYAutomatikgetriebe</file>
+   <name>Standard selector lever</name>
+   <:KEYS>
+     <SWITCHAutomatikgetriebe>
+   </>
+   <:SCRIPTS>
+     <:SELECT>
+       OFF "KEYPedaleSchaltgetriebe"
+       ON  "KEYPedaleAutomatik"
+     </>
+   </>
+ </>
+
+ <class type="OPTION" name="RADIOAuspuffanlagen">
+   <btn>type=radio</btn>
+   <group>OTHER</group>
+   <file>KEYAuspuffDoppelrohr</file>
+   <:KEYS>
+     <KEYAuspuffDoppelrohr>
+   </>
+ </>
+
+ <class type="OPTION" name="RADIOAuspuffanlagen">
+   <btn>type=radio</btn>
+   <group>OTHER</group>
+   <file>KEYAuspuffDoppelrohrChrom</file>
+   <:KEYS>
+     <KEYAuspuffDoppelrohrChrom>
+   </>
+ </>
+

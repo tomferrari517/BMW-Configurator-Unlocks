@@ -1,0 +1,96 @@
+
+      <class type="X6 M (2009-2014)">   
+
+        <driverdoorpath>E71Driverdoor</driverdoorpath>
+        <dashboardpath>E71Dashboard</dashboardpath>
+        <path>E71M</path>
+	<ecode>E71LCIM</ecode>
+	<xcode>E71MLCI</xcode>	
+	<body>SAV</body>
+        <date>from="20120401"</date>
+        <scripting>false</scripting>
+        <defaultpaint>P0354</defaultpaint>
+        <imagewidth>2000</imagewidth>
+        <imageheight>1200</imageheight>
+        <highres>true</highres>
+        <smallicons>1</smallicons>
+        <pitch>min=-75 max=65</pitch>
+        <optiondefinition>1</optiondefinition>
+        <ident>E71SAV</ident>
+	<wcwname>X6 M bis 07/14</wcwname>           
+        
+        <:AUTOSCRIPT>
+
+          <ON   "P0A75">
+          <ON   "KEYE71FLKSWSport">
+          <ON   "KEYFelge300">
+          <SA100 "KEYKlimaautomatik">
+          <SA100 "KEYXenonscheinwerfer">
+          <SA100 "KEYScheinwerferwaschanlage">
+          <SA100 "KEYLEDScheinwerferAdaptiv">
+          <SA100 "KEYIndividualBelederteITafel">
+          <SA100 "KEYIndividualHochglanzShadowline">
+          <SA100 "KEYIndividualDachhimmelAnthrazit">
+          <SA100 "KEYAdaptiveDrive">
+          <SA100 "KEYGeschwindigkeitsregelungMitBremsfunktion">
+          <SA100 "KEYInnenspiegelAutoAbblendend">
+          <SA100 "KEYInnenundAussenspiegelAutoAbblendend">
+          <SA100 "KEYLichtpaket">
+          <SA100 "KEYAktiveSitzverstellung">
+          <SA100 "KEYSitzheizung">
+          <SA100 "KEYMLederlenkradMitSchaltwippenUndMultifunktion">
+          <SA100 "KEYAlarmanlage">
+          <SA100 "KEYHifiLautsprechersystem">
+          <SA100 "KEYInterieurleistenAluShadowGebuerstet">
+          <:AFTERCLICK>
+?COSY	    $include 'rules\StandardIndividual.inf'
+          </>
+        </>
+
+// ======================================================================================================
+// ECE Section
+// ======================================================================================================
+
+        <:MOTORS>
+ 
+$ifdef DEFINE_ECEVersion
+
+          <class type="X6 M">
+          <id>xmX6</id>           
+          <date>from="20120401" to="99991231"</date>
+          <proddate>from="20120401" to="99991231"</proddate>  
+            <:AUTOSCRIPT>
+            </>
+            <*class type="DEF" ref="E71MLCISav">
+            <:KEYS>
+              <GZ01>
+              <GZ02>
+              <GZ03>
+            </>
+          </>
+         
+$endif
+
+
+$ifdef DEFINE_USVersion
+
+          <class type=" ">
+            <:AUTOSCRIPT>
+              <ON "KEYInterieurleistenAluShadowGebuerstet">
+            </>
+            <*class type="DEF" ref="E71MLCISav">
+            <:KEYS>
+              <1073>
+              <1173>
+              <12XN>
+              <13XN>
+            </>
+          </>
+         
+
+$endif
+
+        </>
+
+      </>
+

@@ -1,0 +1,160 @@
+
+      <class type="$T[Roadster] (2009-2013)">
+
+        <path>E89Roadster</path>
+	<ecode>E89</ecode>
+	<body>ROADSTER</body>
+        <date>from="20110401"</date>
+        <scripting>false</scripting>
+        <defaultpaint>P0354</defaultpaint>
+        <highres>true</highres>
+        <pitch>min=-80 max=80</pitch>
+        <smallicons>1</smallicons>
+        <optiondefinition>1</optiondefinition>
+	<wcwname>Roadster bis 03/13</wcwname>
+
+        <:AUTOSCRIPT>
+
+          hidegroup "TRANSPORT"           
+          ON    "KEYVerdeckOffen"
+          var   VARSerienlenkrad = "KEYSportlenkrad"
+          ON    VARSerienlenkrad
+          ON    "GASchaltgetriebe"
+          DELETE  "P0A17"
+          DELETE  "KEYE89FLZEWSport", "KEYE89FGNSWSport", "KEYE89FLKWTSport"
+          DELETE  "KEYInterieurleistenFinelineAnthrazit"
+          DELETE  "KEYIndividualInterieurleistenPianolackSchwarz"
+          DELETE  "KEYInterieurleistenAluminiumCarbon"
+          DELETE "P0B21", "P0A96"
+          ON    "KEYSchaltknaufSerie"
+          ON "P0A76"
+          <:AFTERCLICK>
+	    $include 'rules\StandardIndividual.inf'
+          </>
+        </>
+
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion
+
+          <class type="sDrive20i">
+            <id>20i</id>           
+            <*class type="DEF" ref="E89Roadster">
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge290">
+              <DELETE "KEYSportautomatikDoppelkupplungsgetriebe">
+              <ON     "KEYInterieurleistenSatinsilberMatt">
+	      <ON     "KEYE89FASAT">
+            </>
+            <:KEYS>
+              <LL31>
+              <LL32>
+            </>
+          </>
+
+          <class type="sDrive23i">
+            <id>23i</id>           
+            <*class type="DEF" ref="E89Roadster">
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge290">
+              <DELETE "KEYSportautomatikDoppelkupplungsgetriebe">
+              <ON     "KEYInterieurleistenSatinsilberMatt">
+	      <ON     "KEYE89FASAT">
+            </>
+            <:KEYS>
+              <LM31>
+              <LM32>
+            </>
+          </>
+
+          <class type="sDrive28i">
+            <*class type="DEF" ref="E89Roadster">
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge290">
+              <DELETE "KEYSportautomatikDoppelkupplungsgetriebe">
+              <ON     "KEYInterieurleistenSatinsilberMatt">
+	      <HIDE   "KEYE89FASAT">
+	      <ON     "KEYE89FLYSW">
+            </>
+            <:KEYS>
+              <LL51>
+              <LL52>
+              <LL53>
+            </>
+          </>
+	  
+          <class type="sDrive30i">
+            <id>30i</id>            
+            <*class type="DEF" ref="E89Roadster">
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge290">
+              <DELETE   "KEYSportautomatikDoppelkupplungsgetriebe">
+              <ON     "KEYInterieurleistenSatinsilberMatt">
+	      <HIDE   "KEYE89FASAT">
+	      <ON     "KEYE89FLYSW">
+            </>
+            <:KEYS>
+              <LM51>
+              <LM52>
+              <LM53>
+            </>
+          </>
+
+          <class type="sDrive35i">
+            <id>35i</id>            
+            <*class type="DEF" ref="E89Roadster">
+            <:AUTOSCRIPT>
+              <ON     "KEYFelge292">
+              <HIDE   "KEYFelge290">
+              <DELETE   "KEYSportAutomatikgetriebe">
+              <ON     "KEYInterieurleistenAluminiumLaengsschliff">
+	      <HIDE   "KEYE89FASAT">
+	      <ON     "KEYE89FLYSW">
+            </>
+            <:KEYS>
+              <LM71>
+              <LM72>
+              <LM73>
+            </>
+          </>
+
+          <class type="sDrive35is">
+            <id>35is</id>           
+            <*class type="DEF" ref="E89Roadster">
+            <:AUTOSCRIPT>
+              <SHOW   "KEYFelge295">
+              <ON     "KEYFelge295">
+              <HIDE   "KEYFelge290", "KEYFelge292", "KEYFelge294", "KEYFelge293">
+              <SHOW   "KEYFelge326", "KEYFelge325">
+              <DELETE "P0A92", "P0668", "P0A61">
+              <SHOW   "P0A75">
+              <HIDE   "KEYInterieurleistenSatinsilberMatt">
+              <HIDE   "KEYInterieurleistenAluminiumLaengsschliff">
+              <HIDE   "KEYVeloursfussmatten">
+              <DELETE "GASchaltgetriebe">
+              <DELETE "KEYSportAutomatikgetriebe">
+              <DEFAULT  "KEYSportautomatikDoppelkupplungsgetriebe">
+              <SA100  "KEYMLederlenkradMitSchaltwippenUndMultifunktion", "KEYMultifunktionslenkrad">
+			  <DELETE "KEYSportlenkrad", "KEYSportlenkradMitSchaltwippen", "KEYMLederlenkrad">
+              <SHOW   "KEYInterieurleistenAluminiumCarbon">
+              <ON     "KEYInterieurleistenAluminiumCarbon">
+ 			  <HIDE   "KEYE89*">
+			  <SHOW   "KEYE89FLYSWSport", "KEYE89FLYCYSport", "KEYE89FLYD1Sport", "KEYE89FLYSYSport", "KEYE89FPASWSport", "KEYE89FPACYSport","KEYE89FPAD1Sport", "KEYE89FPASYSport">
+			  <ON     "KEYE89FLYSWSport">
+			  <SA100  "KEYIndividualDachhimmelAnthrazit">
+			  <SA100  "KEYAdaptivesMSportfahrwerk">
+			  <SA100  "S0337">
+            </>
+            <:KEYS>
+              <LM11>
+              <LM12>
+              <LM13>
+            </>
+          </>
+
+$endif
+
+        </>
+
+      </>
+

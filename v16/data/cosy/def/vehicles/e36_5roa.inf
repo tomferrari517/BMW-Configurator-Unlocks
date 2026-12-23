@@ -1,0 +1,64 @@
+ $T [ "00000000", "99999999" ]
+ $P [ "Z3\Roadster\" ]
+
+ $S [ #010 "*" "S0299" [ "$S 'KEYFelgeRadialstyling299'" ] ]
+ $S [ #011 "*" "S0268" [ "$S 'KEYFelgeRadialstyling268'" ] ]
+
+ {?( vehicle=cl3 | vehicle=cn1 )
+
+   $S [ #221  "frontseite" [  "$S 'S0264'"  "$L 'overlays\overlay-front-black' +U"  "$L 'options\KEYNebelscheinwerfer_' +U"  ] ]
+   $S [ #221  "heckseite"  [  "$S 'S0264'"  "$L 'overlays\overlay-transp-bremsleuchte' +U"  ] ]
+
+  ?( vehicle=cm1 )
+
+   $S [ #221  "frontseite" [  "$S 'KEYStahlfelge'"  "$L 'overlays\overlay-front-black' +U"  "$L 'options\KEYNebelscheinwerfer_' +U"  ] ]
+   $S [ #221  "heckseite"  [  "$S 'KEYStahlfelge'"  "$L 'overlays\overlay-transp-bremsleuchte' +U"  "$L 'overlays\overlay-auspuff' +U"  ] ]
+
+  ?( vehicle=cn5 )
+
+   $S [ #221  "frontseite" [  "$S 'KEYFelge64'"  ] ]
+   $S [ #221  "heckseite"  [  "$S 'KEYFelge64'"  ] ]
+}
+
+ $S [ #222 "*" "S0719" [ "$S 'KEYWeisseBlinker'" "$S 'KEYFelge42'" ] ]
+
+ $S [ #351 "lederklassik" "FQ4TD" [ "$L 'mask-1' #M $C '1-taninrot' " ] ]
+ $S [ #351 "lederklassik" "FQ2TD" [ "$L 'mask-1' #M $C '1-schwarz' " ] ]
+ $S [ #351 "lederklassik" "FQ4SW" [ "$L 'mask-1' #M $C '1-schwarz' " ] ]
+ $S [ #351 "lederklassik" "FQ4PB" [ "$L 'mask-1' #M $C '1-topasblau' " ] ]
+ $S [ #351 "lederklassik" "FQ2SW" [ "$L 'mask-1' #M $C '1-schwarz' " ] ]
+ $S [ #351 "lederklassik" "FQ2PB" [ "$L 'mask-1' #M $C '1-schwarz' " ] ]
+ $S [ #351 "lederklassik" "FR7CP" [ "$L 'mask-1' #M $C '1-schwarz' " ] ]
+ $S [ #351 "lederklassik" "FR7SW" [ "$L 'mask-1' #M $C '1-schwarz' " ] ]
+
+ $S [ #351 "erweitertelederausstattung" "FQ4TD" [ "$L 'mask-1' #M $C '1-taninrot' " ] ]
+ $S [ #351 "erweitertelederausstattung" "FQ2TD" [ "$L 'mask-1' #M $C '1-schwarz' " ] ]
+ $S [ #351 "erweitertelederausstattung" "FQ4SW" [ "$L 'mask-1' #M $C '1-schwarz' " ] ]
+ $S [ #351 "erweitertelederausstattung" "FQ4PB" [ "$L 'mask-1' #M $C '1-topasblau' " ] ]
+ $S [ #351 "erweitertelederausstattung" "FQ2SW" [ "$L 'mask-1' #M $C '1-schwarz' " ] ]
+ $S [ #351 "erweitertelederausstattung" "FQ2PB" [ "$L 'mask-1' #M $C '1-schwarz' " ] ]
+ $S [ #358 "erweitertelederausstattung"         [ "$L 'mask-2' #M $Z" ] ]
+
+ $S [ #358 "stoff"                  [ "$L 'mask-1' #M $Z" ] ]
+
+
+ $C [ "exterieur"  $F [ "p0300" "p0415" "p0337" "p0306" "p0354" "p0430" "p0364" "p0668" "p0400" "p0362" "p0418" "p0468" "p0475" "p0314" "p0297" "p0472" "p0405"  ] $V [ "frontseite"[45] "heckseite"[225] ]
+      "interieur"  $F [ "fh1os" "fh1at"  ] $V [ "stoff"[0]  ]
+      "interieur"  $F [ "fq4td" "fq2td" "fq4sw" "fq4pb" "fq2sw" "fq2pb" "fr7cp" "fr7sw"  ] $V [ "lederklassik"[0]  ]
+      "interieur"  $F [ "fq4td" "fq2td" "fq4sw" "fq4pb" "fq2sw" "fq2pb"  ] $V [ "erweitertelederausstattung"[0]  ]
+      "interieur"  $F [ "fv3lo" "fv3sw" "fv3tl" "fv3pb"  ] $V [ "lederchameleon"[0]  ]
+       ]
+ $O [  "KEYWeisseBlinker" [1]  "KEYNebelscheinwerfer" [1]  "S0719" [1]  "S0264" [2]  "KEYFelge42Verbund" [2]  "KEYStahlfelge" [2]  "KEYFelge95" [2]  "S0275" [2]  "S0281" [2]  "KEYFelge64" [2]  "KEYFelge42" [2]  "KEYFelgeRadialstyling299" [2]  "KEYFelge78" [2] "KEYFelgeRadialstyling268" [2]  ]
+
+
+
+
+
+
+
+
+
+
+
+
+

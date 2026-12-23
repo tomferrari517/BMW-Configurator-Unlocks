@@ -1,0 +1,515 @@
+
+    <class type="F20">
+
+      <name>F20</name>
+
+      <:VIEWS>
+        <:frontseite>
+          <angle>45</angle>
+          <pov>FRONTSIDE</pov>
+          <bodyframe>bw=2560 bh=1536 x=270 y=549 w=1871 h=700</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>6700</w>
+            <h>6700</h>
+            <x>1600</x>
+            <y>1900</y>
+            <sharp>50</sharp>
+          </>
+        </>
+        <:seite>
+          <angle>90</angle>
+          <pov>SIDE</pov>
+          <bodyframe>bw=2560 bh=1536 x=136 y=547 w=2278 h=669</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>7200</w>
+            <h>7200</h>
+            <x>1350</x>
+            <y>1200</y>
+            <sharp>50</sharp>
+          </>
+        </>
+        <:heckseite>
+          <angle>225</angle>
+          <pov>REARSIDE</pov>
+          <bodyframe>bw=2560 bh=1536 x=265 y=546 w=1878 h=709</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>6700</w>
+            <h>6700</h>
+            <x>1600</x>
+            <y>1900</y>
+            <sharp>50</sharp>
+          </>
+        </>
+$ifdef COSY
+        <:driverdoor>
+          <angle>90</angle>
+          <pov>DRIVERDOOR</pov>
+          <bodyframe>x=0 y=0 w=1000 h=600</bodyframe>
+        </>
+$endif 
+$ifdef ABNAHMEVERSION_NCC
+        <:closeuppolster>
+          <angle>90</angle>
+          <pov>CLOSEUPPOLSTER</pov>
+          <bodyframe>x=0 y=0 w=1000 h=600</bodyframe>
+        </>
+$endif
+        <:interior>
+          <angle>0</angle>
+          <pov>DASHBOARD</pov>
+          <bodyframe>x=0 y=0 w=1000 h=600</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>10000</w>
+            <h>5000</h>
+            <x>0</x>
+            <y>3200</y>
+          </>            
+        </>
+        <:centerpano>
+          <angle>0</angle>
+          <pov>CENTERPANO</pov>
+          <bodyframe>x=0 y=0 w=2808 h=780</bodyframe>
+        </>
+        <:walkaround>
+          <pov>WALKAROUND</pov>
+          <bodyframe>x=0 y=0 w=2560 h=1536</bodyframe>
+        </>
+      </>
+
+      <:COMPONENTS>
+
+	P0300
+	P0668
+	P0A61
+	P0475
+	P0A76
+	P0A83
+	<:P0A96>
+  	  <name2>verfügbar ab 11/2011</name2>
+	</>
+	<:P0B06>
+  	  <name2>verfügbar ab 03/2012</name2>
+	</>
+	P0B38
+	P0B39
+	<:P0B40>
+  	  <name2>verfügbar ab 11/2011</name2>
+	</>
+	<:P0B44>
+  	  <name2>verfügbar ab 11/2011</name2>
+	</>
+	P0B45
+
+$ifdef DEFINE_COSY
+
+	KEYRadvollblende
+	KEYFelge376
+	KEYFelge377
+	KEYFelge378
+	KEYFelge379
+	KEYFelge380
+	KEYFelge381
+	KEYFelge382
+	KEYFelge385
+	KEYFelge411
+	KEYFelge412
+	KEYFelge383
+	KEYFelge386
+	
+$endif 	
+
+?ACC   CATInterieurfarben
+
+        KEYF20FBDAT
+        KEYF20FBDATSport
+        KEYF20FBEL1Sport
+        KEYF20FBEL2Sport
+        KEYF20FCALJ
+        KEYF20FCALJSport
+        KEYF20FCALK
+        KEYF20FCALKSport
+        KEYF20FCAH6
+        KEYF20FCAH6Sport
+        KEYF20FKCSW
+        KEYF20FKCSWSport
+        KEYF20FHAATSport
+        KEYF20FLCDH
+        KEYF20FLCDHSport
+        KEYF20FLCL3
+        KEYF20FLCL3Sport
+        KEYF20FLCL4
+        KEYF20FLCL4Sport
+        KEYF20FLCL5
+        KEYF20FLCL5Sport
+        KEYF20FLCL7
+        KEYF20FLCL7Sport
+        KEYF20FLCSW
+        KEYF20FLCSWSport
+
+        
+	KEYSpiegelkappenSchwarz
+	KEYSpiegelkappenWeiss
+	KEYIndividualHochglanzShadowline
+	KEYAllwetterFussmatten
+	KEYFussmattenVeloursmitTrittschutz
+	KEYMAerodynamikpaket
+	KEYNavigationPortable
+	KEYXenonscheinwerfer
+	KEYScheinwerferwaschanlage
+	KEYNebelscheinwerfer
+	KEYRegensensor
+	KEYModellschriftzugEntfall
+	KEYEntfallLinesSchriftzugAussen
+	KEYGraukeilfrontscheibe
+	KEYSonnenschutzverglasung
+	KEYGlasschiebedach
+	KEYParkDistanceControlHinten
+	KEYParkDistanceControl
+	KEYAnhaengerkupplung
+?ACC    KEYHecktraegerFuerFahrraeder
+
+	KEYZweiterRueckfahrscheinwerfer
+	KEYSerienfahrwerk
+	KEYMSportfahrwerk
+	KEYAdaptivesMSportfahrwerk
+?ACC    KEYSchmutzfaenger
+?ACC    KEYCarCoverOutdoor
+?ACC    KEYCarCoverOutdoorFrontscheibe
+?ACC    KEYSchneeketten
+?ACC    KEYRadschraubensicherung
+?ACC    <:KEYAnhaengeraussenspiegel>
+?ACC      <visibility>Detail</visibility>
+?ACC    </>
+	
+?ACC    CATLenkraeder
+
+	<:KEYSerienlenkrad>
+	  <parent>CATLenkraeder</parent>
+        </>
+	KEYLederlenkrad
+	KEYSportlenkrad
+	<:KEYMLederlenkrad>
+	<name>M Leder-Sportlenkrad mit Dekorblende silber</name>
+	</>
+	KEYMultifunktionslenkrad
+
+$ifdef COSY
+
+	GASchaltgetriebe
+	KEYAutomatikgetriebe
+	KEYSportAutomatikgetriebe
+	
+$endif
+
+?ACC   CATSchaltknauf
+?ACC    KEYSchaltknaufSerie
+?ACC    KEYMLedersportschaltknauf
+
+?ACC   CATWaehlhebel
+?ACC    GAWaehlhebel
+?ACC    KEYSportAutomatikgetriebe
+
+?ACC    CATInterieurleisten
+
+	KEYInterieurleistenAluminiumLaengsschliff
+	KEYInterieurleistenSchwarz
+	KEYInterieurleistenSatinsilberMatt
+	KEYInterieurleistenFinelineStream
+	KEYInterieurleistenAcrylglasWeiss
+	KEYInterieurleistenAcrylglasSchwarz
+	KEYInterieurleistenHexagon
+
+
+
+	<:KEYAkzentleistenOxidsilberMatt>
+         <parent>CATInterieurleisten</parent>
+        </>
+	<:KEYAkzentleistenSchwarzHochglaenzend>
+         <parent>CATInterieurleisten</parent>
+        </>	
+	<:KEYAkzentleistenKorallrotMatt>
+         <parent>CATInterieurleisten</parent>
+        </>	
+	<:KEYAkzentleistenEstorilblau>
+         <parent>CATInterieurleisten</parent>
+        </>	
+
+
+	KEYBordmonitor
+	KEYRadioProfessional
+	KEYNavigationssystemBusiness
+	KEYNavigationssystemProfessional
+	KEYInternet
+	KEYErweiterteBMWOnlineInformation
+	KEYBMWApps
+        KEYAnbindungBluetoothUSBAssist
+        KEYAnbindungBluetoothUSB
+        KEYFreisprecheinrichtungMitUSB
+        KEYErweiterteAnbindungdesMusicPlayers
+	KEYRueckfahrkamera
+	KEYParkassistent
+
+	KEYBeifahrerairbagDeaktivierung
+	KEYKlappkopfstuetzen
+	KEYAktiveSitzverstellung
+
+	<:KEYFahrerlebnisschalter>
+	  <sa100>true</sa100>
+	</>
+	KEYGeschwindigkeitsregelungMitBremsfunktion
+	KEYSpurverlassenswarnung
+	KEYFernlichtassistent
+	KEYSpeedLimitInfo
+
+	KEYInnenundAussenspiegelAutoAbblendend
+	KEYInnenspiegelAutoAbblendend
+
+	KEYIKombiMitErweitertenUmfaengen
+	KEYLichtpaket
+	KEYAlarmanlage
+	KEYKomfortzugang
+	KEYGepaeckraumtrennnetz
+$ifdef DEFINE_COSY        
+        KEYVeloursFussmatten
+$endif
+
+?ACC   CATFussmatten
+?ACC    KEYVeloursFussmatten
+?ACC    <:KEYFussmattenBasisLineVeloursmitTrittschutz>
+?ACC     <visibility></visibility>
+?ACC    </>
+?ACC    <:KEYFussmattenUrbanLineVeloursmitTrittschutz>
+?ACC     <visibility></visibility>
+?ACC    </>
+?ACC    <:KEYFussmattenSportLineVeloursmitTrittschutz>
+?ACC     <visibility></visibility>
+?ACC    </>
+?ACC    <:KEYAllwetterFussmattenBasisLine>
+?ACC     <visibility></visibility>
+?ACC    </>
+?ACC    <:KEYAllwetterFussmattenUrbanLine>
+?ACC     <visibility></visibility>
+?ACC    </>
+?ACC    <:KEYAllwetterFussmattenSportLine>
+?ACC     <visibility></visibility>
+?ACC    </>
+
+?ACC   CATTravelundComfortSystem
+?ACC    KEYBasistraeger
+?ACC    <:KEYUniversalhaken>
+?ACC     <visibility></visibility>
+?ACC    </>
+?ACC    <:KEYKlapptisch>
+?ACC     <visibility></visibility>
+?ACC    </>
+?ACC    <:KEYKleiderbuegelTravel>
+?ACC     <visibility></visibility>
+?ACC    </>
+?ACC    <:KEYBMWHalterFuerAppleiPad>
+?ACC     <visibility></visibility>
+?ACC    </>
+
+?ACC   CATKindersitze
+?ACC    <:KEYBabyseat>
+?ACC     <name>BMW Baby-Seat 0+, schwarz/anthrazit</name>
+?ACC    </>     
+?ACC    KEYBabyseatBlau
+?ACC    KEYBabyseatIsofix
+?ACC    KEYBabyseatBlauIsofix
+?ACC    <:KEYJuniorseat>
+?ACC     <name>BMW Junior Seat I-II, schwarz/anthrazit</name>
+?ACC    </> 
+?ACC    KEYJuniorseatBlau
+?ACC    KEYJuniorseatIsofix
+?ACC    KEYJuniorseatBlauIsofix
+?ACC    KEYJuniorseatII
+?ACC    <:KEYJuniorseatII_III>
+?ACC     <name>BMW Junior Seat II-III, schwarz/anthrazit</name>
+?ACC    </> 
+?ACC    KEYJuniorseatII_IIIBlau
+
+
+?ACC    CATBrillenetui
+?ACC     <:KEYBrillenetui>
+?ACC	  <group>Interieur</group>
+?ACC	  <parent>CATBrillenetui</parent>
+?ACC     </>
+?ACC     KEYBrillenetuiBasis
+?ACC     KEYBrillenetuiLineSport
+?ACC     KEYBrillenetuiLineUrban
+
+?ACC    KEYBrillenCDDVDTasche
+?ACC    <:KEYCDAufbewahrungstasche>
+?ACC	 <group>Interieur</group>
+?ACC    </>
+
+
+	KEYRaucherpaket
+	KEYDurchladesystem
+	KEYAblagenpaket
+	KEYArmauflageVerschiebbar
+	KEYDABTuner
+	KEYBMWAssist
+	KEYHifiLautsprechersystemHarmanKardon
+	KEYHifiLautsprechersystem
+
+	KEYSitzheizung
+	KEYKlimaautomatik
+
+	KEYIndividualDachhimmelAnthrazit
+
+
+?ACC    <:KEYNavigationPortablePro>
+?ACC     <visibility></visibility>
+?ACC    </>
+?ACC    <:KEYNavigationPortablePlus>
+?ACC     <visibility></visibility>
+?ACC    </>
+?ACC    KEYBMWStationAppleiPhone
+?ACC    KEYBMWLink
+?ACC    KEYHiFiSystemALPINE
+?ACC    KEYDVDSystemTablet
+?ACC    KEYInfrarotkopfhoerer
+?ACC    <:KEYFreisprecheinrichtungBluetooth>
+?ACC     <parent></parent>
+?ACC    </>
+?ACC    KEYAudioadapterfueriPodiPhone
+?ACC    KEYMediaSnapInAdapter
+?ACC    KEYMusicSnapInAdapter
+?ACC    KEYBMWCarHotSpot
+?ACC    KEYAuxAnschlussAnschlusskabel
+?ACC    KEYUSBLadeadapter
+?ACC    KEYFahrtenbuch
+
+?ACC    KEYMobilitySet
+?ACC    KEYBatterieladegeraet
+?ACC    KEYDriverUtilitySet
+?ACC    KEYDriverUtilitySetPro
+?ACC    KEYFeuerloescher
+?ACC    KEYAbschleppstange
+;    KEYAbschleppseil
+?ACC    KEYWarnweste
+?ACC    KEYStarthilfekabel
+?ACC    KEYFondschutzdecke
+?ACC    KEYHundesicherheitsgeschirr
+
+;    KEYLEDInnenlichtpaket
+?ACC    KEYLehnenschutz
+?ACC    KEYJuniorseatRucksack
+?ACC    <:KEYLeseleuchte>
+?ACC     <visibility>Detail</visibility>
+?ACC    </>
+?ACC    <:KEYGurthalter>
+?ACC     <visibility>Detail</visibility>
+?ACC    </>
+?ACC    KEYLEDHandLampeAufladbar
+?ACC    KEYBMWSchirmLEDLeuchte
+?ACC    KEYSchirmkoecher
+?ACC    KEYCleanbag
+?ACC    KEYKuehltasche
+?ACC    KEYAblagenetzFussraum
+?ACC    KEYShoecase
+?ACC    KEYSonnenschutzSeitenscheibenHinten
+?ACC    KEYSonnenschutzHeckscheibe
+;    KEYWagenheberSet
+
+?ACC    CATSkiSnowboardtaschen
+?ACC     <:KEYSkiSnowboardtasche>
+?ACC      <parent>CATSkiSnowboardtaschen</parent>
+?ACC     </>
+?ACC     KEYSkiSnowboardtascheUrbanLine
+?ACC     KEYSkiSnowboardtascheSportLine
+
+;?ACC    CATSkischuhundHelmtaschen
+;?ACC     KEYSkischuhundHelmtascheUrbanLine
+;?ACC     KEYSkischuhundHelmtascheSportLine
+
+?ACC    CATAblagetaschen
+?ACC     KEYAblagetascheFondUrbanLine
+?ACC     KEYAblagetascheFondSportLine
+
+?ACC    CATSchluesseletuis
+?ACC    <:KEYSchluesseletui>
+?ACC     <parent>CATSchluesseletuis</parent>
+?ACC    </>
+;    KEYSchluesseletuiSchwarz
+;    KEYSchluesseletuiSchwarzHellgrau
+;    KEYSchluesseletuiSchwarzBlau
+?ACC    KEYSchluesseletuiLineSport
+?ACC    KEYSchluesseletuiLineUrban
+
+?ACC    CATLehnentaschen
+?ACC    <:KEYLehnentasche>
+?ACC     <parent>CATLehnentaschen</parent>
+?ACC    </>
+?ACC    KEYLehnentascheLineSport
+?ACC    KEYLehnentascheLineUrban
+
+?ACC   CATGepaeckraum
+?ACC    KEYAntirutschmatte
+?ACC    KEYGepaeckraumFaltbox
+?ACC    KEYGepaeckraumFormmatte
+?ACC    KEYGepaeckraumFormmatteUrbanLine
+?ACC    KEYGepaeckraumFormmatteSportLine
+?ACC    KEYLadekantenSchutzmatte
+?ACC    KEYGepaeckraumBodennetz
+?ACC    KEYGepaeckraumVerzurrgurte
+?ACC    KEYGepaeckraumWanne
+?ACC    KEYGepaeckraumWanneUrbanLine
+?ACC    KEYGepaeckraumWanneSportLine
+?ACC    KEYLaderaumSchutzdecke
+?ACC    KEYAblagenetzGepaeckraum
+
+?ACC    CATDachsysteme
+
+?ACC    KEYGrundtraeger
+?ACC 	KEYTragrohrerhoehung
+?ACC    KEYUniversalhalterung
+?ACC 	KEYSkiSnowboardhalterung
+?ACC 	<:KEYSurfboardhalterung>
+?ACC     <visibility>Detail</visibility>
+?ACC    </>
+?ACC 	<:KEYGepaeckkorb>
+?ACC     <visibility>Detail</visibility>
+?ACC    </>
+?ACC    KEYRennradhalterung
+?ACC    KEYTourenradhalterung
+?ACC    KEYDachbox320
+?ACC    KEYDachbox320Schwarz
+?ACC    <:KEYDachbox>
+?ACC     <name>BMW Dachbox 350, abschließbar</name>
+?ACC    </>   
+?ACC    KEYDachbox640
+?ACC    KEYDachbox640Schwarz
+?ACC    KEYSkiauflagenfuerDachboxen
+?ACC  	KEYFahrradlift
+?ACC  	KEYUniversallift
+
+        <:KEYSportsitz>
+          <visibility>false</visibility>
+        </>
+        
+	S07AC
+	S07AD
+	S0337
+	
+	CTRLNoWindows
+
+	
+$ifdef A
+;$include 'aftersales\f20.inf'
+$endif
+
+      </>
+
+    </>
+
+

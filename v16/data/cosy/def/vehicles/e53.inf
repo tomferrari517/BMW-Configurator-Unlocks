@@ -1,0 +1,62 @@
+$T [ "00000000", "99999999" ]
+$P [ "X5\E53\" ]
+$D [ "paint=P0354" ]
+
+$C [
+     "exterieur" $F [ "P0354" "P0364" "P0400" "P0411" "P0430" "P0442" "P0475" "P0362" "P0300" "P0668" "P0418" "P0436" "P0439" "P0A11" ] $V [ "frontseite" [ 45 ] "heckseite" [ 225 ]  ]
+     "interieur" $F [ "FG6AT" "FG6TT" ] $V [ "StoffFlachgewebe" ]
+     "interieur" $F [ "FLCSW" "FLCHC" "FLCSK" "FLCTT" ] $V [ "LederDakota" ]
+   ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+$S [ #110 "*" "FG6AT" [ "$L 'options\keyleisteschwarz' +I" ] ]
+$S [ #111 "*" "FG6TT" [ "$L 'options\keyleistetitan' +I" ] ]
+$S [ #112 "*" "FLCSW" [ "$L 'options\keyleisteschwarz' +I" ] ]
+$S [ #113 "*" "FLCHC" [ "$L 'options\keyleistebeige' +I" ] ]
+$S [ #114 "*" "FLCSK" [ "$L 'options\keyleisteschwarz' +I" ] ]
+$S [ #115 "*" "FLCTT" [ "$L 'options\keyleisteschwarz' +I" ] ]
+
+
+$S [ #116 "exterieur" [ "$L 'options\felgenbasis' +I" ] ]
+
+{?( vehicle=fa5 )
+
+  $S [ #118 "*" [ "$L 'overlays\ovl-6-cyl' +I", "$L 'overlays\321_' +I -M" ] ]
+  $S [ #119 "*" [ "$S25 'KEYFelge56'" ] ]
+
+ ?( vehicle=fa7 )
+
+  $S [ #118 "*" [ "$L 'overlays\ovl-2-d-rohr' +I", "$L 'overlays\ovl-6-cyl' +I", "$L 'overlays\321_' +I -M" ] ]
+  $S [ #119 "*" [ "$S25 'KEYFelge56'" ] ]
+
+ ?( vehicle=fb3 )
+
+  $S [ #118 "*" [ "$L 'overlays\ovl-4-rohr' +I", "$L 'overlays\ovl-8-cyl' +I" ] ]
+  $S [ #119 "*" [ "$S25 'KEYFelge57'" "$S25 'KEYEdelholzPappelDunkel'" ] ]
+}
+
+$S [ #201 "*" [ "$C" ] ]
+
+$S [ #210 "StoffFlachgewebe" "FG6AT" [ "$L 'welt' #M $C 'weltschwarz'" "$L 'polster' #M $C" ] ]
+$S [ #211 "StoffFlachgewebe" "FG6TT" [ "$L 'welt' #M $C 'weltgrau'"    "$L 'polster' #M $C" ] ]
+$S [ #212 "LederDakota" "FLCSW" [ "$L 'polster' #M $C" "$L 'mask-1' #M $C" "$L 'mittelkonsole' #M $C 'PlastikSchwarz'"   "$L 'abc' #M $C 'ABCSchwarz'"   ] ]
+$S [ #213 "LederDakota" "FLCHC" [ "$L 'polster' #M $C" "$L 'mask-1' #M $C" "$L 'mittelkonsole' #M $C 'PlastikHellbeige'" "$L 'abc' #M $C 'ABCHellbeige'" ] ]
+$S [ #214 "LederDakota" "FLCSK" [ "$L 'polster' #M $C" "$L 'mask-1' #M $C" "$L 'mittelkonsole' #M $C 'PlastikPastell'"   "$L 'abc' #M $C 'ABCPastell'" ] ]
+$S [ #215 "LederDakota" "FLCTT" [ "$L 'polster' #M $C" "$L 'mask-1' #M $C" "$L 'mittelkonsole' #M $C 'PlastikGrau'"      "$L 'abc' #M $C 'ABCHellgrau'" ] ]
+
+$S [ #216 "interieur" [ "$L 'lack' #M $Z" ] ]
+
+
+$S [ #218 "exterieur" "KEYTeileWagenfarbe" [ "$L 'options\KEYTeileWagenfarbe' #M $C"  ] ]
+$S [ #219 "exterieur" "KEYTrittbrett" [ "$L 'options\KEYTrittbrett' +U"  ] ]
+$S [ #220 "exterieur" "KEYTitanLineExterieur" [ "$L 'options\KEYTitanLineExterieur' +U"  ] ]
+$S [ #222 "exterieur" "KEYIndividualSonnenschutzverglasung" [ "$L 'options\KEYIndividualSonnenschutzverglasung' +U"  ] ]
+$S [ #224 "exterieur" "KEYWeisseBlinker" [ "$L 'options\KEYWeisseBlinker' +I"  ] ]
+
+$S [ #226 "*"  "S0437"  [ "$L 'options\S0437' +u " ] ]
+$S [ #227 "*"  "S0438"  [ "$L 'options\S0438' +u " ] ]
+$S [ #228 "*"  "S0342"  [ "$L 'options\S0342' +u " ] ]
+
+$O [ "KEYFelge56" [2] "KEYFelge57" [2] "KEYFelge58" [2] "KEYFelge63" [2] "KEYFelge74" [2] "KEYFelge69" [2]
+"KEYTeileWagenfarbe" [1 ] "KEYWeisseBlinker" "KEYTrittbrett" [1 ] "KEYTitanLineExterieur" [1 ] "KEYIndividualSonnenschutzverglasung" [1 ]
+"S0437"  "S0438"  "S0342"   ]

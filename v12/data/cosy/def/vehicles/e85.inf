@@ -1,0 +1,100 @@
+$T [ "00000000", "99999999" ]
+$P [ "Z4\E85Roadster\" ]
+$D [ "paint=P0472" "fabric=FxxSW" ]
+
+$S [ #001 "*" [ "$D #300", "$D #400" ] ]
+$S [ #201 "*" [ "$C" ] ]
+
+$C [
+     "exterieur" $F [ "P0354" "P0300" "P0314" "P0349" "P0472" "P0482" "P0A02" "P0A04" "P0A15" "P0A35" "P0668" "P0475" ] $V [ "seite" [ 90 ] "frontseite" [ 45 ] "heckseite" [ 135 ]  ] 
+     "interieur" $F [ "FxxAT" "FxxAC" "FxxMD" "FxxPF" "FxxSW" "FxxTL" "FxxT5" "FxxAB" ] $V [ "interior" [ 0 ]  ] 
+   ]
+
+$S [ #110 "exterieur" [ "$L 'options\felgenbasis' +I" ] ]
+$S [ #114 "exterieur" "open"  [ "$S-150 'KEYHardtop'" ] ]
+$S [ #118 "exterieur" "close" [ "$S25 'KEYHardtop'" ] ]
+
+{?( vehicle=bt1 | vehicle=bt3 | vehicle=bz1 )
+  $S [ #123 "*" [ "$S25 'KEYFelge104'" "$S25 'KEYLenkradChrom'" "$S25 'KEYSchaltknaufSchwarzE85'" "$S25 'KEYInterieurleistenAlu'" ] ]
+
+ ?( vehicle=bt5 )
+  $S [ #123 "*" [ "$L 'options\6ZYLINDER' +I" ] ]
+  $S [ #124 "*" [ "$S25 'KEYFelge104'" "$S25 'KEYLenkradChrom'" "$S25 'KEYSchaltknaufChrom'" "$S25 'KEYInterieurleistenAlu'" ] ]
+}
+
+$S [ #210 "interior" "FxxAT" [ "$L 'polsterleder' #m $C 'PolsterAnthrazit'" "$L 'tuerverkleidungen' #m $C 'TuerverkleidungenAnthrazit'" "$L 'itafel' #m $C 'ITafelSchwarz'" "$L 'itafelunten' #m $C 'ITafelUntenAnthrazit'" "$L 'innenraum' #m $C 'InnenraumSchwarz'"  "$D #300"  ] ] 
+$S [ #211 "interior" "FxxAC" [ "$L 'polsterleder' #m $C 'PolsterMessing'" "$L 'tuerverkleidungen' #m $C 'TuerverkleidungenMessing'" "$L 'itafel' #m $C 'ITafelGrau'" "$L 'itafelunten' #m $C 'ITafelUntenGrau'" "$L 'innenraum' #m $C 'InnenraumGrau'"  "$D #300"  ] ] 
+$S [ #212 "interior" "FxxMD" [ "$L 'polsterleder' #m $C 'PolsterMaledivenblau'" "$L 'tuerverkleidungen' #m $C 'TuerverkleidungenMaledivenblau'" "$L 'itafel' #m $C 'ITafelGrau'" "$L 'itafelunten' #m $C 'ITafelUntenGrau'" "$L 'innenraum' #m $C 'InnenraumGrau'"  "$D #300"  ] ] 
+$S [ #213 "interior" "FxxPF" [ "$L 'polsterleder' #m $C 'PolsterPerlgrau'" "$L 'tuerverkleidungen' #m $C 'TuerverkleidungenPerlgrau'" "$L 'itafel' #m $C 'ITafelSchwarz'" "$L 'itafelunten' #m $C 'ITafelUntenAnthrazit'" "$L 'innenraum' #m $C 'InnenraumSchwarz'"  "$D #300"  ] ] 
+$S [ #214 "interior" "FxxSW" [ "$L 'polsterleder' #m $C 'PolsterSchwarz'" "$L 'tuerverkleidungen' #m $C 'TuerverkleidungenSchwarz'" "$L 'itafel' #m $C 'ITafelSchwarz'" "$L 'itafelunten' #m $C 'ITafelUntenAnthrazit'" "$L 'innenraum' #m $C 'InnenraumSchwarz'"  "$D #300"  ] ] 
+$S [ #215 "interior" "FxxTL" [ "$L 'polsterleder' #m $C 'PolsterTraumrot'" "$L 'tuerverkleidungen' #m $C 'TuerverkleidungenTraumrot'" "$L 'itafel' #m $C 'ITafelGrau'" "$L 'itafelunten' #m $C 'ITafelUntenGrau'" "$L 'innenraum' #m $C 'InnenraumGrau'"  "$D #300"  ] ] 
+$S [ #216 "interior" "FxxT5" [ "$L 'polsterleder' #m $C 'PolsterTraumrot'" "$L 'tuerverkleidungen' #m $C 'TuerverkleidungenTraumrot'" "$L 'itafel' #m $C 'ITafelSchwarz'" "$L 'itafelunten' #m $C 'ITafelUntenSchwarz'" "$L 'innenraum' #m $C 'InnenraumSchwarz'"  "$D #300"  ] ] 
+$S [ #217 "interior" "FxxAB" [ "$L 'polsterleder' #m $C 'PolsterBeige'" "$L 'tuerverkleidungen' #m $C 'TuerverkleidungenBeige'" "$L 'itafel' #m $C 'ITafelSchwarz'" "$L 'itafelunten' #m $C 'ITafelUntenDunkelbeige'" "$L 'innenraum' #m $C 'InnenraumBeige'"  "$D #300"  ] ] 
+
+
+$S [ #219 "seite" "KEYAerodynamikpaket" [ "$L 'options\KEYAerodynamikpaket' #m $C" "$S 'KEYNebelscheinwerfer'","$S-150 'KEYTrittbrett'","$S-150 'KEYSchmutzfaenger'","$S-150 'KEYSchmutzfaengerVorne'","$S-150 'KEYSchmutzfaengerHinten'" ] ] 
+$S [ #220 "frontseite" "KEYAerodynamikpaket" [ "$L 'options\KEYAerodynamikpaket' #m $C"  "$L 'options\KEYAerodynamikpaket-NoPaint' +U" "$S 'KEYNebelscheinwerfer'","$S-150 'KEYTrittbrett'","$S-150 'KEYSchmutzfaenger'","$S-150 'KEYSchmutzfaengerVorne'","$S-150 'KEYSchmutzfaengerHinten'" ] ] 
+$S [ #221 "heckseite" "KEYAerodynamikpaket" [ "$L 'options\KEYAerodynamikpaket' #m $C" "$S 'KEYNebelscheinwerfer'","$S-150 'KEYTrittbrett'","$S-150 'KEYSchmutzfaenger'","$S-150 'KEYSchmutzfaengerVorne'","$S-150 'KEYSchmutzfaengerHinten'" ] ] 
+
+$S [ #225 "frontseite" "KEYHeckspoiler" [ "$L 'options\KEYHeckspoiler-NoPaint' +u" "$L 'options\KEYHeckspoiler' #m $C"  ] ] 
+$S [ #226 "seite"      "KEYHeckspoiler" [ "$L 'options\KEYHeckspoiler-NoPaint' +u" "$L 'options\KEYHeckspoiler' #m $C"  ] ] 
+
+$S [ #227 "seite" "KEYHardtop" [ "$L 'options\KEYHardtop' #m $C"  "$L 'options\KEYHardtopNoPaint' +U"  ] ] 
+$S [ #228 "heckseite" "KEYHardtop" [ "$L 'options\KEYHardtop' #m $C"  "$L 'options\KEYHardtopNoPaint' +U"  ] ] 
+
+$S [ #231 "exterieur" "KEYHartschalenkofferE85" [ "$S 'KEYHeckklappentraeger'","$S 'KEYGepaeckkorb'" ] ] 
+
+$S [ #232 "exterieur" "KEYHeckklappentraeger" [ "$L 'options\KEYHeckklappentraeger' +U"  ] ] 
+$S [ #233 "exterieur" "KEYGepaeckkorb" [ "$L 'options\KEYGepaeckkorb' +U"  ] ] 
+$S [ #234 "exterieur" "KEYHartschalenkofferE85" [ "$L 'options\KEYHartschalenkofferE85' +U" ] ] 
+$S [ #235 "exterieur" "KEYSkitraeger" [ "$L 'options\KEYSkitraeger' +U"  ] ] 
+
+$S [ #238 "heckseite"      "KEYHeckspoiler" [ "$L 'options\KEYHeckspoiler-NoPaint' +u" "$L 'options\KEYHeckspoiler' #m $C"  ] ] 
+$S [ #239 "frontseite"     "KEYHardtop" [ "$L 'options\KEYHardtop' #m $C"  "$L 'options\KEYHardtopNoPaint' +U"  ] ] 
+
+
+$S [ #237 "exterieur" "KEYWeisseBlinker" [ "$L 'options\KEYWeisseBlinker' +U"  ] ] 
+$S [ #240 "seite" "KEYWeisseHeckleuchten" [ "$L 'options\KEYWeisseHeckleuchten' +U"  ] ] 
+$S [ #241 "heckseite" "KEYWeisseHeckleuchten" [ "$L 'options\KEYWeisseHeckleuchten' +U"  ] ] 
+$S [ #242 "heckseite" "KEYAuspuffrohrblendeChrom" [ "$L 'options\KEYAuspuffrohrblendeChrom' +U"  ] ] 
+
+
+$S [ #246 "interior" "KEYLeseleuchte" [ "$L 'options\KEYLeseleuchte' +U"  ] ] 
+$S [ #247 "interior" "KEYInterieurleistenAlu" [ "$L 'options\KEYInterieurleistenAlu' +U"  ] ] 
+$S [ #248 "interior" "KEYInterieurleistenCarbon" [ "$L 'options\KEYInterieurleistenCarbon' +U"  ] ] 
+$S [ #249 "interior" "KEYInterieurleistenGraphitSeidenmatt" [ "$L 'options\KEYInterieurleistenGraphitSeidenmatt' +U"  ] ] 
+$S [ #250 "interior" "KEYInterieurleistenPlatane" [ "$L 'options\KEYInterieurleistenPlatane' +U"  ] ] 
+$S [ #251 "interior" "KEYInterieurleistenMahagoniMaritim" [ "$L 'options\KEYInterieurleistenMahagoniMaritim' +U"  ] ] 
+$S [ #252 "interior" "KEYWaehlhebelLederChromMatt" [ "$L 'options\KEYWaehlhebelLederChromMatt' +U"  "$L 'options\maskwaehlhebel' #m $C" "$S 'KEYAutomatikgetriebe'","$S-150 'KEYPedaleSchaltgetriebe'","$S-150 'KEYAlupedaleSchaltgetriebe'","$S 'KEYPedaleAutomatik'" ] ] 
+$S [ #253 "interior" "KEYWaehlhebelLederChromMattGrau" [ "$L 'options\KEYWaehlhebelLederChromMattGrau' +U"  "$L 'options\maskwaehlhebel' #m $C" "$S 'KEYAutomatikgetriebe'","$S-150 'KEYPedaleSchaltgetriebe'","$S-150 'KEYAlupedaleSchaltgetriebe'","$S 'KEYPedaleAutomatik'" ] ] 
+$S [ #254 "interior" "KEYWaehlhebelLederChromMattBeige" [ "$L 'options\KEYWaehlhebelLederChromMattBeige' +U"  "$L 'options\maskwaehlhebel' #m $C" "$S 'KEYAutomatikgetriebe'","$S-150 'KEYPedaleSchaltgetriebe'","$S-150 'KEYAlupedaleSchaltgetriebe'","$S 'KEYPedaleAutomatik'" ] ] 
+$S [ #255 "interior" "KEYWaehlhebelPlatane" [ "$L 'options\KEYWaehlhebelPlatane' +U"  "$L 'options\maskwaehlhebel' #m $C" "$S 'KEYAutomatikgetriebe'","$S-150 'KEYPedaleSchaltgetriebe'","$S-150 'KEYAlupedaleSchaltgetriebe'","$S 'KEYPedaleAutomatik'" ] ] 
+$S [ #256 "interior" "KEYWaehlhebelPlataneGrau" [ "$L 'options\KEYWaehlhebelPlataneGrau' +U"  "$L 'options\maskwaehlhebel' #m $C" "$S 'KEYAutomatikgetriebe'","$S-150 'KEYPedaleSchaltgetriebe'","$S-150 'KEYAlupedaleSchaltgetriebe'","$S 'KEYPedaleAutomatik'" ] ] 
+$S [ #257 "interior" "KEYWaehlhebelPlataneBeige" [ "$L 'options\KEYWaehlhebelPlataneBeige' +U"  "$L 'options\maskwaehlhebel' #m $C" "$S 'KEYAutomatikgetriebe'","$S-150 'KEYPedaleSchaltgetriebe'","$S-150 'KEYAlupedaleSchaltgetriebe'","$S 'KEYPedaleAutomatik'" ] ] 
+$S [ #258 "interior" "KEYSchaltknaufSchwarzE85" [ "$L 'options\KEYSchaltknaufSchwarzE85' +U"  "$L 'options\maskschaltknauf' #m $C" "$S 'KEYSchaltgetriebe'","$S-150 'KEYPedaleAutomatik'","$S-150 'KEYAlupedaleAutomatik'","$S 'KEYPedaleSchaltgetriebe'" ] ] 
+$S [ #259 "interior" "KEYSchaltknaufBeigeE85" [ "$L 'options\KEYSchaltknaufBeigeE85' +U"  "$L 'options\maskschaltknauf' #m $C" "$S 'KEYSchaltgetriebe'","$S-150 'KEYPedaleAutomatik'","$S-150 'KEYAlupedaleAutomatik'","$S 'KEYPedaleSchaltgetriebe'" ] ] 
+$S [ #260 "interior" "KEYSchaltknaufGrauE85" [ "$L 'options\KEYSchaltknaufGrauE85' +U"  "$L 'options\maskschaltknauf' #m $C" "$S 'KEYSchaltgetriebe'","$S-150 'KEYPedaleAutomatik'","$S-150 'KEYAlupedaleAutomatik'","$S 'KEYPedaleSchaltgetriebe'" ] ] 
+$S [ #261 "interior" "KEYSchaltknaufChrom" [ "$L 'options\KEYSchaltknaufChrom' +U"  "$L 'options\maskschaltknauf' #m $C" "$S 'KEYSchaltgetriebe'","$S-150 'KEYPedaleAutomatik'","$S-150 'KEYAlupedaleAutomatik'","$S 'KEYPedaleSchaltgetriebe'" ] ] 
+$S [ #262 "interior" "KEYSchaltknaufChromGrau" [ "$L 'options\KEYSchaltknaufChromGrau' +U"  "$L 'options\maskschaltknauf' #m $C" "$S 'KEYSchaltgetriebe'","$S-150 'KEYPedaleAutomatik'","$S-150 'KEYAlupedaleAutomatik'","$S 'KEYPedaleSchaltgetriebe'" ] ] 
+$S [ #263 "interior" "KEYSchaltknaufChromBeige" [ "$L 'options\KEYSchaltknaufChromBeige' +U"  "$L 'options\maskschaltknauf' #m $C" "$S 'KEYSchaltgetriebe'","$S-150 'KEYPedaleAutomatik'","$S-150 'KEYAlupedaleAutomatik'","$S 'KEYPedaleSchaltgetriebe'" ] ] 
+$S [ #264 "interior" "KEYSchaltknaufPlatane" [ "$L 'options\KEYSchaltknaufPlatane' +U"  "$L 'options\maskschaltknauf' #m $C" "$S 'KEYSchaltgetriebe'","$S-150 'KEYPedaleAutomatik'","$S-150 'KEYAlupedaleAutomatik'","$S 'KEYPedaleSchaltgetriebe'" ] ] 
+$S [ #265 "interior" "KEYSchaltknaufPlataneGrau" [ "$L 'options\KEYSchaltknaufPlataneGrau' +U"  "$L 'options\maskschaltknauf' #m $C" "$S 'KEYSchaltgetriebe'","$S-150 'KEYPedaleAutomatik'","$S-150 'KEYAlupedaleAutomatik'","$S 'KEYPedaleSchaltgetriebe'" ] ] 
+$S [ #266 "interior" "KEYSchaltknaufPlataneBeige" [ "$L 'options\KEYSchaltknaufPlataneBeige' +U"  "$L 'options\maskschaltknauf' #m $C" "$S 'KEYSchaltgetriebe'","$S-150 'KEYPedaleAutomatik'","$S-150 'KEYAlupedaleAutomatik'","$S 'KEYPedaleSchaltgetriebe'" ] ] 
+$S [ #267 "interior" "KEYRadioBusinessCD" [ "$L 'options\KEYRadioBusinessCD' +U" "$S-150 'KEYBordmonitor'","$S-150 'KEYNavigationssystemProfessional'" ] ] 
+$S [ #268 "interior" "KEYRadionavigationIndianapolis" [ "$L 'options\KEYRadionavigationIndianapolis' +U" "$S-150 'KEYBordmonitor'","$S-150 'KEYNavigationssystemProfessional'" ] ] 
+$S [ #269 "interior" "KEYBordmonitor" [ "$L 'options\KEYBordmonitor' +U" "$S-150 'KEYRadioBusinessCD'","$S-150 'KEYRadioProfessional'","$S-150 'KEYRadioProfessionalCD'","$S-150 'KEYRadioBusinessKassette'","$S-150 'KEYRadioReverse'","$S-150 'KEYRadionavigationIndianapolis'","$S-150 'KEYMDLaufwerk'","$S-150 'KEYRadioNavigation'" ] ] 
+$S [ #270 "interior" "KEYRadioNavigation" [ "$L 'options\KEYRadioNavigation' +U" "$S-150 'KEYBordmonitor'","$S-150 'KEYNavigationssystemProfessional'" ] ] 
+$S [ #271 "interior" "KEYNavigationssystemCD" [ "$L 'options\KEYNavigationssystemCD' +U"  ] ] 
+$S [ #272 "interior" "KEYNavigationssystemMD" [ "$L 'options\KEYNavigationssystemMD' +U"  ] ] 
+$S [ #273 "interior" "KEYFrontkamera" [ "$L 'options\KEYFrontkamera' +U"  ] ] 
+$S [ #274 "interior" "KEYRueckfahrkamera" [ "$L 'options\KEYRueckfahrkamera' +U"  ] ] 
+$S [ #275 "interior" "KEYLenkradChrom" [ "$L 'options\KEYLenkradChrom' +U"  ] ] 
+$S [ #276 "interior" "KEYLenkradHolzPlatane" [ "$L 'options\KEYLenkradHolzPlatane' +U" "$S-150 'KEYSportlenkradDekorblendeChromlineAnthrazit'" ] ] 
+$S [ #277 "interior" "KEYKlimaautomatik" [ "$L 'options\KEYKlimaautomatik' +U"  ] ] 
+$S [ #278 "*" [ "$O" ] ]
+$O [ "KEYAerodynamikpaket" [513 ] 
+"KEYWeisseBlinker" [1 ] "KEYHardtop" [3073 ] "KEYAuspuffrohrblendeChrom" [2561 ] "KEYHeckspoiler" [1 ] "KEYWeisseHeckleuchten" [1 ] "KEYHeckklappentraeger" [3329 ] "KEYSkitraeger" [257 ] "KEYGepaeckkorb" [257 ] "KEYHartschalenkofferE85" [1 ] "KEYLenkradChrom" [2817 ] 
+"KEYLenkradHolzPlatane" [2817 ] "KEYInterieurleistenAlu" [1793 ] "KEYInterieurleistenCarbon" [1793 ] "KEYInterieurleistenGraphitSeidenmatt" [1793 ] "KEYInterieurleistenPlatane" [1793 ] "KEYInterieurleistenMahagoniMaritim" [1793 ] "KEYSchaltknaufSchwarzE85" [1025 ] "KEYSchaltknaufBeigeE85" [1025 ] "KEYSchaltknaufGrauE85" [1025 ] "KEYSchaltknaufChrom" [1025 ] 
+"KEYSchaltknaufChromGrau" [1025 ] "KEYSchaltknaufChromBeige" [1025 ] "KEYSchaltknaufPlatane" [1025 ] "KEYSchaltknaufPlataneGrau" [1025 ] "KEYSchaltknaufPlataneBeige" [1025 ] "KEYWaehlhebelLederChromMatt" [1025 ] "KEYWaehlhebelLederChromMattGrau" [1025 ] "KEYWaehlhebelLederChromMattBeige" [1025 ] "KEYWaehlhebelPlatane" [1025 ] "KEYWaehlhebelPlataneGrau" [1025 ] 
+"KEYWaehlhebelPlataneBeige" [1025 ] "KEYLeseleuchte" [1 ] "KEYKlimaautomatik" [1 ] "KEYRadioBusinessCD" [2049 ] "KEYRadionavigationIndianapolis" [2049 ] "KEYBordmonitor" [1 ] "KEYNavigationssystemCD" [2305 ] "KEYNavigationssystemMD" [2305 ] "KEYFrontkamera" [2305 ] "KEYRueckfahrkamera" [2305 ] 
+"KEYRadioNavigation" [2049 ] "KEYFelge*" [2] ] 

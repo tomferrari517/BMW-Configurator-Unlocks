@@ -1,0 +1,252 @@
+//====================================================================
+// PGFactory.inf  -  added definitions for factory options that the vehicle
+// scripts already render but that had no menu entry (V16 unlock pack)
+// Only models whose own component list names a key will show it.
+//====================================================================
+
+$macro FACT [ NAME, KEY, GROUP, RADIO ]
+
+  <class type="OPTION" name="&RADIO">
+    <group>&GROUP</group>
+    <btn>type=radio deselect=true</btn>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+    <:VIEWS>
+      <interior>2</interior>
+    </>
+  </>
+
+$endmacro
+
+$macro FACT_EXT [ NAME, KEY, GROUP, RADIO ]
+
+  <class type="OPTION" name="&RADIO">
+    <group>&GROUP</group>
+    <btn>type=radio deselect=true</btn>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+    <:VIEWS>
+      <frontseite>2</frontseite>
+      <heckseite>1</heckseite>
+      <seite>1</seite>
+    </>
+  </>
+
+$endmacro
+
+$macro FACT_BOTH [ NAME, KEY, GROUP, RADIO ]
+
+  <class type="OPTION" name="&RADIO">
+    <group>&GROUP</group>
+    <btn>type=radio deselect=true</btn>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+    <:VIEWS>
+      <frontseite>2</frontseite>
+      <interior>1</interior>
+    </>
+  </>
+
+$endmacro
+
+$macro FACT_CHECK [ NAME, KEY, GROUP ]
+
+  <:OPTION>
+    <group>&GROUP</group>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+    <:VIEWS>
+      <interior>2</interior>
+    </>
+  </>
+
+$endmacro
+
+$macro FACT_CHECK_EXT [ NAME, KEY, GROUP ]
+
+  <:OPTION>
+    <group>&GROUP</group>
+    <name>&NAME</name>
+    <file>&KEY</file>
+    <:KEYS>
+      <&KEY>
+    </>
+    <:VIEWS>
+      <frontseite>2</frontseite>
+      <heckseite>1</heckseite>
+      <seite>1</seite>
+    </>
+  </>
+
+$endmacro
+
+
+//----- KOMMUNIKATION -----
+
+  %FACT [ "Active Cruise Control", KEYAktiveGeschwindigkeitsregelung, KOMMUNIKATION, RADIOFactoryTempomat ]
+  %FACT [ "Active Cruise Control with Stop and Go", KEYAktiveGeschwindigkeitsregelungMitStopGo, KOMMUNIKATION, RADIOFactoryTempomat ]
+  %FACT_CHECK [ "Adaptive Drive", KEYAdaptiveDrive, KOMMUNIKATION ]
+  %FACT_CHECK [ "Auto Start/Stop Function", KEYAutoStartStop, KOMMUNIKATION ]
+  %FACT_CHECK [ "BMW Apps", KEYBMWApps, KOMMUNIKATION ]
+  %FACT_CHECK [ "BMW Assist", KEYBMWAssist, KOMMUNIKATION ]
+  %FACT [ "BMW Individual High-End Audio System", KEYIndividualHighEndAudiosystem, KOMMUNIKATION, RADIOFactorySound ]
+  %FACT [ "Bang and Olufsen Surround Sound System", KEYBangOlufsenSurroundSoundSystem, KOMMUNIKATION, RADIOFactorySound ]
+  %FACT_CHECK [ "CD Drive", KEYCDLaufwerk, KOMMUNIKATION ]
+  %FACT_CHECK [ "Concierge Services", KEYConciergeServices, KOMMUNIKATION ]
+  %FACT_CHECK [ "ConnectedDrive Services", KEYConnectedDriveServices, KOMMUNIKATION ]
+  %FACT [ "Cruise Control with Braking Function", KEYGeschwindigkeitsregelungMitBremsfunktion, KOMMUNIKATION, RADIOFactoryTempomat ]
+  %FACT_CHECK [ "Driving Assistant", KEYDrivingAssistant, KOMMUNIKATION ]
+  %FACT_CHECK [ "Driving Assistant Plus", KEYDrivingAssistantPlus, KOMMUNIKATION ]
+  %FACT_CHECK [ "Driving Experience Control", KEYFahrerlebnisschalter, KOMMUNIKATION ]
+  %FACT_CHECK [ "Electronic Damper Control", KEYEDC, KOMMUNIKATION ]
+  %FACT_CHECK [ "Gesture Control", KEYGestiksteuerung, KOMMUNIKATION ]
+  %FACT_CHECK [ "Hands-Free System with USB", KEYFreisprecheinrichtungMitUSB, KOMMUNIKATION ]
+  %FACT [ "Harman Kardon High-End Surround Sound System", KEYHarmanKardonHighEndSurroundSoundSystem, KOMMUNIKATION, RADIOFactorySound ]
+  %FACT [ "Harman Kardon Surround Sound System", KEYHarmanKardonSurroundSoundSystem, KOMMUNIKATION, RADIOFactorySound ]
+  %FACT_CHECK [ "Head-Up Display", KEYHeadupDisplay, KOMMUNIKATION ]
+  %FACT [ "HiFi Loudspeaker System", KEYHifiLautsprechersystem, KOMMUNIKATION, RADIOFactorySound ]
+  %FACT [ "HiFi Loudspeaker System Harman Kardon", KEYHifiLautsprechersystemHarmanKardon, KOMMUNIKATION, RADIOFactorySound ]
+  %FACT [ "HiFi System Professional", KEYHifisystemProfessional, KOMMUNIKATION, RADIOFactorySound ]
+  %FACT_CHECK [ "High-Beam Assistant", KEYFernlichtassistent, KOMMUNIKATION ]
+  %FACT_CHECK [ "Integral Active Steering", KEYIntegralAktivlenkung, KOMMUNIKATION ]
+  %FACT_CHECK [ "Integrated Universal Remote Control", KEYIntegrierteUniversalfernbedienung, KOMMUNIKATION ]
+  %FACT_CHECK [ "Intelligent Emergency Call", KEYIntelligenterNotruf, KOMMUNIKATION ]
+  %FACT_CHECK [ "Internet Access", KEYInternet6AR, KOMMUNIKATION ]
+  %FACT_CHECK [ "Lane Change Warning", KEYSpurwechselwarnung, KOMMUNIKATION ]
+  %FACT_CHECK [ "Lane Departure Warning", KEYSpurverlassenswarnung, KOMMUNIKATION ]
+  %FACT_CHECK [ "Media", KEYMedia, KOMMUNIKATION ]
+  %FACT_CHECK [ "Mobile Phone Preparation Business, Bluetooth", KEYHandyvorbereitungBusinessBluetooth, KOMMUNIKATION ]
+  %FACT_CHECK [ "Mobile Phone Preparation, Bluetooth", KEYHandyvorbereitungBluetooth, KOMMUNIKATION ]
+  %FACT_CHECK [ "Navigation System", KEYNavigation, KOMMUNIKATION ]
+  %FACT_CHECK [ "Navigation System Plus", KEYNavigationPlus, KOMMUNIKATION ]
+  %FACT_BOTH [ "Night Vision", KEYNightVision, KOMMUNIKATION, RADIOFactoryNightVision ]
+  %FACT_BOTH [ "Night Vision with Dynamic Light Spot", KEYNightVisionmitDynamicLightSpot, KOMMUNIKATION, RADIOFactoryNightVision ]
+  %FACT_BOTH [ "Night Vision with Pedestrian Detection", KEYNightVisionMitPersonenerkennung, KOMMUNIKATION, RADIOFactoryNightVision ]
+  %FACT_CHECK [ "Parking Assistant", KEYParkassistent, KOMMUNIKATION ]
+  %FACT_CHECK [ "Radio Business", KEYRadioBusiness, KOMMUNIKATION ]
+  %FACT_CHECK [ "Rear DVD System", KEYDVDSystemFond, KOMMUNIKATION ]
+  %FACT_CHECK [ "Rear Seat Entertainment Professional with iDrive", KEYFondentertainmentProfessionalmitiDrive, KOMMUNIKATION ]
+  %FACT_CHECK [ "Rear Telephone", KEYFondtelefon, KOMMUNIKATION ]
+  %FACT_CHECK [ "Rear-View Camera with Top View", KEYRueckfahrkameraTopView, KOMMUNIKATION ]
+  %FACT_CHECK [ "Side View", KEYSideView, KOMMUNIKATION ]
+  %FACT_CHECK [ "Speed Limit Info", KEYSpeedLimitInfo, KOMMUNIKATION ]
+  %FACT_CHECK [ "Surround View", KEYSurroundView, KOMMUNIKATION ]
+  %FACT_CHECK [ "TV Function, Analogue", KEYTVFunktionAnalog, KOMMUNIKATION ]
+  %FACT_CHECK [ "Touch Command", KEYTouchCommand, KOMMUNIKATION ]
+  %FACT_CHECK [ "Traffic Jam Assistant", KEYStauassistent, KOMMUNIKATION ]
+  %FACT_CHECK [ "USB Audio Interface", KEYUSBAudioSchnittstelle, KOMMUNIKATION ]
+  %FACT_CHECK [ "Voice Control System", KEYSpracheingabesystem, KOMMUNIKATION ]
+
+//----- INTERIEUR -----
+
+  %FACT_CHECK [ "4-Zone Automatic Climate Control", KEYKlimaautomatik4Zonen, INTERIEUR ]
+  %FACT_CHECK [ "Active Backrest Width Adjustment", KEYAktiveLehnenbreitenverstellung, INTERIEUR ]
+  %FACT_CHECK [ "Active Seat", KEYAktivsitz, INTERIEUR ]
+  %FACT_CHECK [ "Active Seat Adjustment", KEYAktiveSitzverstellung, INTERIEUR ]
+  %FACT_CHECK [ "Active Seat Ventilation, Rear", KEYAktiveSitzbelueftungImFond, INTERIEUR ]
+  %FACT_CHECK [ "Active Seat, Driver", KEYAktivsitzFahrer, INTERIEUR ]
+  %FACT_CHECK [ "Airbag Deactivation Switch", KEYAirbagabschaltung, INTERIEUR ]
+  %FACT_CHECK [ "Ambient Air Package", KEYAmbientAirPaket, INTERIEUR ]
+  %FACT_CHECK [ "Auto-Dimming Interior Mirror", KEYInnenspiegelAutoAbblendend, INTERIEUR ]
+  %FACT_CHECK [ "Auto-Dimming Interior and Exterior Mirrors", KEYInnenundAussenspiegelAutoAbblendend, INTERIEUR ]
+  %FACT_CHECK [ "Automatic Tailgate Operation", KEYAutomatischeHeckklappenbetaetigung, INTERIEUR ]
+  %FACT [ "BMW Individual Alcantara Roofliner", KEYIndividualDachhimmelAlcantara, INTERIEUR, RADIOFactoryDachhimmel ]
+  %FACT [ "BMW Individual Alcantara Roofliner, Anthracite", KEYIndividualDachhimmelAlcantaraAnthrazit, INTERIEUR, RADIOFactoryDachhimmel ]
+  %FACT_CHECK [ "BMW Individual Cool Box", KEYIndividualKuehlbox, INTERIEUR ]
+  %FACT [ "BMW Individual Fine-Wood Trim, Ash Vulcano Brown", KEYIndividualEdelholzausfuehrungEscheVulcanoBraun, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "BMW Individual Fine-Wood Trim, Sen Light Brown", KEYIndividualEdelholzausfuehrungSenHellbraun, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "BMW Individual Interior Trim, Ash Burr White", KEYIndividualInterieurleistenEscheMaserWeiss, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "BMW Individual Interior Trim, Eucalyptus Red-Brown", KEYIndividualInterieurleistenEucalyptusRotbraun, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "BMW Individual Interior Trim, Piano Black", KEYIndividualInterieurleistenPianolackSchwarz, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "BMW Individual Interior Trim, Piano Black with Inlay", KEYIndividualInterieurleistenPianolackSchwarzMitIntarsie, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "BMW Individual Interior Trim, Plane Tree Dark Red-Brown", KEYIndividualInterieurleistenPlataneRotbraunDunkel, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "BMW Individual Interior Trim, Satin Walnut Honey Brown", KEYIndividualInterieurleistenSatinNussbaumHonigbraun, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "BMW Individual Interior Trim, Shell Maple Anthracite", KEYIndividualInterieurleistenMuschelahornAnthrazit, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "BMW Individual Interior Trim, Walnut Amarone", KEYIndividualInterieurleistenNussbaumAmarone, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "BMW Individual Leather Steering Wheel", KEYIndividualLederlenkrad, INTERIEUR, RADIOFactoryLenkrad ]
+  %FACT [ "BMW Individual Leather Steering Wheel with Fine Wood", KEYIndividualLederlenkradEdelholz, INTERIEUR, RADIOFactoryLenkrad ]
+  %FACT [ "BMW Individual Leather Steering Wheel with Leather Inlay", KEYIndividualLederlenkradLederIntarsie, INTERIEUR, RADIOFactoryLenkrad ]
+  %FACT [ "BMW Individual Leather Steering Wheel, Merino", KEYBMWIndividualLederlenkradMerino, INTERIEUR, RADIOFactoryLenkrad ]
+  %FACT_CHECK [ "BMW Individual Leather-Covered Instrument Panel", KEYIndividualBelederteITafel, INTERIEUR ]
+  %FACT [ "BMW Individual Leather-Covered Interior Trim", KEYIndividualInterieurleistenLederbezogen, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT_CHECK [ "BMW Individual Merino Leather Instrument Panel", KEYIndividualBelederteITafelMerino, INTERIEUR ]
+  %FACT_CHECK [ "BMW Individual Rear Reading Lights", KEYIndividualFondLeseleuchten, INTERIEUR ]
+  %FACT_CHECK [ "Ceramic Controls", KEYKeramikapplikationBedienelemente, INTERIEUR ]
+  %FACT_CHECK [ "Comfort Seats, Rear", KEYKomfortsitzeImFond, INTERIEUR ]
+  %FACT_CHECK [ "Contrast Stitching", KEYKontraststeppung, INTERIEUR ]
+  %FACT_CHECK [ "Electric Steering Column Adjustment", KEYLenksaeulenverstellungElektrisch, INTERIEUR ]
+  %FACT_CHECK [ "Executive Lounge", KEYExecutiveLounge, INTERIEUR ]
+  %FACT_CHECK [ "Executive Lounge Seating", KEYExecutiveLoungeSeating, INTERIEUR ]
+  %FACT_CHECK [ "Executive Lounge, Rear Console", KEYExecutiveLoungeFondkonsole, INTERIEUR ]
+  %FACT_CHECK [ "Extended Rear Climate Control", KEYErweiterteFondklimatisierung, INTERIEUR ]
+  %FACT_CHECK [ "Extended Rear Seats", KEYFondsitzeErweitert, INTERIEUR ]
+  %FACT [ "Fine-Wood Trim, Ash Burr Brown with Wood Inlay", KEYEdelholzausfuehrungEscheMaserBraunHolzintarsie, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "Fine-Wood Trim, Fineline Natural with Metal Inlay", KEYEdelholzausfuehrungFinelineNaturMetallintarsie, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "Fine-Wood Trim, Oak Burr, Matt", KEYEdelholzausfuehrungEicheMaserMatt, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT_CHECK [ "Five-Seat Configuration", KEYFuenfsitzigkeit, INTERIEUR ]
+  %FACT_CHECK [ "Folding Rear Headrests", KEYKlappkopfstuetzen, INTERIEUR ]
+  %FACT_CHECK [ "Heated Front and Rear Seats", KEYSitzheizungVorneUndHinten, INTERIEUR ]
+  %FACT_CHECK [ "Heated Rear Seats", KEYSitzheizungFondsitze, INTERIEUR ]
+  %FACT_CHECK [ "Heated Steering Wheel", KEYLenkradheizung, INTERIEUR ]
+  %FACT_CHECK [ "Heating Package", KEYWaermePaket, INTERIEUR ]
+  %FACT_CHECK [ "Instrument Cluster with Extended Features", KEYIKombiMitErweitertenUmfaengen, INTERIEUR ]
+  %FACT_CHECK [ "Instrument Panel Trim, High-Gloss Black", KEYITafelblendenSchwarzHochglaenzend, INTERIEUR ]
+  %FACT_CHECK [ "Interior Mirror with Compass", KEYInnenspiegelKompass, INTERIEUR ]
+  %FACT [ "Interior Trim, Aluminium Glacier Silver Dark", KEYInterieurleistenAluminiumGlaciersilberDunkel, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "Interior Trim, Aluminium Pentan", KEYInterieurleistenAluminiumPentan, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "Interior Trim, Aluminium Woven Embossing", KEYInterieurleistenAluminiumGewebepraegung, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "Interior Trim, Black", KEYInterieurleistenSchwarz4EH, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "Interior Trim, Palladium Grey", KEYInterieurleistenPalladiumgrau, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "Interior Trim, Satin Silver Matt", KEYInterieurleistenSatinsilberMatt4EK, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "Interior Trim, Silver", KEYInterieurleistenSilber, INTERIEUR, RADIOFactoryLeisten ]
+  %FACT [ "Leather Steering Wheel with Fine-Wood Trim", KEYLederlenkradEdelholzapplikation, INTERIEUR, RADIOFactoryLenkrad ]
+  %FACT [ "Leather Steering Wheel with Wood Trim", KEYLederlenkradHolzapplikation, INTERIEUR, RADIOFactoryLenkrad ]
+  %FACT_CHECK [ "Leather-Covered Instrument Panel", KEYBelederteITafel, INTERIEUR ]
+  %FACT_CHECK [ "Luggage Compartment Partition Net", KEYGepaeckraumtrennnetz, INTERIEUR ]
+  %FACT_CHECK [ "M Drive", KEYMDrive, INTERIEUR ]
+  %FACT_CHECK [ "Massage Function, Front Seats", KEYMassagefunktionVordersitze, INTERIEUR ]
+  %FACT_CHECK [ "Multifunctional Instrument Display", KEYMultifunktionalesInstrumentendisplay, INTERIEUR ]
+  %FACT_CHECK [ "Neck Warmer", KEYNackenwaermer, INTERIEUR ]
+  %FACT_CHECK [ "Passenger Airbag Deactivation", KEYBeifahrerairbagDeaktivierung, INTERIEUR ]
+  %FACT_CHECK [ "Performance Gear Lever Boot", KEYPerformanceSchalthebelbalg, INTERIEUR ]
+  %FACT_CHECK [ "Rain Sensor", KEYRegensensor, INTERIEUR ]
+  %FACT_CHECK [ "Rear Audio Controls", KEYAudiobedienungimFond, INTERIEUR ]
+  %FACT_CHECK [ "Rear Centre Armrest", KEYMittelarmlehneImFond, INTERIEUR ]
+  %FACT_CHECK [ "Rear Storage Tables", KEYAblagetischeImFond, INTERIEUR ]
+  %FACT [ "Sport Leather Steering Wheel, Black", KEYSportLederlenkradSchwarz, INTERIEUR, RADIOFactoryLenkrad ]
+  %FACT_CHECK [ "Third Row of Seats", KEYDritteSitzreihe, INTERIEUR ]
+  %FACT_CHECK [ "Through-Loading System", KEYDurchladesystem, INTERIEUR ]
+  %FACT_CHECK [ "Through-Loading System with Transport Bag", KEYDurchladesystemMitTransportsack, INTERIEUR ]
+
+//----- EXTERIEUR -----
+
+  %FACT_CHECK_EXT [ "Aerodynamics Package II", KEYMAerodynamikpaketII, EXTERIEUR ]
+  %FACT_CHECK_EXT [ "BMW Individual Hardtop in Contrast Colour", KEYIndividualHardtopinKontrastfarbe, EXTERIEUR ]
+  %FACT_CHECK_EXT [ "BMW Individual Rear Badge", KEYIndividualHeckkennzeichnung, EXTERIEUR ]
+  %FACT_CHECK_EXT [ "Black Alloy Wheels", KEYLeichtMetallRaederSchwarz, EXTERIEUR ]
+  %FACT_CHECK_EXT [ "Competition Package", KEYCompetitionpaketM3, EXTERIEUR ]
+  %FACT_EXT [ "Design Pure Excellence", KEYExterieurdesignPureExcellence, EXTERIEUR, RADIOFactoryDesign ]
+  %FACT_EXT [ "Design Pure Experience", KEYExterieurdesignPureExperience, EXTERIEUR, RADIOFactoryDesign ]
+  %FACT_EXT [ "Design Pure Extravagance", KEYExterieurdesignPureExtravagance, EXTERIEUR, RADIOFactoryDesign ]
+  %FACT_CHECK_EXT [ "Exterior Mirror Package", KEYAussenspiegelpaket, EXTERIEUR ]
+  %FACT_CHECK_EXT [ "LED Headlights, Extended", KEYLEDScheinwerferErweitert, EXTERIEUR ]
+  %FACT_CHECK_EXT [ "Laser Light", KEYLaserlicht, EXTERIEUR ]
+  %FACT_CHECK_EXT [ "Lighting Package", KEYLichtpaket, EXTERIEUR ]
+  %FACT_CHECK_EXT [ "M Exterior Package", KEYMExterieurUmfaenge, EXTERIEUR ]
+  %FACT_EXT [ "Mirror Caps, Black", KEYSpiegelkappenSchwarz, EXTERIEUR, RADIOFactorySpiegelkappen ]
+  %FACT_EXT [ "Mirror Caps, White", KEYSpiegelkappenWeiss, EXTERIEUR, RADIOFactorySpiegelkappen ]
+  %FACT_CHECK_EXT [ "Power Dome", KEYPowerdome, EXTERIEUR ]
+  %FACT_CHECK_EXT [ "Rear Spoiler Delete", KEYHeckspoilerEntfall, EXTERIEUR ]
+  %FACT_CHECK_EXT [ "Roof Trim Strips in Body Colour", KEYDachzierleistenWagenfarbe, EXTERIEUR ]

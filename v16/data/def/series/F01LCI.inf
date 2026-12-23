@@ -1,0 +1,610 @@
+      <class type="$T[Limousine] (2012-2015)">
+
+	<path>F01LCI</path>
+	<ecode>F01LCI</ecode>
+	<lcode>F01LCI</lcode>	
+	<body>LIMOUSINE</body>
+	<date>from="20120701"</date>
+        <scripting>false</scripting>
+        <imagewidth>2000</imagewidth>
+        <imageheight>1200</imageheight>
+        <highres>true</highres>
+        <pitch>min=-80 max=80</pitch>
+        <smallicons>1</smallicons>
+		<wcwname>Limousine ab 07/12</wcwname>
+
+        <:AUTOSCRIPT>
+
+          var     VARSerienlenkrad = "KEYSerienlenkrad"
+          ON      VARSerienlenkrad
+          ON      "KEYGangWaehlhebelSerie"
+          <SA100  "KEYHifiLautsprechersystem">
+          <SA100  "KEYVeloursFussmatten">
+          <SA100  "KEYInnenspiegelAutoAbblendend">
+          <SA100  "KEYInnenundAussenspiegelAutoAbblendend">
+          <SA100  "KEYFreisprecheinrichtungMitUSB">
+          <DELETE "KEYF01FLCSWSport", "KEYF01FLCD5Sport", "KEYF01FLCDFSport", "KEYF01FLCDHSport", "KEYF01FLCDKSport", "KEYF01FLCEWSport">
+          <DELETE "KEYEntfallLinesSchriftzugAussen">
+          <:AFTERCLICK>
+            show KEYLEDNebelscheinwerfer
+            case selected KEYMAerodynamikpaket hide off KEYLEDNebelscheinwerfer
+?SABI	    $include 'rules\StandardIndividual.inf'
+          </>
+
+        </>
+        
+
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion
+
+          <class type="730i">
+          <id>730i</id> 
+            <:AUTOSCRIPT>
+             <ON     "P0A96">            
+             <SA100  "KEYFelge233">
+             <ON     "KEYInterieurleistenFinelineHochglaenzend">
+             <DELETE "P0B40">
+             <DELETE "KEYAutoStartStop">
+             <DELETE "KEYDachzierleistenWagenfarbe">
+             <DELETE "KEYAblagetischeImFond">
+             <DELETE "KEYErweiterteFondklimatisierung">
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YA21>
+              <YA22>
+            </>
+          </>
+
+          <class type="730Li">
+          <id>730Li</id> 
+  	    <ecode>F02</ecode>
+            <:AUTOSCRIPT>
+             <ON     "P0A17">
+             <SA100  "KEYFelge233">
+             <ON     "KEYInterieurleistenFinelineHochglaenzend">
+             <SA100  "KEYSonnenrolloHeckscheibe">
+             <DELETE "P0B40">
+             <DELETE "KEYAutoStartStop">
+             <DELETE "KEYFondschutzdecke">
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YE21>
+              <YE22>
+              <YE25>
+            </>
+          </>
+
+          <class type="740i">
+          <id>740i</id>
+            <:AUTOSCRIPT>
+             <ON     "P0A96">            
+             <SA100  "KEYAutoStartStop">
+             <SA100  "KEYFelge234">
+             <ON     "KEYInterieurleistenFinelineHochglaenzend">
+             <DELETE "P0B40">
+             <DELETE "KEYDachzierleistenWagenfarbe">
+             <DELETE "KEYAblagetischeImFond">
+             <DELETE "KEYErweiterteFondklimatisierung">
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YA61>
+              <YA62>
+              <YA63>
+            </>
+          </>
+
+          <class type="740Li">
+          <id>740Li</id> 
+  	    <ecode>F02</ecode>
+            <:AUTOSCRIPT>
+             <ON     "P0A17">
+             <SA100  "KEYAutoStartStop">
+             <SA100  "KEYFelge234">
+             <ON     "KEYInterieurleistenFinelineHochglaenzend">
+             <SA100  "KEYSonnenrolloHeckscheibe">
+             <DELETE "P0B40">
+             <DELETE "KEYFondschutzdecke">             
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YE41>
+              <YE42>
+              <YE43>
+              <YE44>
+              <YE45>              
+            </>
+          </>
+          
+          <class type="740Li xDrive">
+          <id>x740Li</id> 
+  	    <ecode>F02</ecode>
+            <:AUTOSCRIPT>
+             <ON     "P0A17">
+             <SA100  "KEYAutoStartStop">
+             <SA100  "KEYFelge234">
+             <ON     "KEYInterieurleistenFinelineHochglaenzend">
+             <SA100  "KEYSonnenrolloHeckscheibe">
+             <DELETE "P0B40">
+             <DELETE "KEYParkassistent">
+             <DELETE "KEYStauassistent">             
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YF41>
+              <YF42>   
+              <YF43>
+            </>
+          </>          
+
+          <class type="750i">
+          <id>750i</id>
+            <:AUTOSCRIPT>
+             <ON     "P0A96">            
+             <SA100  "KEYAutoStartStop">
+             <SA100  "KEYFelge234">
+             <ON     "KEYInterieurleistenFinelineHochglaenzend">
+             <DELETE "P0B40">
+             <DELETE "KEYDachzierleistenWagenfarbe">
+             <DELETE "KEYAblagetischeImFond">
+             <DELETE "KEYErweiterteFondklimatisierung">
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YA81>
+              <YA82>
+              <YA83>
+            </>
+          </>
+
+          <class type="750Li">
+          <id>750Li</id> 
+  	    <ecode>F02</ecode>
+            <:AUTOSCRIPT>
+             <ON     "P0A17">
+             <SA100  "KEYAutoStartStop">
+             <SA100  "KEYFelge234">
+             <ON     "KEYInterieurleistenFinelineHochglaenzend">
+             <SA100  "KEYSonnenrolloHeckscheibe">
+             <DELETE "P0B40">
+             <DELETE "KEYFondschutzdecke">             
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YE81>
+              <YE82>
+              <YE83>
+              <YE85>
+            </>
+          </>
+
+          <class type="750i xDrive">
+          <id>x750i</id>
+            <:AUTOSCRIPT>
+             <ON     "P0A96">            
+             <SA100  "KEYAutoStartStop">
+             <SA100  "KEYFelge234">
+             <ON     "KEYInterieurleistenFinelineHochglaenzend">
+             <DELETE "P0B40">
+             <DELETE "KEYDachzierleistenWagenfarbe">
+             <DELETE "KEYAblagetischeImFond">
+             <DELETE "KEYParkassistent">
+             <DELETE "KEYErweiterteFondklimatisierung">
+             <DELETE "KEYStauassistent">             
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YB61>
+              <YB62>
+              <YB63>
+            </>
+          </>
+
+          <class type="750Li xDrive">
+          <id>x750Li</id>
+  	    <ecode>F02</ecode>
+            <:AUTOSCRIPT>
+             <ON     "P0A17">
+             <SA100  "KEYAutoStartStop">
+             <SA100  "KEYFelge234">
+             <ON     "KEYInterieurleistenFinelineHochglaenzend">
+             <SA100  "KEYSonnenrolloHeckscheibe">
+             <DELETE "P0B40">
+             <DELETE "KEYParkassistent">
+             <DELETE "KEYStauassistent">             
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YF81>
+              <YF82>
+              <YF83>
+              <YF01>
+            </>
+          </>
+
+          <class type="760i">
+          <id>760i</id>  
+            <:AUTOSCRIPT>
+             <ON     "P0A96">
+             <SA100  "KEYFelge250">
+             <SA100  "KEYAlarmanlage">
+             <SA100  "KEYGlasschiebedach">
+             <SA100  "KEYSonnenrolloHeckscheibe">
+	     <SA100  "KEYInnenundAussenspiegelAutoAbblendend">
+	     <ON     "KEYInterieurleistenNussbaumwurzelMitIntarsienErweitert">
+	     <SA100  "KEYKlimaautomatik4Zonen">
+	     <SA100  "KEYBelederteITafel">
+	     <SA100  "KEYAmbientesLicht">
+	     <SA100  "KEYParkDistanceControl">
+	     <SA100  "KEYHarmanKardonSurroundSoundSystem">
+             <DELETE "P0B40">
+             <DELETE "KEYEdelholzausfuehrungPappelMaserhellHochglaenzend", "KEYInterieurleistenFinelineHochglaenzend", "KEYInterieurleistenEscheMaserAnthrazit"> 
+             <DELETE "KEYGraukeilfrontscheibe">
+             <DELETE "KEYAutoStartStop">
+             <DELETE "KEYInterieurleistenAluminiumFeinschliff", "KEYInterieurleistenFinelineNatur", "KEYInterieurleistenNussbaumwurzelMitIntarsien">
+             <DELETE "KEYHifiLautsprechersystem">
+             <DELETE "KEYAblagetischeImFond">
+             <DELETE "KEYIndividualDachhimmelAnthrazit">
+             <DELETE "KEYF01FLCSW", "KEYF01FLCD5", "KEYF01FLCDF", "KEYF01FLCDH", "KEYF01FLCDK", "KEYF01FLCEW">
+             <DELETE "KEYErweiterteFondklimatisierung">
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YA41>
+              <YA42>
+            </>
+          </>
+
+          <class type="760Li">
+          <id>760Li</id> 
+  	    <ecode>F02</ecode>
+            <:AUTOSCRIPT>
+             <ON     "P0A17">
+             <SA100  "KEYFelge250">
+             <SA100  "KEYAlarmanlage">
+             <SA100  "KEYGlasschiebedach">
+             <SA100  "KEYSonnenrolloHeckscheibe">
+	     <SA100  "KEYSonnenrolloHeckSeitenscheibe">
+	     <SA100  "KEYInnenundAussenspiegelAutoAbblendend">
+	     <ON     "KEYInterieurleistenNussbaumwurzelMitIntarsienErweitert">
+	     <SA100  "KEYKlimaautomatik4Zonen">
+	     <SA100  "KEYBelederteITafel">
+	     <SA100  "KEYAmbientesLicht">
+	     <SA100  "KEYParkDistanceControl">
+	     <SA100  "KEYHarmanKardonSurroundSoundSystem">
+             <DELETE "P0B40"> 
+             <DELETE "KEYEdelholzausfuehrungPappelMaserhellHochglaenzend", "KEYInterieurleistenFinelineHochglaenzend", "KEYInterieurleistenNussbaumwurzelMitIntarsien"> 
+             <DELETE "KEYGraukeilfrontscheibe">
+             <DELETE "KEYAutoStartStop">
+             <DELETE "KEYInterieurleistenAluminiumFeinschliff", "KEYInterieurleistenFinelineNatur", "KEYInterieurleistenEscheMaserAnthrazit">
+             <DELETE "KEYHifiLautsprechersystem">
+             <DELETE "KEYIndividualDachhimmelAnthrazit">
+             <DELETE "KEYF01FLCSW", "KEYF01FLCD5", "KEYF01FLCDF", "KEYF01FLCDH", "KEYF01FLCDK", "KEYF01FLCEW">
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YG01>
+              <YG02>
+              <YG03>
+            </>
+          </>
+
+          <class type="730d">
+            <id>730d</id>
+            <:AUTOSCRIPT>
+             <ON     "P0A96">            
+             <SA100  "KEYAutoStartStop">
+             <SA100  "KEYFelge233">
+             <SA100  "KEYInterieurleistenFinelineHochglaenzend">
+             <DELETE "P0B40">
+             <DELETE "KEYDachzierleistenWagenfarbe">
+             <DELETE "KEYAblagetischeImFond">
+             <DELETE "KEYErweiterteFondklimatisierung">
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YC21>
+              <YC22>
+            </>
+          </>
+          
+          <class type="730d xDrive">
+          <id>x730d</id> 
+            <:AUTOSCRIPT>
+             <ON     "P0A96">            
+             <SA100  "KEYAutoStartStop">
+             <SA100  "KEYFelge233">
+             <ON     "KEYInterieurleistenFinelineHochglaenzend">
+             <DELETE "P0B40">
+             <DELETE "KEYDachzierleistenWagenfarbe">
+             <DELETE "KEYAblagetischeImFond">
+             <DELETE "KEYParkassistent">
+             <DELETE "KEYErweiterteFondklimatisierung">
+             <DELETE "KEYStauassistent">             
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+             <YC41>
+             <YC42>
+            </>
+          </>          
+
+          <class type="730Ld">
+          <id>730Ld</id>
+  	    <ecode>F02</ecode>
+            <:AUTOSCRIPT>
+             <ON     "P0A17">
+             <SA100  "KEYAutoStartStop">
+             <SA100  "KEYFelge233">
+             <ON     "KEYInterieurleistenFinelineHochglaenzend">
+             <SA100  "KEYSonnenrolloHeckscheibe">
+             <DELETE "P0B40">
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YG41>
+              <YG42>
+              <YG44>
+              <YG47>
+            </>
+          </>
+
+
+          <class type="740d">
+          <id>740d</id> 
+            <:AUTOSCRIPT>
+             <ON     "P0A96">            
+             <SA100  "KEYAutoStartStop">
+             <SA100  "KEYFelge234">
+             <ON     "KEYInterieurleistenFinelineHochglaenzend">
+             <DELETE "P0B40">
+             <DELETE "KEYDachzierleistenWagenfarbe">
+             <DELETE "KEYAblagetischeImFond">
+             <DELETE "KEYErweiterteFondklimatisierung">
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YC81>
+              <YC82>
+            </>
+          </>
+
+          <class type="740d xDrive">
+          <id>x740d</id> 
+            <:AUTOSCRIPT>
+             <ON     "P0A96">            
+             <SA100  "KEYAutoStartStop">
+             <SA100  "KEYFelge234">
+             <ON     "KEYInterieurleistenFinelineHochglaenzend">
+             <DELETE "P0B40">
+             <DELETE "KEYDachzierleistenWagenfarbe">
+             <DELETE "KEYAblagetischeImFond">
+             <DELETE "KEYParkassistent">
+             <DELETE "KEYErweiterteFondklimatisierung">
+             <DELETE "KEYStauassistent">             
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YB01>
+              <YB02>
+            </>
+          </>
+
+$ifdef WCW  
+
+          <class type="740Ld xDrive">
+          <id>x740Ld</id>           
+            <market>CA</market>            
+            <:AUTOSCRIPT>
+             <ON     "P0A17">
+             <SA100  "KEYAutoStartStop">
+             <SA100  "KEYFelge234">
+             <ON     "KEYInterieurleistenFinelineHochglaenzend">
+             <SA100  "KEYIntegrierteUniversalfernbedienung">
+             <SA100  "KEYGlasschiebedach">
+             <SA100  "KEYKlimaautomatik4Zonen">  
+             <SA100  "KEYAdaptivesKurvenlicht">
+             <SA100  "KEYNavigationssystemProfessional">  
+             <SA100  "KEYHifiLautsprechersystem">
+             <DELETE "P0B40">
+             <DELETE "KEYFelge233">
+             <DELETE "KEYDachzierleistenWagenfarbe">
+             <DELETE "KEYParkassistent">
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YG63>
+            </>
+          </> 
+          
+$endif   
+          
+          <class type="750d xDrive">
+          <id>x750d</id> 
+            <:AUTOSCRIPT>
+             <ON     "P0A96">            
+             <SA100  "KEYAutoStartStop">
+             <SA100  "KEYFelge250">
+             <ON     "KEYInterieurleistenFinelineHochglaenzend">
+             <DELETE "P0B40">
+             <DELETE "KEYDachzierleistenWagenfarbe"> 
+             <DELETE "KEYAblagetischeImFond">
+             <DELETE "KEYParkassistent">
+             <DELETE "KEYErweiterteFondklimatisierung">
+             <DELETE "KEYStauassistent">             
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YB81>
+              <YB82>
+            </>
+          </>
+          
+          <class type="750Ld xDrive">
+          <id>x750Ld</id> 
+            <ecode>F02</ecode>
+            <:AUTOSCRIPT>
+             <ON     "P0A17">
+             <SA100  "KEYAutoStartStop">
+             <SA100  "KEYFelge250">
+             <ON     "KEYInterieurleistenFinelineHochglaenzend">
+             <SA100  "KEYSonnenrolloHeckscheibe">             
+             <DELETE "P0B40">
+             <DELETE "KEYDachzierleistenWagenfarbe"> 
+             <DELETE "KEYParkassistent">
+             <DELETE "KEYStauassistent">             
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YF61>
+              <YF62>
+            </>
+          </>           
+
+$ifndef WCW           
+          <class type="ActiveHybrid 7">
+          <id>h7</id>              
+            <ecode>F04</ecode>
+            <:AUTOSCRIPT>
+             <ON      "P0A96">
+             <SA100   "KEYKlimaautomatik4Zonen">
+             <SA100   "KEYFelge234">
+             <ON      "KEYInterieurleistenFinelineHochglaenzend">
+             <SA100   "KEYNavigationssystemProfessional">
+             <DELETE  "KEYModellschriftzugEntfall">
+             <DELETE  "KEYDachzierleistenWagenfarbe">
+             <DELETE  "KEYAnhaengerkupplungSchwenkbar">
+             <DELETE  "KEYAutoStartStop">
+             <DELETE  "KEYAblagetischeImFond">
+             <DELETE  "KEYIndividualKuehlbox">
+             <DELETE  "KEYErweiterteFondklimatisierung">
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YA01>
+              <YA02>
+            </>
+          </>
+
+          <class type="ActiveHybrid 7 L">
+            <id>h7L</id>    
+  	    <ecode>F04</ecode>
+            <:AUTOSCRIPT>
+             <ON      "P0A17">
+             <SA100   "KEYKlimaautomatik4Zonen">
+             <SA100   "KEYFelge234">
+             <ON      "KEYInterieurleistenFinelineHochglaenzend">
+             <SA100   "KEYSonnenrolloHeckscheibe">
+	     <SA100   "KEYNavigationssystemProfessional">
+             <DELETE  "KEYModellschriftzugEntfall">
+             <DELETE  "KEYAnhaengerkupplungSchwenkbar">
+             <DELETE  "KEYAutoStartStop">
+             <DELETE  "KEYIndividualKuehlbox">
+             <DELETE  "KEYErweiterteFondklimatisierung">
+            </>
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <YE01>
+              <YE02>
+              <YE03>
+            </>
+          </>          
+
+$endif
+
+$ifdef DEFINE_USVersion
+
+          <class type="740i">
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <137A>
+              <147A>
+              <157A>              
+            </>
+          </>
+
+          <class type="750i">
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <137B>
+              <147B>
+              <157B>              
+            </>
+          </>
+          
+          <class type="750i xDrive">
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <137D>
+              <147D>
+              <157D>              
+            </>
+          </>
+          
+          <class type="740Li">
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <137F>
+              <147F>
+              <157F>              
+            </>
+          </>
+          
+          <class type="740Li xDrive">
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <137N>
+              <147N>
+              <157N>              
+            </>
+          </>
+          
+          <class type="750Li">
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <137G>
+              <147G>
+              <157G>              
+            </>
+          </>
+          
+          <class type="750Li xDrive">
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <137I>
+              <147I>
+              <157I>              
+            </>
+          </>
+          
+          <class type="760Li">
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <137K>
+              <147K>
+              <157K>              
+            </>
+          </>
+          <class type="740Ld xDrive (US only)">
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <157O>
+            </>
+          </>          
+                   
+          <class type="ActiveHybrid 7 L">
+            <*class type="DEF" ref="F01LCI">
+            <:KEYS>
+              <137L>
+              <147L>
+              <157L>              
+            </>
+          </>
+
+$endif
+
+        </>
+      </>

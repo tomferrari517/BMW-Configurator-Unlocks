@@ -1,0 +1,196 @@
+
+      <class type="Roadster">
+
+        <path>E89LCIRoadster</path>
+	<ecode>E89LCI</ecode>
+	<lcode>E89LCI</lcode>
+	<body>ROADSTER</body>
+        <date>from="20130301"</date>
+        <scripting>false</scripting>
+        <highres>true</highres>
+        <pitch>min=-80 max=80</pitch>
+        <smallicons>1</smallicons>
+        <optiondefinition>1</optiondefinition>
+	<wcwname>Roadster ab 03/13</wcwname>        
+
+        <:AUTOSCRIPT>
+
+          hidegroup "TRANSPORT"          
+          ON      "P0B39"         
+          ON      "KEYVerdeckOffen"
+          var     VARSerienlenkrad = "KEYSerienlenkrad"
+          ON      VARSerienlenkrad
+          ON      "KEYSerienlenkrad"
+          ON      "KEYInterieurleistenSatinsilberMatt"         
+          SA100   "GASchaltgetriebe"
+          ON      "KEYRadioProfessional"          
+          DELETE  "KEYE89FGMOE*", "KEYE89FGMOF*", "KEYE89FGUOE*", "KEYE89FGUOF*", "KEYE89FLKWT*", "KEYE89FNAEWSport"
+          DELETE  "KEYMSportfahrwerk" 
+          DELETE  "KEYSerienfahrwerk"         
+          DELETE  "KEYInterieurleistenMetallgewebe", "KEYEdelholzausfuehrungFinelineBraun"
+
+          <:AFTERCLICK>
+	    $include 'rules\StandardIndividual.inf'
+          </>
+        </>
+
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion
+
+          <class type="sDrive18i">
+            <id>18i</id>            
+            <*class type="DEF" ref="E89LCIRoadster">
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge290"
+              SA100  "KEYE89FASAT"
+              DELETE "KEYMAerodynamikpaket"
+              DELETE "KEYSportautomatikDoppelkupplungsgetriebe"
+              DELETE "KEYInterieurleistenAluminiumCarbon"
+              DELETE "KEYEntfallLinesSchriftzugAussen"              
+            </>
+            <:KEYS>
+              <LL11>
+              <LL12>
+            </>
+          </>          
+          
+          <class type="sDrive20i">
+            <id>20i</id>           
+            <date>from="20130301" to="99991231"</date>
+            <proddate>from="20130301" to="99991231"</proddate>             
+            <*class type="DEF" ref="E89LCIRoadster">
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge290"  
+              SA100  "KEYE89FASAT"  
+              DELETE "KEYMAerodynamikpaket"
+              DELETE "KEYSportautomatikDoppelkupplungsgetriebe" 
+              DELETE "KEYInterieurleistenAluminiumCarbon"              
+              DELETE "KEYEntfallLinesSchriftzugAussen"              
+            </>
+            <:KEYS>
+              <LL31>
+              <LL32>
+            </>
+          </>
+
+          <class type="sDrive28i">
+            <id>28i</id>           
+            <date>from="20130301" to="99991231"</date>
+            <proddate>from="20130301" to="99991231"</proddate>             
+            <*class type="DEF" ref="E89LCIRoadster">
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge290"
+              SA100  "KEYE89FLYSW" 
+              DELETE "KEYE89FASAT"              
+              DELETE "KEYMAerodynamikpaket"
+              DELETE "KEYSportautomatikDoppelkupplungsgetriebe"
+              DELETE "KEYInterieurleistenAluminiumCarbon"              
+              DELETE "KEYEntfallLinesSchriftzugAussen"              
+            </>
+            <:KEYS>
+              <LL51>
+              <LL52>
+              <LL53>              
+            </>
+          </>
+
+          <class type="sDrive35i">
+            <id>35i</id>           
+            <date>from="20130301" to="99991231"</date>
+            <proddate>from="20130301" to="99991231"</proddate>             
+            <*class type="DEF" ref="E89LCIRoadster">
+            <:AUTOSCRIPT>
+              SA100  "KEYFelge514"
+              SA100  "KEYE89FLYSW"
+              SA100  "KEYInterieurleistenAluminiumLaengsschliff"
+              DELETE "KEYE89FASAT"                
+              DELETE "KEYMAerodynamikpaket"
+              DELETE "KEYAutoStartStop"
+              DELETE "KEYSportAutomatikgetriebe"
+              DELETE "KEYInterieurleistenAluminiumCarbon"              
+              DELETE "KEYEntfallLinesSchriftzugAussen"                
+            </>
+            <:KEYS>
+              <LM71>
+              <LM72>
+              <LM73>              
+            </>
+          </>
+
+          <class type="sDrive35is">
+            <id>35is</id>           
+            <date>from="20130301" to="99991231"</date>
+            <proddate>from="20130301" to="99991231"</proddate>             
+            <*class type="DEF" ref="E89LCIRoadster">
+            <:AUTOSCRIPT>
+              SA100  "KEYMAerodynamikpaket"
+              SA100  "KEYFelge295"
+              SA100  "KEYE89FLYSWSport" 
+              SA100  "KEYInterieurleistenAluminiumCarbon"
+              SA100  "KEYIndividualDachhimmelAnthrazit"
+              SA100  "KEYAdaptivesMSportfahrwerk"
+              SA100  "KEYSportautomatikDoppelkupplungsgetriebe"
+              SA100  "KEYMLederlenkradMitSchaltwippenUndMultifunktion"
+              SA100  "KEYMultifunktionslenkrad"
+              SA100  "KEYVeloursfussmatten"
+              DELETE "KEYSerienlenkrad", "KEYSportlenkradMitSchaltwippen", "KEYMLederlenkrad"
+              DELETE "KEYSerienfahrwerk", "KEYMSportfahrwerk"
+              DELETE "KEYE89FASAT", "KEYE89FLYSW", "KEYE89FLYSY", "KEYE89FLYCY", "KEYE89FLYD1", "KEYE89FPAD1", "KEYE89FPACY", "KEYE89FPASW", "KEYE89FPASY"               
+              DELETE "KEYInterieurleistenSatinsilberMatt"
+              DELETE "KEYAutoStartStop" 
+              DELETE "GASchaltgetriebe", "KEYSportAutomatikgetriebe"
+              DELETE "P0A61", "P0668", "P0A92"            
+            </>
+            <:KEYS>
+              <LM11>
+              <LM12>
+              <LM13>              
+            </>
+          </>
+
+$endif
+
+$ifdef DEFINE_USVersion
+
+          <class type="sDrive28i">
+            <date>from="20130301" to="99991231"</date>
+            <proddate>from="20130301" to="99991231"</proddate>             
+            <*class type="DEF" ref="E89LCIRoadster">
+            <:KEYS>
+              <12ZA>
+              <13ZA>
+            </>
+          </>
+
+          <class type="sDrive35i">
+            <date>from="20130301" to="99991231"</date>
+            <proddate>from="20130301" to="99991231"</proddate>             
+            <*class type="DEF" ref="E89LCIRoadster">
+            <:KEYS>
+              <0929>
+              <1029>
+              <1129>
+              <12ZB>
+              <13ZB>
+            </>
+          </>
+          
+          <class type="sDrive35is">
+            <date>from="20130301" to="99991231"</date>
+            <proddate>from="20130301" to="99991231"</proddate>             
+            <*class type="DEF" ref="E89LCIRoadster">
+            <:KEYS>
+              <1130>
+              <12ZC>
+              <13ZC>
+            </>
+          </>          
+
+$endif
+
+
+        </>
+
+      </>
+

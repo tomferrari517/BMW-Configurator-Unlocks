@@ -1,0 +1,346 @@
+
+    <class type="E70Sav">
+
+      <name>SAV</name>
+
+      <:VIEWS>
+	<:frontseite>
+	  <angle>45</angle>
+	  <pov>FRONTSIDE</pov>
+	  <bodyframe>x=114 y=114 w=795 h=411</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>9000</w>
+            <h>9000</h>
+            <x>500</x>
+            <y>0</y>
+          </>
+	</>
+	<:seite>
+	  <angle>90</angle>
+	  <pov>SIDE</pov>
+	  <bodyframe>x=23 y=135 w=965 h=356</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>8600</w>
+            <h>8600</h>
+            <x>700</x>
+            <y>-100</y>
+          </>
+	</>
+	<:heckseite>
+	  <angle>225</angle>
+	  <pov>REARSIDE</pov>
+	  <bodyframe>x=87 y=118 w=846 h=386</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>8600</w>
+            <h>8600</h>
+            <x>700</x>
+            <y>100</y>
+          </>
+	</>
+	<:interior>
+	  <angle>180</angle>
+	  <pov>DASHBOARD</pov>
+	  <bodyframe>x=0 y=0 w=1000 h=600</bodyframe>
+          <:cosy>
+            <width>980</width>
+            <height>460</height>
+            <w>10000</w>
+            <h>4600</h>
+            <x>0</x>
+            <y>3200</y>
+          </>
+	</>
+        <:centerpano>
+          <angle>0</angle>
+          <pov>CENTERPANO</pov>
+          <bodyframe>x=0 y=0 w=4320 h=1200</bodyframe>
+        </>
+      </>
+
+      <:COMPONENTS>
+
+        <KEYECEVersion>
+        <KEYUSVersion>
+
+	<P0354>
+	<P0475>
+	<P0A35>
+	<P0A43>
+	<P0A52>
+	<P0A53>
+	<P0A70>
+	<P0416>
+	<P0300>
+	<P0668>
+        <P0A82>
+;        <P0A90>
+
+?ACC    CATInterieurfarben
+
+	KEYE70FAVAT
+	KEYE70FKCSW
+	KEYE70FKCB4
+
+	KEYE70FLUSW
+	KEYE70FLUSWSport
+	KEYE70FLUSWKomfort
+	KEYE70FLVSW
+
+	KEYE70FLUF1
+	KEYE70FLUF1Sport
+	KEYE70FLUF1Komfort
+	KEYE70FNAF1Sport
+	KEYE70FNAF1Komfort
+
+	KEYE70FLUD3
+	KEYE70FLUD3Sport
+	KEYE70FLUD3Komfort
+
+	KEYE70FLUD4
+	KEYE70FLUD4Sport
+	KEYE70FLUD4Komfort
+
+	KEYE70FLUB4
+	KEYE70FLUB4Sport
+	KEYE70FLUB4Komfort
+	KEYE70FLUAD
+	KEYE70FLUADSport
+	KEYE70FLUADKomfort
+
+	KEYE70FLVSWKomfort
+	KEYE70FLVB4Komfort
+	
+	KEYE70FNASWSport
+	KEYE70FNASWKomfort
+	KEYE70FNAB4Sport
+	KEYE70FNAB4Komfort
+
+
+
+
+	;---- Ausstattungen: ------
+
+$ifdef DEFINE_COSY
+	KEYFelge209
+	KEYFelge210
+	KEYFelge211
+	KEYFelge212
+	KEYFelge213
+	KEYFelge214
+$endif
+	KEYAerodynamikpaket
+	KEYMLederlenkrad
+	KEYNebelscheinwerfer
+	KEYSportlenkrad
+	KEYDachreling
+	KEYPanoramaglasdach
+	KEYParkDistanceControl
+?A	KEYParkDistanceControlHinten
+?ACC    KEYParkDistanceControlLow
+	KEYScheinwerferwaschanlage
+	KEYXenonscheinwerfer
+	KEYTeileWagenfarbe
+	KEYTrittbrett
+        KEYModellschriftzugEntfall
+?ACC    KEYSchneeketten
+?ACC    KEYAuspuffrohrblendeChrom
+?A      KEYIndividualHochglanzShadowline
+?A      KEYSportpaket
+
+?ACC    <:CATInterieurleisten>
+?ACC      <iconfile>KEYInterieurleistenAluminiumLaengsschliff</iconfile>
+?ACC    </>
+
+	<:KEYInterieurleistenGraphitanMatt>
+	  <btn>type=radio deselect=false</btn>
+	</>
+	<:KEYInterieurleistenAluminiumLaengsschliff>
+	  <btn>type=radio deselect=false</btn>
+	</>
+	<:KEYInterieurleistenBambusMaserDunkel>
+	  <btn>type=radio deselect=false</btn>
+	</>
+	<:KEYInterieurleistenNussbaumwurzel>
+	  <btn>type=radio deselect=false</btn>
+	</>
+	<:KEYInterieurleistenPappelMaserHell>
+	  <btn>type=radio deselect=false</btn>
+	</>
+
+?ACC	<:CATLenkraederMultifunktion>
+?ACC      <name>Lenkräder</name>
+?ACC      <iconfile>KEYSerienlenkrad</iconfile>
+?ACC	</>
+	KEYSerienlenkrad
+        <:KEYSportLederlenkrad>
+          <parent>CATLenkraederMultifunktion</parent>
+        </>
+?ACC    <:KEYSportlenkradDekorblendeNussbaumwurzel>
+?ACC      <parent>CATLenkraederMultifunktion</parent>
+?ACC    </>
+?ACC    <:KEYSportlenkradDekorblendePappelMaser>
+?ACC      <parent>CATLenkraederMultifunktion</parent>
+?ACC    </>
+
+	KEYLenkradheizung
+	KEYGeschwindigkeitsregelungMitBremsfunktion
+	KEYAdaptiveDrive
+	
+?ACC    <:CATWaehlhebel>
+?ACC      <iconfile>KEYGangWaehlhebelSerie</iconfile>
+?ACC    </>
+?ACC      KEYGangWaehlhebelSerie
+?ACC	  KEYGangWaehlhebelNussbaumwurzel
+?ACC	  KEYGangWaehlhebelPappelMaserHell
+
+?ACC    <KEYEdelstahlpedale>
+        <:KEYKlimaautomatik>
+          <name>Klimaautomatik, 2-Zonen</name>
+        </>
+?ACC    KEYStandheizung        
+	KEYBordmonitor
+	KEYNavigationssystemProfessional
+ 	KEYTVFunktion
+ 	KEYInternet
+	KEYRueckfahrkamera
+?ACC    KEYFrontkamera
+?ACC    KEYSeitenkamera
+	KEYBordmonitormitTVFunktion
+	KEYSpracheingabesystem
+	KEYHifiLautsprechersystem
+	KEYHifiSystemProfessional
+
+?ACC	<KEYDVDSystem>
+?ACC	<KEYBMWDVDSystemAdvanced>
+?ACC    <KEYDVDSystemTablet>
+?ACC	<KEYCDAufbewahrungstasche>
+?ACC	<:KEYCDWechsler>
+?ACC      <visibility>detail</visibility>
+?ACC    </>
+?ACC    <:KEYFreisprecheinrichtungBluetooth>
+?ACC      <visibility>detail</visibility>
+?ACC    </>
+?ACC	<KEYiPodSchnittstelle>
+?ACC    <:KEYUSBAudioSchnittstelle>
+?ACC      <visibility>detail</visibility>
+?ACC    </>
+
+	KEYIndividualSonnenschutzverglasung
+	KEYSonnenrolloSeitenscheibe
+?ACC    KEYSonnenschutz	
+	KEYGepaeckraumtrennnetz
+        KEYSkisack
+	KEYRaucherpaket
+
+	KEYSitzheizung
+	KEYAktiveSitzverstellung
+        KEYAktiveSitzbelueftung
+	KEYDritteSitzreihe
+
+$ifdef COSY
+        KEYVeloursFussmatten
+$else
+        
+        <CATFussmatten>
+          <KEYVeloursFussmatten>
+          <KEYFussmattenCrossCountry>
+          <KEYGummiFussmattenE70>
+$endif
+
+        KEYIndividualDachhimmelAnthrazit
+        
+?ACC	<KEYHandlampe>
+?ACC    <KEYLEDlampe>
+?ACC	<KEYLeseleuchte>
+?ACC    <KEYBeleuchteteEinstiegsleiste>
+
+	KEYRegensensor
+?A      KEYGruenkeilfrontscheibe
+        KEYGraukeilfrontscheibe
+	KEYInnenspiegelAutoAbblendend
+	KEYInnenspiegelKompass
+	KEYIntegrierteUniversalfernbedienung
+	KEYAlarmanlage
+
+	<:KEYKomfortsitz>
+	  <visibility>false</visibility>
+	</>
+	<:KEYSportsitz>
+	  <visibility>false</visibility>
+	</>
+
+        <CATDachsysteme>
+          <KEYGrundtraeger>
+          <KEYUniversalhalterung>
+	  <KEYGepaeckkorb>
+	  <KEYGepaeckkorbKlein>
+;          <KEYSkitraeger>
+	  <KEYSkiSnowboardhalterung>
+;	   <KEYSnowboardhalterung>
+	  <KEYSurfboardhalterung>
+          <:KEYRennradhalterung>
+	    <visibility>detail</visibility>
+          </>          
+          <KEYTourenradhalterung>
+          <KEYDachbox640>
+ 	  <KEYFahrradlift>
+ 	  <KEYUniversallift>
+
+?ACC	<:KEYUnterfahrschutz>
+;        <visibility>detail</visibility>
+?ACC    </>
+?ACC    <KEYSchmutzfaengerDetailOnly>
+?ACC	<KEYCarCoverOutdoor>
+?ACC    <KEYCarCoverOutdoorFrontscheibe>
+
+?ACC	 <KEYHecktraegerFuerFahrraeder>
+?ACC	 <KEYHecktraegerFuerFahrraederHoch>
+
+?ACC	<CATGepaeckraum>
+?ACC	  <KEYAntirutschmatte>
+?ACC      <KEYGepaeckraumFormmatte>
+?ACC      <KEYGepaeckraumNetzKante>
+?ACC	  <KEYGepaeckraumFaltbox>
+?ACC	  <KEYGepaeckraumFixiergurte>
+?ACC	  <KEYGepaeckraumSpanngurte>
+?ACC      <KEYGepaeckraumbodennetz>
+?ACC	  <KEYGepaeckraumWanne>
+?ACC	  <KEYGepaeckraumwendematte>
+?ACC	  <KEYLaderaumSchutzdecke>
+?ACC	  <KEYLadekantenSchutzmatte>
+?ACC      <KEYGepaeckraumAblagenpaket>
+?ACC      <KEYGepaeckraumTrennetz>
+?ACC      <KEYGepaeckraumTrennetzRollo>
+
+	<KEYAnhaengerkupplung>
+
+;?ACC    <KEYFondschutzdecke>
+?ACC     <KEYCleanbag>
+?ACC     <:KEYGurthalter>
+?ACC       <visibility>detail</visibility>
+?ACC     </>
+?ACC	 <KEYKuehltasche>
+?ACC	 <KEYStaufachModul>
+?ACC	 <KEYKleiderbuegel>
+?ACC     <KEYLehnentasche>
+?ACC     <KEYSchirmkoecher>
+?ACC     <KEYHundesicherheitsgeschirr>
+
+
+
+?ACC	 <CATKindersitze>
+?ACC	  <KEYBabyseat>
+?ACC	  <KEYJuniorseat>
+?ACC	  <KEYJuniorseatII>
+?ACC	  <KEYJuniorseatII_III>
+?ACC      <KEYJuniorseatRucksack>
+
+      </>
+
+    </>

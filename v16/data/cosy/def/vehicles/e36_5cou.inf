@@ -1,0 +1,34 @@
+ $T [ "00000000", "99999999" ]
+ $P [ "Z3\Coupe\" ]
+
+ $S [ #351 "nappaleder" "FQ8SW" [ "$L 'mask-1' #M $C '1-schwarz' " ] ]
+ $S [ #351 "nappaleder" "FQ8SY" [ "$L 'mask-1' #M $C '1-schwarz' " ] ]
+ $S [ #351 "nappaleder" "FQ8PB" [ "$L 'mask-1' #M $C '1-schwarz' " ] ]
+ $S [ #351 "nappaleder" "FQ8TD" [ "$L 'mask-1' #M $C '1-schwarz' " ] ]
+ $S [ #351 "nappaleder" "FQ8TL" [ "$L 'mask-1' #M $C '1-schwarz' " ] ]
+
+ $S [ #351 "erweitertelederausstattung" "FO2SW" [ "$L 'mask-1' #M $C '1-schwarz' " ] ]
+ $S [ #351 "erweitertelederausstattung" "FO2SY" [ "$L 'mask-1' #M $C '1-walnuss' " ] ]
+ $S [ #351 "erweitertelederausstattung" "FO2TD" [ "$L 'mask-1' #M $C '1-taninrot' " ] ]
+ $S [ #351 "erweitertelederausstattung" "FO2PB" [ "$L 'mask-1' #M $C '1-topasblau' " ] ]
+ $S [ #351 "erweitertelederausstattung" "FO2TL" [ "$L 'mask-1' #M $C '1-schwarz' " ] ]
+ $S [ #358 "interieur"                          [ "$L 'mask-2' #M $Z" ] ]
+
+ $C [ "exterieur"  $F [ "p0300" "p0415" "p0337" "p0306" "p0354" "p0430" "p0364" "p0668" "p0468" "p0475" "p0362" "p0472"  ] $V [ "frontseite"[45] "heckseite"[225]  ]
+      "interieur"  $F [ "fq8sw" "fq8sy" "fq8pb" "fq8td" "fq8tl"  ] $V [ "nappaleder"[0]  ]
+      "interieur"  $F [ "fo2sw" "fo2sy" "fo2td" "fo2pb" "fo2tl"  ] $V [ "erweitertelederausstattung"[0]  ]
+       ]
+ $O [  "KEYFelge42Verbund" [2]  "KEYFelgeRadialstyling268" [2]  ]
+
+
+
+
+
+
+
+
+
+
+
+
+

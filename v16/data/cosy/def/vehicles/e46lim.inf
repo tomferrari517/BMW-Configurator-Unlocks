@@ -1,0 +1,74 @@
+ $T [ "00000000", "99999999" ]
+ $P [ "3er\E46Limousine\" ]
+
+ $S [ #010 "interieur"   "FE5LA" [ "$L 'moda' #I"  "$D #100" "$D #200", "$D #300" ] ]
+ $S [ #010 "interieur"   "FE9HC" [ "$L 'maglia' #I"      "$D #100" "$D #200", "$D #300" ] ]
+ $S [ #010 "interieur"   "FH7BC" [ "$L 'BiancoNero' #I"  "$D #100" "$D #200", "$D #300" ] ]
+ $S [ #020 "interieur"   "FG7AT" [ "$D #200", "$D #300" ] ]
+
+{?( vehicle=al1 | vehicle=al3 | vehicle=al5 | vehicle=al7 | vehicle=an7 | vehicle=an9 | vehicle=av7 )
+  $S [ #221 "exterieur"         [  "$S 'S0000'"  "$L 'overlays\overlay-4-cyl' +i -m" "$L 'overlays\overlay-4-cyl-2' +i" ] ]
+  $S [ #222 "exterieur" "S0321" [  "$L 'options\S0321' +U +M"  ] ]
+
+ ?( vehicle=al9 )
+  $S [ #221  "exterieur"  [  "$S 'S0290'"  ] ]
+
+ ?( vehicle=am1 | vehicle=am3 | vehicle=an1 | vehicle=an3 | vehicle=av1 | vehicle=av3 )
+  $S [ #221  "exterieur"  [  "$S 'S0286'"  ] ]
+
+ ?( vehicle=an5 | vehicle=av5 | vehicle=e46 )
+ $S [ #221  "frontseite" [ "$S 'S0330'"  "$L 'overlays\overlay-transp-330ci' +U"  ] ]
+ $S [ #221  "heckseite"  [ "$S 'S0330'"  "$L 'overlays\overlay-auspuff-330-ecom' +U"  ] ]
+
+}
+
+ $S [ #320 "exterieur" "S0338" [ "$L 'options\ovl-716' +U" "$L 'options\mask-716' #M" "$L 'options\S0321' +M" "$C" "$S25 'S0788'" "$S 'S0785'" ] ]
+ $S [ #321 "exterieur" "S0716" [ "$L 'options\ovl-716' +U" "$L 'options\mask-716' #M $C" ] ]
+
+ $S [ #351 "interieur"   "FE3AP" [ "$L 'mask-1' #M $C 'plastikstoffschwarz'" "$L 'mask-2' #M $C 'teppichstoffanthrazit'" ] ]
+ $S [ #351 "interieur"   "FE3AT" [ "$L 'mask-1' #M $C 'plastikstoffschwarz'" "$L 'mask-2' #M $C 'teppichstoffanthrazit'" ] ]
+ $S [ #351 "interieur"   "FE3DL" [ "$L 'mask-1' #M $C 'plastikstoffgrau'"    "$L 'mask-2' #M $C 'teppichstoffgrau'" ] ]
+ $S [ #351 "interieur"   "FE3TT" [ "$L 'mask-1' #M $C 'plastikstoffgrau'"    "$L 'mask-2' #M $C 'teppichstoffgrau'" ] ]
+ $S [ #351 "interieur"   "FE8PP" [ "$L 'mask-1' #M $C 'plastikstoffschwarz'" "$L 'mask-2' #M $C 'teppichstoffanthrazit'" ] ]
+
+
+ $S [ #351 "interieur" "FN6TT" [ "$L 'mask-1' #M $C 'plastikgrau'"    "$L 'mask-2' #M $C 'abcgrau'" ] ]
+ $S [ #351 "interieur" "FN6HC" [ "$L 'mask-1' #M $C 'plastikbeige'"   "$L 'mask-2' #M $C 'abcbeige'" ] ]
+ $S [ #351 "interieur" "FN6SW" [ "$L 'mask-1' #M $C 'plastikschwarz'" "$L 'mask-2' #M $C 'abcgrau'" ] ]
+ $S [ #351 "interieur" "FN6TD" [ "$L 'mask-1' #M $C 'plastikschwarz'" "$L 'mask-2' #M $C 'abcgrau'" ] ]
+ $S [ #351 "interieur" "FN6NG" [ "$L 'mask-1' #M $C 'plastikschwarz'" "$L 'mask-2' #M $C 'abcgrau'" ] ]
+
+ $S [ #351 "interieur"    "FV5HC" [ "$L 'mask-1' #M $C 'plastikbeige'"   "$L 'mask-2' #M $C 'abcbeige'"   "$L 'mask-3' #M $Z" ] ]
+ $S [ #351 "interieur"    "FV5LT" [ "$L 'mask-1' #M $C 'plastikschwarz'" "$L 'mask-2' #M $C 'abcschwarz'" "$L 'mask-3' #M $Z" ] ]
+ $S [ #351 "interieur"    "FV5SW" [ "$L 'mask-1' #M $C 'plastikschwarz'" "$L 'mask-2' #M $C 'abcgrau'"    "$L 'mask-3' #M $Z" ] ]
+ $S [ #351 "interieur"    "FV5BB" [ "$L 'mask-1' #M $C 'plastikschwarz'" "$L 'mask-2' #M $C 'abcschwarz'" "$L 'mask-3' #M $Z" ] ]
+
+ $S [ #358 "interieur"      "FJ1AT" [ "$L 'mask-1' #M $Z" ] ]
+ $S [ #358 "interieur"      "FJ1BB" [ "$L 'mask-1' #M $Z" ] ]
+ $S [ #358 "interieur"      "FJ1TF" [ "$L 'mask-1' #M $Z" ] ]
+
+ $S [ #358 "interieur"   "FG7AT" [ "$L 'mask-1' #M $Z" ] ]
+
+
+ $C [ "exterieur"  $F [ "p0303" "p0300" "p0263" "p0314" "p0317" "p0354" "p0362" "p0365" "p0372" "p0376" "p0386" "p0393" "p0400" "p0443" "p0668" "p0364" "p0405" "p0442" "p0324" "p0430" "p0475" "p0468"  ] $V [ "frontseite"[45] "heckseite"[225]  ]
+      "interieur"  $F [ "fh9at" "fh9tt" "fe3ap" "fe3at" "fe3dl" "fe3tt" "fe5la" "fq9hc" "fq9lt" "fq9sw" "fe8pp"  ] $V [ "*3er\E46Driverdoor\stoffflach"[0]  ]
+      "interieur"  $F [ "fj1at" "fj1bb" "fj1tf"  ] $V [ "*3er\E46Driverdoor\tex2000"[0]  ]
+      "interieur"  $F [ "fg7at"  ] $V [ "*3er\E46Driverdoor\stofflaser"[0]  ]
+      "interieur"  $F [ "fe4at" "fe4gg" "fe9hc" "fe4tl" "fh7bc"  ] $V [ "*3er\E46Driverdoor\stoffleder"[0]  ]
+      "interieur"  $F [ "fn6tt" "fn6hc" "fn6sw" "fn6td" "fn6ng"  ] $V [ "*3er\E46Driverdoor\ledermontana"[0]  ]
+      "interieur"  $F [ "fv5hc" "fv5lt" "fv5sw" "fv5bb"  ] $V [ "*3er\E46Driverdoor\highleder"[0]  ]
+       ]
+ $O [  "S0785" [1]  "S0520" [1]  "S0321" [1]  "S0338" [1]  "S0716" [1]  "S0288" [2]  "S0279" [2]  "S0299" [2]  "S0273" [2]  "S0374" [2]  "S0290" [2]  "S0788" [2]  "S0789" [2]  "S0274" [2]  "S0286" [2]  "S0000" [2]  "S0293" [2]  "S0330" [2]  "S0426" [1]  ]
+
+
+
+
+
+
+
+
+
+
+
+
+

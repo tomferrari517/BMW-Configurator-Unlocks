@@ -1,0 +1,29 @@
+$T [ "00000000", "99999999" ]
+$P [ "5er\E39M5Limousine\" ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+
+$C [
+     "exterieur" $F [ "P0354" "P0381" "P0416" "P0430" "P0472" "P0894" "P0896" "P0300" "P0405" "P0668" "P0390" "P0397" "P0425" ] $V [ "frontseite" [ 45 ] "heckseite" [ 225 ]  ]
+     "interieur" $F [ "FO5SW" "FO5SS" "FO5LB" "FO5IM" ] $V [ "ErweiterteLederausstattungPraegelederNappaPoint" ]
+     "interieur" $F [ "FO6SW" "FO6SS" ] $V [ "VollederPraegelederNappaPoint" ]
+     "interieur" $F [ "FM3SW" "FM3EG" "FM3CR" ] $V [ "ErweiterteLederausstattungNappalederHeritage" ]
+   ]
+
+$S [ #110 "exterieur" [ "$L 'options\felgenbasis' +I" ] ]
+
+$S [ #201 "*" [ "$C" ] ]
+
+
+$S [ #210 "ErweiterteLederausstattungPraegelederNappaPoint" "FO5SW" [ "$L 'polster' #M $C" ] ]
+$S [ #211 "ErweiterteLederausstattungPraegelederNappaPoint" "FO5SS" [ "$L 'polster' #M $C" ] ]
+$S [ #212 "ErweiterteLederausstattungPraegelederNappaPoint" "FO5LB" [ "$L 'polster' #M $C" ] ]
+$S [ #213 "ErweiterteLederausstattungPraegelederNappaPoint" "FO5IM" [ "$L 'polster' #M $C" ] ]
+$S [ #214 "VollederPraegelederNappaPoint" "FO6SW" [ "$L 'polster' #M $C" ] ]
+$S [ #215 "VollederPraegelederNappaPoint" "FO6SS" [ "$L 'polster' #M $C" ] ]
+$S [ #216 "ErweiterteLederausstattungNappalederHeritage" "FM3SW" [ "$L 'polster' #M $C" "$L 'lack' #M $Z" ] ]
+$S [ #217 "ErweiterteLederausstattungNappalederHeritage" "FM3EG" [ "$L 'polster' #M $C" "$L 'lack' #M $Z" ] ]
+$S [ #218 "ErweiterteLederausstattungNappalederHeritage" "FM3CR" [ "$L 'polster' #M $C" "$L 'lack' #M $Z" ] ]
+
+
+$O [  ]

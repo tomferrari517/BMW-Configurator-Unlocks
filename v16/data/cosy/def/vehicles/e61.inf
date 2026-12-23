@@ -1,0 +1,159 @@
+$T [ "00000000", "99999999" ]
+$P [ "5er\E61Touring\" ]
+$D [ "paint=P0A08" ]
+
+$C [
+     "exterieur" $F [ "P0354" "P0317" "P0349" "P0430" "P0475" "P0A36" "P0A07" "P0A08" "P0A09" "P0894" "P0416" "P0A35" "P0A39" "P0A43" "P0300" "P0668" ] $V [ "frontseite" [ 45 ] "heckseite" [ 225 ]  ]
+     "interieur" $F [ "FABAT" "FABA" "FABAD" "FALAT" "FALBA" "FALAD" "FFBAT" "FFBTE" "FLCSW" "FLCBA" "FLCAD" "FLCTE" "FLCRH" "FLCRK" "FGAAT" "FLDSW" "FLDRH" "FU6SW" "FU6BA" ] $V [ "*5er\E60Driverdoor" [ 90 ]  ]
+     "walkaround" $F [ "P0416" "P0A23" "P0A41" "P0A43" "P0381" "P0A07" "P0354" "P0438" "P0475" "P0A22" "P0A35" "P0A34" "P0300" "P0668" ] $V [ "000" [ 0 ] "010" [ 10 ] "020" [ 20 ] "030" [ 30 ] "040" [ 40 ] "050" [ 50 ] "060" [ 60 ] "070" [ 70 ] "080" [ 80 ] "090" [ 90 ] "100" [ 100 ] "110" [ 110 ] "120" [ 120 ] "130" [ 130 ] "140" [ 140 ] "150" [ 150 ] "160" [ 160 ] "170" [ 170 ] "180" [ 180 ] "190" [ 190 ] "200" [ 200 ] "210" [ 210 ] "220" [ 220 ] "230" [ 230 ] "240" [ 240 ] "250" [ 250 ] "260" [ 260 ] "270" [ 270 ] "280" [ 280 ] "290" [ 290 ] "300" [ 300 ] "310" [ 310 ] "320" [ 320 ] "330" [ 330 ] "340" [ 340 ]  "350" [ 350 ]  ]
+   ]
+
+$S [ #001 "*" [ "$D #300" ] ]
+
+$S [ #021 "*"  [ "$S25 'KEYECEVersion'" ] ]
+$S [ #050 "*"  "S0439"  [ "$S 'KEYInterieurleistenAluminiumFeinschliff'" ] ]
+$S [ #051 "*"  "S0435"  [ "$S 'KEYInterieurleistenRiegelahornAnthrazit'" ] ]
+$S [ #052 "*"  "S0438"  [ "$S 'KEYInterieurleistenPappelMaserBraun'" ] ]
+$S [ #053 "*"  "S0437"  [ "$S 'KEYInterieurleistenPappelMaserHell'" ] ]
+$S [ #055 "*"  "S04AL"  [ "$S 'KEYInterieurleistenTitanII'" ] ]
+$S [ #056 "*"  "S04M3"  [ "$S 'KEYInterieurleistenAluCubePure'" ] ]
+$S [ #060 "*"  "S0337"  [ "$S50 'KEYFelge135'" "$S 'KEYIndividualDachhimmelAnthrazit'" "$S50 'KEYInterieurleistenAluCubePure'" "$S 'KEYMAerodynamikpaket'" "$S 'KEYMLederlenkrad'" "$S 'KEYScheinwerferwaschanlage'" "$S 'KEYShadowline'" ] ]
+
+$S [ #101 "walkaround" [ "$L 'base' +i" ] ]
+$S [ #102 "interieur"   [ "$L 'scheiben' +u" ] ]
+
+$S [ #110 "*" "FGAAT" [ "$L 'options\KEYInterieurleistenAluCubePure' +U" ] ]
+$S [ #111 "*" "FLDSW" [ "$L 'options\KEYInterieurleistenPappelMaserBraun' +U" ] ]
+$S [ #112 "*" "FLDRH" [ "$L 'options\KEYInterieurleistenPappelMaserBraun' +U" ] ]
+$S [ #113 "*" "FU6SW" [ "$L 'options\KEYInterieurleistenRiegelahornAnthrazit' +U" ] ]
+$S [ #114 "*" "FU6BA" [ "$L 'options\KEYInterieurleistenRiegelahornAnthrazit' +U" ] ]
+
+
+$S [ #115 "*" [ "$L 'options\felgenbasis' +I" ] ]
+$S [ #116 "*" [ "$S25 'KEYScheinwerferwaschanlage'" "$S25 'KEYSchaltgetriebe'" ] ]
+
+ ;525i,530d,523i,525i,530i,525d
+{?( vehicle=ng5 | vehicle=ns7 | vehicle=nl3 | vehicle=nl5 | vehicle=nl7 | vehicle=nj5 | vehicle=nj7 )
+  $S [ #117 "*" [ "$L 'options\KEYInterieurleistenTitanDunkel' +U", "$L 'options\MDChromniere' +U" ] ]
+  $S [ #120 "*" [ "$S25 'KEYFelge134'" ] ]
+
+ ;545i
+ ?( vehicle=nh3 )
+  $S [ #118 "*" [ "$L 'options\KEYInterieurleistenRiegelahornAnthrazit' +U" "$L 'options\MDChromniere' +U" ] ]
+  $S [ #122 "*" [ "$S25 'KEYFelge116'" "$S25 'KEYInterieurleistenRiegelahornAnthrazit'" ] ]
+
+ ;550i
+ ?( vehicle=nh5 )
+  $S [ #117 "*" [ "$L 'options\MDChromniere' +U" ] ]
+  $S [ #118 "*" [ "$L 'options\KEYInterieurleistenRiegelahornAnthrazit' +U" ] ]
+  $S [ #122 "*" [ "$S25 'KEYGeteilteArmauflage'" ] ]
+  $S [ #123 "*" [ "$S25 'KEYFelge116'" "$S25 'KEYInterieurleistenRiegelahornAnthrazit'" ] ]
+
+ ;520d
+ ?( vehicle=nj3 | vehicle=nj4 )
+  $S [ #117 "*" [ "$L 'options\KEYInterieurleistenTitanDunkel' +U" ] ]
+  $S [ #118 "*" [ "$L 'options\MDStandardniere' +U" ] ]
+  $S [ #121 "*" [ "$S25 'KEYFelge134'" ] ]
+
+ ;535d
+ ?( vehicle=nj9 )
+  $S [ #117 "*" [ "$L 'options\KEYInterieurleistenTitanDunkel' +U", "$L 'options\MDChromniere' +U" ] ]
+  $S [ #120 "*" [ "$S25 'KEYGeteilteArmauflage'" ] ]
+  $S [ #121 "*" [ "$S25 'KEYFelge138'" ] ]
+
+ ;525xi,530xi,530xd
+ ?( vehicle=nn5 | vehicle=nn7 | vehicle=np7 )
+  $S [ #117 "*" [ "$L 'options\KEYInterieurleistenTitanDunkel' +U", "$L 'options\MDChromniere' +U" ] ]
+  $S [ #120 "*" [ "$S25 'KEYFelge138'" ] ]
+}
+
+$S [ #201 "*" [ "$C" ] ]
+
+$S [ #205 "walkaround" "KEYECEVersion" [ "$L 'options\KEYECEVersion' +i" ] ]
+
+$S [ #209 "interieur"         [ "$L 'lack' #M $Z" ] ]
+$S [ #210 "interieur" "FABAT" [ "$L 'itafelmitte' #M $C 'ItafelMitteSchwarz'" "$L 'itafeloben' #M $C 'ItafelobenSchwarz'"    "$L 'teppich' #M $C 'TeppichAnthrazit'"     "$L 'saeulenoben' #M $C 'SaeulenobenHimmelgrau'" "$L 'gefaerbteteile' #M $C 'TeileSchwarz'"       "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageSchwarz'" "$L 'gurte' #M $C 'GurteSchwarz'" ] ]
+$S [ #211 "interieur" "FABBA" [ "$L 'itafelmitte' #M $C 'ItafelMitteSchwarz'" "$L 'itafeloben' #M $C 'ItafelobenSchwarz'"    "$L 'teppich' #M $C 'TeppichBeige'"         "$L 'saeulenoben' #M $C 'SaeulenobenBeige'"      "$L 'gefaerbteteile' #M $C 'TeileBeige'"         "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageBeige'"   "$L 'gurte' #M $C 'GurteBeige'"   ] ]
+$S [ #212 "interieur" "FABAD" [ "$L 'itafelmitte' #M $C 'ItafelMitteGrau'"    "$L 'itafeloben' #M $C 'ItafelobenBasaltgrau'" "$L 'teppich' #M $C 'TeppichGrau'"          "$L 'saeulenoben' #M $C 'SaeulenobenHimmelgrau'" "$L 'gefaerbteteile' #M $C 'TeileGrau'"          "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageGrau'"    "$L 'gurte' #M $C 'GurteSchwarz'" ] ]
+$S [ #213 "interieur" "FALAT" [ "$L 'itafelmitte' #M $C 'ItafelMitteSchwarz'" "$L 'itafeloben' #M $C 'ItafelobenSchwarz'"    "$L 'teppich' #M $C 'TeppichAnthrazit'"     "$L 'saeulenoben' #M $C 'SaeulenobenHimmelgrau'" "$L 'gefaerbteteile' #M $C 'TeileSchwarz'"       "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageSchwarz'" "$L 'gurte' #M $C 'GurteSchwarz'" ] ]
+$S [ #214 "interieur" "FALBA" [ "$L 'itafelmitte' #M $C 'ItafelMitteSchwarz'" "$L 'itafeloben' #M $C 'ItafelobenSchwarz'"    "$L 'teppich' #M $C 'TeppichBeige'"         "$L 'saeulenoben' #M $C 'SaeulenobenBeige'"      "$L 'gefaerbteteile' #M $C 'TeileBeige'"         "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageBeige'"   "$L 'gurte' #M $C 'GurteBeige'"   ] ]
+$S [ #215 "interieur" "FALAD" [ "$L 'itafelmitte' #M $C 'ItafelMitteGrau'"    "$L 'itafeloben' #M $C 'ItafelobenBasaltgrau'" "$L 'teppich' #M $C 'TeppichGrau'"          "$L 'saeulenoben' #M $C 'SaeulenobenHimmelgrau'" "$L 'gefaerbteteile' #M $C 'TeileGrau'"          "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageGrau'"    "$L 'gurte' #M $C 'GurteSchwarz'" ] ]
+$S [ #216 "interieur" "FFBAT" [ "$L 'itafelmitte' #M $C 'ItafelMitteSchwarz'" "$L 'itafeloben' #M $C 'ItafelobenSchwarz'"    "$L 'teppich' #M $C 'TeppichAnthrazit'"     "$L 'saeulenoben' #M $C 'SaeulenobenHimmelgrau'" "$L 'gefaerbteteile' #M $C 'TeileSchwarz'"       "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageSchwarz'" "$L 'gurte' #M $C 'GurteSchwarz'" ] ]
+$S [ #217 "interieur" "FFBTE" [ "$L 'itafelmitte' #M $C 'ItafelMitteSchwarz'" "$L 'itafeloben' #M $C 'ItafelobenSchwarz'"    "$L 'teppich' #M $C 'TeppichTrueffelbraun'" "$L 'saeulenoben' #M $C 'SaeulenobenHimmelgrau'" "$L 'gefaerbteteile' #M $C 'TeileTrueffelbraun'" "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageSchwarz'" "$L 'gurte' #M $C 'GurteSchwarz'" ] ]
+$S [ #218 "interieur" "FLCSW" [ "$L 'itafelmitte' #M $C 'ItafelMitteSchwarz'" "$L 'itafeloben' #M $C 'ItafelobenSchwarz'"    "$L 'teppich' #M $C 'TeppichAnthrazit'"     "$L 'saeulenoben' #M $C 'SaeulenobenHimmelgrau'" "$L 'gefaerbteteile' #M $C 'TeileSchwarz'"       "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageSchwarz'" "$L 'gurte' #M $C 'GurteSchwarz'" ] ]
+$S [ #219 "interieur" "FLCBA" [ "$L 'itafelmitte' #M $C 'ItafelMitteSchwarz'" "$L 'itafeloben' #M $C 'ItafelobenSchwarz'"    "$L 'teppich' #M $C 'TeppichBeige'"         "$L 'saeulenoben' #M $C 'SaeulenobenBeige'"      "$L 'gefaerbteteile' #M $C 'TeileBeige'"         "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageBeige'"   "$L 'gurte' #M $C 'GurteBeige'"   ] ]
+$S [ #220 "interieur" "FLCAD" [ "$L 'itafelmitte' #M $C 'ItafelMitteGrau'"    "$L 'itafeloben' #M $C 'ItafelobenBasaltgrau'" "$L 'teppich' #M $C 'TeppichGrau'"          "$L 'saeulenoben' #M $C 'SaeulenobenHimmelgrau'" "$L 'gefaerbteteile' #M $C 'TeileGrau'"          "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageGrau'"    "$L 'gurte' #M $C 'GurteSchwarz'" ] ]
+$S [ #221 "interieur" "FLCTE" [ "$L 'itafelmitte' #M $C 'ItafelMitteSchwarz'" "$L 'itafeloben' #M $C 'ItafelobenSchwarz'"    "$L 'teppich' #M $C 'TeppichTrueffelbraun'" "$L 'saeulenoben' #M $C 'SaeulenobenHimmelgrau'" "$L 'gefaerbteteile' #M $C 'TeileTrueffelbraun'" "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageSchwarz'" "$L 'gurte' #M $C 'GurteSchwarz'" ] ]
+$S [ #222 "interieur" "FLCRH" [ "$L 'itafelmitte' #M $C 'ItafelMitteSchwarz'" "$L 'itafeloben' #M $C 'ItafelobenSchwarz'"    "$L 'teppich' #M $C 'TeppichAnthrazit'"     "$L 'saeulenoben' #M $C 'SaeulenobenHimmelgrau'" "$L 'gefaerbteteile' #M $C 'TeileSchwarz'"       "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageSchwarz'" "$L 'gurte' #M $C 'GurteSchwarz'" ] ]
+$S [ #223 "interieur" "FLCRK" [ "$L 'itafelmitte' #M $C 'ItafelMitteSchwarz'" "$L 'itafeloben' #M $C 'ItafelobenSchwarz'"    "$L 'teppich' #M $C 'TeppichAnthrazit'"     "$L 'saeulenoben' #M $C 'SaeulenobenHimmelgrau'" "$L 'gefaerbteteile' #M $C 'TeileSchwarz'"       "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageSchwarz'" "$L 'gurte' #M $C 'GurteSchwarz'" ] ]
+$S [ #224 "interieur" "FGAAT" [ "$L 'itafelmitte' #M $C 'ItafelMitteSchwarz'" "$L 'itafeloben' #M $C 'ItafelobenSchwarz'"    "$L 'teppich' #M $C 'TeppichAnthrazit'"     "$L 'saeulenoben' #M $C 'SaeulenobenAnthrazit'"  "$L 'gefaerbteteile' #M $C 'TeileSchwarz'"       "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageSchwarz'" "$L 'gurte' #M $C 'GurteSchwarz'" ] ]
+$S [ #225 "interieur" "FLDSW" [ "$L 'itafelmitte' #M $C 'ItafelMitteSchwarz'" "$L 'itafeloben' #M $C 'ItafelobenSchwarz'"    "$L 'teppich' #M $C 'TeppichAnthrazit'"     "$L 'saeulenoben' #M $C 'SaeulenobenHimmelgrau'" "$L 'gefaerbteteile' #M $C 'TeileSchwarz'"       "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageSchwarz'" "$L 'gurte' #M $C 'GurteSchwarz'" ] ]
+$S [ #226 "interieur" "FLDRH" [ "$L 'itafelmitte' #M $C 'ItafelMitteSchwarz'" "$L 'itafeloben' #M $C 'ItafelobenSchwarz'"    "$L 'teppich' #M $C 'TeppichAnthrazit'"     "$L 'saeulenoben' #M $C 'SaeulenobenHimmelgrau'" "$L 'gefaerbteteile' #M $C 'TeileSchwarz'"       "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageSchwarz'" "$L 'gurte' #M $C 'GurteSchwarz'" ] ]
+$S [ #227 "interieur" "FU6SW" [ "$L 'itafelmitte' #M $C 'ItafelMitteSchwarz'" "$L 'itafeloben' #M $C 'ItafelobenSchwarz'"    "$L 'teppich' #M $C 'TeppichAnthrazit'"     "$L 'saeulenoben' #M $C 'SaeulenobenHimmelgrau'" "$L 'gefaerbteteile' #M $C 'TeileSchwarz'"       "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageSchwarz'" "$L 'gurte' #M $C 'GurteSchwarz'" ] ]
+$S [ #228 "interieur" "FU6BA" [ "$L 'itafelmitte' #M $C 'ItafelMitteSchwarz'" "$L 'itafeloben' #M $C 'ItafelobenSchwarz'"    "$L 'teppich' #M $C 'TeppichBeige'"         "$L 'saeulenoben' #M $C 'SaeulenobenBeige'"      "$L 'gefaerbteteile' #M $C 'TeileBeige'"         "$L 'armablage' #M" "$I+ 'sa=KEYGeteilteArmauflage' $L 'options\KEYGeteilteArmauflage' #M" "$C 'ArmablageBeige'"   "$L 'gurte' #M $C 'GurteBeige'"   ] ]
+
+$S [ #232 "interieur" "KEYIndividualDachhimmelAnthrazit" [ "$L 'options\KEYIndividualDachhimmelAnthrazit' +u" ] ]
+$S [ #233 "interieur" "KEYSchaltgetriebe"    [ "$L 'options\KEYSchaltgetriebe' #m" ] ]
+$S [ #234 "interieur" "KEYAutomatikgetriebe" [ "$L 'options\KEYAutomatikgetriebe-NoPaint' +u" "$L 'options\KEYAutomatikgetriebe' #m" ] ]
+
+$S [ #240 "interieur" "FABAT" [ "$C 'TeileSchwarz'"        ] ]
+$S [ #241 "interieur" "FABBA" [ "$C 'TeileBeige'"          ] ]
+$S [ #242 "interieur" "FABAD" [ "$C 'TeileGrau'"           ] ]
+$S [ #243 "interieur" "FALAT" [ "$C 'TeileSchwarz'"        ] ]
+$S [ #244 "interieur" "FALBA" [ "$C 'TeileBeige'"          ] ]
+$S [ #245 "interieur" "FALAD" [ "$C 'TeileGrau'"           ] ]
+$S [ #246 "interieur" "FFBAT" [ "$C 'TeileSchwarz'"        ] ]
+$S [ #247 "interieur" "FFBTE" [ "$C 'TeileSchwarz'"        ] ]
+$S [ #248 "interieur" "FLCSW" [ "$C 'TeileSchwarz'"        ] ]
+$S [ #249 "interieur" "FLCBA" [ "$C 'TeileBeige'"          ] ]
+$S [ #250 "interieur" "FLCAD" [ "$C 'TeileGrau'"           ] ]
+$S [ #251 "interieur" "FLCTE" [ "$C 'TeileTrueffelbraun'"  ] ]
+$S [ #252 "interieur" "FLCRH" [ "$C 'TeileSchwarz'"        ] ]
+$S [ #253 "interieur" "FLCRK" [ "$C 'TeileSchwarz'"        ] ]
+$S [ #254 "interieur" "FGAAT" [ "$C 'TeileSchwarz'"        ] ]
+$S [ #255 "interieur" "FLDSW" [ "$C 'TeileSchwarz'"        ] ]
+$S [ #256 "interieur" "FLDRH" [ "$C 'TeileSchwarz'"        ] ]
+$S [ #257 "interieur" "FU6SW" [ "$C 'TeileSchwarz'"        ] ]
+$S [ #258 "interieur" "FU6BA" [ "$C 'TeileBeige'"          ] ]
+$S [ #310 "interieur" "FABAT" [ "$L 'options\mask-stoff' #M $C" ] ]
+$S [ #311 "interieur" "FABBA" [ "$L 'options\mask-stoff' #M $C" ] ]
+$S [ #312 "interieur" "FABAD" [ "$L 'options\mask-stoff' #M $C" ] ]
+$S [ #313 "interieur" "FALAT" [ "$L 'options\mask-stofflinea' #M $C" ] ]
+$S [ #314 "interieur" "FALBA" [ "$L 'options\mask-stofflinea' #M $C" ] ]
+$S [ #315 "interieur" "FALAD" [ "$L 'options\mask-stofflinea' #M $C" ] ]
+$S [ #316 "interieur" "FFBAT" [ "$L 'options\FFBAT' +u " ] ]
+$S [ #317 "interieur" "FFBTE" [ "$L 'options\FFBTE' +u " ] ]
+$S [ #318 "interieur" "FLCSW" [ "$L 'options\mask-lederdakota' #M" "$I+ 'sa=KEYSportsitz' $L 'options\mask-lederdakota--KEYSportsitz' #M" "$I+ 'sa=KEYKomfortsitz' $L 'options\mask-lederdakota--KEYKomfortsitz' #M"  "$C" ] ]
+$S [ #319 "interieur" "FLCBA" [ "$L 'options\mask-lederdakota' #M" "$I+ 'sa=KEYSportsitz' $L 'options\mask-lederdakota--KEYSportsitz' #M" "$I+ 'sa=KEYKomfortsitz' $L 'options\mask-lederdakota--KEYKomfortsitz' #M"  "$C" ] ]
+$S [ #320 "interieur" "FLCAD" [ "$L 'options\mask-lederdakota' #M" "$I+ 'sa=KEYSportsitz' $L 'options\mask-lederdakota--KEYSportsitz' #M" "$I+ 'sa=KEYKomfortsitz' $L 'options\mask-lederdakota--KEYKomfortsitz' #M"  "$C" ] ]
+$S [ #321 "interieur" "FLCTE" [ "$L 'options\mask-lederdakota' #M" "$I+ 'sa=KEYSportsitz' $L 'options\mask-lederdakota--KEYSportsitz' #M" "$I+ 'sa=KEYKomfortsitz' $L 'options\mask-lederdakota--KEYKomfortsitz' #M"  "$C" ] ]
+$S [ #322 "interieur" "FLCRH" [ "$L 'options\mask-lederdakota' #M" "$I+ 'sa=KEYSportsitz' $L 'options\mask-lederdakota--KEYSportsitz' #M" "$I+ 'sa=KEYKomfortsitz' $L 'options\mask-lederdakota--KEYKomfortsitz' #M"  "$C" ] ]
+$S [ #323 "interieur" "FLCRK" [ "$L 'options\mask-lederdakota' #M" "$I+ 'sa=KEYSportsitz' $L 'options\mask-lederdakota--KEYSportsitz' #M" "$I+ 'sa=KEYKomfortsitz' $L 'options\mask-lederdakota--KEYKomfortsitz' #M"  "$C" ] ]
+$S [ #324 "interieur" "FGAAT" [ "$L 'options\FGAAT' +u " ] ]
+$S [ #325 "interieur" "FLDSW" [ "$L 'options\mask-lederexclusiv' #M $C" ] ]
+$S [ #326 "interieur" "FLDRH" [ "$L 'options\mask-lederexclusiv' #M $C" ] ]
+$S [ #327 "interieur" "FU6SW" [ "$L 'options\mask-leder' #M $C" ] ]
+$S [ #328 "interieur" "FU6BA" [ "$L 'options\mask-leder' #M $C" ] ]
+
+$S [ #370 "frontseite" "KEYScheinwerferwaschanlage" [ "$L 'options\KEYScheinwerferwaschanlage' #M", "$C"  ] ]
+$S [ #371 "*"     "KEYGruenkeilfrontscheibe"   [ "$L90 'options\KEYGruenkeilfrontscheibe' #M $Ci '#052814'" ] ]
+$S [ #374 "*"     "KEYMAerodynamikpaket" [ "$L 'options\KEYMAerodynamikpaket' #M $C" "$L 'options\KEYMAerodynamikpaket-NoPaint' +I"  ] ]
+
+$S [ #375 "*" "KEYGeteilteArmauflage" [ ] ]
+
+$S [ #376 "*"     "KEYParkDistanceControl" [ "$L 'options\KEYParkDistanceControl' #M $C"  ] ]
+
+$S [ #379 "*"  "KEYInterieurleistenAluminiumFeinschliff"  [ "$L 'options\KEYInterieurleistenAluminiumFeinschliff' +u " ] ]
+$S [ #380 "*"  "KEYInterieurleistenRiegelahornAnthrazit"  [ "$L 'options\KEYInterieurleistenRiegelahornAnthrazit' +u " ] ]
+$S [ #381 "*"  "KEYInterieurleistenPappelMaserBraun"  [ "$L 'options\KEYInterieurleistenPappelMaserBraun' +u " ] ]
+$S [ #382 "*"  "KEYInterieurleistenPappelMaserHell"  [ "$L 'options\KEYInterieurleistenPappelMaserHell' +u " ] ]
+$S [ #383 "*"  "KEYInterieurleistenAluCubePure" [ "$L 'options\KEYInterieurleistenAluCubePure' +u" ] ]
+$S [ #384 "*"  "KEYInterieurleistenTitanII" [ "$L 'options\KEYInterieurleistenTitanII' +u" ] ]
+$S [ #385 "*"  "KEYSportlenkrad"  [ "$L 'options\KEYSportLederlenkrad' +u " ] ]
+
+
+$O [ "KEYRadabdeckungE60" [2]
+"KEYFelge134" [2] "KEYFelge138" [2] "KEYFelge115" [2] "KEYFelge116" [2] "KEYFelge122" [2] "KEYFelge123" [2] "KEYFelge124" [2] "KEYFelge135" [2] "KEYFelge32" [2] "S04AL" "KEYInterieurleistenTitanII" [1024]
+"S0439"  "S0439"  "S04M3" "KEYInterieurleistenAluCubePure" [1024] "S0435"  "S0438"  "S0437"  "KEYDachreling" [1 ] "KEYGruenkeilfrontscheibe" "KEYParkDistanceControl" "KEYScheinwerferwaschanlage"
+"KEYShadowline" [513 ] "KEYIndividualHochglanzShadowline" [513 ] "KEYIndividualDachhimmelAnthrazit"  "KEYXenonscheinwerfer" [1 ] "KEYMAerodynamikpaket" [1 ]  "KEYMLederlenkrad"  "KEYGeteilteArmauflage"  "KEYSchaltgetriebe"  "KEYAutomatikgetriebe"
+"KEYSportsitz"  "KEYKomfortsitz" "KEYInterieurleistenAluminiumFeinschliff" [1024] "KEYInterieurleistenRiegelahornAnthrazit" [1024] "KEYInterieurleistenPappelMaserBraun" [1024] "KEYInterieurleistenPappelMaserHell" [1024] "KEYSportlenkrad"  "KEYUSVersion" [768] "KEYECEVersion" [768] "S0337" ]

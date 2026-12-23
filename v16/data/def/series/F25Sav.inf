@@ -1,0 +1,206 @@
+
+      <class type="X3 (2010-2014)">
+
+        <path>F25</path>
+	<ecode>F25</ecode>
+	<body>SAV</body>
+        <date>from="19000101"</date>
+        <scripting>false</scripting>
+        <highres>true</highres>
+        <pitch>min=-80 max=80</pitch>
+        <smallicons>1</smallicons>
+        <optiondefinition>1</optiondefinition>
+	<wcwname>X3 bis 03/14</wcwname>
+
+        <:AUTOSCRIPT>
+
+          var VARSerienlenkrad = "KEYSerienlenkrad"
+          ON  VARSerienlenkrad
+          ON  "GASchaltgetriebe"
+          ON  "P0A14"
+          ON  "KEYF10FLUB4"
+          ON  "KEYInterieurleistenSatinsilberMatt"  
+          
+          <:AFTERCLICK>
+            show KEYSportAutomatikgetriebe,GAWaehlhebel
+            case selected KEYSerienlenkrad case deselected GAWaehlhebel,KEYSportAutomatikgetriebe hide off KEYSportAutomatikgetriebe on GAWaehlhebel 
+            case selected KEYSerienlenkrad hide off KEYMultifunktionslenkrad                    
+            case selected KEYLederlenkrad case deselected KEYAutomatikgetriebe,KEYSportAutomatikgetriebe hide off KEYSportAutomatikgetriebe on GAWaehlhebel
+            case selected KEYLederlenkrad show KEYMultifunktionslenkrad         
+            case selected KEYSportlenkrad case deselected KEYAutomatikgetriebe,KEYSportAutomatikgetriebe hide off KEYSportAutomatikgetriebe on GAWaehlhebel
+            case selected KEYSportlenkrad hide off KEYSportAutomatikgetriebe show KEYMultifunktionslenkrad                     
+            case selected KEYMLederlenkrad case deselected KEYAutomatikgetriebe,KEYSportAutomatikgetriebe hide off KEYSportAutomatikgetriebe on GAWaehlhebel 
+            case selected KEYMLederlenkrad  hide off KEYSportAutomatikgetriebe show on KEYMultifunktionslenkrad                
+            case selected KEYSportlenkradMitSchaltwippen case deselected GAWaehlhebel,KEYSportAutomatikgetriebe show on KEYSportAutomatikgetriebe
+            case selected KEYSportlenkradMitSchaltwippen show KEYMultifunktionslenkrad                           
+            case selected KEYMLederlenkradMitSchaltwippenUndMultifunktion case deselected GAWaehlhebel,KEYSportAutomatikgetriebe show on KEYSportAutomatikgetriebe
+            case selected KEYMLederlenkradMitSchaltwippenUndMultifunktion show on KEYMultifunktionslenkrad              
+	    $include 'rules\StandardIndividual.inf'
+          </>
+        </>
+
+        <:MOTORS>
+
+$ifdef DEFINE_ECEVersion
+
+
+          <class type="sDrive18d">
+            <id>18d</id>            
+            <date>from="19000101" to="20140331"</date>
+            <proddate>from="19000101" to="20140331"</proddate>     
+            <*class type="DEF" ref="F25">
+            <:AUTOSCRIPT>
+              ON      "KEYFelge304"	    
+              SA100   "KEYSchaltknaufSerie"               
+              DEFAULT "GASchaltgetriebe"
+              DELETE  "KEYSportAutomatikgetriebe"
+              DELETE  "KEYSportlenkradMitSchaltwippen"
+              DELETE  "KEYMLederlenkradMitSchaltwippenUndMultifunktion"
+            </>
+            <:KEYS>
+              <WY11>
+              <WY12>
+            </>
+          </>
+
+          <class type="xDrive20i">
+            <id>x20i</id>                 
+            <date>from="19000101" to="20140331"</date>
+            <proddate>from="19000101" to="20140331"</proddate>     
+            <*class type="DEF" ref="F25">
+            <:AUTOSCRIPT>
+              ON      "KEYFelge304"	    
+              SA100   "KEYSchaltknaufSerie"               
+              DEFAULT "GASchaltgetriebe"
+              DELETE  "KEYSportAutomatikgetriebe"
+              DELETE  "KEYSportlenkradMitSchaltwippen"
+              DELETE  "KEYMLederlenkradMitSchaltwippenUndMultifunktion"
+            </>
+            <:KEYS>
+             <WX31>
+             <WX32>
+            </>
+          </>
+
+          <class type="xDrive28i">
+            <id>x28i</id>                 
+            <date>from="19000101" to="20140331"</date>
+            <proddate>from="19000101" to="20140331"</proddate>  
+            <*class type="DEF" ref="F25">
+            <:AUTOSCRIPT>
+              ON     "KEYFelge305"
+              SA100  "GAWaehlhebel"
+              SA100  "KEYAutomatikgetriebe"              
+              var    VARSerienlenkrad = "KEYLederlenkrad"
+              ON     VARSerienlenkrad
+              DELETE "KEYSerienlenkrad"
+              DELETE "KEYSportAutomatikgetriebe"
+              DELETE "KEYSportlenkradMitSchaltwippen"
+              DELETE "KEYMLederlenkradMitSchaltwippenUndMultifunktion"
+              DELETE "CATSchaltknauf"
+              DELETE "GASchaltgetriebe"              
+            </>
+            <:KEYS>
+             <WX51>
+             <WX52>
+             <WX53>
+             <WX91>
+             <WX92>
+             <WX93>
+             <WX59>
+             <WX99>             
+            </>
+          </>
+
+          <class type="xDrive35i">
+            <id>x35i</id>                 
+            <date>from="19000101" to="20140331"</date>
+            <proddate>from="19000101" to="20140331"</proddate>   
+            <*class type="DEF" ref="F25">
+            <:AUTOSCRIPT>
+              ON      "KEYFelge307"
+              SA100  "GAWaehlhebel"
+              SA100  "KEYAutomatikgetriebe"              
+              var     VARSerienlenkrad = "KEYSportlenkrad"
+              ON      VARSerienlenkrad
+              DELETE "KEYSerienlenkrad", "KEYLederlenkrad"
+              DELETE "CATSchaltknauf"
+              DELETE "GASchaltgetriebe"              
+            </>
+            <:KEYS>
+              <WX71>
+              <WX72>
+              <WX73>
+            </>
+          </>
+
+          <class type="xDrive20d">
+            <id>x20d</id>                 
+            <date>from="19000101" to="20140331"</date>
+            <proddate>from="19000101" to="20140331"</proddate>    
+            <*class type="DEF" ref="F25">
+            <:AUTOSCRIPT>
+              ON      "KEYFelge304"
+              SA100  "KEYSchaltknaufSerie"              
+              DELETE "KEYSportAutomatikgetriebe"
+              DELETE "KEYSportlenkradMitSchaltwippen"
+              DELETE "KEYMLederlenkradMitSchaltwippenUndMultifunktion"
+            </>
+            <:KEYS>
+              <WY31>
+              <WY32>
+            </>
+          </>
+
+          <class type="xDrive30d">
+            <id>x30d</id>                 
+            <date>from="19000101" to="20140331"</date>
+            <proddate>from="19000101" to="20140331"</proddate>  
+            <*class type="DEF" ref="F25">
+            <:AUTOSCRIPT>           
+              ON      "KEYFelge305"
+              SA100  "KEYAutomatikgetriebe"
+              SA100  "GAWaehlhebel"
+              DELETE "GASchaltgetriebe"
+              DELETE "CATSchaltknauf"                 
+              var    VARSerienlenkrad = "KEYLederlenkrad"
+              ON     VARSerienlenkrad
+              DELETE "KEYSerienlenkrad"
+              DELETE "KEYSportAutomatikgetriebe"
+              DELETE "KEYSportlenkradMitSchaltwippen"
+              DELETE "KEYMLederlenkradMitSchaltwippenUndMultifunktion"
+            </>
+            <:KEYS>
+              <WY51>
+              <WY52>
+              <WY59>              
+            </>
+          </>
+
+          <class type="xDrive35d">
+            <id>x35d</id>                 
+            <date>from="19000101" to="20140331"</date>
+            <proddate>from="19000101" to="20140331"</proddate> 
+            <*class type="DEF" ref="F25">
+            <:AUTOSCRIPT>
+              ON      "KEYFelge307"	    
+              SA100   "KEYAutomatikgetriebe"
+              SA100   "GAWaehlhebel"
+              DELETE  "GASchaltgetriebe"
+              DELETE  "CATSchaltknauf"  
+              var     VARSerienlenkrad = "KEYSportlenkrad"
+              DEFAULT KEYSportlenkrad
+              DELETE  "KEYSerienlenkrad", "KEYLederlenkrad"
+            </>
+            <:KEYS>
+              <WY71>
+              <WY72>
+            </>
+          </>
+
+$endif
+
+        </>
+
+      </>
+

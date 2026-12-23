@@ -1,0 +1,234 @@
+
+// -----------------------------------------------------------------------------
+// Makro für Srachauswahlbuttons
+// -----------------------------------------------------------------------------
+
+$macro MACROLANGUAGE [ "ACTION", "RECT", "IMAGE" ]
+
+     <:TEASER>
+       <active>from="MODELS"</active>
+       <area>&RECT</area>
+       <action>&ACTION</action>
+       <image>&IMAGE</image>
+     </>
+
+$endmacro
+
+// -----------------------------------------------------------------------------
+// Makro für alle vier Headlines in den verschiedenen Sprachen
+// -----------------------------------------------------------------------------
+
+$macro HEADLINES [ LANG ]
+
+     <class type="TEASER" name="MODELS-&LANG">
+       <active>from='MODELS' to='MODELS'</active>
+       <area>x=0 y=20 w=980 h=79</area>
+       <image>&LANG~\head_models.bmp</image>
+       <*filter type="FILTER" name="&LANG">
+     </>
+
+     <class type="TEASER" name="PAINTS-&LANG">
+       <active>from='LACKE' to='LACKE'</active>
+       <area>x=0 y=20 w=980 h=79</area>
+       <image>&LANG~\head_lacke.bmp</image>
+       <*filter type="FILTER" name="&LANG">
+     </>
+
+     <class type="TEASER" name="WHEELS-&LANG">
+       <active>from='FELGEN' to='FELGEN'</active>
+       <area>x=0 y=20 w=980 h=79</area>
+       <image>&LANG~\head_felgen.bmp</image>
+       <*filter type="FILTER" name="&LANG">
+     </>
+
+     <class type="TEASER" name="OPTIONS-&LANG">
+       <active>from='EXTERIEUR' to='EXTERIEUR'</active>
+       <area>x=0 y=20 w=980 h=79</area>
+       <image>&LANG~\head_ext.bmp</image>
+       <*filter type="FILTER" name="&LANG">
+     </>
+
+     <class type="TEASER" name="MODELS-&LANG">
+       <active>from='POLSTER' to='POLSTER'</active>
+       <area>x=0 y=20 w=980 h=79</area>
+       <image>&LANG~\head_polster.bmp</image>
+       <*filter type="FILTER" name="&LANG">
+     </>
+
+     <class type="TEASER" name="MODELS-&LANG">
+       <active>from='INTERIEUR' to='INTERIEUR'</active>
+       <area>x=0 y=20 w=980 h=79</area>
+       <image>&LANG~\head_int.bmp</image>
+        <*filter type="FILTER" name="&LANG">
+     </>
+
+     <class type="TEASER" name="MODELS-&LANG">
+       <active>from='KOMMUNIKATION' to='KOMMUNIKATION'</active>
+       <area>x=0 y=20 w=980 h=79</area>
+       <image>&LANG~\head_komm.bmp</image>
+       <*filter type="FILTER" name="&LANG">
+     </>
+
+;     <class type="TEASER" name="MODELS-&LANG">
+;       <active>from='EXTRAS' to='EXTRAS'</active>
+;       <area>x=0 y=20 w=980 h=79</area>
+;       <image>&LANG~\head_models.bmp</image>
+;       <*filter type="FILTER" name="&LANG">
+;     </>
+
+     <class type="TEASER" name="Logo">
+       <area>x=680 y=0</area>
+       <image>&LANG~\logo.bmp</image>
+       <*filter type="FILTER" name="&LANG">
+     </>
+
+$endmacro
+
+// -----------------------------------------------------------------------------
+// TEASER
+// -----------------------------------------------------------------------------
+
+   <class type="TEASERS">
+
+     <class type="TEASER" name="MAINMENU">
+       <area>x=0 y=0 w=980 h=20</area>
+       <color>R=128 G=128 B=128</color>
+     </>
+
+     %HEADLINES [ 'DE' ]
+     %HEADLINES [ 'UK' ]
+     %HEADLINES [ 'FR' ]
+     %HEADLINES [ 'IT' ]
+     %HEADLINES [ 'ES' ]
+     %HEADLINES [ 'NL' ]
+     %HEADLINES [ 'SE' ]
+
+     <class type="TEASER" name="ControlMenu">
+       <area>x=0 y=559 w=980 h=210</area>
+       <color>R=0 G=0 B=64</color>
+     </>
+
+$ifdef false
+     <:TEASER>
+       <area>x=26 y=3 w=80 h=20</area>
+       <action>LANGUAGE="DE"</action>
+       <text>Deutsch</text>
+       <textparam>text=$FFFFFF text.hot=$40A0FF text.selected=$40A0FF</textparam>
+     </>
+
+     <:TEASER>
+       <area>x=119 y=3 w=80 h=20</area>
+       <action>LANGUAGE="UK"</action>
+       <text>English</text>
+       <textparam>text=$FFFFFF text.hot=$40A0FF text.selected=$40A0FF</textparam>
+     </>
+
+     <:TEASER>
+       <area>x=204 y=3 w=80 h=20</area>
+       <action>LANGUAGE="FR"</action>
+       <text>Francais</text>
+       <textparam>text=$FFFFFF text.hot=$40A0FF text.selected=$40A0FF</textparam>
+     </>
+
+     <:TEASER>
+       <area>x=288 y=3 w=80 h=20</area>
+       <action>LANGUAGE="IT"</action>
+       <text>Italiano</text>
+       <textparam>text=$FFFFFF text.hot=$40A0FF text.selected=$40A0FF</textparam>
+     </>
+
+     <:TEASER>
+       <area>x=366 y=3 w=80 h=20</area>
+       <action>LANGUAGE="ES"</action>
+       <text>Espanol</text>
+       <textparam>text=$FFFFFF text.hot=$40A0FF text.selected=$40A0FF</textparam>
+     </>
+
+     <:TEASER>
+       <area>x=440 y=3 w=80 h=20</area>
+       <action>LANGUAGE="NL"</action>
+       <text>Nederlands</text>
+       <textparam>text=$FFFFFF text.hot=$40A0FF text.selected=$40A0FF</textparam>
+     </>
+
+;     <:TEASER>
+;       <area>x=326 y=3 w=80 h=20</area>
+;       <action>EXIT</action>
+;       <text>Exit</text>
+;       <textparam>text=$FFFFFF text.hot=$40A0FF text.selected=$40A0FF</textparam>
+;     </>
+$endif
+
+     <:TEASER>
+       <active>from='LACKE'</active>
+       <area>x=26 y=3 w=80 h=20</area>
+       <action>INFO</action>
+       <text>Information</text>
+       <textparam>text=$FFFFFF text.hot=$40A0FF text.selected=$40A0FF</textparam>
+     </>
+
+   </>
+
+// -----------------------------------------------------------------------------
+// MENUE DEFINITIONEN
+// -----------------------------------------------------------------------------
+
+   <class type="MENUES">
+
+     <class type="MAIN">
+       <name>MAIN</name>
+       <visible>1</visible>
+       <class type="ITEMS">
+         <MODELS>index=1 level=1 available=0 x=10 y=570 w=100 h=20 mode=clickandrelease text=$FFFFFF text.hot=$FFFFFF text.selected=$FFFFFF text.inactive=$888888</MODELS>
+         <LACKE>index=2 level=2 available=2 x=10 y=590 w=100 h=20 text=$FFFFFF text.hot=$FFFFFF text.selected=$40A0FF text.inactive=$888888</LACKE>
+         <FELGEN>index=3 level=2 available=2 x=10 y=610 w=100 h=20 text=$FFFFFF text.hot=$FFFFFF text.selected=$40A0FF text.inactive=$888888</FELGEN>
+         <INTERIEUR>index=4 level=2 available=2 x=10 y=630 w=100 h=20 text=$FFFFFF text.hot=$FFFFFF text.selected=$40A0FF text.inactive=$888888</INTERIEUR>
+         <KOMMUNIKATION>index=5 level=2 available=2 x=10 y=650 w=100 h=20 text=$FFFFFF text.hot=$FFFFFF text.selected=$40A0FF text.inactive=$888888</KOMMUNIKATION>
+         <EXTERIEUR>index=6 level=2 available=2 x=10 y=670 w=100 h=20 text=$FFFFFF text.hot=$FFFFFF text.selected=$40A0FF text.inactive=$888888</EXTERIEUR>
+         <TRANSPORT>index=7 level=2 available=2 x=10 y=690 w=100 h=20 text=$FFFFFF text.hot=$FFFFFF text.selected=$40A0FF text.inactive=$888888</TRANSPORT>
+;         <SICHERHEIT>index=7 level=2 available=2 x=10 y=724 w=100 h=20 text=$FFFFFF text.hot=$FFFFFF text.selected=$40A0FF text.inactive=$888888</SICHERHEIT>
+;         <EXTRAS>index=8 available=2 x=9999 y=9999</EXTRAS>
+       </>
+     </>
+
+   </>
+
+// -----------------------------------------------------------------------------
+// KOMPONENTEN UND AUSWAHL GRUPPEN
+// -----------------------------------------------------------------------------
+
+    <:GROUPS>
+      <MODELS>
+      <LACKE>
+      <POLSTER>
+      <FELGEN>
+      <EXTERIEUR>
+      <INTERIEUR>
+      <KOMMUNIKATION>
+      <EXTRAS>type="system"</EXTRAS>
+      <OTHER>type="system"</OTHER>
+    </>
+
+    <:GROUPDEFINITIONS>
+      <:MODELS>
+      </>
+      <:LACKE>
+        <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+      </>
+      <:POLSTER>
+        <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+      </>
+      <:FELGEN>
+        <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+      </>
+      <:EXTERIEUR>
+        <*class type="VIEWS" ref="DEFAULT_EXTERIOR_VIEWS">
+      </>
+      <:INTERIEUR>
+        <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+      </>
+     <:KOMMUNIKATION>
+       <*class type="VIEWS" ref="DEFAULT_INTERIOR_VIEWS">
+     </>
+    </>
+
